@@ -49,3 +49,9 @@ Czasy w tickach 100 ms (BO tick ≈ 10 Hz; 6000 ticków = 10 min).
 - `0x08063026` (stan 2, stabilizacja płomienia): `BO+0x1EC` licznik; dmuchawa `BO+0x1C8`; po >0x708 (1800 ticków=3 min) i detektorze `==1` → **`BO+0x1EE=1`** (→ stan 5 wygaszanie `0x080630D4`); po 18000 ticków: detektor 0 → `BO+0x15A=1`, `alarm_clear(0x8C)`; inaczej `BO+0x1EE=1`.
 - Stan 5 (`0x080630D4`) → wygaszanie: dmuchawa `BO+0x1C9`, po 0x1C20 (7200) ticków i detektorze 0 → `BO+0x15A=1`. Stan 8 (`0x08063174`): dmuchawa `BO+0x1CA`.
 - Wniosek: w stanie 1 brak przejścia w emulacji = detektor płomienia (`0x08020924`, wymaga 51 próbek jasności>progu) nie zwraca 1 przez >`BO+0x10F` min, albo trwa do 10 min timeoutu. Do sprawdzenia: wymusić 6001 ticków (tryb szybki) i symulowaną jasność ≥ próg.
+
+## Potwierdzenie polami parametrów (pewność: W – dopasowanie adresu RAM 1:1)
+Zestawienie adresów RAM BO (offsety) z rejestrem parametrów potwierdza wcześniejsze ustalenia:
+- `BO+0xFA` = param **"Feeding max [s]"** (8791) – próg w `burner_state_action`/ringbuforze wydajności.
+- `BO+0x10F` = param **"Min fire up time [min]"** (14092) – dokładnie próg użyty w `burner_fireup` (`BO+0x1D8 > BO+0x10F*600`) do uznania rozpalania za zakończone przy wykryciu płomienia.
+- `BO+0x11A` = param **"Igniter preheat time [s]"** (14093) – próg porównywany z `BO+0x1D8/10` w `burner_fireup` (czas podgrzewu zapłonnika przed uruchomieniem dmuchawy na pełną moc).
