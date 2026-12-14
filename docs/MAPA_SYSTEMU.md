@@ -1,0 +1,48 @@
+# Mapa systemu sterowania (stan po rundach RE – aktualizowana na bieżąco)
+
+Ten dokument to skrócony, uporządkowany przewodnik po logice całego firmware'u – indeks do pozostałych dokumentów. Pewność poszczególnych punktów jak w dokumentach źródłowych (W/S); to wyłącznie synteza, nie nowe ustalenia.
+
+## 1. Rdzeń czasowy
+- `main 0x08072D82` → `EstymaTask 0x08072C94` (tyk logiki 10 ms, `vTaskDelayUntil`) i `GUITask 0x08072C8A` (TouchGFX) jako zadania FreeRTOS, plus `CanRxTask`/`CanTxTask`.
+- Centralny agregator zapotrzebowania na moc: **`FUN_080267C6`** (0–100%, uśrednia zadane temp. do 5 odbiorców vs temp. źródła) – wspólny dla modulacji pojedynczego kotła i regulatora kaskady.
+
+## 2. Palnik (`docs/LOGIKA_PALNIKA.md`)
+Obiekt `BO=0x20020C4C`. Maszyna stanów: 0 wył. → 1 rozpalanie (`burner_fireup`, detekcja płomienia po ≥ `Burner inertia`×60 ticków, timeout 10 min) → 2 praca (detekcja utraty płomienia po 3 min / timeout 30 min) → 5 wygaszanie → 8 dogaszanie. Detektor płomienia: jasność > próg przez 51 próbek. Zapłon: `BO+0x118=1` w 5. ticku rozpalania. Statystyki wydajności podajnika: bufor pierścieniowy 20 próbek, średnia ważona (`FUN_08063D44/DD8`).
+
+## 3. Kocioł (pojedynczy) – `boiler_main_tick 0x08068A68`
+Decyzja grzania (`FUN_08069158`): źródło gotowe + płomień + brak alarmu 3 + temp. poniżej progu. Liczniki przegrzania → alarmy 0xA0/0xA1. Agregator wielu "drzwiczek"/źródeł wejściowych (`boiler+0x8`, tablica N obiektów, pewność S – potrzebuje weryfikacji czy to kaskada fizyczna czy moduły podajnika).
+
+## 4. Kaskada kotłów (nowe, pewność S)
+- `FUN_08020530` – regulator krokowy poziomu mocy (histereza czasowa wg `Cascade minimal/maximal energy[%]` i `…time to inc/dec power level[min]`).
+- `FUN_080204A4` – dyspozytor co 1 s: ustala kolejność włączania kotłów (progi rosnące master→slave1→2→3), wysyła tryb pracy/stop.
+- `FUN_0807369E`/`slave_poll 0x08073592` – SDO do/z kotłów podrzędnych (zadana temperatura, parametry `Remote boiler N requested temp`).
+
+## 5. Obiegi grzewcze (CO) – `ch_circuit_control 0x0806E3C4`
+Program: 0 wył / 1 eco / 2 harmonogram (`schedule_active 0x08069714`, maska bitowa 24h×7 dni) / 3 komfort. Krzywa grzewcza 3-punktowa (`map_linear 0x080252D6`). Czujnik pokojowy: `room_sensor_read 0x0806E834`.
+
+## 6. CWU – `FUN_08071D38`
+Histereza załącz/wyłącz, cyrkulacja co interwał, pompa przez generyczny sterownik.
+
+## 7. Solar – `FUN_08073798`
+Progi delta zał/wył, przegrzanie kolektora/zbiornika, zamarzanie; liczenie mocy z przepływu i ciepła właściwego.
+
+## 8. Moduł Lambda (sonda tlenu) – `FUN_08073E10`
+Dekodowanie TPDO (tlen×10, temp. spalin), walidacja zakresu + flaga obecności modułu.
+
+## 9. Generyczne sterowniki wyjść (reużywane wszędzie)
+- Pompa z zabezpieczeniem czasowym: `0x0806967C`.
+- Zawór mieszający 3-drogowy: `0x08069428`.
+- Alarmy: `alarm_raise 0x08025198` (nowy wpis, ring-buffer 20), `alarm_deactivate 0x08025104` (kasuje bit aktywny), `alarm_test 0x0802516C`, klasyfikacja `FUN_0802503C` (krytyczne: ID 0x33/0x8C; "przypomnienia": {0x32,0xA0,0xA1,0x34,0xFA..0xFE}).
+
+## 10. Protokół CAN / SDO / parametry
+Pełny opis: `docs/PROTOKOL_CAN.md`, `docs/PARAMETRY.md` (655 parametrów). Rejestr parametrów RAM `0x20008D84`, setter z kontrolą min/max `param_setter 0x08021812`.
+
+## 11. GUI / interfejs
+`docs/EMULACJA_GUI.md` – emulacja TouchGFX 1:1, teksty `docs/TEKSTY_UI.tsv` (495×8 jęz.), crawler menu `tools/menucrawl.py` (wyniki w `docs/menu_shots/`, JSON drzewa w toku).
+
+## 12. Otwarte wątki (do kolejnych rund)
+- Pełna lista ~20+ ID alarmów z nazwami (dopasowanie dynamiczne tekst↔ID).
+- Bufor ciepła: funkcja regulacji (T1/T2/T3, energia %) – jeszcze nie namierzona wprost (dostęp przez offsety struktury, nie literały).
+- Dokładna semantyka `boiler+0x8` (czy to fizyczna kaskada czy moduły podajnika/drzwiczek).
+- Pełne drzewo menu (crawler w toku – zależne od konfiguracji: domyślna/bufor/kaskada/solar).
+- Mapowanie bitów RPDO dla zapłonu/dmuchawy/podajników (wyjścia fizyczne per moduł CAN).
