@@ -1,0 +1,1973 @@
+{
+ "(6, 213)": {
+  "name": "main",
+  "path": [],
+  "texts": [
+   "Turned off",
+   "Monday"
+  ],
+  "ids": [
+   6,
+   213
+  ],
+  "rows": [
+   {
+    "scroll": 0,
+    "tap": [
+     200,
+     225
+    ],
+    "kind": "nav",
+    "child": "(6, 38, 41, 336, 338, 343, 344, 345)"
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     120,
+     75
+    ],
+    "kind": "nav",
+    "child": "(37, 213, 477)"
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     120,
+     125
+    ],
+    "kind": "nav",
+    "child": "(37, 213, 477)"
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     120,
+     175
+    ],
+    "kind": "nav",
+    "child": "(37, 213, 477)"
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     120,
+     225
+    ],
+    "kind": "nav",
+    "child": "(37, 213, 477)"
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     35,
+     250
+    ],
+    "kind": "nav",
+    "child": "(39,)"
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     105,
+     250
+    ],
+    "kind": "nav",
+    "child": "(37, 213, 477)"
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     185,
+     250
+    ],
+    "kind": "nav",
+    "child": "(6, 38, 41, 336, 338, 343, 344, 345)"
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     245,
+     250
+    ],
+    "kind": "nav",
+    "child": "(42,)"
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     445,
+     250
+    ],
+    "kind": "direct",
+    "params": {
+     "0x2005": [
+      1,
+      0
+     ]
+    }
+   }
+  ],
+  "scrolls": 0,
+  "shot": "446e2698"
+ },
+ "(6, 38, 41, 336, 338, 343, 344, 345)": {
+  "name": "main>200,225",
+  "path": [
+   [
+    0,
+    [
+     200,
+     225
+    ]
+   ]
+  ],
+  "texts": [
+   "Turned off",
+   "MAIN",
+   "BURNER",
+   "brightness=\u0002",
+   "burner temperature=\u0002",
+   "power[kW]=\u0002",
+   "power[%]=\u0002",
+   "fuel[kg/h]=\u0002"
+  ],
+  "ids": [
+   6,
+   38,
+   41,
+   336,
+   338,
+   343,
+   344,
+   345
+  ],
+  "rows": [
+   {
+    "scroll": 0,
+    "tap": [
+     330,
+     225
+    ],
+    "kind": "nav",
+    "child": "(143, 147, 148, 149, 150)"
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     245,
+     250
+    ],
+    "kind": "nav",
+    "child": "(143, 147, 148, 149, 150)"
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     310,
+     250
+    ],
+    "kind": "nav",
+    "child": "(143, 147, 148, 149, 150)"
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     375,
+     250
+    ],
+    "kind": "nav",
+    "child": "(143, 147, 148, 149, 150)"
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     445,
+     250
+    ],
+    "kind": "nav",
+    "child": "(143, 147, 148, 149, 150)"
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     410,
+     20
+    ],
+    "kind": "nav",
+    "child": "(6, 213)"
+   }
+  ],
+  "scrolls": 0,
+  "shot": "9678139f"
+ },
+ "(143, 147, 148, 149, 150)": {
+  "name": "main>200,225>330,225",
+  "path": [
+   [
+    0,
+    [
+     200,
+     225
+    ]
+   ],
+   [
+    0,
+    [
+     330,
+     225
+    ]
+   ]
+  ],
+  "texts": [
+   "Air correction [%]",
+   "Min power [%]",
+   "Max power [%]",
+   "Test fuel mass [kg/h]",
+   "Fuel calorific value [kWh/kg]"
+  ],
+  "ids": [
+   143,
+   147,
+   148,
+   149,
+   150
+  ],
+  "rows": [
+   {
+    "scroll": 0,
+    "tap": [
+     200,
+     75
+    ],
+    "kind": "nav",
+    "child": "(143, 147, 148, 149, 150)"
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     200,
+     125
+    ],
+    "kind": "nav",
+    "child": "(143, 147, 148, 149, 150)"
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     200,
+     175
+    ],
+    "kind": "nav",
+    "child": "(143, 147, 148, 149, 150)"
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     200,
+     225
+    ],
+    "kind": "nav",
+    "child": "(143, 147, 148, 149, 150)"
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     120,
+     75
+    ],
+    "kind": "nav",
+    "child": "(143, 147, 148, 149, 150)"
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     120,
+     125
+    ],
+    "kind": "nav",
+    "child": "(143, 147, 148, 149, 150)"
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     120,
+     175
+    ],
+    "kind": "nav",
+    "child": "(143, 147, 148, 149, 150)"
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     120,
+     225
+    ],
+    "kind": "nav",
+    "child": "(143, 147, 148, 149, 150)"
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     330,
+     75
+    ],
+    "kind": "nav",
+    "child": "(143, 147, 148, 149, 150)"
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     330,
+     125
+    ],
+    "kind": "nav",
+    "child": "(143, 147, 148, 149, 150)"
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     330,
+     175
+    ],
+    "kind": "nav",
+    "child": "(143, 147, 148, 149, 150)"
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     330,
+     225
+    ],
+    "kind": "nav",
+    "child": "(143, 147, 148, 149, 150)"
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     35,
+     250
+    ],
+    "kind": "nav",
+    "child": "(143, 147, 148, 149, 150)"
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     105,
+     250
+    ],
+    "kind": "nav",
+    "child": "(143, 147, 148, 149, 150)"
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     185,
+     250
+    ],
+    "kind": "nav",
+    "child": "(143, 147, 148, 149, 150)"
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     245,
+     250
+    ],
+    "kind": "nav",
+    "child": "(143, 147, 148, 149, 150)"
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     310,
+     250
+    ],
+    "kind": "nav",
+    "child": "(143, 147, 148, 149, 150)"
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     375,
+     250
+    ],
+    "kind": "nav",
+    "child": "(143, 147, 148, 149, 150)"
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     445,
+     250
+    ],
+    "kind": "nav",
+    "child": "(143, 147, 148, 149, 150)"
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     410,
+     20
+    ],
+    "kind": "nav",
+    "child": "(6, 213)"
+   }
+  ],
+  "scrolls": 0,
+  "shot": "b8e948d4"
+ },
+ "(37, 213, 477)": {
+  "name": "main>120,75",
+  "path": [
+   [
+    0,
+    [
+     120,
+     75
+    ]
+   ]
+  ],
+  "texts": [
+   "Fuel",
+   "Monday",
+   "E"
+  ],
+  "ids": [
+   37,
+   213,
+   477
+  ],
+  "rows": [
+   {
+    "scroll": 0,
+    "tap": [
+     245,
+     250
+    ],
+    "kind": "direct",
+    "params": {
+     "0x2266": [
+      0,
+      1
+     ]
+    }
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     445,
+     250
+    ],
+    "kind": "nav",
+    "child": "(6, 213)"
+   }
+  ],
+  "scrolls": 0,
+  "shot": "d104feed"
+ },
+ "(39,)": {
+  "name": "main>35,250",
+  "path": [
+   [
+    0,
+    [
+     35,
+     250
+    ]
+   ]
+  ],
+  "texts": [
+   "MENU"
+  ],
+  "ids": [
+   39
+  ],
+  "rows": [
+   {
+    "scroll": 0,
+    "tap": [
+     200,
+     75
+    ],
+    "kind": "nav",
+    "child": "(40,)"
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     200,
+     125
+    ],
+    "kind": "nav",
+    "child": "(6, 39, 41, 336, 338, 343, 344, 345, 436)"
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     200,
+     175
+    ],
+    "kind": "nav",
+    "child": "(42,)"
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     200,
+     225
+    ],
+    "kind": "nav",
+    "child": "(47,)"
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     120,
+     75
+    ],
+    "kind": "nav",
+    "child": "(40,)"
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     120,
+     125
+    ],
+    "kind": "nav",
+    "child": "(6, 39, 41, 336, 338, 343, 344, 345, 436)"
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     120,
+     175
+    ],
+    "kind": "nav",
+    "child": "(42,)"
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     120,
+     225
+    ],
+    "kind": "nav",
+    "child": "(47,)"
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     330,
+     75
+    ],
+    "kind": "direct",
+    "params": {
+     "0x3628": [
+      0,
+      4294967295
+     ]
+    }
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     330,
+     125
+    ],
+    "kind": "nav",
+    "child": "(6, 39, 41, 336, 338, 343, 344, 345, 436)"
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     330,
+     175
+    ],
+    "kind": "nav",
+    "child": "(42,)"
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     330,
+     225
+    ],
+    "kind": "nav",
+    "child": "(47,)"
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     35,
+     250
+    ],
+    "kind": "nav",
+    "child": "(39, 51)"
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     105,
+     250
+    ],
+    "kind": "nav",
+    "child": "(39, 51)"
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     185,
+     250
+    ],
+    "kind": "nav",
+    "child": "(39, 51)"
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     245,
+     250
+    ],
+    "kind": "nav",
+    "child": "(39, 51)"
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     310,
+     250
+    ],
+    "kind": "nav",
+    "child": "(39, 51)"
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     375,
+     250
+    ],
+    "kind": "nav",
+    "child": "(39, 51)"
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     445,
+     250
+    ],
+    "kind": "nav",
+    "child": "(39, 51)"
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     410,
+     20
+    ],
+    "kind": "nav",
+    "child": "(6, 213)"
+   }
+  ],
+  "scrolls": 0,
+  "shot": "6f0d41dd"
+ },
+ "(40,)": {
+  "name": "main>35,250>200,75",
+  "path": [
+   [
+    0,
+    [
+     35,
+     250
+    ]
+   ],
+   [
+    0,
+    [
+     200,
+     75
+    ]
+   ]
+  ],
+  "texts": [
+   "BOILER"
+  ],
+  "ids": [
+   40
+  ],
+  "rows": [
+   {
+    "scroll": 0,
+    "tap": [
+     200,
+     225
+    ],
+    "kind": "direct",
+    "params": {
+     "0x3628": [
+      0,
+      4294967295
+     ]
+    }
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     120,
+     75
+    ],
+    "kind": "direct",
+    "params": {
+     "0x3628": [
+      0,
+      4294967295
+     ]
+    }
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     120,
+     125
+    ],
+    "kind": "direct",
+    "params": {
+     "0x3628": [
+      0,
+      4294967295
+     ]
+    }
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     330,
+     75
+    ],
+    "kind": "direct",
+    "params": {
+     "0x3628": [
+      0,
+      4294967295
+     ]
+    }
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     330,
+     125
+    ],
+    "kind": "direct",
+    "params": {
+     "0x3628": [
+      0,
+      4294967295
+     ]
+    }
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     330,
+     175
+    ],
+    "kind": "direct",
+    "params": {
+     "0x3628": [
+      0,
+      4294967295
+     ]
+    }
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     330,
+     225
+    ],
+    "kind": "direct",
+    "params": {
+     "0x3628": [
+      0,
+      4294967295
+     ]
+    }
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     35,
+     250
+    ],
+    "kind": "direct",
+    "params": {
+     "0x3628": [
+      0,
+      4294967295
+     ]
+    }
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     245,
+     250
+    ],
+    "kind": "nav",
+    "child": "(35, 98, 99)"
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     310,
+     250
+    ],
+    "kind": "nav",
+    "child": "(35, 98, 99)"
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     375,
+     250
+    ],
+    "kind": "direct",
+    "params": {
+     "0x3628": [
+      0,
+      4294967295
+     ]
+    }
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     445,
+     250
+    ],
+    "kind": "direct",
+    "params": {
+     "0x3628": [
+      0,
+      4294967295
+     ]
+    }
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     410,
+     20
+    ],
+    "kind": "direct",
+    "params": {
+     "0x3628": [
+      0,
+      4294967295
+     ]
+    }
+   }
+  ],
+  "scrolls": 0,
+  "shot": "6b4d45ad"
+ },
+ "(35, 98, 99)": {
+  "name": "main>35,250>200,75>245,250",
+  "path": [
+   [
+    0,
+    [
+     35,
+     250
+    ]
+   ],
+   [
+    0,
+    [
+     200,
+     75
+    ]
+   ],
+   [
+    0,
+    [
+     245,
+     250
+    ]
+   ]
+  ],
+  "texts": [
+   "Set temperature [°C]",
+   "Histeresis on [°C]",
+   "Histeresis off [°C]"
+  ],
+  "ids": [
+   35,
+   98,
+   99
+  ],
+  "rows": [
+   {
+    "scroll": 0,
+    "tap": [
+     200,
+     75
+    ],
+    "kind": "nav",
+    "child": null,
+    "texts": [
+     "Set temperature [°C]",
+     "BOILER",
+     "SETTINGS",
+     "Histeresis on [°C]",
+     "Histeresis off [°C]",
+     "<"
+    ]
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     200,
+     125
+    ],
+    "kind": "nav",
+    "child": null,
+    "texts": [
+     "Set temperature [°C]",
+     "BOILER",
+     "SETTINGS",
+     "Histeresis on [°C]",
+     "Histeresis off [°C]",
+     "<"
+    ]
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     200,
+     175
+    ],
+    "kind": "nav",
+    "child": null,
+    "texts": [
+     "Set temperature [°C]",
+     "BOILER",
+     "SETTINGS",
+     "Histeresis on [°C]",
+     "Histeresis off [°C]",
+     "<"
+    ]
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     120,
+     75
+    ],
+    "kind": "nav",
+    "child": null,
+    "texts": [
+     "Set temperature [°C]",
+     "BOILER",
+     "SETTINGS",
+     "Histeresis on [°C]",
+     "Histeresis off [°C]",
+     "<"
+    ]
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     120,
+     125
+    ],
+    "kind": "nav",
+    "child": null,
+    "texts": [
+     "Set temperature [°C]",
+     "BOILER",
+     "SETTINGS",
+     "Histeresis on [°C]",
+     "Histeresis off [°C]",
+     "<"
+    ]
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     120,
+     175
+    ],
+    "kind": "nav",
+    "child": null,
+    "texts": [
+     "Set temperature [°C]",
+     "BOILER",
+     "SETTINGS",
+     "Histeresis on [°C]",
+     "Histeresis off [°C]",
+     "<"
+    ]
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     330,
+     75
+    ],
+    "kind": "nav",
+    "child": null,
+    "texts": [
+     "Set temperature [°C]",
+     "BOILER",
+     "SETTINGS",
+     "Histeresis on [°C]",
+     "Histeresis off [°C]",
+     "<"
+    ]
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     330,
+     125
+    ],
+    "kind": "nav",
+    "child": null,
+    "texts": [
+     "Set temperature [°C]",
+     "BOILER",
+     "SETTINGS",
+     "Histeresis on [°C]",
+     "Histeresis off [°C]",
+     "<"
+    ]
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     330,
+     175
+    ],
+    "kind": "nav",
+    "child": null,
+    "texts": [
+     "Set temperature [°C]",
+     "BOILER",
+     "SETTINGS",
+     "Histeresis on [°C]",
+     "Histeresis off [°C]",
+     "<"
+    ]
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     410,
+     20
+    ],
+    "kind": "nav",
+    "child": null,
+    "texts": [
+     "Heating 1",
+     "Heating 2",
+     "Hot water",
+     "Boiler",
+     "Turned off",
+     "Power 1",
+     "Set temperature [°C]",
+     "The temperature is set\nautomatically in this mode."
+    ]
+   }
+  ],
+  "scrolls": 0,
+  "shot": "fba4c875"
+ },
+ "(6, 39, 41, 336, 338, 343, 344, 345, 436)": {
+  "name": "main>35,250>200,125",
+  "path": [
+   [
+    0,
+    [
+     35,
+     250
+    ]
+   ],
+   [
+    0,
+    [
+     200,
+     125
+    ]
+   ]
+  ],
+  "texts": [
+   "Turned off",
+   "MENU",
+   "BURNER",
+   "brightness=\u0002",
+   "burner temperature=\u0002",
+   "power[kW]=\u0002",
+   "power[%]=\u0002",
+   "fuel[kg/h]=\u0002",
+   "<"
+  ],
+  "ids": [
+   6,
+   39,
+   41,
+   336,
+   338,
+   343,
+   344,
+   345,
+   436
+  ],
+  "rows": [
+   {
+    "scroll": 0,
+    "tap": [
+     330,
+     225
+    ],
+    "kind": "nav",
+    "child": "(143, 147, 148, 149, 150)"
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     245,
+     250
+    ],
+    "kind": "nav",
+    "child": "(143, 147, 148, 149, 150)"
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     310,
+     250
+    ],
+    "kind": "nav",
+    "child": "(143, 147, 148, 149, 150)"
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     375,
+     250
+    ],
+    "kind": "nav",
+    "child": "(143, 147, 148, 149, 150)"
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     445,
+     250
+    ],
+    "kind": "nav",
+    "child": "(143, 147, 148, 149, 150)"
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     410,
+     20
+    ],
+    "kind": "nav",
+    "child": "(6, 213)"
+   }
+  ],
+  "scrolls": 0,
+  "shot": "dfb84d35"
+ },
+ "(42,)": {
+  "name": "main>35,250>200,175",
+  "path": [
+   [
+    0,
+    [
+     35,
+     250
+    ]
+   ],
+   [
+    0,
+    [
+     200,
+     175
+    ]
+   ]
+  ],
+  "texts": [
+   "HEATING 1"
+  ],
+  "ids": [
+   42
+  ],
+  "rows": [
+   {
+    "scroll": 0,
+    "tap": [
+     330,
+     225
+    ],
+    "kind": "nav",
+    "child": "(93, 94, 97, 107, 109, 172)"
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     245,
+     250
+    ],
+    "kind": "nav",
+    "child": "(93, 94, 97, 107, 109, 172)"
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     310,
+     250
+    ],
+    "kind": "nav",
+    "child": "(93, 94, 97, 107, 109, 172)"
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     375,
+     250
+    ],
+    "kind": "nav",
+    "child": "(93, 94, 97, 107, 109, 172)"
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     445,
+     250
+    ],
+    "kind": "nav",
+    "child": "(93, 94, 97, 107, 109, 172)"
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     410,
+     20
+    ],
+    "kind": "nav",
+    "child": "(6, 213)"
+   }
+  ],
+  "scrolls": 0,
+  "shot": "b9a08a92"
+ },
+ "(93, 94, 97, 107, 109, 172)": {
+  "name": "main>35,250>200,175>330,225",
+  "path": [
+   [
+    0,
+    [
+     35,
+     250
+    ]
+   ],
+   [
+    0,
+    [
+     200,
+     175
+    ]
+   ],
+   [
+    0,
+    [
+     330,
+     225
+    ]
+   ]
+  ],
+  "texts": [
+   "Comfort temperature [°C]",
+   "Economical temperature [°C]",
+   "Histeresis [°C]",
+   "Work mode",
+   "Room sensor calib.  [°C]",
+   "manual"
+  ],
+  "ids": [
+   93,
+   94,
+   97,
+   107,
+   109,
+   172
+  ],
+  "rows": [
+   {
+    "scroll": 0,
+    "tap": [
+     200,
+     75
+    ],
+    "kind": "nav",
+    "child": null,
+    "texts": [
+     "HEATING 1",
+     "SETTINGS",
+     "Comfort temperature [°C]",
+     "Economical temperature [°C]",
+     "Histeresis [°C]",
+     "Work mode",
+     "Room sensor calib.  [°C]",
+     "manual"
+    ]
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     200,
+     125
+    ],
+    "kind": "nav",
+    "child": null,
+    "texts": [
+     "HEATING 1",
+     "SETTINGS",
+     "Comfort temperature [°C]",
+     "Economical temperature [°C]",
+     "Histeresis [°C]",
+     "Work mode",
+     "Room sensor calib.  [°C]",
+     "manual"
+    ]
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     200,
+     175
+    ],
+    "kind": "nav",
+    "child": null,
+    "texts": [
+     "HEATING 1",
+     "SETTINGS",
+     "Comfort temperature [°C]",
+     "Economical temperature [°C]",
+     "Histeresis [°C]",
+     "Work mode",
+     "Room sensor calib.  [°C]",
+     "manual"
+    ]
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     200,
+     225
+    ],
+    "kind": "nav",
+    "child": null,
+    "texts": [
+     "HEATING 1",
+     "SETTINGS",
+     "Comfort temperature [°C]",
+     "Economical temperature [°C]",
+     "Histeresis [°C]",
+     "Work mode",
+     "Room sensor calib.  [°C]",
+     "manual"
+    ]
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     120,
+     75
+    ],
+    "kind": "nav",
+    "child": null,
+    "texts": [
+     "HEATING 1",
+     "SETTINGS",
+     "Comfort temperature [°C]",
+     "Economical temperature [°C]",
+     "Histeresis [°C]",
+     "Work mode",
+     "Room sensor calib.  [°C]",
+     "manual"
+    ]
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     120,
+     125
+    ],
+    "kind": "nav",
+    "child": null,
+    "texts": [
+     "HEATING 1",
+     "SETTINGS",
+     "Comfort temperature [°C]",
+     "Economical temperature [°C]",
+     "Histeresis [°C]",
+     "Work mode",
+     "Room sensor calib.  [°C]",
+     "manual"
+    ]
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     120,
+     175
+    ],
+    "kind": "nav",
+    "child": null,
+    "texts": [
+     "HEATING 1",
+     "SETTINGS",
+     "Comfort temperature [°C]",
+     "Economical temperature [°C]",
+     "Histeresis [°C]",
+     "Work mode",
+     "Room sensor calib.  [°C]",
+     "manual"
+    ]
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     120,
+     225
+    ],
+    "kind": "nav",
+    "child": null,
+    "texts": [
+     "HEATING 1",
+     "SETTINGS",
+     "Comfort temperature [°C]",
+     "Economical temperature [°C]",
+     "Histeresis [°C]",
+     "Work mode",
+     "Room sensor calib.  [°C]",
+     "manual"
+    ]
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     330,
+     75
+    ],
+    "kind": "nav",
+    "child": null,
+    "texts": [
+     "HEATING 1",
+     "SETTINGS",
+     "Comfort temperature [°C]",
+     "Economical temperature [°C]",
+     "Histeresis [°C]",
+     "Work mode",
+     "Room sensor calib.  [°C]",
+     "manual"
+    ]
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     330,
+     125
+    ],
+    "kind": "nav",
+    "child": null,
+    "texts": [
+     "HEATING 1",
+     "SETTINGS",
+     "Comfort temperature [°C]",
+     "Economical temperature [°C]",
+     "Histeresis [°C]",
+     "Work mode",
+     "Room sensor calib.  [°C]",
+     "manual"
+    ]
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     330,
+     175
+    ],
+    "kind": "nav",
+    "child": null,
+    "texts": [
+     "HEATING 1",
+     "SETTINGS",
+     "Comfort temperature [°C]",
+     "Economical temperature [°C]",
+     "Histeresis [°C]",
+     "Work mode",
+     "Room sensor calib.  [°C]",
+     "manual"
+    ]
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     330,
+     225
+    ],
+    "kind": "nav",
+    "child": null,
+    "texts": [
+     "HEATING 1",
+     "SETTINGS",
+     "Comfort temperature [°C]",
+     "Economical temperature [°C]",
+     "Histeresis [°C]",
+     "Work mode",
+     "Room sensor calib.  [°C]",
+     "manual"
+    ]
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     35,
+     250
+    ],
+    "kind": "nav",
+    "child": null,
+    "texts": [
+     "HEATING 1",
+     "SETTINGS",
+     "Comfort temperature [°C]",
+     "Economical temperature [°C]",
+     "Histeresis [°C]",
+     "Work mode",
+     "Room sensor calib.  [°C]",
+     "manual"
+    ]
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     105,
+     250
+    ],
+    "kind": "nav",
+    "child": null,
+    "texts": [
+     "HEATING 1",
+     "SETTINGS",
+     "Comfort temperature [°C]",
+     "Economical temperature [°C]",
+     "Histeresis [°C]",
+     "Work mode",
+     "Room sensor calib.  [°C]",
+     "manual"
+    ]
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     185,
+     250
+    ],
+    "kind": "nav",
+    "child": null,
+    "texts": [
+     "HEATING 1",
+     "SETTINGS",
+     "Comfort temperature [°C]",
+     "Economical temperature [°C]",
+     "Histeresis [°C]",
+     "Work mode",
+     "Room sensor calib.  [°C]",
+     "manual"
+    ]
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     245,
+     250
+    ],
+    "kind": "nav",
+    "child": null,
+    "texts": [
+     "HEATING 1",
+     "SETTINGS",
+     "Comfort temperature [°C]",
+     "Economical temperature [°C]",
+     "Histeresis [°C]",
+     "Work mode",
+     "Room sensor calib.  [°C]",
+     "manual"
+    ]
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     310,
+     250
+    ],
+    "kind": "nav",
+    "child": null,
+    "texts": [
+     "HEATING 1",
+     "SETTINGS",
+     "Comfort temperature [°C]",
+     "Economical temperature [°C]",
+     "Histeresis [°C]",
+     "Work mode",
+     "Room sensor calib.  [°C]",
+     "manual"
+    ]
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     375,
+     250
+    ],
+    "kind": "nav",
+    "child": null,
+    "texts": [
+     "HEATING 1",
+     "SETTINGS",
+     "Comfort temperature [°C]",
+     "Economical temperature [°C]",
+     "Histeresis [°C]",
+     "Work mode",
+     "Room sensor calib.  [°C]",
+     "manual"
+    ]
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     445,
+     250
+    ],
+    "kind": "nav",
+    "child": null,
+    "texts": [
+     "HEATING 1",
+     "SETTINGS",
+     "Comfort temperature [°C]",
+     "Economical temperature [°C]",
+     "Histeresis [°C]",
+     "Work mode",
+     "Room sensor calib.  [°C]",
+     "manual"
+    ]
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     410,
+     20
+    ],
+    "kind": "nav",
+    "child": null,
+    "texts": [
+     "Heating 1",
+     "Heating 2",
+     "Hot water",
+     "Boiler",
+     "Turned off",
+     "Power 1",
+     "The temperature is set\nautomatically in this mode.",
+     "Fuel"
+    ]
+   }
+  ],
+  "scrolls": 0,
+  "shot": "8f18b576"
+ },
+ "(47,)": {
+  "name": "main>35,250>200,225",
+  "path": [
+   [
+    0,
+    [
+     35,
+     250
+    ]
+   ],
+   [
+    0,
+    [
+     200,
+     225
+    ]
+   ]
+  ],
+  "texts": [
+   "BUFFER"
+  ],
+  "ids": [
+   47
+  ],
+  "rows": [
+   {
+    "scroll": 0,
+    "tap": [
+     330,
+     225
+    ],
+    "kind": "nav",
+    "child": "(138, 139)"
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     245,
+     250
+    ],
+    "kind": "nav",
+    "child": "(138, 139)"
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     310,
+     250
+    ],
+    "kind": "nav",
+    "child": "(138, 139)"
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     375,
+     250
+    ],
+    "kind": "nav",
+    "child": "(138, 139)"
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     445,
+     250
+    ],
+    "kind": "nav",
+    "child": "(138, 139)"
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     410,
+     20
+    ],
+    "kind": "nav",
+    "child": "(6, 213)"
+   }
+  ],
+  "scrolls": 0,
+  "shot": "ef877213"
+ },
+ "(138, 139)": {
+  "name": "main>35,250>200,225>330,225",
+  "path": [
+   [
+    0,
+    [
+     35,
+     250
+    ]
+   ],
+   [
+    0,
+    [
+     200,
+     225
+    ]
+   ],
+   [
+    0,
+    [
+     330,
+     225
+    ]
+   ]
+  ],
+  "texts": [
+   "Min. temp. (top) [°C] ",
+   "Max. temp. (bottom) [°C] "
+  ],
+  "ids": [
+   138,
+   139
+  ],
+  "rows": [
+   {
+    "scroll": 0,
+    "tap": [
+     200,
+     75
+    ],
+    "kind": "nav",
+    "child": null,
+    "texts": [
+     "BUFFER",
+     "SETTINGS",
+     "Min. temp. (top) [°C] ",
+     "Max. temp. (bottom) [°C] ",
+     "<"
+    ]
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     200,
+     125
+    ],
+    "kind": "nav",
+    "child": null,
+    "texts": [
+     "BUFFER",
+     "SETTINGS",
+     "Min. temp. (top) [°C] ",
+     "Max. temp. (bottom) [°C] ",
+     "<"
+    ]
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     120,
+     75
+    ],
+    "kind": "nav",
+    "child": null,
+    "texts": [
+     "BUFFER",
+     "SETTINGS",
+     "Min. temp. (top) [°C] ",
+     "Max. temp. (bottom) [°C] ",
+     "<"
+    ]
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     120,
+     125
+    ],
+    "kind": "nav",
+    "child": null,
+    "texts": [
+     "BUFFER",
+     "SETTINGS",
+     "Min. temp. (top) [°C] ",
+     "Max. temp. (bottom) [°C] ",
+     "<"
+    ]
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     330,
+     75
+    ],
+    "kind": "nav",
+    "child": null,
+    "texts": [
+     "BUFFER",
+     "SETTINGS",
+     "Min. temp. (top) [°C] ",
+     "Max. temp. (bottom) [°C] ",
+     "<"
+    ]
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     330,
+     125
+    ],
+    "kind": "nav",
+    "child": null,
+    "texts": [
+     "BUFFER",
+     "SETTINGS",
+     "Min. temp. (top) [°C] ",
+     "Max. temp. (bottom) [°C] ",
+     "<"
+    ]
+   },
+   {
+    "scroll": 0,
+    "tap": [
+     410,
+     20
+    ],
+    "kind": "nav",
+    "child": null,
+    "texts": [
+     "Heating 1",
+     "Heating 2",
+     "Hot water",
+     "Boiler",
+     "Turned off",
+     "Power 1",
+     "The temperature is set\nautomatically in this mode.",
+     "Fuel"
+    ]
+   }
+  ],
+  "scrolls": 0,
+  "shot": "3d243f0e"
+ },
+ "(39, 51)": {
+  "name": "main>35,250>35,250",
+  "path": [
+   [
+    0,
+    [
+     35,
+     250
+    ]
+   ],
+   [
+    0,
+    [
+     35,
+     250
+    ]
+   ]
+  ],
+  "texts": [
+   "MENU",
+   "ALARM HISTORY"
+  ],
+  "ids": [
+   39,
+   51
+  ],
+  "rows": [
+   {
+    "scroll": 0,
+    "tap": [
+     410,
+     20
+    ],
+    "kind": "nav",
+    "child": "(6, 213)"
+   }
+  ],
+  "scrolls": 0,
+  "shot": "efd935f6"
+ }
+}
