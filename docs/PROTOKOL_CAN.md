@@ -150,3 +150,28 @@ VideRoom, który ma własne, osobne węzły CAN 0x64-0x67), a nie bezpośrednio 
 analogowych modułu CAN IO. Miejsce, gdzie te wskaźniki są faktycznie wypełniane (prawdopodobnie
 jednorazowo przy starcie/wykryciu modułów), pozostaje niezlokalizowane – kolejny krok, jeśli
 temat wiązania modułów okaże się istotny dla ESP32.
+
+## 5c. Dodatek – pełny profil okresowych TX przy obecności symulowanych modułów (`docs/tx_profile2.md`)
+
+Powtórzono profilowanie z §5b, ale tym razem z symulowanym heartbeatem i TPDO1-4 ze **wszystkich**
+znanych węzłów (CAN IO 0-7, MINI, Lambda, przepływomierze, BIG, radio gateway, VideRoom 1-4,
+SLAVE 1-3, CAN GATEWAY) przez 62 s symulacji. Wynik: `docs/tx_profile2.md` — pełna lista ID z
+liczbą wystąpień/okresem/DLC. Potwierdza i uzupełnia §5b o ramki, które wcześniej (bez modułów)
+mogły być niewidoczne (np. RPDO do CAN GATEWAY `0x340-0x47f`, `0x578-0x67f`), choć treść tych
+ramek jest tu mniej wiarygodna (TPDO ustawione na stałą wartość 500, nie realistyczne profile
+fizyczne).
+
+## 7a. Dodatek – ponowny test wyjść fizycznych PRZY OBECNOŚCI realistycznych modułów: negatyw potwierdzony, mocniej
+
+Powtórzono test wyjść testowych (igniter/blower/grate/burner_feeder, §7) z nową zmienną: tym
+razem z symulowanym heartbeatem+TPDO ze wszystkich węzłów (nie "pustą" magistralą jak poprzednio)
+— sprawdzając hipotezę, że moduł potrzebuje realnych danych wejściowych, by zareagować na
+polecenie testu. **Pierwszy przebieg** (cały czas symulacji) pokazał pozorną różnicę dla
+`blower` (inny zestaw payloadów `0x356` niż `none`/`igniter`) — ale **drugi przebieg**, patrząc
+tylko na stan ustabilizowany (druga połowa przebiegu, po okresie rozruchu), pokazuje **dokładnie
+ten sam, pojedynczy payload** dla `0x256`/`0x356`/`0x456` we wszystkich 4 wariantach (none/
+blower/grate/burner_feeder) — różnica z pierwszego przebiegu była **szumem startowym**, nie
+realnym efektem. **Wniosek: negatyw z §7 jest potwierdzony również przy obecności modułów na
+magistrali** — fizyczne wyjścia testowe igniter/blower/grate/podajniki nie zmieniają żadnego
+RPDO w tej emulacji w żadnym ze sprawdzonych scenariuszy (puste/pełne moduły, stan pracy/bezczynny,
+pełny zakres peryferiów). Wątek pozostaje otwarty wyłącznie jako wymagający Ghidry/sprzętu.
