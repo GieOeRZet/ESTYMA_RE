@@ -580,3 +580,11 @@ wywołań (wymaga realnego cross-referencingu jak w Ghidrze). Wątek "źródło 
 pozostaje otwarty, ale **wymaga narzędzi poza obecnym zestawem** (Ghidra z pełną analizą, nie
 sam capstone/Unicorn) – rekomendacja: odłożyć do sesji z dostępem do Ghidry lub pogłębionego
 narzędzia statycznego, nie dalszych prób tym samym podejściem.
+
+## Pass Ghidra #2 – uzupełnienie: dekodowanie domyślnej maski harmonogramu CO/CWU
+
+`schedule_active 0x08069714` był już rozstrzygnięty (maska 24-bitowa, bit=godzina, pewność S).
+Dekodowanie wartości domyślnej z `parametry.csv` (`4194240 = 0x3FFF80`) dla **wszystkich** dni
+tygodnia CO/CWU: bity 6–21 ustawione (16 bitów) = **godziny 06:00–21:59 "komfort"**, reszta doby
+"ekonomiczny". To typowy fabryczny harmonogram (budzenie 6:00, koniec komfortu 22:00) – potwierdza
+poprawność wcześniejszej interpretacji bez potrzeby dalszej emulacji.
