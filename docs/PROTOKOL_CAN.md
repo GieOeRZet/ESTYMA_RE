@@ -64,3 +64,16 @@ Heartbeat węzła 4: ID 0x704, DLC 1, data `05` (operational), co 1 s. Okresowe 
 - Pełne mapowanie bajtów TPDO → parametry rejestru (wejścia/wyjścia, tabele konfiguracji kanałów).
 - Logika sterowania kotłem (czy jest w panelu, czy w CAN IO BIG) — decyduje, czy zastąpienie panelu to tylko master CAN, czy pełny sterownik.
 - Weryfikacja na prawdziwej magistrali (sniffer) — **wszystko wyżej pochodzi z emulacji i kodu, nie z pomiaru na sprzęcie**.
+
+## 7. Mapa wyjść CAN IO BIG (eksperyment emulacyjny, pewność: NISKA–ŚREDNIA)
+
+Metoda: `tools/io_map_par.py` (4 procesy) – po bootcie emulatora i 8000 tickach EstymaTask zapis parametru testowego przez SDO (0x604), potem 12000 ticków; porównanie zbiorów payloadów RPDO z przebiegiem kontrolnym. Surowe dane: `docs/io_map_raw.json`.
+
+| Test (param) | RPDO | Zmiana (kontrola → test) |
+|---|---|---|
+| Boiler pump test (0x2286) | 0x256 | `22 08 20` → `02 08 20` (bit 0x20 bajt0 zgaszony) |
+| CH pump test (0x229D) | 0x256 | `22 08 20` → `20 08 20` (bit 0x02 zgaszony) |
+| CH mixer test (0x214A) | 0x256 | `22 08 20` → `2a 08 20` (bit 0x08 ustawiony) |
+| Boiler return mixer test (0x216D) | 0x245 i 0x27D | bajt0 `00` → `04` |
+
+Wnioski: bajt0 RPDO 0x256 niesie wyjścia przekaźnikowe (pompy/mieszacz), polaryzacja pomp odwrotna (stan bazowy 0x22 = pompy „włączone" w idle emulatora – do weryfikacji na sprzęcie). Pozostałe testy (zapalarka, dmuchawa, podajniki, wentylator spalin, ruszt, itd.) nie zmieniły żadnego RPDO w warunkach emulacji bez modułów/czujników – wymagają stanu kotła (temperatury z TPDO). Wszystko wyłącznie z emulacji, niezweryfikowane na sprzęcie.
