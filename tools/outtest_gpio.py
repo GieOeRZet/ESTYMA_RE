@@ -1,4 +1,4 @@
-"""Sledzi zapisy do obszaru peryferiow (0x40000000-0x40020000, GPIO/TIM/DMA stm32f4) w trakcie
+"""Sledzi zapisy do obszaru peryferiow (0x40000000-0x40023000, GPIO/TIM/DMA stm32f4) w trakcie
 testu wyjsc fizycznych -- UC_HOOK_CODE z dekodowaniem adresu efektywnego (nie UC_HOOK_MEM_*,
 zgodnie z zasada projektu: range mem hooks psuja emulacje). Sprawdza hipoteze 'wyjscia
 sterowane lokalnie (PWM/GPIO), nie przez CAN RPDO'."""
@@ -19,8 +19,7 @@ def run(test_idx,MI,ticks=6000):
         if not isw: return
         base=uc.reg_read(UR[b]) if b<15 else 0
         ea=(base+val)&0xffffffff
-        if 0x40000000<=ea<0x40020000:
-            v=uc.reg_read(UR[val]) if kind=='r' else None
+        if 0x40000000<=ea<0x40023000:
             writes[(ea,)]+=1
     sm.e.uc.hook_add(UC_HOOK_CODE,h,begin=0x08010000,end=0x080a6000)
     if test_idx: sm.sdo_write(test_idx,1)
