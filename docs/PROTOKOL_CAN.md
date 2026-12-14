@@ -84,3 +84,19 @@ Wnioski: bajt0 RPDO 0x256 niesie wyjścia przekaźnikowe (pompy/mieszacz), polar
 - Wartości 2500 w TPDO: parametr 0x2001 (temp. kotła?) = 281; wartości 300: 0x2001 = 1150 → odwrotna zależność (typowa dla przeliczenia NTC z surowego ADC) [Ś]. Zmieniają się: 0x201 (`00 00 10 0e` → `00 00 08 07`), 0x245/0x27D bajt0 = 02, 0x250 = 01, 0x256 bajt0 gaśnie, 0x356/0x456 niosą u16 LE (`cf 02`=719, `d9 02`=729 – wyjścia analogowe/PWM?), 0x556 bajt1 04→02.
 - Przy wartości 300: 0x256 bajt1 `08`→`0c`, 0x340 bajt2 = 01, 0x440 bajt0 = 01, 0x445 bajt2 = 01 – kolejne wyjścia załączone.
 - Wniosek: logika sterowania reaguje na wejścia TPDO; kolejnym krokiem jest ustalenie, który kanał TPDO to która sonda (sweep pojedynczych kanałów).
+
+## 9. Mapa wejść TPDO → parametry (`tools/chan_sweep.py`, `docs/chan_sweep_raw.json`) [emulacja, pewność ŚREDNIA]
+Metoda: baza wszystkich słów TPDO = 2500, jedno słowo = 300; diff 655 parametrów (SDO) i RPDO. Ramka 8 B = 4×u16 LE (słowa w0..w3).
+
+| Źródło | Słowo | Parametr |
+|---|---|---|
+| CAN IO 0 (0x40) TPDO1 (0x1C0) | w0 | 0x3627 Inside temp CAN IO 0 |
+| CAN IO 0 (0x40) TPDO1 | w3 | wersja SW: 0x3630 przed kropką / 0x3638 po kropce (196→44 i 9→1: w3 = wersja zakodowana) |
+| CAN IO 1 (0x41) TPDO1 (0x1C1) | w0 | 0x3626 Inside temp CAN IO 1 (uwaga: odwrotna numeracja) |
+| CAN IO 1 TPDO1 | w3 | wersja SW 0x3631/0x3639 |
+| CAN IO BIG (0x56) TPDO1 (0x1D6) | w3 | wersja SW 0x3658/0x3659 |
+| CAN IO BIG TPDO2 (0x2D6) | w0 | **0x2001 Boiler temp [dC]** (+ stan palnika 0x2007, pompy 0x2277/0x2299, CH 0x22FD – efekty pochodne) |
+| CAN IO BIG TPDO2 | w3 | **0x215F / 0x3721 Outside temperature** |
+| CAN IO BIG TPDO3 (0x3D6) | w0 | **0x2110 Hot water 1 measured temperature** |
+| CAN IO BIG TPDO3 | w2 | **0x226C Burner feeder temperature [dC]** (zmienia też RPDO 0x250) |
+Skalowanie: 2500 → 281, 300 → 1150 (malejące; przeliczenie NTC z surowego ADC, nie liniowe) [Ś]. CAN IO BIG TPDO2 w1/w2, TPDO3 w1/w3, TPDO4 i CAN IO TPDO2–4 – brak reakcji w tym teście (inne kanały lub wartości poza zakresem NTC).
