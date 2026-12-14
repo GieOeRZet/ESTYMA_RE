@@ -31,7 +31,7 @@ class Gui:
             elif op==2:
                 row=struct.pack('<H',col&0xffff)*ns
                 for y in range(nl): uc.mem_write(dst+y*ds*2,row)
-        except UcError as e: print('dma op err',op,hex(src),hex(dst),ns,nl)
+        except UcError as e: s.dmaerr=getattr(s,'dmaerr',0)+1
         uc.reg_write(UC_ARM_REG_PC,uc.reg_read(UC_ARM_REG_LR)|1)
     def _str(s,uc,acc,addr,size,val,ud):
         k=s.p2id.get(addr)
@@ -58,6 +58,26 @@ class Gui:
         for i in range(n): s.run(chunk)
     def shot(s,path):
         s.png(path,0xc0000000)
+    REG=[(0x20000000,0x40000),(0x10000000,0x10000),(0xC0000000,0x100000),(0x40024000,0x1000),(0x40016800,0x400)]
+    def snap(s):
+        return (s.u.context_save(),[bytes(s.u.mem_read(a,n)) for a,n in s.REG],s.pc,s.touch)
+    def restore(s,sn):
+        s.u.context_restore(sn[0])
+        for (a,n),b in zip(s.REG,sn[1]): s.u.mem_write(a,b)
+        s.pc,s.touch=sn[2],sn[3]
+    def fbhash(s):
+        import zlib
+        d=s.fb(0xc0000000);rows=[d[y*960+160:(y+1)*960] for y in range(0,40)]+[d[y*960:(y+1)*960] for y in range(40,272)]
+        return zlib.crc32(b''.join(rows))
+    def settle2(s,chunk=4_000_000,maxn=14,same=2):
+        h=None;k=0
+        for i in range(maxn):
+            s.run(chunk);n=s.fbhash()
+            if n==h:
+                k+=1
+                if k>=same: return i
+            else: k=0;h=n
+        return maxn
     def start(s):
         s.u.context_restore(s.ctx);s.u.reg_write(UC_ARM_REG_LR,0x08001001);s.pc=0x08072c8b|1
     def run(s,n):
