@@ -1,0 +1,63 @@
+# Protokół CAN panelu igneoTOUCH (FW2213TK) — wyniki RE
+
+Pewność: **[W]** zweryfikowane w emulatorze/kodzie, **[Ś]** spójne poszlaki, **[N]** hipoteza/niedomknięte.
+Metoda: statyczna analiza + emulacja Unicorn (`tools/emu.py`, `boot.py`): firmware uruchamiany od Reset do startu schedulera (RAM zainicjalizowany), ramki wstrzykiwane do dyspozytora odbioru `0x08073B80`, wysyłane przechwytywane na `CanSend 0x0807E59C`.
+
+## 1. Warstwa fizyczna / łącza
+- Jedyny kontroler CAN w użyciu: **CAN2** (0x40006800), ramki **11-bit (StdId)**, DLC do 8. Filtry CAN2: banki 14, 15–27 [W]. CAN1 nie jest inicjalizowany [Ś]. Brak użycia USART/UART w kodzie (literały baz peryferiów nie występują) [Ś] — cała komunikacja (moduły, WiFi/GSM „VIDE NET”, radio) idzie po CAN.
+- Prędkość: **125 kbit/s** (prescaler 36, BS1=5tq, BS2=4tq, 10 tq/bit, przy APB1=45 MHz) [Ś — zależy od założenia HSE=8 MHz→SYSCLK 180 MHz].
+- RX: ISR `CAN2_RX0` (0x0807F9F8) → kolejka FreeRTOS 100×20 B → `CanRxTask` (0x0807E94C) → dyspozytor `0x08073B80` (ramka przekazywana wartością: `{u16 id; u8 dlc; u8 data[8]}`) wywołuje po kolei 35 handlerów obiektów-urządzeń [W].
+- TX: `CanSend 0x0807E59C` → kolejka → `CanTxTask` (0x080754A8) → `CAN_Transmit`, retry gdy brak skrzynki [W]. Bramka: wysyła tylko gdy `[obj 0x2002466C+9]==0 && [+0xA]==1` albo gdy ID==0x604 [W] (tryb „panel zdalny/podrzędny” blokuje własny TX).
+
+## 2. Panel jako serwer SDO (węzeł 4) — **kluczowe dla ESP32** [W]
+Panel ma rejestr 660-pozycyjny (0x294) parametrów, dostępny jak słownik obiektów CANopen. Obiekt serwera: `0x200114C0`, node-ID = 4.
+
+Żądanie: ID **0x604**, DLC 8. Odpowiedź: ID **0x584**.
+
+| Operacja | Żądanie (data0..7) | Odpowiedź |
+|---|---|---|
+| Odczyt | `40 idxL idxH 01 00 00 00 00` | `42 idxL idxH 01 v0 v1 v2 v3` (wartość LE, zawsze 4 B „expedited”, także dla u8/u16) |
+| Odczyt nieistn. ID | j.w. | `80 idxL idxH 01 00 00 02 06` (abort 0x06020000) |
+| Zapis | `2B/23/2F idxL idxH 01 v0 v1 v2 v3` (rozmiar ignorowany; liczy się typ z rejestru) | `60 idxL idxH 01 ..` = OK |
+| Zapis odrzucony | j.w. | `80 idx.. + kod`: wartość za wysoka `0x06090031`, za niska `0x06090032`; inne odmowy (RO, zły typ, nieznany ID) → cmd `80` z nieokreślonymi bajtami 4–7 (śmieci ze stosu) — **traktować każde `80` jako błąd** |
+| Subindeks ≠1 | | abort `0x06010002` (sub<7) lub `0x06090011` |
+
+- **Indeks = ID parametru** (`docs/parametry.csv`, `docs/PARAMETRY.md`): np. `0x2001` temp. kotła [0,1 °C, s16, RO], `0x2003` zadana ręczna [°C, 60–80], `0x2005` kocioł on/off [0/1], `0x2207` min. temp. pompy.
+- **Prawa zapisu:** słowo flag wpisu: bit0=1 → zapis przez sieć dozwolony (403 z 655 parametrów), 0 → tylko odczyt [W].
+- **Typy** (słowo typu wpisu): 1=u8, 2=u16, 3=u32, 4=s16, 5=s32. Walidacja zakresu min/max z rejestru przy zapisie [W]. Typ 6 (np. tekst/blob) w odczycie jest pomijany [Ś].
+- Wszystkie 655 odczytów w emulatorze zwróciły `42` (OK) – wynik w `docs/sdo_scan.csv`.
+- **Publikacja zmian (push):** panel sam wysyła zmienione parametry jako niezamawiane `0x584` z cmd `0x42` (do 6 ramek na tick; cache poprzedniej wartości; pierwszy pełny przebieg tylko buduje cache); okresowo pełny resync przez `0x212A6` [Ś]. Pomijane są ID 0x2165, 0x3726, 0x2311–0x2314 (znaczniki czasu/„time since last rec.”).
+- Panel odbiera też własne żądania do węzłów podrzędnych: SLAVE n odpytywani ID `0x604+n` (odczyt `0x2001`, drugi cykl: cmd 0x20 idx 0x3004 — [N]).
+
+## 3. Ramki odbierane przez panel (fuzz 0x000–0x7FF, `docs/rx_fuzz.json`) [W: reakcja; Ś: znaczenie]
+Schemat: moduł → panel „TPDO” `0x180/0x280/0x380/0x480 + node`, panel → moduł „RPDO” `0x200/0x300/0x400/0x500 + node`.
+
+| Klasa (handler) | Node (hex) | COB-ID odbierane | Uwagi |
+|---|---|---|---|
+| CAN IO 0–7 (`0x801E2D2`) | 0x40–0x47 | 0x1C0..0x1C7 (TPDO1), 0x2C0.., 0x3C0.., 0x4C0.. | TPDO1: bit0→stan, bajt 4→ temp (przel. NTC), bajty 9–10→wersja SW; TPDO2–4: 4×u16 wejść analogowych |
+| CAN IO MINI (`0x801F0D0`) | 0x48–0x4C | 0x1C8..0x1CC | |
+| Moduł lambda (`0x8073E10`) | 0x50 | 0x1D0, 0x2D0 | tlen %: u16/10 |
+| Przepływomierze / „0x8073F30” | 0x54, 0x55 | 0x1D4/0x2D4, 0x1D5/0x2D5 | |
+| CAN IO BIG (`0x801E2D2`) | 0x56 (+0x57) | 0x1D6/0x2D6/0x3D6/0x4D6, 0x1D7/0x2D7 | |
+| Radio gateway (`0x8074008`) | 0x5B | 0x1DB, 0x2DB | czujniki radiowe |
+| VIDE ROOM 1–4 (`0x801FEB4`) | 0x64–0x67 | 0x1E4..0x1E7 | 6 B: stan pokoju |
+| SLAVE 1–3 (`0x807369E`) | 0x6F–0x71? | 0x1EF, 0x1F0, 0x1F1 | temp. zdalnych kotłów (u16 LE, 4 B) [N: numery węzłów] |
+| CAN GATEWAY 0–7 (`0x801DFC6`) | 0x78, 0x7A–0x7F | 0x1F8, 0x1FA–0x1FF, 0x2F8, 0x2FA–0x2FF | |
+| Heartbeat / obecność | 1..0x7F | 0x701..0x77F (data ignorowane) i 0x581..0x5FF | ustawia flagę „węzeł żyje” w tablicy @0x2001121C [W] |
+| Obecność panelu głównego | 0x40–0x57 | 0x240..0x257 | ustawia flagę @0x20024675 [W] |
+
+## 4. Ramki wysyłane do modułów (częściowo) 
+- CAN IO node 0x40: ID **0x240** DLC 4 = 32-bitowa maska wyjść (LE); metody wirtualne obiektu ustawiają bity: kanał logiczny 0→0x02 (bajt0), 1→0x04, …, 5→0x40, 6→bajt1 0x02, … 16→bajt2 0x02, 19→bajt2 0x10; druga metoda zapełnia bajty 2–3 [W, z emulatora]. Dalsze RPDO: `0x340` (DLC 8), `0x440`, `0x540` [Ś — ID z konstruktora 0x0801E1E8].
+- Pełna lista okresowych ramek TX i ich zawartości — **[N] jeszcze niezrobiona** (wymaga emulacji schedulera/tasków).
+
+## 5. Wnioski dla zdalnego sterowania (ESP32)
+1. Dołączyć ESP32 (TWAI + transceiver) do magistrali CAN2 panelu, 125 kbit/s. [Ś: prędkość]
+2. Działać jako klient SDO wobec węzła 4: odczyt `40…`, zapis `23…` (patrz §2) — lista parametrów w `docs/PARAMETRY.md`. Nasłuchiwać niezamawianych `0x584/0x42` jako powiadomień zmian.
+3. Zapis wpływa na rejestr panelu (zweryfikowane w emulatorze: np. 0x2003 0x41→0x46); skutek fizyczny zależy od logiki panelu.
+4. **Nie wysyłać** ramek z ID zajętymi przez moduły (0x240–0x257, 0x600+).
+
+## 6. Do zrobienia (otwarte)
+- Okresowe TX panelu (RPDO do CAN IO/BIG/GATEWAY, heartbeat własny, NMT/SYNC).
+- Pełne mapowanie bajtów TPDO → parametry rejestru (wejścia/wyjścia, tabele konfiguracji kanałów).
+- Logika sterowania kotłem (czy jest w panelu, czy w CAN IO BIG) — decyduje, czy zastąpienie panelu to tylko master CAN, czy pełny sterownik.
+- Weryfikacja na prawdziwej magistrali (sniffer) — **wszystko wyżej pochodzi z emulacji i kodu, nie z pomiaru na sprzęcie**.
