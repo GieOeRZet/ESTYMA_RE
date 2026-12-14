@@ -1,0 +1,963 @@
+addr	file_off	text
+0x08011ca7	0x01ca7	 Main module type
+0x08011cbc	0x01cbc	CH expansion module type
+0x08011cd8	0x01cd8	Profile number
+0x0801d7eb	0x0d7eb	@Vide room 2 sw. ver. after dot
+0x0801d80c	0x0d80c	Vide room 3 sw. ver. after dot
+0x0801d82c	0x0d82c	Alarm date timestamp
+0x0801d844	0x0d844	Alarm register
+0x0801d854	0x0d854	Vide room 4 sw. ver. after dot
+0x0801d874	0x0d874	soft. version
+0x0801d884	0x0d884	igneTouch boiler short name
+0x0801d8a0	0x0d8a0	Alarm confirm timestamp
+0x0801d8b8	0x0d8b8	Alarm next index
+0x0801d8cc	0x0d8cc	Number of alarms
+0x0801d8e0	0x0d8e0	Request reset alarm memory
+0x0801d8fc	0x0d8fc	Is reset required
+0x0801d910	0x0d910	Default settings request
+0x0801e6e5	0x0e6e5	"&*.26ggggg:>BFJNRTVXZ
+0x0801ee8d	0x0ee8d	pd!Aq
+0x0801fb4c	0x0fb4c	SLAVE 1
+0x0801fb54	0x0fb54	SLAVE 2
+0x0801fb5c	0x0fb5c	SLAVE 3
+0x0801fb64	0x0fb64	RADIO GATEWAY
+0x0801fb74	0x0fb74	CAN IO BIG
+0x0801fb80	0x0fb80	CAN IO 0
+0x0801fb8c	0x0fb8c	CAN IO 1
+0x0801fb98	0x0fb98	CAN IO 2
+0x0801fba4	0x0fba4	CAN IO 3
+0x0801fbb0	0x0fbb0	CAN IO 4
+0x0801fbbc	0x0fbbc	CAN IO 5
+0x0801fbc8	0x0fbc8	CAN IO 6
+0x0801fbd4	0x0fbd4	CAN IO 7
+0x0801fbe0	0x0fbe0	MODUL LAMBDA
+0x0801fbf0	0x0fbf0	IO BOARD PRO
+0x0801fc00	0x0fc00	FLOWMETER 1
+0x0801fc0c	0x0fc0c	FLOWMETER 2
+0x0801fc18	0x0fc18	VIDE GSM
+0x0801fc24	0x0fc24	VIDE NET WIFI
+0x0801fc34	0x0fc34	VIDE NET
+0x0801fc40	0x0fc40	VIDE ROOM 1
+0x0801fc4c	0x0fc4c	VIDE ROOM 2
+0x0801fc58	0x0fc58	VIDE ROOM 3
+0x0801fc64	0x0fc64	VIDE ROOM 4
+0x0801fc70	0x0fc70	CAN GATEWAY 0
+0x0801fc80	0x0fc80	CAN GATEWAY 1
+0x0801fc90	0x0fc90	CAN GATEWAY 2
+0x0801fca0	0x0fca0	CAN GATEWAY 3
+0x0801fcb0	0x0fcb0	CAN GATEWAY 4
+0x0801fcc0	0x0fcc0	CAN GATEWAY 5
+0x0801fcd0	0x0fcd0	CAN GATEWAY 6
+0x0801fce0	0x0fce0	CAN GATEWAY 7
+0x0801fcf0	0x0fcf0	CAN IO MINI 0
+0x0801fd00	0x0fd00	CAN IO MINI 1
+0x0801fd10	0x0fd10	CAN IO MINI 2
+0x0801fd20	0x0fd20	CAN IO MINI 3
+0x0801fd30	0x0fd30	CAN IO MINI 4
+0x0801fd40	0x0fd40	CAN IO MINI 5
+0x0801fd50	0x0fd50	CAN IO MINI 6
+0x0801fd60	0x0fd60	CAN IO MINI 7
+0x0801fd70	0x0fd70	UNKNOWN
+0x0802151a	0x1151a	BF)FhF
+0x080242ac	0x142ac	p3"F)F D
+0x080242c8	0x142c8	h32F)F D
+0x0802453e	0x1453e	pGBio Compact 10kW
+0x08024554	0x14554	Bio Compact 18kW
+0x08024568	0x14568	Draco Bio Compact FBII 12kW
+0x08024584	0x14584	Draco Bio Compact FBII 18kW
+0x080245a0	0x145a0	Draco Bio Compact FII 23kW
+0x080245bc	0x145bc	Draco Bio 12kW
+0x080245cc	0x145cc	Draco Bio 15kW
+0x080245dc	0x145dc	Draco Bio 25kW
+0x080245ec	0x145ec	Draco Bio 35kW
+0x080245fc	0x145fc	Draco Bio 50kW
+0x0802460c	0x1460c	Draco Bio 75kW
+0x0802461c	0x1461c	Draco Bio D 15kW
+0x08024630	0x14630	Draco Bio D 22kW
+0x08024644	0x14644	Draco Bio D 30kW
+0x08024658	0x14658	Draco Bio D 50kW
+0x0802466c	0x1466c	Tytan Bio 20kW
+0x0802467c	0x1467c	Tytan Bio 25kW
+0x0802468c	0x1468c	Tytan Bio 30kW
+0x0802469c	0x1469c	Draco Duo Eco 16kW
+0x080246b0	0x146b0	Draco Duo Eco 30kW
+0x080246c4	0x146c4	Draco Bio Lux 15kW
+0x080246d8	0x146d8	Draco Bio Lux 22kW
+0x080246ec	0x146ec	Draco Bio Lux 30kW
+0x08024c5b	0x14c5b	FEHGJ
+0x08025013	0x15013	 gfff
+0x08026e6f	0x16e6f	D("B`rH
+0x08027eb6	0x17eb6	iFpL F
+0x08027f30	0x17f30	iFTLTM F
+0x08027ffc	0x17ffc	iF#L F
+0x080283d7	0x183d7	tiF`o
+0x080288a7	0x188a7	Fph3F*FIF
+0x08028959	0x18959	`BF!FHF
+0x080290a8	0x190a8	gfffP(
+0x0802d519	0x1d519	effff&
+0x08034c00	0x24c00	Language
+0x08034c0c	0x24c0c	Parameters set Number
+0x08034c24	0x24c24	Outside temperature
+0x08034c38	0x24c38	Outside temperature averaged
+0x08034c58	0x24c58	Outside calibration [dC]
+0x08034c74	0x24c74	Power regulator [%]
+0x08034c88	0x24c88	Out temp. radio sensor batt. volt [mV]
+0x08034cb0	0x24cb0	Out temp. radio sensor signal [%]
+0x08034cd4	0x24cd4	Out temp. radio sensor time since lasr rec.
+0x08034d00	0x24d00	Out temp. radio sensor sw. ver. before dot
+0x08034d2c	0x24d2c	Out temp. radio sensor sw. ver. after dot
+0x08034d58	0x24d58	Is summer time
+0x08034d68	0x24d68	Summer time threshold temp. [C]
+0x08034d88	0x24d88	Weather forecast 0
+0x08034d9c	0x24d9c	Weather forecast 1
+0x08034db0	0x24db0	Weather forecast 2
+0x08034dc4	0x24dc4	Weather validity left time [min]
+0x08034de8	0x24de8	Boiler minimal pump temperature
+0x08034e08	0x24e08	Boiler on histeresis
+0x08034e20	0x24e20	Boiler off histeresis
+0x08034e38	0x24e38	Boiler pressure[mbar]
+0x08034e50	0x24e50	Boiler temp[dC]
+0x08034e60	0x24e60	Remote boiler 1 temp[dC]
+0x08034e7c	0x24e7c	Remote boiler 2 temp[dC]
+0x08034e98	0x24e98	Remote boiler 3 temp[dC]
+0x08034eb4	0x24eb4	Remote boiler 1 requested temp[C]
+0x08034ed8	0x24ed8	Remote boiler 2 requested temp[C]
+0x08034efc	0x24efc	Remote boiler 3 requested temp[C]
+0x08034f20	0x24f20	Boiler set result temp[C]
+0x08034f3c	0x24f3c	Boiler set manual temp[C]
+0x08034f58	0x24f58	Boiler program
+0x08034f68	0x24f68	Boiler on/off
+0x08034f78	0x24f78	Boiler pump test
+0x08034f8c	0x24f8c	Boiler schedule monday
+0x08034fa4	0x24fa4	Boiler schedule tuesday
+0x08034fbc	0x24fbc	Boiler schedule wednesday
+0x08034fd8	0x24fd8	Boiler schedule thursday
+0x08034ff4	0x24ff4	Boiler schedule friday
+0x0803500c	0x2500c	Boiler schedule saturday
+0x08035028	0x25028	Boiler schedule sunday
+0x08035040	0x25040	Boiler pump state
+0x08035054	0x25054	Exchanger cleaner test
+0x0803506c	0x2506c	Exhaust fan test
+0x08035080	0x25080	Exhaust fan test power
+0x08035098	0x25098	Exhaust fan power
+0x080350ac	0x250ac	Exchanger cleaning request
+0x080350c8	0x250c8	Exchanger silence mode
+0x080350e0	0x250e0	Boiler minimal return temperature
+0x08035104	0x25104	Boiler return mixer test
+0x08035120	0x25120	Boiler mixer opening time [s]
+0x08035140	0x25140	CH mixer state
+0x08035150	0x25150	Boiler return temp [dC]
+0x08035168	0x25168	Burner external permission
+0x08035184	0x25184	Exchanger cleaning duration [s]
+0x080351a4	0x251a4	Exchanger cleaning interval [min]
+0x080351c8	0x251c8	Clean burner monit period [kg]
+0x080351e8	0x251e8	Clean exchanger monit period [kg]
+0x0803520c	0x2520c	Exhaust gas temperature (2) [C]
+0x0803522c	0x2522c	Boiler min hydraulic pressure [0.1bar]
+0x08035254	0x25254	Boiler max hydraulic pressure [0.1bar]
+0x0803527c	0x2527c	Min EGT required [C]
+0x08035294	0x25294	Boiler pump work mode
+0x080352ac	0x252ac	Boiler pump overrun [min]
+0x080352c8	0x252c8	Boiler efficiency [d%]
+0x080352e0	0x252e0	Sweep mode
+0x080352ec	0x252ec	Burner state
+0x080352fc	0x252fc	Burner storage feeder
+0x08035314	0x25314	Burner burner feeder
+0x0803532c	0x2532c	Burner igniter
+0x0803533c	0x2533c	Burner blower
+0x0803534c	0x2534c	Burner storage feeding time [dS]
+0x08035370	0x25370	Blower power [%]
+0x08035384	0x25384	Burner power [%]
+0x08035398	0x25398	Burner blower corretion
+0x080353b0	0x253b0	Pellet predose [s]
+0x080353c4	0x253c4	Pellet predose [g]
+0x080353d8	0x253d8	Max Feeding [s]
+0x080353e8	0x253e8	Fuel consumption [Dkg/h]
+0x08035404	0x25404	Time to grate cleaning [min]
+0x08035424	0x25424	Grate full move time [s]
+0x08035440	0x25440	Is grate cleaning on
+0x08035458	0x25458	State on closing actuator out in stop
+0x08035480	0x25480	Nominal power [kW]
+0x08035494	0x25494	Grate move indicator
+0x080354ac	0x254ac	Grate cleaning number
+0x080354c4	0x254c4	Storage feeder period [s]
+0x080354e0	0x254e0	Feeder rate [dkg/h]
+0x080354f4	0x254f4	Burner storage feeder test
+0x08035510	0x25510	Burner grate test
+0x08035524	0x25524	Blower type
+0x08035530	0x25530	Igniter test
+0x08035540	0x25540	Burner feeder test
+0x08035554	0x25554	Blower test
+0x08035560	0x25560	Blower test power
+0x08035574	0x25574	Refueling need request
+0x0803558c	0x2558c	Burner storage feeder work time during refuling [s]
+0x080355c0	0x255c0	Burner storage feeder left time during refuling [s]
+0x080355f4	0x255f4	blower char. 1
+0x08035604	0x25604	blower char. 2
+0x08035614	0x25614	blower char. 3
+0x08035624	0x25624	blower char. 4
+0x08035634	0x25634	blower char. 5
+0x08035644	0x25644	exh. fan char. 1
+0x08035658	0x25658	exh. fan char. 2
+0x0803566c	0x2566c	exh. fan char. 3
+0x08035680	0x25680	exh. fan char. 4
+0x08035694	0x25694	exh. fan char. 5
+0x080356a8	0x256a8	Blower power during fire up
+0x080356c4	0x256c4	Incandescing time [min]
+0x080356dc	0x256dc	Fuel calorific [kWh/kg]
+0x080356f4	0x256f4	Lambda oxygen control
+0x0803570c	0x2570c	Oxygen for 30% of power [%]
+0x08035728	0x25728	Oxygen for 100% of power [%]
+0x08035748	0x25748	Airflow speed for 30% of power [m/s]
+0x08035770	0x25770	Airflow speed for 100% of power [m/s]
+0x08035798	0x25798	Burner inertia [min]
+0x080357b0	0x257b0	Grate silence mode
+0x080357c4	0x257c4	Nominal exhaust gas temp. [C]
+0x080357e4	0x257e4	Max exhaust gas temp. [C]
+0x08035800	0x25800	HALL Activated
+0x08035810	0x25810	Burner blower minimal RPM [*100]
+0x08035834	0x25834	Burner blower max RPM
+0x0803584c	0x2584c	Brightness threshold
+0x08035864	0x25864	Burner brightness
+0x08035878	0x25878	Burning off time [min]
+0x08035890	0x25890	Burner feeder temperature [dC]
+0x080358b0	0x258b0	Burner blower RPM
+0x080358c4	0x258c4	Burner max continuous work time [h]
+0x080358e8	0x258e8	Incandenscing fuel [%]
+0x08035900	0x25900	Burning type
+0x08035910	0x25910	Burning type active
+0x08035924	0x25924	Blower power in incandescing [%]
+0x08035948	0x25948	Start burning wood
+0x0803595c	0x2595c	Stop burning wood
+0x08035970	0x25970	Blower power in hold/pause [%]
+0x08035990	0x25990	Grate move in modulation [0.1s]
+0x080359b0	0x259b0	Grate move interval in modulation [kg]
+0x080359d8	0x259d8	Grate move interval in modulation [min]
+0x08035a00	0x25a00	Current burner power [dkW]
+0x08035a1c	0x25a1c	Oxygen target [0.1%]
+0x08035a34	0x25a34	Lambda oxygen averaged [%]
+0x08035a58	0x25a58	Burner feeder % of stor. feeder
+0x08035a78	0x25a78	Burner feeder absolut work time [s]
+0x08035a9c	0x25a9c	Storage feeder pause in predose[s]
+0x08035ac0	0x25ac0	Modulation blower power on wood [%]
+0x08035ae4	0x25ae4	Fireup blower power on wood [%]
+0x08035b04	0x25b04	Incandescing blower power on wood [%]
+0x08035b2c	0x25b2c	Pause blower power on wood [%]
+0x08035b4c	0x25b4c	Blower power in burning off [%]
+0x08035b6c	0x25b6c	Sec. air modulation MIN [%]
+0x08035b88	0x25b88	Sec. air modulation MAX [%]
+0x08035ba4	0x25ba4	Sec. air mixer position [%]
+0x08035bc0	0x25bc0	Lambda oxygen [%]
+0x08035bd4	0x25bd4	Min power
+0x08035be0	0x25be0	Max power
+0x08035bec	0x25bec	Pwr reg. Kp
+0x08035bf8	0x25bf8	Pwr reg. Ki
+0x08035c04	0x25c04	Pwr reg. Kd
+0x08035c10	0x25c10	Pwr reg. Kp 2
+0x08035c20	0x25c20	Pwr reg. Ki 2
+0x08035c30	0x25c30	Pwr reg. Kd 2
+0x08035c40	0x25c40	Pwr reg. speed
+0x08035c50	0x25c50	Min fire up time [min]
+0x08035c68	0x25c68	Igniter preheat time [s]
+0x08035c84	0x25c84	Burning off burner feeder work time [s]
+0x08035cac	0x25cac	Burner pause time [min]
+0x08035cc4	0x25cc4	Burner pause power [%]
+0x08035cdc	0x25cdc	Burner pause blower power [%]
+0x08035cfc	0x25cfc	Min airflow (blower 100%) [dm/s]
+0x08035d20	0x25d20	Burner plug disc. possible
+0x08035d3c	0x25d3c	Airflowmeter 1 flow
+0x08035d50	0x25d50	Airflowmeter 2 flow
+0x08035d64	0x25d64	Hot water 1 measured temperature
+0x08035d88	0x25d88	Hot water 1 comfort temperature
+0x08035da8	0x25da8	Hot water 1 economical temperature
+0x08035dcc	0x25dcc	Hot water 1 result temperature
+0x08035dec	0x25dec	Hot water 1 program
+0x08035e00	0x25e00	Hot water 1 temperature max
+0x08035e1c	0x25e1c	Hot water 1 heat now
+0x08035e34	0x25e34	Hot water 1 histeresis
+0x08035e4c	0x25e4c	Hot water 1 source
+0x08035e60	0x25e60	Hot water 1 delta source
+0x08035e7c	0x25e7c	Hot water 1 delta min temperature
+0x08035ea0	0x25ea0	Hot water pump state
+0x08035eb8	0x25eb8	HW1 pump test
+0x08035ec8	0x25ec8	Hot water circular pump state
+0x08035ee8	0x25ee8	HW1 circular pump test
+0x08035f00	0x25f00	HW1 anti legionella
+0x08035f14	0x25f14	Hot water 1 circular pump fork time
+0x08035f38	0x25f38	Hot water 1 circular pump pause time
+0x08035f60	0x25f60	Hot water 1 needed temp. [C]
+0x08035f80	0x25f80	Hot water priority
+0x08035f94	0x25f94	Hot water 1 schedule monday
+0x08035fb0	0x25fb0	Hot water 1 schedule tuesday
+0x08035fd0	0x25fd0	Hot water 1 schedule wednesday
+0x08035ff0	0x25ff0	Hot water 1 schedule thursday
+0x08036010	0x26010	Hot water 1 schedule friday
+0x0803602c	0x2602c	Hot water 1 schedule saturday
+0x0803604c	0x2604c	Hot water 1 schedule sunday
+0x08036068	0x26068	Virt. energy consumer set temp [C]
+0x0803608c	0x2608c	Virt. energy consumer requested temp [C]
+0x080360b8	0x260b8	Virt. consumer maximal power
+0x080360d8	0x260d8	External fuel storage motor 1 test
+0x080360fc	0x260fc	External fuel storage motor 2 test
+0x08036120	0x26120	External fuel storage motor 1 state
+0x08036144	0x26144	External fuel storage motor 2 state
+0x08036168	0x26168	External fuel storage level sens. state
+0x08036190	0x26190	Ext. fuel storage motor 1 transport. time [s]
+0x080361c0	0x261c0	Ext. fuel storage motor 1 overrun time [s]
+0x080361ec	0x261ec	Ext. fuel storage time [s] to empty transport. hose
+0x08036220	0x26220	Ext. fuel storage feeder work time [s]
+0x08036248	0x26248	Ext. fuel storage feeder pause time [s]
+0x08036270	0x26270	Ext. fuel storage reserve sensor
+0x08036294	0x26294	Ext. fuel stor. reserve sens. state
+0x080362b8	0x262b8	Ext. fuel storage max cycles no.
+0x080362dc	0x262dc	Cascade master power level
+0x080362f8	0x262f8	Cascade slave 1 power level
+0x08036314	0x26314	Cascade slave 2 power level
+0x08036330	0x26330	Cascade slave 3 power level
+0x0803634c	0x2634c	Cascade minimal energy [%]
+0x08036368	0x26368	Cascade maximal energy [%]
+0x08036384	0x26384	Cascade time to inc power lvel [min]
+0x080363ac	0x263ac	Cascade time to dec power lvel [min]
+0x080363d4	0x263d4	Cascade timer to inc power lvel [s]
+0x080363f8	0x263f8	Cascade timer to dec power lvel [s]
+0x0803641c	0x2641c	Cascade current power lvel
+0x08036438	0x26438	Cascade slaves number
+0x08036450	0x26450	CH comf temp set [dC]
+0x08036468	0x26468	CH eco temp set [dC]
+0x08036480	0x26480	CH res [dC]
+0x0803648c	0x2648c	CH program
+0x08036498	0x26498	Room measured temp
+0x080364ac	0x264ac	CH pump state
+0x080364bc	0x264bc	CH pump test
+0x080364cc	0x264cc	Room temp sensor type
+0x080364e4	0x264e4	CH sensor use
+0x080364f4	0x264f4	CH temp measured
+0x08036508	0x26508	CH temp calc
+0x08036518	0x26518	CH delta source [C]
+0x0803652c	0x2652c	CH schedule monday
+0x08036540	0x26540	CH schedule tuesday
+0x08036554	0x26554	CH schedule wednesday
+0x0803656c	0x2656c	CH schedule thursday
+0x08036584	0x26584	CH schedule friday
+0x08036598	0x26598	CH schedule saturday
+0x080365b0	0x265b0	CH schedule sunday
+0x080365c4	0x265c4	CH mode
+0x080365cc	0x265cc	Tch set manual [C]
+0x080365e0	0x265e0	CH mixer test
+0x080365f0	0x265f0	CH mixer opening time [s]
+0x0803660c	0x2660c	Room temp hysteresis [C]
+0x08036628	0x26628	Room sensor cal [C]
+0x0803663c	0x2663c	CH temp for -20C [C]
+0x08036654	0x26654	CH temp for -10C [C]
+0x0803666c	0x2666c	CH temp for 0C [C]
+0x08036680	0x26680	CH source
+0x0803668c	0x2668c	CH max temp [C]
+0x0803669c	0x2669c	CH correction factor [C]
+0x080366b8	0x266b8	CH temp lowering [C]
+0x080366d0	0x266d0	Min CH temp for pump [C]
+0x080366ec	0x266ec	Permament pump
+0x080366fc	0x266fc	CH needed temp. [C]
+0x08036710	0x26710	Tch lowering for energ. consumption reduction
+0x08036740	0x26740	CH status
+0x0803674c	0x2674c	CH thermostat state
+0x08036760	0x26760	CH room set temp. adjustment [dC]
+0x08036784	0x26784	Room temp. radio sensor batt. volt [mV]
+0x080367ac	0x267ac	Room temp. radio sensor signal [%]
+0x080367d0	0x267d0	Room temp. radio sensor time since lasr rec.
+0x08036800	0x26800	Room temp. radio sensor soft. ver. before dot
+0x08036830	0x26830	Room temp. radio sensor soft. ver. after dot
+0x08036860	0x26860	Automatic summer recognition
+0x08036880	0x26880	CH circuit name part1
+0x08036898	0x26898	CH circuit name part2
+0x080368b0	0x268b0	CH circuit name part3
+0x080368c8	0x268c8	Burner pwr. depend of buf. energy level
+0x080368f0	0x268f0	Buffer top measured temperature
+0x08036910	0x26910	Buffer bottom measured temperature
+0x08036934	0x26934	Buffer top set temperature
+0x08036950	0x26950	Buffer bottom set temperature
+0x08036970	0x26970	Buffer minimal pump temperature
+0x08036990	0x26990	Buffer is automatic top temperature
+0x080369f4	0x269f4	Buffer pump delta min temperature
+0x08036a18	0x26a18	Buffer T1 measured temperature
+0x08036a38	0x26a38	Buffer T2 measured temperature
+0x08036a58	0x26a58	Buffer T3 measured temperature
+0x08036a78	0x26a78	Buffer internal energy [%]
+0x08036a94	0x26a94	Solar temperature 1 [C]
+0x08036aac	0x26aac	Solar temperature 2 [C]
+0x08036ac4	0x26ac4	Solar temperature 3 [C]
+0x08036adc	0x26adc	Solar temperature 4 [C]
+0x08036af4	0x26af4	Solar power [W]
+0x08036b04	0x26b04	Solar flow [l/min]
+0x08036b18	0x26b18	Solar delta on [C]
+0x08036b2c	0x26b2c	Solar delta off [C]
+0x08036b40	0x26b40	Solar liquid specific heat [kJ/(kg * C)]
+0x08036b6c	0x26b6c	Solar temperature water max [C]
+0x08036b8c	0x26b8c	Solar temperature alarm max[C]
+0x08036bac	0x26bac	Solar temperature alarm min[C]
+0x08036bcc	0x26bcc	Solar pump state
+0x08036be0	0x26be0	Solar pump test
+0x08036bf0	0x26bf0	Solar status
+0x08036c00	0x26c00	Autoconfig activation
+0x08036c18	0x26c18	Outside temperature sensor configuration
+0x08036c44	0x26c44	Heating configuration
+0x08036c5c	0x26c5c	Hot water configuration
+0x08036c74	0x26c74	Buffer configuration
+0x08036c8c	0x26c8c	Solar configuration
+0x08036ca0	0x26ca0	Lambda module presence
+0x08036cb8	0x26cb8	Sound alarm activation
+0x08036cd0	0x26cd0	Return to boiler temperature sensor
+0x08036cf4	0x26cf4	Silence hours from
+0x08036d08	0x26d08	Silence hours to
+0x08036d1c	0x26d1c	Is this device cascade master
+0x08036d3c	0x26d3c	Pressure sensor
+0x08036d4c	0x26d4c	Additional fuel storage
+0x08036d64	0x26d64	EGT sensor type
+0x08036d74	0x26d74	Energy meter type
+0x08036d88	0x26d88	Airflow meter
+0x08036d98	0x26d98	Boiler image selector
+0x08036db0	0x26db0	Next service date timestamp
+0x08036dcc	0x26dcc	Confirm. service date timestamp
+0x08036dec	0x26dec	Outside temp. averaging period [h]
+0x08036e10	0x26e10	Is automatic time synchronization
+0x08036e34	0x26e34	Start settings recovery
+0x08036e4c	0x26e4c	Settings recovered count
+0x08036e68	0x26e68	SSID part 1
+0x08036e74	0x26e74	SSID part 2
+0x08036e80	0x26e80	SSID part 3
+0x08036e8c	0x26e8c	SSID part 4
+0x08036e98	0x26e98	SSID part 5
+0x08036ea4	0x26ea4	SSID part 6
+0x08036eb0	0x26eb0	KEY part 1
+0x08036ebc	0x26ebc	KEY part 2
+0x08036ec8	0x26ec8	KEY part 3
+0x08036ed4	0x26ed4	KEY part 4
+0x08036ee0	0x26ee0	KEY part 5
+0x08036eec	0x26eec	KEY part 6
+0x08036ef8	0x26ef8	Device type
+0x08036f04	0x26f04	VideRoom PIN
+0x08036f14	0x26f14	Tank capacity [kg]
+0x08036f28	0x26f28	How much fuel left in tank [kg]
+0x08036f48	0x26f48	Fuel reserve [kg]
+0x08036f5c	0x26f5c	Is fuel reserve
+0x08036f6c	0x26f6c	Input IN17 config
+0x08036f80	0x26f80	Reserve sensor state
+0x08036f98	0x26f98	Total fuel counter[kg]
+0x08036fb0	0x26fb0	Total fuel counter[hg]
+0x08036fc8	0x26fc8	User fuel counter[kg]
+0x08036fe0	0x26fe0	Compatibility igneo solar pump state
+0x08037008	0x27008	Compatibility timestamp
+0x08037020	0x27020	Statistics - Ignition cnt
+0x0803703c	0x2703c	Statistics - Avg ignition time [s]
+0x08037060	0x27060	Statistics - Avg burner power [%]
+0x08037084	0x27084	Feeder 1 total work time [h]
+0x080370a4	0x270a4	Feeder 2 total work time [h]
+0x080370c4	0x270c4	Average oxygen for 30% pwr [%]
+0x080370e4	0x270e4	Average oxygen for 50% pwr [%]
+0x08037104	0x27104	Average oxygen for 70% pwr [%]
+0x08037124	0x27124	Average oxygen for 90% pwr [%]
+0x08037144	0x27144	Statistics - Grate cleaning count
+0x08037168	0x27168	Statistics - Exchanger cleaning count
+0x08037190	0x27190	Statistics - Boiler overheat count
+0x080371b4	0x271b4	Statistics - total energy produced [kWh]
+0x080371e0	0x271e0	Statistics - reset count
+0x080371fc	0x271fc	Total grate unblock try count
+0x0803721c	0x2721c	Inside temp [C] CAN IO 0
+0x08037238	0x27238	Inside temp [C] CAN IO 1
+0x08037254	0x27254	Inside temp [C] CAN IO 2
+0x08037270	0x27270	Inside temp [C] CAN IO 3
+0x0803728c	0x2728c	Inside temp [C] CAN IO 4
+0x080372a8	0x272a8	Inside temp [C] CAN IO 5
+0x080372c4	0x272c4	Inside temp [C] CAN IO 6
+0x080372e0	0x272e0	Inside temp [C] CAN IO 7
+0x080372fc	0x272fc	CAN IO 0 sw. ver. before dot
+0x0803731c	0x2731c	CAN IO 1 sw. ver. before dot
+0x0803733c	0x2733c	CAN IO 2 sw. ver. before dot
+0x0803735c	0x2735c	CAN IO 3 sw. ver. before dot
+0x0803737c	0x2737c	CAN IO 4 sw. ver. before dot
+0x0803739c	0x2739c	CAN IO 5 sw. ver. before dot
+0x080373bc	0x273bc	CAN IO 6 sw. ver. before dot
+0x080373dc	0x273dc	CAN IO 7 sw. ver. before dot
+0x080373fc	0x273fc	CAN IO 0 sw. ver. after dot
+0x08037418	0x27418	CAN IO 1 sw. ver. after dot
+0x08037434	0x27434	CAN IO 2 sw. ver. after dot
+0x08037450	0x27450	CAN IO 3 sw. ver. after dot
+0x0803746c	0x2746c	CAN IO 4 sw. ver. after dot
+0x08037488	0x27488	CAN IO 5 sw. ver. after dot
+0x080374a4	0x274a4	CAN IO 6 sw. ver. after dot
+0x080374c0	0x274c0	CAN IO 7 sw. ver. after dot
+0x080374dc	0x274dc	Inside temp [C] CAN IO Mini 0
+0x080374fc	0x274fc	CAN IO Mini 0 sw. ver. before dot
+0x08037520	0x27520	CAN IO Mini 0 sw. ver. after dot
+0x08037544	0x27544	CAN IO Big sw. ver. before dot
+0x08037564	0x27564	CAN IO Big sw. ver. after dot
+0x08037584	0x27584	Lambda module sw. ver. before dot
+0x080375a8	0x275a8	Lambda module sw. ver. after dot
+0x080375cc	0x275cc	RadioGateway sw. ver. before dot
+0x080375f0	0x275f0	RadioGateway sw. ver. after dot
+0x08037610	0x27610	Airflowmeter 1 sw. ver. before dot
+0x08037634	0x27634	Airflowmeter 1 sw. ver. after dot
+0x08037658	0x27658	Vide room 1 sw. ver. before dot
+0x08037678	0x27678	Vide room 2 sw. ver. before dot
+0x08037698	0x27698	Vide room 3 sw. ver. before dot
+0x080376b8	0x276b8	Vide room 4 sw. ver. before dot
+0x080376d8	0x276d8	Vide room 1 sw. ver. after dot
+0x0803b16d	0x2b16d	]UUUUUUE
+0x0803c17b	0x2c17b	p9IaQ
+0x0803dc75	0x2dc75	PiF D
+0x0803dcdf	0x2dcdf	PiF D
+0x0803dd6d	0x2dd6d	"JppGpG
+0x080402bf	0x302bf	 HAL::getInstance() && "Cannot set color before HAL is initialized"
+0x08040304	0x30304	D:\byg\t3\work\4e0ed215ef697d91\touchgfx\framework\source\touchgfx\Color.cpp
+0x08040584	0x30584	&d != this && "Cannot add Drawable to self"
+0x080405b0	0x305b0	D:\byg\t3\work\4e0ed215ef697d91\touchgfx\framework\source\touchgfx\containers\Container.cpp
+0x0804060c	0x3060c	head != &d && "Cannot add Drawable multiple times"
+0x080414cf	0x314cf	GpGpG
+0x08041aa7	0x31aa7	 D:\byg\t3\work\4e0ed215ef697d91\touchgfx\framework\source\touchgfx\Application.cpp
+0x08041afc	0x31afc	timerWidgets.size() < MAX_TIMER_WIDGETS
+0x080445f3	0x345f3	 bitmaps != 0 && "Bitmap database has not been initialized."
+0x08044630	0x34630	D:\byg\t3\work\4e0ed215ef697d91\touchgfx\framework\source\touchgfx\Bitmap.cpp
+0x08044680	0x34680	(csize > (size_cache_tables + size_dynamic_bitmap_data)) && "Insufficient cache storage"
+0x08045a34	0x35a34	sliderBackground.getWidth() == sliderBackgroundSelected.getWidth() && sliderBackground.getHeight() == sliderBackgroundSelected.getHeight() && "Slider::setBitmaps - background and backgroundFilled must have same dimensions"
+0x08045b14	0x35b14	D:\byg\t3\work\4e0ed215ef697d91\touchgfx\framework\source\touchgfx\containers\Slider.cpp
+0x08045b70	0x35b70	indicatorMinX < indicatorMaxX && "Slider::setupHorizontalSlider - indicatorMinX must be smaller than indicatorMaxX"
+0x08045be4	0x35be4	indicatorMinY < indicatorMaxY && "Slider::setupVerticalSlider - indicatorMinY must be smaller than indicatorMaxY"
+0x08045c58	0x35c58	minValue < maxValue && "Slider::setValueRange - minValue must be smaller than maxValue"
+0x08047d35	0x37d35	6;@OEJYYYYYT
+0x080484d7	0x384d7	DqKJh
+0x080484f5	0x384f5	DjKJh
+0x08048533	0x38533	DZKJh
+0x08048551	0x38551	DSKJh
+0x080485a7	0x385a7	D=KJh
+0x080485cf	0x385cf	D3KJh
+0x08048d5c	0x38d5c	pG\xh"
+0x08048d74	0x38d74	extraTextIndex < NUMBER_OF_EXTRA_TEXTS
+0x08048d9c	0x38d9c	C:\Estyma\igneoTOUCH\app\nasze\igneoTFT\gui\src\components\WheelSelectorExtra.cpp
+0x0804bc70	0x3bc70	@FIFZJ
+0x0804bc7d	0x3bc7d	F@FIFWJ
+0x0804bda1	0x3bda1	F8FIF<"
+0x0804bdae	0x3bdae	p`IF8F<"
+0x0804c085	0x3c085	ctnhNT
+0x08050960	0x40960	%d%d.%d%d.%d
+0x0805590a	0x4590a	pGSSID:
+0x08055914	0x45914	PASSWORD:
+0x08055928	0x45928	SERIAL:
+0x08055938	0x45938	PIN: %u
+0x08055940	0x45940	SERIAL: %u
+0x0805605f	0x4605f	 gfff%d.%d
+0x080570fc	0x470fc	MASTER
+0x08057104	0x47104	SLAVE 1
+0x0805710c	0x4710c	SLAVE 2
+0x08057114	0x47114	SLAVE 3
+0x0805778d	0x4778d	;ZF)FHF
+0x08057af2	0x47af2	0a{h:h@F
+0x08058650	0x48650	NphC D
+0x0805b934	0x4b934	0123456789abcdefghijklmnopqrstuvwxyz
+0x0805e384	0x4e384	canvasPainter != 0 && "No painter set"
+0x0805e3ac	0x4e3ac	D:\byg\t3\work\4e0ed215ef697d91\touchgfx\framework\source\touchgfx\widgets\canvas\CanvasWidget.cpp
+0x0805fb40	0x4fb40	Node ID=%d
+0x0805fb4c	0x4fb4c	SW v%d.%d
+0x08061a90	0x51a90	CanvasWidgetRenderer::hasBuffer() && "No buffer allocated for CanvasWidgetRenderer drawing"
+0x08061aec	0x51aec	D:\byg\t3\work\4e0ed215ef697d91\touchgfx\framework\source\touchgfx\widgets\canvas\Canvas.cpp
+0x08061b4c	0x51b4c	0 && "Unsupported bit depth"
+0x08061ebb	0x51ebb	b!cac
+0x08061fc1	0x51fc1	DJF F
+0x080620c4	0x520c4	2FIF F
+0x0806211e	0x5211e	2FIF F
+0x0806214c	0x5214c	bj!j F
+0x08062f40	0x52f40	/ssDssUse
+0x08065534	0x55534	bitmap.getFormat() != Bitmap::RGB888 && "RGB888 is not supported on 16 bit displays"
+0x08065be4	0x55be4	D:\byg\t3\work\4e0ed215ef697d91\touchgfx\framework\source\platform\driver\lcd\LCD16bpp.cpp
+0x08065c40	0x55c40	HAL::USE_ANIMATION_STORAGE && "Animation storage required"
+0x080664a0	0x564a0	skBF9F0F
+0x08066548	0x56548	skBFIF0F
+0x080665f8	0x565f8	skBFIF0F
+0x080668c4	0x568c4	(width > 0) && (height > 0) && "Cannot blit empty rect"
+0x080668fc	0x568fc	D:\byg\t3\work\4e0ed215ef697d91\touchgfx\framework\source\touchgfx\hal\HAL.cpp
+0x0806694c	0x5694c	(blitOp.operation & getBlitCaps()) && "blit operation not supported"
+0x08066994	0x56994	USE_ANIMATION_STORAGE && "Animation storage required for this operation. See HAL::setFrameBufferStartAddress"
+0x08066fd1	0x56fd1	GpGpG
+0x08066fd8	0x56fd8	0 && "LockFreeDMA_Queue overflow!"
+0x08066ffc	0x56ffc	D:\byg\t3\work\4e0ed215ef697d91\touchgfx\framework\source\touchgfx\hal\DMA.cpp
+0x0806704c	0x5704c	!isEmpty() && "LockFreeDMA_Queue underflow!"
+0x0806707c	0x5707c	0 && "DMA::execute() invalid BlitOp"
+0x08067274	0x57274	2FAF F
+0x080676c7	0x576c7	a6avb
+0x080676cf	0x576cf	`BF!F8F
+0x08067d53	0x57d53	 IDLE
+0x08067e9d	0x57e9d	FZ`L`Zh
+0x08068213	0x58213	FpGpG
+0x08069705	0x59705	uAupG
+0x0806f844	0x5f844	%d.%d%d %s
+0x0806f850	0x5f850	%d.%d%d%d %s
+0x0806f860	0x5f860	videRoom PIN %d
+0x0806fd83	0x5fd83	!xHyLyM
+0x0807082d	0x6082d	"QFHF
+0x08070962	0x60962	"L)M)F F
+0x08070e7e	0x60e7e	@CKdKl
+0x08072ebc	0x62ebc	GUITask
+0x08072ec4	0x62ec4	EstymaTask
+0x08072ed0	0x62ed0	CanRxTask
+0x08072edc	0x62edc	CanTxTask
+0x08074088	0x64088	&Leh$h
+0x08074431	0x64431	 0p3Hhc
+0x08074983	0x64983	bpG$H
+0x08075553	0x65553	@CanMessagesToTransmit
+0x08075df6	0x65df6	pGsizeof(PresenterType) <= heap.presenterStorage.element_size() && "Presenter allocation error: Check that all presenters are added to FrontendHeap::PresenterTypes"
+0x08075e9c	0x65e9c	sizeof(TransType) <= heap.transitionStorage.element_size() && "Transition allocation error: Check that all transitions are added to FrontendHeap::TransitionTypes"
+0x08075f40	0x65f40	sizeof(PresenterType) <= heap.presenterStorage.element_size() && "Presenter allocation error: Check that all presenters are added to FrontendHeap::PresenterTypes"
+0x08075fe4	0x65fe4	sizeof(TransType) <= heap.transitionStorage.element_size() && "Transition allocation error: Check that all transitions are added to FrontendHeap::TransitionTypes"
+0x08076088	0x66088	sizeof(PresenterType) <= heap.presenterStorage.element_size() && "Presenter allocation error: Check that all presenters are added to FrontendHeap::PresenterTypes"
+0x0807612c	0x6612c	sizeof(TransType) <= heap.transitionStorage.element_size() && "Transition allocation error: Check that all transitions are added to FrontendHeap::TransitionTypes"
+0x080761d0	0x661d0	sizeof(PresenterType) <= heap.presenterStorage.element_size() && "Presenter allocation error: Check that all presenters are added to FrontendHeap::PresenterTypes"
+0x08076274	0x66274	sizeof(TransType) <= heap.transitionStorage.element_size() && "Transition allocation error: Check that all transitions are added to FrontendHeap::TransitionTypes"
+0x08076318	0x66318	sizeof(PresenterType) <= heap.presenterStorage.element_size() && "Presenter allocation error: Check that all presenters are added to FrontendHeap::PresenterTypes"
+0x080763bc	0x663bc	sizeof(TransType) <= heap.transitionStorage.element_size() && "Transition allocation error: Check that all transitions are added to FrontendHeap::TransitionTypes"
+0x08076460	0x66460	sizeof(PresenterType) <= heap.presenterStorage.element_size() && "Presenter allocation error: Check that all presenters are added to FrontendHeap::PresenterTypes"
+0x08076504	0x66504	sizeof(TransType) <= heap.transitionStorage.element_size() && "Transition allocation error: Check that all transitions are added to FrontendHeap::TransitionTypes"
+0x080765a8	0x665a8	sizeof(PresenterType) <= heap.presenterStorage.element_size() && "Presenter allocation error: Check that all presenters are added to FrontendHeap::PresenterTypes"
+0x0807664c	0x6664c	sizeof(TransType) <= heap.transitionStorage.element_size() && "Transition allocation error: Check that all transitions are added to FrontendHeap::TransitionTypes"
+0x080766f0	0x666f0	sizeof(PresenterType) <= heap.presenterStorage.element_size() && "Presenter allocation error: Check that all presenters are added to FrontendHeap::PresenterTypes"
+0x08076794	0x66794	sizeof(TransType) <= heap.transitionStorage.element_size() && "Transition allocation error: Check that all transitions are added to FrontendHeap::TransitionTypes"
+0x08076838	0x66838	sizeof(PresenterType) <= heap.presenterStorage.element_size() && "Presenter allocation error: Check that all presenters are added to FrontendHeap::PresenterTypes"
+0x080768dc	0x668dc	sizeof(TransType) <= heap.transitionStorage.element_size() && "Transition allocation error: Check that all transitions are added to FrontendHeap::TransitionTypes"
+0x08076980	0x66980	sizeof(PresenterType) <= heap.presenterStorage.element_size() && "Presenter allocation error: Check that all presenters are added to FrontendHeap::PresenterTypes"
+0x08076a24	0x66a24	sizeof(TransType) <= heap.transitionStorage.element_size() && "Transition allocation error: Check that all transitions are added to FrontendHeap::TransitionTypes"
+0x08076ac8	0x66ac8	sizeof(PresenterType) <= heap.presenterStorage.element_size() && "Presenter allocation error: Check that all presenters are added to FrontendHeap::PresenterTypes"
+0x08076b6c	0x66b6c	sizeof(TransType) <= heap.transitionStorage.element_size() && "Transition allocation error: Check that all transitions are added to FrontendHeap::TransitionTypes"
+0x08076c10	0x66c10	sizeof(PresenterType) <= heap.presenterStorage.element_size() && "Presenter allocation error: Check that all presenters are added to FrontendHeap::PresenterTypes"
+0x08076cb4	0x66cb4	sizeof(TransType) <= heap.transitionStorage.element_size() && "Transition allocation error: Check that all transitions are added to FrontendHeap::TransitionTypes"
+0x08076d58	0x66d58	sizeof(PresenterType) <= heap.presenterStorage.element_size() && "Presenter allocation error: Check that all presenters are added to FrontendHeap::PresenterTypes"
+0x08076dfc	0x66dfc	sizeof(TransType) <= heap.transitionStorage.element_size() && "Transition allocation error: Check that all transitions are added to FrontendHeap::TransitionTypes"
+0x08076ea0	0x66ea0	sizeof(PresenterType) <= heap.presenterStorage.element_size() && "Presenter allocation error: Check that all presenters are added to FrontendHeap::PresenterTypes"
+0x08076f44	0x66f44	sizeof(TransType) <= heap.transitionStorage.element_size() && "Transition allocation error: Check that all transitions are added to FrontendHeap::TransitionTypes"
+0x08076fe8	0x66fe8	sizeof(PresenterType) <= heap.presenterStorage.element_size() && "Presenter allocation error: Check that all presenters are added to FrontendHeap::PresenterTypes"
+0x0807708c	0x6708c	sizeof(TransType) <= heap.transitionStorage.element_size() && "Transition allocation error: Check that all transitions are added to FrontendHeap::TransitionTypes"
+0x08077130	0x67130	sizeof(PresenterType) <= heap.presenterStorage.element_size() && "Presenter allocation error: Check that all presenters are added to FrontendHeap::PresenterTypes"
+0x080771d4	0x671d4	sizeof(TransType) <= heap.transitionStorage.element_size() && "Transition allocation error: Check that all transitions are added to FrontendHeap::TransitionTypes"
+0x08077278	0x67278	sizeof(PresenterType) <= heap.presenterStorage.element_size() && "Presenter allocation error: Check that all presenters are added to FrontendHeap::PresenterTypes"
+0x0807731c	0x6731c	sizeof(TransType) <= heap.transitionStorage.element_size() && "Transition allocation error: Check that all transitions are added to FrontendHeap::TransitionTypes"
+0x080773c0	0x673c0	sizeof(PresenterType) <= heap.presenterStorage.element_size() && "Presenter allocation error: Check that all presenters are added to FrontendHeap::PresenterTypes"
+0x08077464	0x67464	sizeof(TransType) <= heap.transitionStorage.element_size() && "Transition allocation error: Check that all transitions are added to FrontendHeap::TransitionTypes"
+0x08077508	0x67508	sizeof(PresenterType) <= heap.presenterStorage.element_size() && "Presenter allocation error: Check that all presenters are added to FrontendHeap::PresenterTypes"
+0x080775ac	0x675ac	sizeof(TransType) <= heap.transitionStorage.element_size() && "Transition allocation error: Check that all transitions are added to FrontendHeap::TransitionTypes"
+0x08077650	0x67650	sizeof(PresenterType) <= heap.presenterStorage.element_size() && "Presenter allocation error: Check that all presenters are added to FrontendHeap::PresenterTypes"
+0x080776f4	0x676f4	sizeof(TransType) <= heap.transitionStorage.element_size() && "Transition allocation error: Check that all transitions are added to FrontendHeap::TransitionTypes"
+0x08077798	0x67798	sizeof(PresenterType) <= heap.presenterStorage.element_size() && "Presenter allocation error: Check that all presenters are added to FrontendHeap::PresenterTypes"
+0x0807783c	0x6783c	sizeof(TransType) <= heap.transitionStorage.element_size() && "Transition allocation error: Check that all transitions are added to FrontendHeap::TransitionTypes"
+0x080778e0	0x678e0	sizeof(PresenterType) <= heap.presenterStorage.element_size() && "Presenter allocation error: Check that all presenters are added to FrontendHeap::PresenterTypes"
+0x08077984	0x67984	sizeof(TransType) <= heap.transitionStorage.element_size() && "Transition allocation error: Check that all transitions are added to FrontendHeap::TransitionTypes"
+0x08077a28	0x67a28	sizeof(PresenterType) <= heap.presenterStorage.element_size() && "Presenter allocation error: Check that all presenters are added to FrontendHeap::PresenterTypes"
+0x08077acc	0x67acc	sizeof(TransType) <= heap.transitionStorage.element_size() && "Transition allocation error: Check that all transitions are added to FrontendHeap::TransitionTypes"
+0x08077b70	0x67b70	sizeof(PresenterType) <= heap.presenterStorage.element_size() && "Presenter allocation error: Check that all presenters are added to FrontendHeap::PresenterTypes"
+0x08077c14	0x67c14	sizeof(TransType) <= heap.transitionStorage.element_size() && "Transition allocation error: Check that all transitions are added to FrontendHeap::TransitionTypes"
+0x08077cb8	0x67cb8	sizeof(PresenterType) <= heap.presenterStorage.element_size() && "Presenter allocation error: Check that all presenters are added to FrontendHeap::PresenterTypes"
+0x08077d5c	0x67d5c	sizeof(TransType) <= heap.transitionStorage.element_size() && "Transition allocation error: Check that all transitions are added to FrontendHeap::TransitionTypes"
+0x08077e00	0x67e00	sizeof(PresenterType) <= heap.presenterStorage.element_size() && "Presenter allocation error: Check that all presenters are added to FrontendHeap::PresenterTypes"
+0x08077ea4	0x67ea4	sizeof(TransType) <= heap.transitionStorage.element_size() && "Transition allocation error: Check that all transitions are added to FrontendHeap::TransitionTypes"
+0x08077f48	0x67f48	sizeof(PresenterType) <= heap.presenterStorage.element_size() && "Presenter allocation error: Check that all presenters are added to FrontendHeap::PresenterTypes"
+0x08077fec	0x67fec	sizeof(TransType) <= heap.transitionStorage.element_size() && "Transition allocation error: Check that all transitions are added to FrontendHeap::TransitionTypes"
+0x08078090	0x68090	sizeof(PresenterType) <= heap.presenterStorage.element_size() && "Presenter allocation error: Check that all presenters are added to FrontendHeap::PresenterTypes"
+0x08078134	0x68134	sizeof(TransType) <= heap.transitionStorage.element_size() && "Transition allocation error: Check that all transitions are added to FrontendHeap::TransitionTypes"
+0x080781d8	0x681d8	sizeof(PresenterType) <= heap.presenterStorage.element_size() && "Presenter allocation error: Check that all presenters are added to FrontendHeap::PresenterTypes"
+0x0807827c	0x6827c	sizeof(TransType) <= heap.transitionStorage.element_size() && "Transition allocation error: Check that all transitions are added to FrontendHeap::TransitionTypes"
+0x08078320	0x68320	sizeof(PresenterType) <= heap.presenterStorage.element_size() && "Presenter allocation error: Check that all presenters are added to FrontendHeap::PresenterTypes"
+0x080783c4	0x683c4	sizeof(TransType) <= heap.transitionStorage.element_size() && "Transition allocation error: Check that all transitions are added to FrontendHeap::TransitionTypes"
+0x08078468	0x68468	sizeof(PresenterType) <= heap.presenterStorage.element_size() && "Presenter allocation error: Check that all presenters are added to FrontendHeap::PresenterTypes"
+0x0807850c	0x6850c	sizeof(TransType) <= heap.transitionStorage.element_size() && "Transition allocation error: Check that all transitions are added to FrontendHeap::TransitionTypes"
+0x080785b0	0x685b0	sizeof(PresenterType) <= heap.presenterStorage.element_size() && "Presenter allocation error: Check that all presenters are added to FrontendHeap::PresenterTypes"
+0x08078654	0x68654	sizeof(TransType) <= heap.transitionStorage.element_size() && "Transition allocation error: Check that all transitions are added to FrontendHeap::TransitionTypes"
+0x080786f8	0x686f8	sizeof(PresenterType) <= heap.presenterStorage.element_size() && "Presenter allocation error: Check that all presenters are added to FrontendHeap::PresenterTypes"
+0x0807879c	0x6879c	sizeof(TransType) <= heap.transitionStorage.element_size() && "Transition allocation error: Check that all transitions are added to FrontendHeap::TransitionTypes"
+0x08078840	0x68840	sizeof(PresenterType) <= heap.presenterStorage.element_size() && "Presenter allocation error: Check that all presenters are added to FrontendHeap::PresenterTypes"
+0x080788e4	0x688e4	sizeof(TransType) <= heap.transitionStorage.element_size() && "Transition allocation error: Check that all transitions are added to FrontendHeap::TransitionTypes"
+0x08078988	0x68988	sizeof(PresenterType) <= heap.presenterStorage.element_size() && "Presenter allocation error: Check that all presenters are added to FrontendHeap::PresenterTypes"
+0x08078a2c	0x68a2c	sizeof(TransType) <= heap.transitionStorage.element_size() && "Transition allocation error: Check that all transitions are added to FrontendHeap::TransitionTypes"
+0x08078ad0	0x68ad0	sizeof(PresenterType) <= heap.presenterStorage.element_size() && "Presenter allocation error: Check that all presenters are added to FrontendHeap::PresenterTypes"
+0x08078b74	0x68b74	sizeof(TransType) <= heap.transitionStorage.element_size() && "Transition allocation error: Check that all transitions are added to FrontendHeap::TransitionTypes"
+0x08078c18	0x68c18	sizeof(PresenterType) <= heap.presenterStorage.element_size() && "Presenter allocation error: Check that all presenters are added to FrontendHeap::PresenterTypes"
+0x08078cbc	0x68cbc	sizeof(TransType) <= heap.transitionStorage.element_size() && "Transition allocation error: Check that all transitions are added to FrontendHeap::TransitionTypes"
+0x08078d60	0x68d60	sizeof(PresenterType) <= heap.presenterStorage.element_size() && "Presenter allocation error: Check that all presenters are added to FrontendHeap::PresenterTypes"
+0x08078e04	0x68e04	sizeof(TransType) <= heap.transitionStorage.element_size() && "Transition allocation error: Check that all transitions are added to FrontendHeap::TransitionTypes"
+0x08078ea8	0x68ea8	sizeof(PresenterType) <= heap.presenterStorage.element_size() && "Presenter allocation error: Check that all presenters are added to FrontendHeap::PresenterTypes"
+0x08078f4c	0x68f4c	sizeof(TransType) <= heap.transitionStorage.element_size() && "Transition allocation error: Check that all transitions are added to FrontendHeap::TransitionTypes"
+0x08079130	0x69130	D:\byg\t3\work\4e0ed215ef697d91\touchgfx\build_conf\core\cortex_m4f\IAR\..\..\..\..\framework\include\touchgfx/canvas_widget_renderer/CanvasWidgetRenderer.hpp
+0x080795cc	0x695cc	C:\Estyma\igneoTOUCH\app\nasze\igneoTFT\target\Estyma\HMITFT\IAR\..\..\..\..\..\..\..\touchgfx\framework\include\touchgfx/widgets/RadioButtonGroup.hpp
+0x08079664	0x69664	C:\Estyma\igneoTOUCH\app\nasze\igneoTFT\target\Estyma\HMITFT\IAR\..\..\..\..\..\..\..\touchgfx\framework\include\touchgfx/widgets/RadioButtonGroup.hpp
+0x0807a018	0x6a018	sizeof(ScreenType) <= heap.screenStorage.element_size() && "View allocation error: Check that all views are added to FrontendHeap::ViewTypes"
+0x0807a0a8	0x6a0a8	sizeof(ScreenType) <= heap.screenStorage.element_size() && "View allocation error: Check that all views are added to FrontendHeap::ViewTypes"
+0x0807a138	0x6a138	sizeof(ScreenType) <= heap.screenStorage.element_size() && "View allocation error: Check that all views are added to FrontendHeap::ViewTypes"
+0x0807a1c8	0x6a1c8	sizeof(ScreenType) <= heap.screenStorage.element_size() && "View allocation error: Check that all views are added to FrontendHeap::ViewTypes"
+0x0807a258	0x6a258	sizeof(ScreenType) <= heap.screenStorage.element_size() && "View allocation error: Check that all views are added to FrontendHeap::ViewTypes"
+0x0807a2e8	0x6a2e8	sizeof(ScreenType) <= heap.screenStorage.element_size() && "View allocation error: Check that all views are added to FrontendHeap::ViewTypes"
+0x0807a378	0x6a378	sizeof(ScreenType) <= heap.screenStorage.element_size() && "View allocation error: Check that all views are added to FrontendHeap::ViewTypes"
+0x0807a408	0x6a408	sizeof(ScreenType) <= heap.screenStorage.element_size() && "View allocation error: Check that all views are added to FrontendHeap::ViewTypes"
+0x0807a498	0x6a498	sizeof(ScreenType) <= heap.screenStorage.element_size() && "View allocation error: Check that all views are added to FrontendHeap::ViewTypes"
+0x0807a528	0x6a528	sizeof(ScreenType) <= heap.screenStorage.element_size() && "View allocation error: Check that all views are added to FrontendHeap::ViewTypes"
+0x0807a5b8	0x6a5b8	sizeof(ScreenType) <= heap.screenStorage.element_size() && "View allocation error: Check that all views are added to FrontendHeap::ViewTypes"
+0x0807a648	0x6a648	sizeof(ScreenType) <= heap.screenStorage.element_size() && "View allocation error: Check that all views are added to FrontendHeap::ViewTypes"
+0x0807a6d8	0x6a6d8	sizeof(ScreenType) <= heap.screenStorage.element_size() && "View allocation error: Check that all views are added to FrontendHeap::ViewTypes"
+0x0807a768	0x6a768	sizeof(ScreenType) <= heap.screenStorage.element_size() && "View allocation error: Check that all views are added to FrontendHeap::ViewTypes"
+0x0807a7f8	0x6a7f8	sizeof(ScreenType) <= heap.screenStorage.element_size() && "View allocation error: Check that all views are added to FrontendHeap::ViewTypes"
+0x0807a888	0x6a888	sizeof(ScreenType) <= heap.screenStorage.element_size() && "View allocation error: Check that all views are added to FrontendHeap::ViewTypes"
+0x0807a918	0x6a918	sizeof(ScreenType) <= heap.screenStorage.element_size() && "View allocation error: Check that all views are added to FrontendHeap::ViewTypes"
+0x0807a9a8	0x6a9a8	sizeof(ScreenType) <= heap.screenStorage.element_size() && "View allocation error: Check that all views are added to FrontendHeap::ViewTypes"
+0x0807aa38	0x6aa38	sizeof(ScreenType) <= heap.screenStorage.element_size() && "View allocation error: Check that all views are added to FrontendHeap::ViewTypes"
+0x0807aac8	0x6aac8	sizeof(ScreenType) <= heap.screenStorage.element_size() && "View allocation error: Check that all views are added to FrontendHeap::ViewTypes"
+0x0807ab58	0x6ab58	sizeof(ScreenType) <= heap.screenStorage.element_size() && "View allocation error: Check that all views are added to FrontendHeap::ViewTypes"
+0x0807abe8	0x6abe8	sizeof(ScreenType) <= heap.screenStorage.element_size() && "View allocation error: Check that all views are added to FrontendHeap::ViewTypes"
+0x0807ac78	0x6ac78	sizeof(ScreenType) <= heap.screenStorage.element_size() && "View allocation error: Check that all views are added to FrontendHeap::ViewTypes"
+0x0807ad08	0x6ad08	sizeof(ScreenType) <= heap.screenStorage.element_size() && "View allocation error: Check that all views are added to FrontendHeap::ViewTypes"
+0x0807ad98	0x6ad98	sizeof(ScreenType) <= heap.screenStorage.element_size() && "View allocation error: Check that all views are added to FrontendHeap::ViewTypes"
+0x0807ae28	0x6ae28	sizeof(ScreenType) <= heap.screenStorage.element_size() && "View allocation error: Check that all views are added to FrontendHeap::ViewTypes"
+0x0807aeb8	0x6aeb8	sizeof(ScreenType) <= heap.screenStorage.element_size() && "View allocation error: Check that all views are added to FrontendHeap::ViewTypes"
+0x0807af48	0x6af48	sizeof(ScreenType) <= heap.screenStorage.element_size() && "View allocation error: Check that all views are added to FrontendHeap::ViewTypes"
+0x0807afd8	0x6afd8	sizeof(ScreenType) <= heap.screenStorage.element_size() && "View allocation error: Check that all views are added to FrontendHeap::ViewTypes"
+0x0807b068	0x6b068	sizeof(ScreenType) <= heap.screenStorage.element_size() && "View allocation error: Check that all views are added to FrontendHeap::ViewTypes"
+0x0807b0f8	0x6b0f8	sizeof(ScreenType) <= heap.screenStorage.element_size() && "View allocation error: Check that all views are added to FrontendHeap::ViewTypes"
+0x0807b188	0x6b188	sizeof(ScreenType) <= heap.screenStorage.element_size() && "View allocation error: Check that all views are added to FrontendHeap::ViewTypes"
+0x0807b218	0x6b218	sizeof(ScreenType) <= heap.screenStorage.element_size() && "View allocation error: Check that all views are added to FrontendHeap::ViewTypes"
+0x0807b2a8	0x6b2a8	sizeof(ScreenType) <= heap.screenStorage.element_size() && "View allocation error: Check that all views are added to FrontendHeap::ViewTypes"
+0x0807b338	0x6b338	sizeof(ScreenType) <= heap.screenStorage.element_size() && "View allocation error: Check that all views are added to FrontendHeap::ViewTypes"
+0x0807b3c8	0x6b3c8	sizeof(ScreenType) <= heap.screenStorage.element_size() && "View allocation error: Check that all views are added to FrontendHeap::ViewTypes"
+0x0807b458	0x6b458	sizeof(ScreenType) <= heap.screenStorage.element_size() && "View allocation error: Check that all views are added to FrontendHeap::ViewTypes"
+0x0807b4e8	0x6b4e8	sizeof(ScreenType) <= heap.screenStorage.element_size() && "View allocation error: Check that all views are added to FrontendHeap::ViewTypes"
+0x0807b578	0x6b578	sizeof(ScreenType) <= heap.screenStorage.element_size() && "View allocation error: Check that all views are added to FrontendHeap::ViewTypes"
+0x0807c808	0x6c808	C:\Estyma\igneoTOUCH\app\nasze\igneoTFT\target\Estyma\HMITFT\IAR\..\..\..\..\..\..\..\touchgfx\framework\include\mvp/MVPApplication.hpp
+0x0807c890	0x6c890	C:\Estyma\igneoTOUCH\app\nasze\igneoTFT\target\Estyma\HMITFT\IAR\..\..\..\..\..\..\..\touchgfx\framework\include\mvp/MVPApplication.hpp
+0x0807c918	0x6c918	C:\Estyma\igneoTOUCH\app\nasze\igneoTFT\target\Estyma\HMITFT\IAR\..\..\..\..\..\..\..\touchgfx\framework\include\mvp/MVPApplication.hpp
+0x0807c9a0	0x6c9a0	C:\Estyma\igneoTOUCH\app\nasze\igneoTFT\target\Estyma\HMITFT\IAR\..\..\..\..\..\..\..\touchgfx\framework\include\mvp/MVPApplication.hpp
+0x0807ca28	0x6ca28	C:\Estyma\igneoTOUCH\app\nasze\igneoTFT\target\Estyma\HMITFT\IAR\..\..\..\..\..\..\..\touchgfx\framework\include\mvp/MVPApplication.hpp
+0x0807cab0	0x6cab0	C:\Estyma\igneoTOUCH\app\nasze\igneoTFT\target\Estyma\HMITFT\IAR\..\..\..\..\..\..\..\touchgfx\framework\include\mvp/MVPApplication.hpp
+0x0807cb38	0x6cb38	C:\Estyma\igneoTOUCH\app\nasze\igneoTFT\target\Estyma\HMITFT\IAR\..\..\..\..\..\..\..\touchgfx\framework\include\mvp/MVPApplication.hpp
+0x0807cbc0	0x6cbc0	C:\Estyma\igneoTOUCH\app\nasze\igneoTFT\target\Estyma\HMITFT\IAR\..\..\..\..\..\..\..\touchgfx\framework\include\mvp/MVPApplication.hpp
+0x0807cc48	0x6cc48	C:\Estyma\igneoTOUCH\app\nasze\igneoTFT\target\Estyma\HMITFT\IAR\..\..\..\..\..\..\..\touchgfx\framework\include\mvp/MVPApplication.hpp
+0x0807ccd0	0x6ccd0	C:\Estyma\igneoTOUCH\app\nasze\igneoTFT\target\Estyma\HMITFT\IAR\..\..\..\..\..\..\..\touchgfx\framework\include\mvp/MVPApplication.hpp
+0x0807cd58	0x6cd58	C:\Estyma\igneoTOUCH\app\nasze\igneoTFT\target\Estyma\HMITFT\IAR\..\..\..\..\..\..\..\touchgfx\framework\include\mvp/MVPApplication.hpp
+0x0807cde0	0x6cde0	C:\Estyma\igneoTOUCH\app\nasze\igneoTFT\target\Estyma\HMITFT\IAR\..\..\..\..\..\..\..\touchgfx\framework\include\mvp/MVPApplication.hpp
+0x0807ce68	0x6ce68	C:\Estyma\igneoTOUCH\app\nasze\igneoTFT\target\Estyma\HMITFT\IAR\..\..\..\..\..\..\..\touchgfx\framework\include\mvp/MVPApplication.hpp
+0x0807cef0	0x6cef0	C:\Estyma\igneoTOUCH\app\nasze\igneoTFT\target\Estyma\HMITFT\IAR\..\..\..\..\..\..\..\touchgfx\framework\include\mvp/MVPApplication.hpp
+0x0807cf78	0x6cf78	C:\Estyma\igneoTOUCH\app\nasze\igneoTFT\target\Estyma\HMITFT\IAR\..\..\..\..\..\..\..\touchgfx\framework\include\mvp/MVPApplication.hpp
+0x0807d000	0x6d000	C:\Estyma\igneoTOUCH\app\nasze\igneoTFT\target\Estyma\HMITFT\IAR\..\..\..\..\..\..\..\touchgfx\framework\include\mvp/MVPApplication.hpp
+0x0807d088	0x6d088	C:\Estyma\igneoTOUCH\app\nasze\igneoTFT\target\Estyma\HMITFT\IAR\..\..\..\..\..\..\..\touchgfx\framework\include\mvp/MVPApplication.hpp
+0x0807d110	0x6d110	C:\Estyma\igneoTOUCH\app\nasze\igneoTFT\target\Estyma\HMITFT\IAR\..\..\..\..\..\..\..\touchgfx\framework\include\mvp/MVPApplication.hpp
+0x0807d198	0x6d198	C:\Estyma\igneoTOUCH\app\nasze\igneoTFT\target\Estyma\HMITFT\IAR\..\..\..\..\..\..\..\touchgfx\framework\include\mvp/MVPApplication.hpp
+0x0807d220	0x6d220	C:\Estyma\igneoTOUCH\app\nasze\igneoTFT\target\Estyma\HMITFT\IAR\..\..\..\..\..\..\..\touchgfx\framework\include\mvp/MVPApplication.hpp
+0x0807d2a8	0x6d2a8	C:\Estyma\igneoTOUCH\app\nasze\igneoTFT\target\Estyma\HMITFT\IAR\..\..\..\..\..\..\..\touchgfx\framework\include\mvp/MVPApplication.hpp
+0x0807d330	0x6d330	C:\Estyma\igneoTOUCH\app\nasze\igneoTFT\target\Estyma\HMITFT\IAR\..\..\..\..\..\..\..\touchgfx\framework\include\mvp/MVPApplication.hpp
+0x0807d3b8	0x6d3b8	C:\Estyma\igneoTOUCH\app\nasze\igneoTFT\target\Estyma\HMITFT\IAR\..\..\..\..\..\..\..\touchgfx\framework\include\mvp/MVPApplication.hpp
+0x0807d440	0x6d440	C:\Estyma\igneoTOUCH\app\nasze\igneoTFT\target\Estyma\HMITFT\IAR\..\..\..\..\..\..\..\touchgfx\framework\include\mvp/MVPApplication.hpp
+0x0807d4c8	0x6d4c8	C:\Estyma\igneoTOUCH\app\nasze\igneoTFT\target\Estyma\HMITFT\IAR\..\..\..\..\..\..\..\touchgfx\framework\include\mvp/MVPApplication.hpp
+0x0807d550	0x6d550	C:\Estyma\igneoTOUCH\app\nasze\igneoTFT\target\Estyma\HMITFT\IAR\..\..\..\..\..\..\..\touchgfx\framework\include\mvp/MVPApplication.hpp
+0x0807d5d8	0x6d5d8	C:\Estyma\igneoTOUCH\app\nasze\igneoTFT\target\Estyma\HMITFT\IAR\..\..\..\..\..\..\..\touchgfx\framework\include\mvp/MVPApplication.hpp
+0x0807d660	0x6d660	C:\Estyma\igneoTOUCH\app\nasze\igneoTFT\target\Estyma\HMITFT\IAR\..\..\..\..\..\..\..\touchgfx\framework\include\mvp/MVPApplication.hpp
+0x0807d6e8	0x6d6e8	C:\Estyma\igneoTOUCH\app\nasze\igneoTFT\target\Estyma\HMITFT\IAR\..\..\..\..\..\..\..\touchgfx\framework\include\mvp/MVPApplication.hpp
+0x0807d770	0x6d770	C:\Estyma\igneoTOUCH\app\nasze\igneoTFT\target\Estyma\HMITFT\IAR\..\..\..\..\..\..\..\touchgfx\framework\include\mvp/MVPApplication.hpp
+0x0807d7f8	0x6d7f8	C:\Estyma\igneoTOUCH\app\nasze\igneoTFT\target\Estyma\HMITFT\IAR\..\..\..\..\..\..\..\touchgfx\framework\include\mvp/MVPApplication.hpp
+0x0807d880	0x6d880	C:\Estyma\igneoTOUCH\app\nasze\igneoTFT\target\Estyma\HMITFT\IAR\..\..\..\..\..\..\..\touchgfx\framework\include\mvp/MVPApplication.hpp
+0x0807d908	0x6d908	C:\Estyma\igneoTOUCH\app\nasze\igneoTFT\target\Estyma\HMITFT\IAR\..\..\..\..\..\..\..\touchgfx\framework\include\mvp/MVPApplication.hpp
+0x0807d990	0x6d990	C:\Estyma\igneoTOUCH\app\nasze\igneoTFT\target\Estyma\HMITFT\IAR\..\..\..\..\..\..\..\touchgfx\framework\include\mvp/MVPApplication.hpp
+0x0807da18	0x6da18	C:\Estyma\igneoTOUCH\app\nasze\igneoTFT\target\Estyma\HMITFT\IAR\..\..\..\..\..\..\..\touchgfx\framework\include\mvp/MVPApplication.hpp
+0x0807daa0	0x6daa0	C:\Estyma\igneoTOUCH\app\nasze\igneoTFT\target\Estyma\HMITFT\IAR\..\..\..\..\..\..\..\touchgfx\framework\include\mvp/MVPApplication.hpp
+0x0807db28	0x6db28	C:\Estyma\igneoTOUCH\app\nasze\igneoTFT\target\Estyma\HMITFT\IAR\..\..\..\..\..\..\..\touchgfx\framework\include\mvp/MVPApplication.hpp
+0x0807dbb0	0x6dbb0	C:\Estyma\igneoTOUCH\app\nasze\igneoTFT\target\Estyma\HMITFT\IAR\..\..\..\..\..\..\..\touchgfx\framework\include\mvp/MVPApplication.hpp
+0x0807dc38	0x6dc38	C:\Estyma\igneoTOUCH\app\nasze\igneoTFT\target\Estyma\HMITFT\IAR\..\..\..\..\..\..\..\touchgfx\framework\include\mvp/MVPApplication.hpp
+0x0807dcc0	0x6dcc0	C:\Estyma\igneoTOUCH\app\nasze\igneoTFT\target\Estyma\HMITFT\IAR\..\..\..\..\..\..\..\touchgfx\framework\include\touchgfx/hal/HAL.hpp
+0x0807dd48	0x6dd48	C:\Estyma\igneoTOUCH\app\nasze\igneoTFT\target\Estyma\HMITFT\IAR\..\..\..\..\..\..\..\touchgfx\framework\include\touchgfx/TypedText.hpp
+0x0807deda	0x6deda	pGD:\byg\t3\work\4e0ed215ef697d91\touchgfx\build_conf\core\cortex_m4f\IAR\..\..\..\..\framework\include\touchgfx/hal/Types.hpp
+0x0807df5c	0x6df5c	D:\byg\t3\work\4e0ed215ef697d91\touchgfx\build_conf\core\cortex_m4f\IAR\..\..\..\..\framework\include\touchgfx/hal/Types.hpp
+0x0807e24c	0x6e24c	D:\byg\t3\work\4e0ed215ef697d91\touchgfx\build_conf\core\cortex_m4f\IAR\..\..\..\..\framework\include\touchgfx/Bitmap.hpp
+0x0807e9ab	0x6e9ab	 ReceivedCanMessages
+0x0807ffec	0x6ffec	typedTextId < numberOfTypedTexts && "typedTextId larger than numberOfTypedTexts."
+0x0808447e	0x7447e	pGtypedTexts != 0 && "TypedText database has not been initialized."
+0x080885ac	0x785ac	size < CAPACITY && "RadioButtonGroup capacity exceeded!"
+0x080885e8	0x785e8	size < CAPACITY && "RadioButtonGroup capacity exceeded!"
+0x08088660	0x78660	bitmaps != 0 && "Bitmap database has not been initialized."
+0x0808869c	0x7869c	bufsize >= size && "Not enough memory allocated for CWR"
+0x0808b793	0x7b793	ppGpG
+0x0808b840	0x7b840	bufsize >= 16 && "Not enough memory allocated for CWR"
+0x08092006	0x82006	pG_size < capacity && "Vector capacity exceeded"
+0x08092038	0x82038	_size < capacity && "Vector capacity exceeded"
+0x0809b534	0x8b534	0 && "Unsupported bit depth"
+0x080a1d10	0x91d10	vector<T> too long
+0x080a60bc	0x960bc	pGpGpGpGpGpGpGpGpGpGpGpGpGpGpGpGpGpGpGpGpGpGpGpGpGpGpGpGpGpGpGpGpGpGpGpGpGpGpGpGpGpGpG
+0x080ec55f	0xdc55f	snsnsnk
+0x080ec65d	0xdc65d	snsnsnsnsnsnsnsnsnsmsnsnsns
+0x080ec71f	0xdc71f	smsnsnsMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMk
+0x080ec798	0xdc798	MkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMk
+0x080ec9bb	0xdc9bb	c,c,c,c
+0x080ec9c6	0xdc9c6	,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c
+0x080ed439	0xdd439	RIJIJiJiJIJiJiJIJIJiJIJIJiJIJIJiJIJIJIJiJIJIJiJIJiJIJIJiJIJIJIJIJiJIJIJIJIJiJIJiJIJiJiJIJiJIJIJiJIJIJIJIJIJiJIJ
+0x080ed4ac	0xdd4ac	IJIJIJIJIJIJiJIJIJIJiJIJiJIJiJIJIJiJIJIJIJIJiJIJIJiJIJIJiJIJIJIJiJIJIJIJiJIJIJIJiJIJiJIJIJiJIJiJiJIJiJiJIJiJIJIJiJIJIJIJIJiJIJIJiJIJiJIJIJiJIJiJIJiJIJiJIJIJiJIJIJIJIJIJIJIJIJIJiJIJiJIJIJIJIJIJIJiJIJIJiJIJIJiJIJIJiJIJIJiJIJIJiJIJIJiJIJIJIJiJIJiJIJIJiJIJIJIJiJIJIJiJIJIJiJ
+0x080ed5be	0xdd5be	IJIJiJIJIJiJIJIJiJIJIJiJIJIJiJIJIJIJiJIJiJIJIJiJIJIJIJiJIJIJiJIJIJiJIJIJiJIJIJiJIJIJiJIJIJIJIJiJIJIJiJIJIJiJIJIJIJIJIJIJIJiJIJIJIJIJIJiJIJIJiJIJIJIJIJIJiJIJIJiJIJIJiJIJIJ)J)J)J)J)J)J)J)J)J)J)J)JIJ)J)JIJ)J)JIJ)J)J)J)J)J)JIJ)J)J)J)J)J)J)J)J)J)J)J)J)JIJ)J)J)J)J)J)J)J)J)J)J)J)J)J)JIJ
+0x080ed6da	0xdd6da	)JIJ)JIB)J)J)J)B)JIJ)J)J)J)J)JIJ)J)J)J)J)J)J)J)J)JIJ)J)J)J)J)J)J)J)J)J)J)J)J)J)J)J)J)JIJ)J)J)J)J)J)JIJ)J)J)J)J)J)J)J)J)JIJ)J)J)J)J)J)JIJ)J)J)J)J)J)J)J)J)J)J)J)J)J)J)J)J)J)J)J)J)J)J)J)J)J)JIJ)J)JIJ)J)J)J)JIJ)JIJ)J)J)J)J)J)JIJ)J)JIJ)J)J)J)J)J)J)J)J)J)JIJ)J)J)J)J)J)J)J)J)J
+0x080ee37b	0xde37b	1E)E)e)e)E)E)e)E)E)e)E)e)e)e)F)e)e)E)E)e)E)E)e)e)E)e)E)e)E)E)e)E)e)E)E)e)e)E)e)e)E)e)e)E)e)E)E)e1E)E)E)e)E)e)E)
+0x080ee3ee	0xde3ee	E)E)E)e)e)E)E)E)E)e)E)E)e)E)e)E)E)e)E)E)e)E)e)e)E)e)e)E)e)e)E)E)E)e)E)e)e)E)e)e)E)e)e)e)E)e)e)E)e)E)E)e)e)E)e)e)e)E)e)E)e)e)E)e)e)E)e)e)E)e)e)e)e)E)e)e)E)e)e)E)e)e)E)e)e)e)E)e)e)E)e)e)e)e)e)e)E)e)F)E)e)E)e)e)E)e)e)E)E)e)e)E)e)e)E)e)E)e)E)e)E)e)E)E)e)e)E)e)E)E)e)e)e)E)e)
+0x080ee500	0xde500	e)E)E)e)e)e)E)e)e)E)E)e)e)e)e)E)e)e)E)e)e)E)e)e)E)E)e)E)e)E)e)E)E)e)E)E)e)E)E)e)e)E)e)e)E)e1e)E)e)e)E)e)e)E)e)e)E)e)e)E)e)E)e)E)e)e)E)E)e)e)e)E)E)e)E)e)E)e)E)e)e)E)e)E)e)%)E)E)%)E)E)%)E)E)%)%)E)%)%)E)%)E)E)%)E)E)%)E)%)E)%)E)E)%)E)%)E)E)%)E)E)%)%)E)%)E)%)%)E)%)%)D)E)%)E)$)%)E)E)%)
+0x080ee61c	0xde61c	E)%)E)%)E)%)E)E)%)E)E)%)E)%)E)E)%)E)E)%)%)E)%)%)E)%)E)%)E)E)%)E)E)%)%)%)%)%)E)%)%)E)%)E)%)%)E)E)%)%)E)%)E)%)%)E)%)E)%)%)%)E)%)%)E)%)E)%)%)E)%)%)E)%)%)E)E)%)E)%)E)%)%)E)%)%)E)%)%)E)%)%)E)%)%)E)%)E)%)E)%)E)%)E)%)%)E)E)%)E)%)%)E)%)%)E)E)%)%)E)E)%)E)%)E)%)%)E)E)%)%)%)E)E)%)
+0x080f19f9	0xe19f9	!$!%)E)%)E)%)E)%)%)E)%)%)%)E)%)%)E)%)E)E)%)%)E)%)%)E)%)%)E)E)%)%)E)%)%)E)%)%)E)%)%)E)%)E)E)%)E)%)%)%)E)%)%)E)%)%)
+0x080f1a6e	0xe1a6e	%)E)E)%)%)E)%)%)E)%)E)%)%)E)%)%)E)%)%)E)%)E)%)E)%)E)%)%)E)%)E)%)E)%)%)E)%)E)E)%)%)%)E)%)E)%)%)E)%)%)E)%)%)E)%)%)E)%)E)%)E)%)%)E)%)E)E)%)%)E)%)%)E)%)%)E)%)%)E)%)%)E)E)%)%)E)E)%)%)E)%)E)%)E)%)E)%)%)E)%)E)%)E)%)E)E)%)E)%)%)E)%)%)E)%)E)E)%)E)%)E)E)%)%)E)%)%)E)%)E)E)%)E)E)%)
+0x080f1b80	0xe1b80	E)%)E)E)%)E)E)%)E)E)%)E)%)%)E)%)E)E)%)E)%)%)E)%)%)E)E)%)E)%)E)%)E)%)E)%)%)E)%)%)E)%)%)E)%)E)E)%)E)%)%)E)%)%)E)E)%)%)E)%)%)E)E)%)E)%)%)E)E)%)%)%)%)E)E)%)E)%)%)%)E)%)E)%)%)E)e)e)E)e)E)e)e)E)e)e)E)e)e)E)E1e)E)E)e)E)e)E)e)e)E)E)e)E)E)e)e)E)e)e)E)e)e)E)e)E)e)E)F)e)e)e)e)e)E)f)e)E)e)e)
+0x080f1c9c	0xe1c9c	E)e)e)e)E)e)E)e)e)E)e)F)E)e)E)e)e)E)e)E)e)E)e)e)E)e)e)e)E)E)e)e)E)e)E)e)F)E)e)e)e)e)E)e)e)E)e)e)E)e)E)e)e)E)e)e)e)E)e)e)e)e)E)e)E)E)e)e)E)e)E)e)e)E)e)e)E)e)e)E)e)e)E)f)E)e)e)E)e)e)E)e)e)E)E)e)e)E)E)e)E)E)e)E)e)E)E)e)e)E)e)e)E)e)E)E)e)E)e1E)e)e)E)e)e)e)E)e)e)E)E)e)E)E)e)
+0x080f293d	0xe293d	B)J)J(B)J(JIB)B)J)B)J)J)B)J)J(J)J)B(J)J)J)J)J)B)J(J)B)JIJ(J)B)J(J)J)J(J)J)J)B)J)J)BHJ)J(J)J)J(J)B)J(B)BIJ)J)B)J
+0x080f29b0	0xe29b0	)B(J)J)B)J)J)J(J)J(B)J)J(J)J)JIB)J)B(B)J)B)J)J)J)J)J)J)B)J)J(J)B(J(J)B(J)J)B(J)J)J)B(J)B)B)J)B)J)J)B)J(J)B)J)B)B)J)B)B)J)B(B)J(B(J)J(B)J)J(B)B)J(B)J)J(J)B)J)J)J)B)J)J)J)J(B)J)B)J)J)B)J)B)B)J)B(B(J)J(B)JHJ(B)J(J)B)J)J(B)B)J)B)B)J)B)B)J)J)B(J)J(J(B)J(J)B)J(J)J)J)J)B)J)J)B
+0x080f2ac2	0xe2ac2	)J)J)B)J)J)B)J)J)B(J)J)J)J)B)J(J)J)J(B)J)J(J(J)J(J)JIB(B)J)J)J)J)J)J(J)J)J(J(J)J(J)J(J(J)J)B(J)J)J(J)J)B)J)J)B)J)J)J)B)J(J)J)J(J)J)J)J(B(J)J(B)B(B(J)B(J)J)J)J)B)J)J)J(J)JIJiJIJiJIJIJiJiJIJiJiJiJiJiJiJIJiJIJIJiJiJIJiJiJIJiJiJIJiJiJIJiJIJiJIJiJIJiJiJiJIJiJiJIJiJiJiJiJiJIJiJiJIJiJiJ
+0x080f2bde	0xe2bde	iJIJiJiJIJiJiJIJiJiJIJIJiJiJIJiJiJIJiJiJiJIJiJiJIJiJiJIJiJIJiJIJiJIJIJiJIJIJIJiJiJIJiJiJiJIJiJIJIJiJiJIJiJiJiJiJiJiJiJiJIJiJiJIJiJiJIJiJiJIJiJIJiJIJiJiJIJiJiJiJIJiJiJIJiJIJiJiJiJiJIJiJIJiJIJiJiJiJiJiJIJiJIJiJiJIJiJiJIJiJIJiJIJiJiJIJIJiJiJIJiJiJIJiJiJIJiJiJIJiJiJiJiJIJiJ
+0x080f3687	0xe3687	c,c,c,c,k,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c-c
+0x080f36c4	0xe36c4	,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,k,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c
+0x080f383d	0xe383d	c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,cMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMk
+0x080f38f2	0xe38f2	MkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMkMk
+0x080f3b13	0xe3b13	snsnsnsns
+0x080f95e1	0xe95e1	k,k,k,k,kMknsIJ 
+0x080fb127	0xeb127	c,k,kMkMkmkMkmkmkmknkmknsnknkMkMk-c,c-k,c,c-k,c,c,c-cMkMkMke)
+0x080fb229	0xeb229	c-k-c-c,k,c-c,c-kE)
+0x080fb2df	0xeb2df	c,c-c-c-kMk-kMkMkMkMkMkMk-c,k-c,k-c,c,c-c-k,k,c,c-cE)
+0x080fb3bd	0xeb3bd	c,c,c-c,c-c-kMkMk-c,c,k-k,c-c,k,c-c,c-c-k,k-cE)
+0x080fb49d	0xeb49d	c,c,c,c,c-c,c-c-c,c-k-k-c,c,c-c-c,k,cE)
+0x080fb57f	0xeb57f	c,c,c-k,c,c-c,c-k,k,c-c-c,c%) 
+0x080fb733	0xeb733	c-c-c,k-c,k,c-c-c,c-c,c%) 
+0x080fd23f	0xed23f	c-cIJ
+0x080ff75f	0xef75f	RjRE)
+0x08106e35	0xf6e35	I%AE1E1E)E)E)E)E)E)E)e1E)E)e)E)E)E)E)E)f)E)E)f)E)E)E1E)E)E)E)E)E)E)E1E)E)E)E)E)E)E)E)E)E)e)E)E1E)E)e1E)E)e)E)F)E1e)E)E1e)E)E1e)E)E1F)E)e)E)e)E)F)e)e)E1E)E)E)f)E)E)e)E)E)E)E)E1E)E)E)E)E)f)E)E)e)E)E)E)e)E)E)
+0x08112913	0x102913	zNcjJ!
+0x0811812b	0x10812b	1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1$!
+0x0811842f	0x10842f	)e)f1f1e)$!
+0x0811cfaf	0x10cfaf	B)J(B)J)J(B)J(B)J(B)J(B)J)J(B)J)J(B)J(B)J)J(B)J)J(B)J)J(B)J)J(B)J)J(B)J(B)J(B)J(B(B)J(B(B)J(B)J)J(B)J)J(B)J)J(B)J)J(B)J(B)J)J(B)J(B)J(B(B)J(B(B)J)J(B)J)J(B)J)J(B)J)J(B)J)J(B)J(B)J(B)J(B)J(B(B)J(B(B)J)J(B)J)J(B)J)J(B)J)J(B)J)J(B)J(B)J(B)J(B)J(B(B)J(B(B)J)J(B)J)J(B)J)J(B)J)J(B)J)J(B)J(B)J(B)J(B)J(B(B)J(B(B)J)J(B)J)J(B)J)J(B)J)J(B)J)J(B)J(B)J(B)J(B)J(B(B)J(B(B)J)J(B)J)J(B)J)J(B)J)J(B)J)J(B)J(B)J(B)J)J(B)J)J(B)J)J(B)J)J(B)J)J(B)J)J(B)J)J(B)J(B(B,c
+0x0811d36b	0x10d36b	B(B(B)J(B)J)J(B)J)J)J(B)J)J)J)J)J)J)J)J)J)J)J)J)J)J)J)J)J)J)J)J)J)J)J)J(B)J)J(B)J)J(B)J)J)J(B)J)J)J)J)J)J)J)J)J)J)J)J)J)J(B)J)J)J)J)J)J(B)J)J(B)J)J)J)J)J)J)J)J)J)J)J)J)J)J)J)J)J)J)J)J(B)J)J)J(B)J)J)J)J)J)J)J)J)J)J)J)J)J)J)J)J)J)J)J)J)J)J(B)J)J)J(B)J)J)J)J)J)J)J)J)J)J)J)J)J)J)J)J)J)J)J)J)J)J(B)J)J)J(B)J)J)J)J)J)J)J)J)J)J)J)J)J)J)J)J)J)J)J)J)J)J(B)J)J)J(B)J)J)J)J)J)J)J)J)J)J)J)J)J)J)J)J)J)J)J)J)J)J(B)J)J)J)J)J)J)J)J)J)J)J)J)J)J)J)J)J)J)J)J)J(B)J)J(B)J,c
+0x0811d54f	0x10d54f	B(B)J(B(B)J)J(B)J(B(B)J(B(B)J(B(B)J(B(B)J(B(B)J(B(B)J(B(B)J(B(B)J(B)J)J(B(B)J)J(B(B)J(B(B)J(B(B(B(B(B)J(B(B)J(B(B)J(B)J(B(B(B(B)J(B(B)J(B)J(B(B)J(B(B)J(B(B)J(B(B)J(B(B)J(B(B)J(B(B)J(B(B)J(B(B)J(B(B(B(B)J(B(B)J(B(B)J(B(B)J(B(B)J(B(B)J(B(B)J(B(B)J(B(B(B(B(B)J(B(B)J(B(B)J(B(B)J(B(B)J(B(B)J(B(B)J(B(B)J(B(B(B(B(B)J(B(B)J(B(B)J(B(B)J(B(B)J(B(B)J(B(B)J(B(B)J(B(B(B(B(B)J(B(B)J(B(B)J(B(B)J(B(B)J(B(B)J(B(B)J(B(B)J(B(B)J(B(B)J(B(B)J(B(B)J(B(B)J(B)J(B(B)J(B(B-k
+0x0811d917	0x10d917	B(B)J)J(B)J(B(B)J(B)J)J(B)J)J(B)J)J(B)J)J(B)J)J(B)J)J(B)J)J)J)J(B)J)J)J(B)J)J(B)J)J(B)J(B)J)J(B)J)J)J(B)J)J)J(B)J(B)J)J(B)J)J(B)J(B)J)J(B)J)J(B)J)J(B)J)J(B)J)J)J)J(B)J)J(B)J)J(B)J(B)J(B(B)J(B)J)J)J(B)J)J(B)J)J(B)J)J(B)J)J(B)J)J(B)J(B)J)J(B(B)J)J(B)J)J(B)J)J(B)J)J(B)J)J(B)J)J(B)J)J(B)J(B)J)J(B(B)J)J(B)J)J(B)J)J(B)J)J(B)J)J(B)J)J(B)J)J(B)J(B)J)J(B(B)J)J(B)J)J(B)J)J(B)J)J(B)J)J(B)J)J(B)J)J(B)J)J(B)J)J(B)J)J(B)J)J(B)J)J(B)J)J(B)J)J(B)J(B(B)J)J(B)J,c
+0x0811daef	0x10daef	B(B(B(B)J)J(B)J)J)J)J)J)J(B)J)J)J)J)J)J(B)J)J)J)J)J(B)J)J)J)J)J(B)J)J(B)J)J(B)J)J(B)J)J(B)J)J)J(B)J)J(B)J(B)J)J(B)J)J(B)J)J(B)J)J(B)J)J)J(B)J)J(B)J)J(B)J)J)J(B)J)J)J(B)J(B)J)J)J(B)J)J(B)J)J)J)J)J)J)J(B)J)J(B)J)J)J(B)J)J)J)J)J(B)J)J)J)J)J)J(B)J)J(B)J)J(B)J(B)J)J(B)J)J)J(B)J)J)J)J)J(B)J)J)J)J)J(B)J)J(B)J)J(B)J(B)J)J(B)J)J)J(B)J)J)J)J)J(B)J)J)J)J)J(B)J)J(B)J)J(B)J(B)J)J(B)J)J)J(B)J)J)J)J)J(B)J)J)J)J(B)J)J(B)J)J)J)J)J(B)J)J)J)J(B)J)J)J)J)J(B)J)J)J)J)J(B)J)J-k
+0x0811dcd5	0x10dcd5	B)J(B)J(B)J(B(B)J(B)J)J(B(B(B)J(B(B)J(B(B)J(B(B)J(B(B)J(B(B)J)J(B(B)J)J(B)J(B)J)J(B)J(B(B)J)J(B)J)J(B)J(B)J)J(B)J(B)J)J(B)J(B)J(B)J(B)J)J(B)J(B)J(B)J(B)J)J(B)J(B)J(B)J(B)J(B)J)J(B)J(B(B)J(B(B)J)J(B)J(B)J(B)J(B)J(B(B)J(B(B)J)J(B(B(B)J(B)J)J(B)J)J)J(B)J)J(B)J)J(B)J(B)J(B(B)J(B)J(B)J(B(B)J(B)J)J(B)J)J)J(B)J)J(B)J)J(B)J(B)J(B(B)J(B)J(B)J(B(B)J(B)J)J(B)J)J)J(B)J)J(B)J)J(B)J(B)J(B(B)J(B)J(B)J(B(B)J)J(B)J)J(B(B)J(B(B)J)J(B(B)J)J(B(B(B)J(B)J)J(B(B)J(B)J(B(B,c
+0x0811deb1	0x10deb1	B(B(B)J)J)J(B)JIJIJIJIJIJIJIJIJIJIJIJIJIJIJIJIJIJIJ)JIJIJ)JIJIJ)JIJIJ)JIJIJIJIJ)JIJIJIJIJIJIJIJIJIJIJIJIJIJIJIJIJIJIJIJIJ)JIJIJ)JIJIJIJIJIJIJIJIJIJIJIJIJIJIJHBIJIJIJIJIJIJIJIJIJIJIJIJIJIJIJIJIJIJIJIJIJIJIJIJIJIJ)JIJIJIJIJ)JIJIJIJIJIJ)JIJIJIJIJIJHBIJIJHBIJIJIJIJIJIJ)JIJIJIJ)JIJIJIJ)JIJIJIJ)JIJIJIJIJ(BIJIJHBIJIJIJIJIJIJIJIJIJIJIJIJIJIJIJIJIJIJIJIJIJIJIJHB)JIJHBIJIJ)JIJIJIJIJIJ)JIJIJIJIJIJIJIJIJIJIJIJIJHBIJIJ)JIJIJIJ)JIJIJIJ)JIJIJIJ)JIJIJIJ)JIJIJIJIJ)JIJ)J)J,c
+0x0811e093	0x10e093	B(B(B(B(B)J)J(B)J)J)J(B)J(B)J)J)J)J(B)J)J)J)J)JHB)J)JIJIJ)JHB)JIJ(BIJ)J(BIJ(B)JIJ(B(B)J)J(B)J)J(B)J(B(B)J)J(B)J(B(B)JIJ(B)JHBIJ)J(BIJ)J(B)J(B)J)J(B)J)J(B)J)J)J(B)J)J(B)J)J(B)J)J(B(B)J)J(B)J)J(B)J)J(B(B)J)J(BIJ)JHB)J)JIJ)JHB)J)J(BIJ)JIJ)J(B)J)J(B)J)J)J)J)J(B)J(BIJ(BIJ(B)JIJ)J)JHB)JIJ(B)JIJ(B)JIJ(B)JIJ)J)J)J)J(B)J(B)J(B)J(B)J)J)J)J(B)J)J(B)J)J(B)J)J(BIJ)JIJ)J)JIJ(BIJ(B)J(BIJ(BIJ)J)J)J(B)J)J(B)J)J(B)J)J)JHB)JIJ)J(BIJ)J(BIJ)JHB)J)JIJ)J)JHB)JHB)J)JHB)JIJ(B)J)J,c
+0x0811e277	0x10e277	B)J(B)J)J(B)JIJHBIJ)JHBIJIJ(BIJIJ(BIJIJ(BIJ)J(BIJ)J(BIJ)J(BIJ)JHB)JIJIJ)J)JHBIJ)JIJIJ(BIJIJ(BIJIJ)JIJIJ(BIJIJ)JIJ)J(BIJ)J(BIJ)JHB)J)JHBIJ)JHBIJ)JHBIJ)JHBIJ)JIJIJ(BIJIJ(BIJIJ)JIJIJ)JHBIJ)JHBIJ)JIJIJIJ)JHB)J)JHB)JIJ(B)JIJ(BIJ)JHB)J(BIJHB)JIJHB)JIJHB)JIJHB)JIJ)J(BIJ)JIJ(BIJHB)J)JHB)JIJ(BIJIJ(B)JIJ(BIJHB)JIJHB)JIJIJ(BIJIJ)JHBIJ(BIJIJ(BIJIJ(BIJIJ(BIJ)J(BIJ(BIJ)J(BIJ)JIJ(BIJ)J)JHBIJ(BIJIJ(BIJIJ(BIJIJ(BIJ)J)JHB)JIJ(BIJIJ(B)JIJ(BIJ(BHBIJ)J)JHB)JIJ(B)JIJ(BIJ(B)J,c
+0x0811e459	0x10e459	B)J(B(B)J(B)JIJIJ)JIJIJ)JIJHB)JIJIJ)JHBIJIJIJ)JIJHB)JIJIJ)JIJ)JIJ(B)JIJHB)JIJ)JIJIJ(BIJIJ)JIJIJ)JHBIJ)JIJIJ)JHBIJIJIJIJ)JIJ)JIJIJ)JIJIJ)JIJIJ)JIJIJ)JIJIJ(BIJIJ(BIJIJ)JIJIJ(BIJIJ(BIJIJ)JIJIJ)JHBIJ)JHBIJIJIJ)JIJIJ)JHBIJ)JIJIJ)JIJIJ)JIJ)JIJIJ)JIJIJ(BIJIJ)JIJIJIJ)JIJIJ)JIJ(BIJIJ)JIJIJ)JIJ)JIJIJ)JIJIJ)JIJHB)JIJIJ)JIJIJ)JIJIJ)JHBIJ)JIJIJ)JIJIJ)JIJIJIJIJ)JIJIJ(BIJIJ)JIJIJ)JIJIJ)JIJ(BIJIJ)JIJIJ)JIJIJ)JIJHBIJ)JIJHB)JIJ)JIJIJ)JIJIJ)JIJ)JHBIJ)JIJIJ)JIJIJ)JIJIJ)J(B-k
+0x0811e639	0x10e639	B(B(B)J)J)J(B(BIJ)J(BIJ(B)J)JIJ(B)JIJ(B)J)J(BHB)JIJIJ(B)JHBIJ(BIJ)JIJ(B)JIJ(B)JHB)J)J(BIJ)J(BIJ)J(BIJ)J(BIJ)J(BIJ)J(B)JHBIJ)JHB(B)JHB)J)J(BIJ(B(BIJ(B)JIJ(B)JIJ)J)JIJ(B)JIJ(B)JIJ(B)JIJ(B)JHB)J)JHB)J)J(B)J)JHB)J(BIJ)J)JHB)J(BIJ(B)JIJ(B)JHB)J(B)JIJ(B)JIJ(B)JHB(B)JIJ(B(BIJ)J)JIJ(B)JHB(B)JIJ(B(BIJ(B)JIJ(B)J)J)JHB)J(BIJ)J(BHB)J)J)JIJ(B)JHB(B)JIJ(B(B)J(BIJ)J(BIJ)J)JHB)J(BIJ)J(BHB)J)JIJ)J(B)JHB(B)JIJ(B)JIJ)J(BIJ)J)JIJ(B)JHB)J(BIJ)J(BIJ)J)JHB)J)JHB)JHB)J(BIJ)J(B)J,c
+0x08123ab7	0x113ab7	 $!E)E)E)E)E)E)E)e)E)e)e)E)e)E)
+0x0812e585	0x11e585	=9=====99==9=9=99===9==9==99=9===9===9=9==9==99==99==9=====9===9=9=9===9=======99==9=AAAA=A===AA=A=A==A====A==AA=AA=A==A=AA==A=A=AAAAA==AA==
+0x0812e613	0x11e613	=A====AA=A=AA==A==A=AA==A===A==AA==AA=A=====AAA=A=A=AA=A===A==A=AA=A==AA=AA===AA=A==A==A=A==A==A=A==AA=A====A==AA===AAAA==AA==AA====AA=
+0x0812e69c	0x11e69c	A==A==AAAA=AA==AA===AA=AA=AA==A===AA=AA==A==AA=AA==A=A===A==A==AA====A=A=====A=======AAAEAAEEAEAAAAAAEAAEAAEAAEAAAEAAEAAEAAEEAAEAAAAEAAEAEAE
+0x0812e72a	0x11e72a	AAEEAAAAEAAEAEEAEAAAAEAEEAAAAAEAAEAAAEAEEAEAAAAAEAAAAAEEEEAEAEAAAAAAEAAAEAEAAAAEAEAEAAEAAEAAAEAEAEAAEAEAAAEEAAEAAEAAAAAAAAAEEAAAEEEAAEA
+0x0812e7b3	0x11e7b3	AEAAAAAAEAAEAEAEAEAAEAAAAAEAAAEAEAAAAEAAEAAAAAAAAEEAAEAAAAEAAEAAAEEEAAAEEAEAEAEEEEEEAEEEEEEEEEEEEEEEEEEEIEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE
+0x0812e841	0x11e841	EEEEEIEEEEEEEEEEEEEEEEEEEEEIEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEIEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEIEEEEEIEEEEEEEEEEEEEE
+0x0812e8ca	0x11e8ca	EEEEIEEEEEEEEEEEEEEEEEEIEEEEEIEEEIEEEEEEEEEIEEEEEEEEEEEIEEEEEEEEEEEEEEEEEEEEEEEEEEEEEIMIIMIIIMIIMMIMIMIIIMIIMIIMIMIIMIMIIMIIIMIIMIMIIMIIMIII
+0x0812e958	0x11e958	IMIIIMIIMIIMIIIIMIMMIIIIIIMIIMIIMIIMIIIIIMIMMIMIIMMIMIIIIIIMIIMMIMMIIMIIMIIIIMIIMIIMIIMIIMIMMIIMIIMIIIIMIMIIMIIMIIIMIMIIMIIIIMIIIIIMIII
+0x0812e9e1	0x11e9e1	IMIIMIMIIMIIMIIIMIIMIIMIIMIIMIIIIIMIMIIMIIMIIMMIMIIMIIMIIMIMIMMIIIIIMIIIIMIIIIIIIIIIIMMQMMQQMMMMMMMMQMMQMMMQMMQQMMQMMMMQMMQMQMMQMMMQMMQMMQMM
+0x0812ea6f	0x11ea6f	MMQMMMMMQMMMQQMMMQMMMQQMQMMMMQMMMMQQMQQMMQMMMMQMQMMMMQMMQMMQMMMMMMMMQQMMQMQMMMQMMMQMMQMQMMMMMQMMQMQMMQMMQMMQMMQMQMMMMQMMMMQMMQQMQMQMMQQ
+0x0812eaf8	0x11eaf8	MMQMMQMMQMMMQMMQMQMMQMMMMMMMMMQMMMMMMQMMQMMMMMMMMQMMQMMMMMQMMQMMQQMMQMQMMQMQQMQQMMQMMQQQQQQQQUQUQQQQQQQUQQUQQQQQQQQUQQUQQQQQQQQQQQQQQQQQQQUQ
+0x0812eb86	0x11eb86	QQUQQUQQQQQQQQUQQQQQQQQQQUQQQQQUQQQQQQQQUQQQQQQQQQQQQUQQUQQQUQQQUQQQQQQQQQUQQUQQQUQQQQQQUQQQQQQQQQQQQUQQQQQUQQQQQUQQQQUQQUQQQQQQQQQQQQQ
+0x0812ec0f	0x11ec0f	QQQQQQQQQQQUQQQQQQQQQUQQUQUQQUQQUUQQQQQQQQUQQUQQQQQQQUQUQQQQQQQQQQQUQQQUQQQQQQQQQUQQUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU
+0x0812ec9d	0x11ec9d	UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU
+0x0812ed26	0x11ed26	UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ
+0x0812edb4	0x11edb4	ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ
+0x0812ee3d	0x11ee3d	ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ^ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+0x0812ef54	0x11ef54	^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+0x0812efe2	0x11efe2	bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+0x0812f06b	0x11f06b	bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbfffffffffffffffffffffffffffffffffffffffffffffffffffffff
+0x0812f0f9	0x11f0f9	fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+0x0812f182	0x11f182	fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffjjjjjjjjjjjjjjjjjfjjjfjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+0x0812f210	0x11f210	jjjjjjjjjjjjjfjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+0x0812f299	0x11f299	jjjjjjjjjjjjjjjjjjjjjjjjjfjjjfjjjjjjjjjjjjjjjjjjjjjjjjjfjjjjjjjjjjjjjjjjjjjjjjjjjjjjjnnjnnjnnnjnnjnnjnnjnnnnnjnnjnnjnnjnnnnnnnnnnjnnjnnnnjnn
+0x0812f327	0x11f327	nnnjnnjnnjnnnnnnjnnnnnnnnjnnnnnnnnnjnnjnjnnjnnnnnnnnnjnnjnjnjnjnnjnnjnnnnnnjnnnjnnnnnnnjnnnnnjnnnnnjnnjnnjnnjnnnjnnnnnnnnnjnnjnnjnnjnnn
+0x0812f3b0	0x11f3b0	nnnnnnnnnnjnnjnnjnnjnnnnnnjnnjnnjnnjnjnnjnnjnnnjnnnnjnnnnnjnjnjnnjnnjnnjnnnnnnnjnnjnnrrrrnrrrnrrrnrnrrrrnrrnrrnnnrrnnrrnnrnrnrnrrnrrrnrrnrrn
+0x0812f43e	0x11f43e	rrnrrnrrnrrnrrnrrnrnrnrrnnrrrnrnrrnrrrrrrnrrrnrnrnrrnrrnrrrnrnrnnrrrrnrrnrrrnrrrnrnrnnrrnrnrrnrnnrnrrrnrrrrnrrrnrrnrnnrrnrrnrrnnrrrnrrn
+0x0812f4c7	0x11f4c7	rnrnrnnrrnrnrrrrnrrrnrnrrnrrrnrrnrrrrnrrnrrrnnrrrnrrnrrnrrrrrnrrnrrnrrrrnrrnrrnrrrnrrvvrvvvvrvvvrvvvvrvvvrvvrvvvvvvvvvvvvvvrvvvrvvvvvvvrvvvv
+0x0812f555	0x11f555	vrvvvvvvrvvrvvrvvvvvrvvvvvvvrvvvrvvvrvrvvvrvvvrvvvrvvvvvvvvvvvvvvvrvvvrvvvrvvrvvvvvvvvvvvvvrvvvvvvvrvvvvrvvvvrvvvvvvvrvvrvvvvvvvvvrvvvv
+0x0812f5de	0x11f5de	vvvvvvvrvvvvrvvrvvvvvvrvvrvvrvvvvvrvvvvvvvvvvvvvrvvvvvrvvrvvvvvvrvvvrvvrvvrvvrvvvrvvvzzvzzvzzzvzzzvzzvzzzzzzzzzzzvzzzvzzvzzzzzzzvzvzvzzzzvzz
+0x0812f66c	0x11f66c	zzvzvzzvzzzzzzzvzzvzzzvzzvzzzzzvzzzvzzzvzzzvzzzzzzvzzvvzvvzzvzzzzvzzvzzvzzvzzzvzzvzzvzzvzzzzvzzzvzzzvzzvzzvzzvzzvzvzzzzzzzvzvzzvzzzvzvz
+0x0812f6f5	0x11f6f5	zvzzvzzzvzzzzvzzzvzvzzzzzzzzzzvzzvzzvzvzzvvzzvzzvzzvzzzzvzvvzvzzzvzzzvzzzzzzzzvzzzzvzzz~zzzzzz~zz~~z~zzzzzz~zzzzzzz~z~~zzzzzzzzz~~zzzzzzz~zz
+0x0812f783	0x11f783	zz~zz~zzzzz~zzzzzzz~zzz~zzzzzzzzzzzz~~z~zzzzzzzzzzzz~zz~zzzz~zzz~zzzz~zzz~z~zz~zzzzz~zz~zzzz~~z~~z~z~~zz~z~z~zzzz~z~~zzzzzz~zzzzzzz~zz~
+0x0813296d	0x12296d	~zzzz~z~~z~~z~~~z~~zz~z~~~~~~~~~z~~~z~~z~~z~~~~~z~~z~~~
+0x081329a6	0x1229a6	~z~~~z~~z~~~z~~z~~~~~~~z~~z~~~~~~z~~z~z~~z~~~~~z~~z~zz~~zz~~z~~~z~~z~~~~z~~z~z~z~z~z~z~~z~~~~z~~~~~z~~z~~~z~z~~z~~z~~z~~~z~z~~z~~z~~~z~
+0x08132a2f	0x122a2f	~z~~z~z~~z~~~~~~~~~~z~zz~~z~~z~z~z~~z~~zz~~~~~~~z~~~~z~~z~~~z~z~z~~~~~~z~~~~~~z~z~~z~zzzzzzzzzzzzzzzzzzzzzzzzvzzvzzzzzzzzzzzzzzzzzzzzzzzzzzz
+0x08132abd	0x122abd	zzzzzzzzzzzzzzzzzzvzzzzzzzvzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
+0x08132b46	0x122b46	zzzzzzzzzzzzzvzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzvzzzzvzzzzzzzzzzzzzzzzvzzzzzzzzzzzzzzzzzvvvvvvrvvrvvrvrvvrvvvvvrvvrvvrrvvrrvvrvvrvvrrvrvvrvvrvv
+0x08132bd4	0x122bd4	vvrrvvrvrvrvrvrvvrvvrrvvrvvvrrvrvvrvvrvrvvrvrrvvrvvvvvrvvvrvvrvrvvrvrrvrvvrvvvrvvrvvrvrvvrvvrvvrrvrvrvvrvvvvvrvrvrvvrvvrvvrvvrvvrvrrvvr
+0x08132c5d	0x122c5d	vrvrvvrvvrvvrvvrvrvvrvvvrvvrvvrvvrvvrvvrvvrvvrvvvvrvvrvvrvrvvrvvrvvrvvrvrrvrrvvrvvrvvrrnrnrrnrrnrrrrnrrnrnrrnrnrrrrrnrrrrnrnrrnrrrrnrrnrrnrr
+0x08132ceb	0x122ceb	nrrrrnnrrrrnrrrnrrrrrrrnrrrrnrrrnrrnrrrrnrrrrrrnrrnnrrnnrrnrrnrrrnrrrrnrrnnrrnrrnnrnrrrnrrnrrrrrrrrnrrnrrnnrrnrrrnrrnrrnrrnrnrnrrrrrrnr
+0x08132d74	0x122d74	rrrrnrnrrnrrnrrrrnrrnrrnrrnrrnrrrnrrnnrnrrnrrrrnrrrrnrrnrrnrrrrrnrrnrnrrrrrrrrnrrnrrrnnnjnnnnnnnnnjnnnnnnnjnnnnnjnnnnjnnnnnnnnnjnnnnjnnnnnjn
+0x08132e02	0x122e02	nnnnnnnnnjnnnnnnnjnnjnnjnnjnnnnnnnnnjnnnnjnnjnnnnnnnnnnnnnnnnnnnjnnnnnnnnnnnnjnnnnnnnnnnnnnjnjnnjnnnnnnnnnnnjnnnnnnnnnjnnnnnnnnjnnjnnnn
+0x08132e8b	0x122e8b	jnnnnnnnnnnnnjnnnnnnnnnnnnnnnnnnnnnnnnnnnnnjnnjnnjnnjnnnnnnjnnjnnnnnnnnnjnnjnnnnnjnnjjjjjjfjjjfjjjjjjfjjfjjjjjjjfjjfjjjfjjjjjfjjjjjjjjfjjjjf
+0x08132f19	0x122f19	jjffjjjjfjjjjjjfjjfjjjjjfjjfjjjfjjfjjjfjjjjjfjjfjjjfjfjjfjfjjfjjjjjfjfjfjjjjjjjjjjjfjjjjjfjjjjfjjjfjjfjfjjjjjjjjfjfjjjjjjjjfjjjfjjjjjfj
+0x08132fa2	0x122fa2	jfjfjjfjfjjfjjjfjjjjfjjfjjjjjffjfjjjjjjjfjjjjfjjjjjjjjjfjjjjfjjjjjfjjjjfjjjjjfjjjjjjjfbffffffffbffbffffffffbfbfffffffffffbbfffffbffbffffbfff
+0x08133030	0x123030	fffffffffffbffbfffffffffffffffbfffbffffbffffffffbffffffffffbffbfffffffffffffffbffbffbffbfffffffffffbffffbffbffbfffffbffffbffbffffffffff
+0x081330b9	0x1230b9	fffffffffbfffffffbffbfffbfffffffffbfffbffbffffffbffbfffbfffffbffbffbffbfffffffbffbfffbb^bbb^bbbbb^bbbbb^bbbbbbbb^bbb^bbbbbbbbbb^bb^bbbbbbbbb
+0x08133147	0x123147	^bbb^bbbbbbbbbbbb^bb^bb^bbb^bbbbbbbbbbbbb^^bbbbbbbbb^bb^bbbbbbbb^bbb^bbb^bbbbbbbb^bbbbbbbb^b^bbbbbbbb^bbbb^bbbbbbbbb^bb^bbbbbb^bb^bb^bb
+0x081331d0	0x1231d0	bbbb^bbbbbbbbbbbbbbbbbbbb^b^bbbbbbbb^bbbbb^bbbbbbbbb^bbbb^bbbbbbbbbbbbbbbb^bbbbbbbbbb^^^^^^^Z^^^^^^^^^^^^^^^^^^^^Z^^^^^^^^^^^^^^^^^^^^^^^Z^^
+0x0813325e	0x12325e	^^^^^^^ZZ^Z^^^^^^^^^^^^^^^^^^^^^Z^^^^^^^^^^^^^^^^Z^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^Z^^Z^^^^^^Z^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+0x081332e7	0x1232e7	^Z^^^^^^^^Z^^^^^^^^^^^^^^^^^^Z^^Z^^^^^^^^^^^^^^^^^^^^^^^^^^Z^^^^^^^^^^^Z^^^^^^^^^^^^^ZZZZZZZZUZZUZZUZZZZZUZZZZZZZZZZZZUZZZZZZZZZZZZZZZZZZZZZ
+0x08133375	0x123375	ZZZUZZZZZZZZZUZZZZZZZZZZZZZZZUZZZZUZZUZZZZZZZZUZZZZZZZZZZZZUZZZZZZZZZZZZZUZZZZUZZZZZZUZZUZZZZZZZZUZZZZZZZZZZZZUZZZZZZZZZZZZUZZZZZZZZZZU
+0x081333fe	0x1233fe	ZZZZZZZUZZZZZZZZZUZZZZZZZZZZZZZZZZZZZZZZZZZZZZZUZZZZZZZZZZZZZZZZZZUZZUZZZZZZUZZZZUZZZUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU
+0x0813348c	0x12348c	UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU
+0x08133515	0x123515	UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ
+0x081335a3	0x1235a3	QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ
+0x0813362c	0x12362c	QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQMMQMMMMQMMQMQMMQMMMQMMQMMMMMMMQMMMMMMMMMMMMQMMMMMMMMMMM
+0x081336ba	0x1236ba	MQMMMQMMMMMMQMMQMMMQMMMMMMMMQMMQMMQMQMMMMMMMQMMMMQQMMMQMMMMMMMMMMMMMQMMMMMMMMQMMMMMMMQMMQMMQMMMMMQMQMMQMMMQMMMMMMMMMMMMMMQMQMMMMMQMMMQM
+0x08133743	0x123743	MMMMMMMQQQMMMMQMMMMMMMMMQMMMMMMMMMMMMMMMMMMQMMMMQMMMMMMMMQMMMMMMMQMMQMMQMMMMMMMMQMMMMIMIIMIIMIIIIMIIIMIIMIIIMIMIMIIIMIMMIMIIMIIMIIMMIIMIIMII
+0x081337d1	0x1237d1	IIIMIIMIMMIIMIIIMIIIMIIMIMIIMIIMIIIIIMIIMIIIIMIIIIIIIIIIIMIMMIIMIIMIIIIMIMIIMIIMMIMIIMIIMIIMIIMIIIIIIIIIIIIIMIIIMIMIMMIIMIIIMIMIIIIIIII
+0x0813385a	0x12385a	IMIMMIIIIIIMIIIIMIIMIIMIIIMIIMIIMIMIIMIIMIIIIMIIMIIIIMIIIIIMIIMIIMIIMIIIMIMMIMIIMIIMIEEEEIEEEEIEEEEEEIEEEEEEEEEIEEIEEEEEEEIEEIEEEEEEEIEEIEEI
+0x081338e8	0x1238e8	EEIEEEEEEEEEEIEEEIEEEEIEEEIEEEEEIEEEEEIEEIEEEEIEIEEIEIEEIEEEEEIEEIEEEIEEEEIEEEEEEEIEEEEEEEEEEIEIEIEEIEEIIEEIEEIEEIEEEEEIEEEEEIEEIEIEIEE
+0x08133971	0x123971	EEEEEIEEEEEIEEIEEIEEIEEIEEEEEIEEIEEIEEIEEIEEIEEEEEIEEIEEIEEIEEIEEEEEEIEEEEEEEIEEEEIEEAEEEEEEEEEEEAEEAAEAEEEEEEAEEAAEEEEEEEEEAEEEAEEAEEAEEAEE
+0x081339ff	0x1239ff	EEEEAEAEAAEAEAAEEEEEEEEEAEEEEEAEEEEAEEEEAEAEEEAEEAEAAAEAEEAEEAEEAEEEEAEEEEAEEAEAEAEEAEEEEEEEAEAEAAEAEEEEAEEAAEAEEAEEEEEAEEAEEEAEEEAEAEA
+0x08133a88	0x123a88	EAEAEEEEAEAEEEEAAEEEAEEEEAAEEAEEAEAEAEEEAEAAEAEEEEEAEEAEEEEAEEEEEEAAAEEAAEEAEAEAEAEAE=A=========AA=AA====A===A===AA========A==A=AA=A=A=A==A=
+0x08133b16	0x123b16	======AAAAAAA=A=====A===A===A==A=====A==AA=AA==A=AAAAA=A==A=A==A=======A==A=AA=AA==A=A====A=A=A=AAA==A====A==A=A==A===A=AA==A==A===A=AA
+0x08133b9f	0x123b9f	=AA===A=A=A===A=A==A====AA=A==A===A===A=AA=A=AA==A==A==A==A==A===AA=AA=AAA=AA==A==AA==99==9==9=9999=9===9=9==9==9=9=9=9==99=99=9999=99=9==99
+0x08143129	0x133129	{Mk-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-k-kiJ
+0x0814325d	0x13325d	{-k-k,c-kMk,c-kMk,c-kMk,c-kMk,c-kMk,c-kMk,c-kMk,c-kMk,c-kMk,c-kMk,c-kMk,c-kMk,c-kMk,c-kMk,c-kMk,c-kMk,c-kMk,c-kMk,c-kMk,c-kMk,c-kMk,c-kMk,c-kMk,c-kMk,c-kMk,c-kMk,c-kMk,c-kMk,c-kMk,c-kMk,c-kMk,c-kMk,c-kMk,c-kMk,c-kMk,c-kMk,c-kMk,c-kMk,c-kMk,c-kMk,c-kMk,c-kMk,c-kMk,c-kMk,c-kMk,c-kMk,c-kMk,c-kMk,c-kLc-k-kiJ
+0x08143392	0x133392	Lc,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c-k,c,ciJ
+0x081434c8	0x1334c8	,c,c-k-k,c-k-k,c-k-k,c-k-k,c-k-k,c-k-k,c-k-k,c-k-k,c-k-k,c-k-k,c-k-k,c-k-k,c-k-k,c-k-k,c-k-k,c-k-k,c-k-k,c-k-k,c-k-k,c-k-k,c-k-k,c-k-k,c-k-k,c-k-k,c-k-k,c-k-k,c-k-k,c-k-k,c-k-k,c-k-k,c-k-k,c-k-k,c-k-k,c-k-k,c-k-k,c-k-k,c-k-k,c-k-k,c-k-k,c-k-k,c-k-k,c-k-k,c-k-k,c-k-k,c-k-k,c-k-k,c-k-k,c-k-k,c-k,c-k,c,c-kiJ
+0x0814372b	0x13372b	c-kIJ
+0x08145a54	0x135a54	%)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)%)
+0x08148e64	0x138e64	,c-k,cMk-k,cMk-k,cMk-k,cMk-k,cMk-k,cMk-k,cMk-k,cMk-k,cMk-k,cMk-k,cMk-k,cMk-k,cMk-k,cMk-k,cMk-k,cMk-k,cMk-k,cMk-k,cMk-k,cMk-k,cMk-k,cMk-k,cMk-k,cMk-k,cMk-k,cMk-k,cMk-k,cMk-k,cMk-k,cMk-k,cMk-k,cMk-k,cMk-k,cMk-k,cMk-k,cMk-k,cMk-k,cMk-k,cMk-k,cMk-k,cMk-k,cMk-k,cMk-k,cMk-k,cMk-k,cMk-k,cMk-k,cMk-k,cMk-k,c-kMkiJ
+0x08148f9a	0x138f9a	,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c-k,c-kjR
+0x0814916d	0x13916d	c-k,c-k-k,c-k,c-k-k,c-k-k,c-k,c-k-k,c-k-k,c-k-k,c-k-k,c-k-k,c-k-k,c-k-k,c-k-k,c-k-k,c-k-k,c-k-k,c-k-k,c-k-k,c-k-k,c-k-k,c-k-k,c-k-k,c-k-k,c,c-k,c,ciJ
+0x0815da55	0x14da55	{,c-k-k,cMk-k,cMk-k,cMk-k,cMk-k,cMk-k,cMk-k,cMk-k,cMk-k,cMk-k,cMk-k,cMk-k,cMk-k,cMk-k,cMk-k,cMk-k,cMk-k,cMk-k,cMk-k,cMk-k,cMk-k,cMk-k,cMk-k,cMk-k,cMk-k,cMk-k,cMk-k,cMk-k,cMk-k,cMk-k,cMk-k,cMk-k,cMk-k,cMk-k,cMk-k,cMk-k,cMk-k,cMk-k,cMk-k,cMk-k,cMk-k,c-k,c-k-kMkiJ
+0x0815db60	0x14db60	Mk,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c-k,c,c-kjR
+0x0815dc6c	0x14dc6c	,c,c-k-k,c-k-k,c-k,c-k-k,c-k-k,c-k,c-k-k,c-k-k,c-k-k,c-k-k,c-k-k,c-k-k,c-k-k,c-k-k,c-k-k,c-k-k,c-k-k,c-k-k,c-k-k,c-k-k,c-k-k,c-k-k,c-k-k,c-k-k,c-k-k,c-k-k,c-k-k,c-k-k,c-k-k,c-k-k,c-k-k,c-k-k,c-k-k,c-k-k,c-k-k,c-k-k,c-k-k,c-k-k,c-k-k,c-k-k,c-k-k,c-k,c-k,c,c,c,ciJ
+0x08161d49	0x151d49	ZjR(B
+0x0817700c	0x16700c	jJE)E)
+0x0817d1cc	0x16d1cc	-kMk,c-kMk,c-kMkjR
+0x0817d1e0	0x16d1e0	Mk-kLcMk-kMk-kMkiJ
+0x0817d1f4	0x16d1f4	-kMk-k-kLcMk-kMkIJ
+0x0817d208	0x16d208	,c,c-k,c,c-k,c,cIJ
+0x0817d21c	0x16d21c	-k-kLc-k-k-k-k-kIJ
+0x0817d230	0x16d230	-k-k,cMk-kLcLc-kIJ
+0x0817d244	0x16d244	,c-k-k,c-k,c-k,cIJ
+0x0817d258	0x16d258	-kLc-k-kLc-k-k-kIJ
+0x0817d26c	0x16d26c	-k,cMk-k,cMk,c,cIJ
+0x0817d280	0x16d280	-k,c-k,c-kMk-k,cIJ
+0x0817d294	0x16d294	-k-kLc-k,c-k-k-kIJ
+0x0817d2a8	0x16d2a8	,c-kMk,c-kLc,c-kIJ
+0x0817d2bc	0x16d2bc	-k,c-k-kMk-k,cMkIJ
+0x0817d2d0	0x16d2d0	,c,c,c,c,c-k,c,cIJ
+0x0817d2e4	0x16d2e4	-k-k-k,c-k,c-k,cIJ
+0x0817d2f8	0x16d2f8	,c-k,c-k-k,c-k-kIJ
+0x0817d30c	0x16d30c	,c,c-k,c,c-k,c,cIJ
+0x0817d320	0x16d320	-k-k,c-k,c-k,c,cIJ
+0x0817d334	0x16d334	,c-k,c-k-k,c-k-kIJ
+0x0817d348	0x16d348	,c,c-k,c,c-k,c-kIJ
+0x0817d35c	0x16d35c	-k-k,c-k-k,c,c,cIJ
+0x0817d370	0x16d370	,c,c,c,c-k,c-k,c)J
+0x0817d389	0x16d389	c,c,c-k,c,c)J
+0x0817d3a3	0x16d3a3	c,c-k)J
+0x0817d3ac	0x16d3ac	,c,c,c-k,c,c-k,c)J
+0x0817d3dd	0x16d3dd	k-k,c-k)J
+0x0817d3f3	0x16d3f3	c,c,cIJ
+0x0817d405	0x16d405	c-k,c,c)J
+0x0817d443	0x16d443	c,c-k)J
+0x0817e163	0x16e163	J(B)Jf1
+0x0819be71	0x18be71	{,c-k-k,cMk-k,cMk-k,cMk-k,cMk-k,cMk-k,cMk-k,cMk-k,cMk-k,cMk-k,cMk-k,cMk-k,cMk-k,cMk-k,c-k-k-kMkiJ
+0x0819bed8	0x18bed8	Mk,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c-kjR
+0x0819bf40	0x18bf40	,c,c-k-k,c-k-k,c-k,c-k-k,c-k-k,c-k,c-k-k,c-k-k,c-k-k,c-k-k,c-k-k,c-k-k,c-k-k,c-k-k,c-k-k,c,c,c,ciJ
+0x0819ea51	0x18ea51	{,c-k-k,cMk-k,cMk-k,cMk-k,cMk-k,cMk-k,cMk-k,cMk-k,cMk-k,cMk-k,cMk-k,cMk-k,cMk-k,cMk-k,c-k-k-kMkiJ
+0x0819eab8	0x18eab8	Mk,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c,c-kjR
+0x0819eb20	0x18eb20	,c,c-k-k,c-k-k,c-k,c-k-k,c-k-k,c-k,c-k-k,c-k-k,c-k-k,c-k-k,c-k-k,c-k-k,c-k-k,c-k-k,c-k-k,c,c,c,ciJ
+0x0819ebe5	0x18ebe5	k,cIJ
+0x081b52d4	0x1a52d4	nknknkA
+0x081b5ca3	0x1a5ca3	{MkMkNkA
+0x081d086b	0x1c086b	!$!%)E)E)E)E)E)E)E)E)E)E)E)E)E)%)E)%)E)E)E)E)E)E)E)E)%)E)%)%)E)E)E)E)E)e)E)E)E)E)e)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)e)E)E)E)E)e)E1E)e)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)E)e)E)E)E)E)E)E)E)E)F)E)E)E)E)e)E)E)E)e)E)e)E)e)E)E)e)E)e)E)E)e)E)E)e1F)E)
+0x081d61a3	0x1c61a3	jfff1
+0x081d6220	0x1c6220	MMMMMMMM%
+0x081e7355	0x1d7355	1E)E)E)E)E)E)e)E)E)E)E)E)e)E)
+0x081e769b	0x1d769b	)f)f)f)f)f)f)e)f)f)e)f)e)e)f)e)e)f)e)e)f)e)E)E)E)e)E)E)e)E)E)e)E)E)E)E)E)
+0x081e7ba1	0x1d7ba1	{nsMk-k-k,c,c
+0x081e7ec4	0x1d7ec4	MkMk-k,c,c

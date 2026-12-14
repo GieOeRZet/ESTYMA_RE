@@ -1,0 +1,449 @@
+call_addr,param_id,name
+0x8011b52,0x3500,
+0x8011bba,0x3502,
+0x8011c20,0x350b,
+0x8011d6c,0x3,Language
+0x8011dd8,0x4,Parameters set Number
+0x8011e3e,0x215f,Outside temperature
+0x8011ea4,0x3721,Outside temperature averaged
+0x8011f10,0x3747,Outside calibration [dC]
+0x8011f7e,0x4006,Power regulator [%]
+0x8011ff0,0x3724,Out temp. radio sensor batt. volt [mV]
+0x8012060,0x3725,Out temp. radio sensor signal [%]
+0x80120c8,0x3726,Out temp. radio sensor time since lasr rec.
+0x8012132,0x372b,Out temp. radio sensor sw. ver. before dot
+0x801219c,0x372c,Out temp. radio sensor sw. ver. after dot
+0x8012202,0x3729,Is summer time
+0x8012266,0x372a,Summer time threshold temp. [C]
+0x80122ce,0x2161,Weather forecast 0
+0x8012336,0x2162,Weather forecast 1
+0x801239e,0x2163,Weather forecast 2
+0x8012404,0x2164,Weather validity left time [min]
+0x8012470,0x2207,Boiler minimal pump temperature
+0x80124de,0x2208,Boiler on histeresis
+0x801254c,0x2291,Boiler off histeresis
+0x80125be,0x3333,Boiler pressure[mbar]
+0x801262a,0x2001,Boiler temp[dC]
+0x801269e,0x200a,Remote boiler 1 temp[dC]
+0x8012708,0x200b,Remote boiler 2 temp[dC]
+0x8012772,0x200c,Remote boiler 3 temp[dC]
+0x80127dc,0x200d,Remote boiler 1 requested temp[C]
+0x8012842,0x200e,Remote boiler 2 requested temp[C]
+0x80128a8,0x200f,Remote boiler 3 requested temp[C]
+0x8012918,0x2004,Boiler set result temp[C]
+0x8012986,0x2003,Boiler set manual temp[C]
+0x80129f6,0x2002,Boiler program
+0x8012a5e,0x2005,Boiler on/off
+0x8012ac6,0x2286,Boiler pump test
+0x8012b26,0x2209,Boiler schedule monday
+0x8012b8c,0x220a,Boiler schedule tuesday
+0x8012bf0,0x220b,Boiler schedule wednesday
+0x8012c68,0x220c,Boiler schedule thursday
+0x8012ccc,0x220d,Boiler schedule friday
+0x8012d34,0x220e,Boiler schedule saturday
+0x8012da6,0x220f,Boiler schedule sunday
+0x8012e0c,0x2277,Boiler pump state
+0x8012e84,0x2285,Exchanger cleaner test
+0x8012eea,0x2293,Exhaust fan test
+0x8012f5c,0x2298,Exhaust fan test power
+0x8012fc2,0x228c,Exhaust fan power
+0x8013034,0x216a,Out temp. radio sensor sw. ver. after dot
+0x801309c,0x216b,Exchanger silence mode
+0x8013110,0x216c,Boiler minimal return temperature
+0x801317c,0x216d,Boiler return mixer test
+0x80131f0,0x216e,Boiler mixer opening time [s]
+0x8013258,0x216f,CH mixer state
+0x80132d0,0x4000,Boiler return temp [dC]
+0x8013338,0x2006,Burner external permission
+0x80133b8,0x3121,Exchanger cleaning duration [s]
+0x8013422,0x3122,Exchanger cleaning interval [min]
+0x8013484,0x3124,Exchanger cleaning interval [min]
+0x80134e8,0x3123,
+0x8013570,0x3127,Clean burner monit period [kg]
+0x80135dc,0x3128,Clean exchanger monit period [kg]
+0x8013640,0x3125,Clean exchanger monit period [kg]
+0x80136a2,0x3126,
+0x801372c,0x2119,Boiler schedule thursday
+0x801378e,0x4009,Boiler schedule thursday
+0x80137f2,0x3129,Boiler min hydraulic pressure [0.1bar]
+0x8013858,0x312a,Boiler max hydraulic pressure [0.1bar]
+0x80138d4,0x3701,Min EGT required [C]
+0x8013946,0x299e,Boiler schedule thursday
+0x80139ac,0x3708,Boiler pump overrun [min]
+0x8013a2e,0x371c,Boiler efficiency [d%]
+0x8013a96,0x3750,Sweep mode
+0x8013afa,0x2007,Burner state
+0x8013b60,0x2251,Burner storage feeder
+0x8013bcc,0x2252,Burner burner feeder
+0x8013c46,0x2253,Burner igniter
+0x8013cb2,0x2254,Burner blower
+0x8013d24,0x226d,Burner storage feeding time [dS]
+0x8013d8e,0x4007,Blower power [%]
+0x8013e06,0x4005,Burner power [%]
+0x8013e78,0x2273,Burner blower corretion
+0x8013eec,0x2256,Pellet predose [s]
+0x8013f56,0x370e,Pellet predose [g]
+0x8013fc8,0x2257,Max Feeding [s]
+0x8014032,0x3710,Fuel consumption [Dkg/h]
+0x80140a8,0x3711,Time to grate cleaning [min]
+0x801410e,0x228b,Grate full move time [s]
+0x8014180,0x218a,Is grate cleaning on
+0x80141e6,0x360a,State on closing actuator out in stop
+0x801425c,0x3709,Nominal power [kW]
+0x80142c4,0x2276,Grate move indicator
+0x801432a,0x2258,Grate cleaning number
+0x8014390,0x3700,Storage feeder period [s]
+0x8014400,0x2272,Feeder rate [dkg/h]
+0x8014468,0x2259,Burner storage feeder test
+0x80144d4,0x2279,Burner grate test
+0x801453e,0x3712,Blower type
+0x80145b0,0x2284,Igniter test
+0x8014618,0x2295,Burner feeder test
+0x8014684,0x2283,Blower test
+0x80146ec,0x2288,Blower test power
+0x8014760,0x2266,Refueling need request
+0x80147c6,0x2260,Burner storage feeder work time during refuling [s]
+0x8014834,0x2267,Burner storage feeder left time during refuling [s]
+0x801489c,0x2261,blower char. 1
+0x801490c,0x2262,blower char. 2
+0x8014972,0x2263,blower char. 3
+0x80149e4,0x2264,blower char. 4
+0x8014a4c,0x2265,blower char. 5
+0x8014ac2,0x2268,exh. fan char. 1
+0x8014b2a,0x226e,exh. fan char. 2
+0x8014b9c,0x226f,exh. fan char. 3
+0x8014c04,0x2275,exh. fan char. 4
+0x8014c78,0x227a,exh. fan char. 5
+0x8014cdc,0x2289,Blower power during fire up
+0x8014d4c,0x2290,Incandescing time [min]
+0x8014db2,0x2292,Fuel calorific [kWh/kg]
+0x8014e26,0x3605,Lambda oxygen control
+0x8014e8c,0x214e,Oxygen for 30% of power [%]
+0x8014efc,0x2152,Oxygen for 100% of power [%]
+0x8014f62,0x215a,Airflow speed for 30% of power [m/s]
+0x8014fd6,0x215b,Airflow speed for 100% of power [m/s]
+0x801503a,0x2153,Burner inertia [min]
+0x80150ac,0x2151,Grate silence mode
+0x8015114,0x3702,Nominal exhaust gas temp. [C]
+0x8015188,0x3703,Max exhaust gas temp. [C]
+0x80151f0,0x299d,HALL Activated
+0x8015260,0x300e,Burner blower minimal RPM [*100]
+0x80152d0,0x3013,Burner blower max RPM
+0x8015336,0x3713,Burner blower max RPM
+0x80153a0,0x3714,
+0x8015410,0x226a,Brightness threshold
+0x8015488,0x2250,Burner brightness
+0x80154ec,0x226b,Burning off time [min]
+0x8015564,0x226c,Burner feeder temperature [dC]
+0x80155d2,0x299c,Burner blower RPM
+0x8015650,0x2999,Burner max continuous work time [h]
+0x80156ba,0x299a,Incandenscing fuel [%]
+0x8015728,0x299f,Burning type
+0x801578e,0x4008,Burning type active
+0x8015804,0x3704,Blower power in incandescing [%]
+0x8015874,0x3001,Start burning wood
+0x80158e4,0x300b,Stop burning wood
+0x801594c,0x3705,Blower power in hold/pause [%]
+0x80159c0,0x3003,Grate move in modulation [0.1s]
+0x8015a24,0x3010,Grate move interval in modulation [kg]
+0x8015a98,0x3012,Grate move interval in modulation [min]
+0x8015b00,0x3706,Current burner power [dkW]
+0x8015b6e,0x371d,Oxygen target [0.1%]
+0x8015be4,0x371f,Lambda oxygen averaged [%]
+0x8015c54,0x372e,[m%]
+0x8015ccc,0x370b,Burner feeder % of stor. feeder
+0x8015d30,0x3727,Burner feeder absolut work time [s]
+0x8015d9c,0x3748,Storage feeder pause in predose[s]
+0x8015e02,0x3000,Modulation blower power on wood [%]
+0x8015e70,0x3005,Fireup blower power on wood [%]
+0x8015ed6,0x3006,Incandescing blower power on wood [%]
+0x8015f48,0x3007,Pause blower power on wood [%]
+0x8015fae,0x300c,Blower power in burning off [%]
+0x801601e,0x3008,Sec. air modulation MIN [%]
+0x8016084,0x3009,Sec. air modulation MAX [%]
+0x80160ee,0x300a,Sec. air mixer position [%]
+0x8016168,0x2120,Lambda oxygen [%]
+0x80161d4,0x2270,Min power
+0x801623c,0x2271,Max power
+0x80162b2,0x227b,Pwr reg. Kp
+0x8016316,0x227c,Pwr reg. Ki
+0x801638c,0x227d,Pwr reg. Kd
+0x80163f0,0x228a,Pwr reg. Kp 2
+0x801645e,0x227e,Pwr reg. Ki 2
+0x80164ca,0x227f,Pwr reg. Kd 2
+0x801653a,0x225a,Pwr reg. speed
+0x801659e,0x370c,Min fire up time [min]
+0x8016614,0x370d,Igniter preheat time [s]
+0x801667a,0x370f,Burning off burner feeder work time [s]
+0x80166e2,0x3715,Burner pause time [min]
+0x8016756,0x3716,Burner pause power [%]
+0x80167c0,0x3717,Burner pause blower power [%]
+0x801682e,0x372d,Burner pause blower power [%]
+0x8016898,0x371b,Min airflow (blower 100%) [dm/s]
+0x801690a,0x374d,Burner plug disc. possible
+0x8016976,0x371a,Airflowmeter 1 flow
+0x80169f6,0x371e,Airflowmeter 2 flow
+0x8016a68,0x2110,Hot water 1 measured temperature
+0x8016aee,0x2010,Hot water 1 comfort temperature
+0x8016b56,0x2012,Hot water 1 economical temperature
+0x8016bce,0x201a,Hot water 1 result temperature
+0x8016c36,0x2014,Hot water 1 program
+0x8016cae,0x201c,Hot water 1 temperature max
+0x8016d16,0x2210,Hot water 1 heat now
+0x8016d86,0x2212,Hot water 1 histeresis
+0x8016dee,0x2214,Hot water 1 source
+0x8016e5e,0x2216,Hot water 1 delta source
+0x8016eca,0x2218,Hot water 1 delta min temperature
+0x8016f42,0x2278,Hot water pump state
+0x8016faa,0x2296,HW1 pump test
+0x801701c,0x3749,Hot water circular pump state
+0x8017084,0x374a,HW1 circular pump test
+0x80170f6,0x2297,HW1 anti legionella
+0x8017160,0x374b,Hot water 1 circular pump fork time
+0x80171d6,0x374c,Hot water 1 circular pump pause time
+0x8017246,0x2111,Hot water 1 needed temp. [C]
+0x80172b0,0x300d,Hot water priority
+0x801731c,0x2154,Hot water 1 schedule monday
+0x801738c,0x2155,Hot water 1 schedule tuesday
+0x80173fc,0x2156,Hot water 1 schedule wednesday
+0x801746c,0x2157,Hot water 1 schedule thursday
+0x80174dc,0x2158,Hot water 1 schedule friday
+0x801754c,0x2159,Hot water 1 schedule saturday
+0x80175bc,0x2160,Hot water 1 schedule sunday
+0x801762a,0x400a,Virt. energy consumer set temp [C]
+0x801769a,0x3004,Virt. energy consumer requested temp [C]
+0x8017706,0x300f,Virt. consumer maximal power
+0x8017776,0x351e,External fuel storage motor 1 test
+0x80177e4,0x351f,External fuel storage motor 2 test
+0x801785c,0x3522,External fuel storage motor 1 state
+0x80178c0,0x3523,External fuel storage motor 2 state
+0x8017934,0x3524,External fuel storage level sens. state
+0x8017998,0x3520,Ext. fuel storage motor 1 transport. time [s]
+0x8017a06,0x3526,Ext. fuel storage motor 1 overrun time [s]
+0x8017a6c,0x3521,Ext. fuel storage time [s] to empty transport. hose
+0x8017adc,0x3527,Ext. fuel storage feeder work time [s]
+0x8017b46,0x3528,Ext. fuel storage feeder pause time [s]
+0x8017bbc,0x3529,Ext. fuel storage reserve sensor
+0x8017c26,0x352a,Ext. fuel stor. reserve sens. state
+0x8017c94,0x352b,Ext. fuel storage max cycles no.
+0x8017d02,0x3511,Cascade master power level
+0x8017d72,0x3512,Cascade slave 1 power level
+0x8017de2,0x3513,Cascade slave 2 power level
+0x8017e52,0x3514,Cascade slave 3 power level
+0x8017ec2,0x3515,Cascade minimal energy [%]
+0x8017f32,0x3516,Cascade maximal energy [%]
+0x8017fa2,0x3517,Cascade time to inc power lvel [min]
+0x8018012,0x3518,Cascade time to dec power lvel [min]
+0x8018086,0x351b,Cascade timer to inc power lvel [s]
+0x80180fe,0x351c,Cascade timer to dec power lvel [s]
+0x8018168,0x3519,Cascade current power lvel
+0x80181da,0x351a,Cascade slaves number
+0x801825e,0x351a,CH comf temp set [dC]
+0x80182d8,,CH eco temp set [dC]
+0x8018348,,CH res [dC]
+0x80183c4,,CH program
+0x8018432,,Room measured temp
+0x80184a8,,CH pump state
+0x8018516,,CH pump test
+0x8018590,,Room temp sensor type
+0x80185fa,,CH sensor use
+0x801867c,,CH temp measured
+0x80186e8,,CH temp calc
+0x801875c,,CH delta source [C]
+0x80187d0,,CH schedule monday
+0x8018844,,CH schedule tuesday
+0x80188b8,,CH schedule wednesday
+0x801892c,,CH schedule thursday
+0x80189a0,,CH schedule friday
+0x8018a0c,,CH schedule saturday
+0x8018a84,,CH schedule sunday
+0x8018af8,,CH mode
+0x8018b62,,Tch set manual [C]
+0x8018be4,,CH mixer test
+0x8018c52,,CH mixer opening time [s]
+0x8018cd0,,CH mixer state
+0x8018d3a,,Room temp hysteresis [C]
+0x8018dbc,,Room sensor cal [C]
+0x8018e26,,CH temp for -20C [C]
+0x8018ea4,,CH temp for -10C [C]
+0x8018f0e,,CH temp for 0C [C]
+0x8018f8c,,CH temp for -20C [C]
+0x8018ff6,,CH source
+0x8019078,,CH max temp [C]
+0x80190e2,,CH correction factor [C]
+0x8019158,,CH temp lowering [C]
+0x80191c2,,Min CH temp for pump [C]
+0x8019238,,Permament pump
+0x80192a0,,CH needed temp. [C]
+0x8019314,,Tch lowering for energ. consumption reduction
+0x801937e,,CH status
+0x80193f4,,CH thermostat state
+0x8019462,,CH room set temp. adjustment [dC]
+0x80194e0,,Room temp. radio sensor batt. volt [mV]
+0x8019554,,Room temp. radio sensor signal [%]
+0x80195d8,,Room temp. radio sensor time since lasr rec.
+0x801964c,,Room temp. radio sensor soft. ver. before dot
+0x80196d2,,Room temp. radio sensor soft. ver. after dot
+0x801973c,,Automatic summer recognition
+0x80197b0,,CH circuit name part1
+0x8019818,,CH circuit name part2
+0x801988c,,CH circuit name part3
+0x8019910,0x3011,Burner pwr. depend of buf. energy level
+0x801997c,0x2112,Buffer top measured temperature
+0x80199f8,0x2113,Buffer bottom measured temperature
+0x8019a62,0x2114,Buffer bottom measured temperature
+0x8019aca,0x2115,Buffer bottom set temperature
+0x8019b2c,0x2280,Buffer bottom set temperature
+0x8019b9e,0x2281,Buffer minimal pump temperature
+0x8019bfc,0x2282,Buffer is automatic top temperature
+0x8019c5c,0x2211,Buffer is automatic top temperature
+0x8019cb4,0x299b,
+0x8019d20,0x3170,Buffer pump delta min temperature
+0x8019d82,0x3171,Buffer T1 measured temperature
+0x8019dec,0x3172,Buffer T2 measured temperature
+0x8019e4e,0x3173,Buffer T3 measured temperature
+0x8019ebc,0x3174,Buffer internal energy [%]
+0x8019f22,0x2109,Solar temperature 1 [C]
+0x8019f8c,0x2102,Solar temperature 2 [C]
+0x8019fec,0x2103,Solar temperature 3 [C]
+0x801a054,0x2104,Solar temperature 4 [C]
+0x801a0b2,0x2101,Solar power [W]
+0x801a11c,0x2116,Solar flow [l/min]
+0x801a17a,0x3116,Solar delta on [C]
+0x801a1e2,0x3117,Solar delta off [C]
+0x801a23e,0x3118,Solar liquid specific heat [kJ/(kg * C)]
+0x801a2a6,0x3119,Solar temperature water max [C]
+0x801a304,0x311a,Solar temperature alarm max[C]
+0x801a36c,0x311b,Solar temperature alarm min[C]
+0x801a3c8,0x311c,Solar pump state
+0x801a42e,0x311f,Solar pump test
+0x801a486,0x3120,Solar status
+0x801a4ec,0x3501,Autoconfig activation
+0x801a546,0x3505,Outside temperature sensor configuration
+0x801a5b0,0x2105,Heating configuration
+0x801a60e,0x2106,Hot water configuration
+0x801a678,0x2107,Buffer configuration
+0x801a6d6,0x2108,Solar configuration
+0x801a740,0x2123,Lambda module presence
+0x801a79e,0x3506,Sound alarm activation
+0x801a808,0x350a,Return to boiler temperature sensor
+0x801a866,0x3508,Silence hours from
+0x801a8cc,0x3509,Silence hours to
+0x801a92a,0x350c,Is this device cascade master
+0x801a990,0x350d,Pressure sensor
+0x801a9ee,0x3525,Additional fuel storage
+0x801aa58,0x3707,EGT sensor type
+0x801aab6,0x3629,Energy meter type
+0x801ab20,0x362b,Airflow meter
+0x801ab7e,0x370a,Boiler image selector
+0x801abe8,0x3718,Next service date timestamp
+0x801ac54,0x3719,Confirm. service date timestamp
+0x801acb2,0x3720,Outside temp. averaging period [h]
+0x801ad18,0x372f,Is automatic time synchronization
+0x801ad72,0x3722,Start settings recovery
+0x801add8,0x3723,Settings recovered count
+0x801ae36,0x3730,SSID part 1
+0x801aea0,0x3731,SSID part 2
+0x801aefe,0x3732,SSID part 3
+0x801af68,0x3733,SSID part 4
+0x801afc6,0x3734,SSID part 5
+0x801b030,0x3735,SSID part 6
+0x801b08e,0x3736,KEY part 1
+0x801b0f8,0x3737,KEY part 2
+0x801b156,0x3738,KEY part 3
+0x801b1c0,0x3739,KEY part 4
+0x801b21e,0x373a,KEY part 5
+0x801b27c,0x373b,KEY part 6
+0x801b2ee,0x2125,Device type
+0x801b358,0x2170,VideRoom PIN
+0x801b3bc,0x3600,Tank capacity [kg]
+0x801b42c,0x3601,How much fuel left in tank [kg]
+0x801b484,0x3603,How much fuel left in tank [kg]
+0x801b4e2,0x3602,Is fuel reserve
+0x801b53a,0x3604,Is fuel reserve
+0x801b5a2,0x3606,Input IN17 config
+0x801b5fe,0x3607,Reserve sensor state
+0x801b668,0x3507,Total fuel counter[kg]
+0x801b6c6,0x2124,Total fuel counter[hg]
+0x801b72c,0x2294,User fuel counter[kg]
+0x801b792,0x2122,Compatibility igneo solar pump state
+0x801b80e,0x2165,Compatibility timestamp
+0x801b868,0x3608,Statistics - Ignition cnt
+0x801b8d0,0x3609,Statistics - Avg ignition time [s]
+0x801b936,0x3610,Statistics - Avg burner power [%]
+0x801b998,0x3611,Feeder 1 total work time [h]
+0x801b9fc,0x3612,Feeder 2 total work time [h]
+0x801ba5c,0x3613,Average oxygen for 30% pwr [%]
+0x801bac0,0x3614,Average oxygen for 50% pwr [%]
+0x801bb22,0x3615,Average oxygen for 70% pwr [%]
+0x801bb84,0x3616,Average oxygen for 90% pwr [%]
+0x801bbe8,0x3617,Statistics - Grate cleaning count
+0x801bc4c,0x3618,Statistics - Exchanger cleaning count
+0x801bcb0,0x3619,Statistics - Boiler overheat count
+0x801bd14,0x3628,Statistics - total energy produced [kWh]
+0x801bd7c,0x362a,Statistics - reset count
+0x801bdde,0x362c,Total grate unblock try count
+0x801be44,0x3627,Inside temp [C] CAN IO 0
+0x801beae,0x3626,Inside temp [C] CAN IO 1
+0x801bf1a,0x3625,Inside temp [C] CAN IO 2
+0x801bf86,0x3624,Inside temp [C] CAN IO 3
+0x801bff2,0x3623,Inside temp [C] CAN IO 4
+0x801c064,0x3620,Inside temp [C] CAN IO 5
+0x801c0d0,0x3621,Inside temp [C] CAN IO 6
+0x801c144,0x3622,Inside temp [C] CAN IO 7
+0x801c19c,0x3630,CAN IO 0 sw. ver. before dot
+0x801c200,0x3631,CAN IO 1 sw. ver. before dot
+0x801c25c,0x3632,CAN IO 2 sw. ver. before dot
+0x801c2c4,0x3633,CAN IO 3 sw. ver. before dot
+0x801c320,0x3634,CAN IO 4 sw. ver. before dot
+0x801c37e,0x3635,CAN IO 5 sw. ver. before dot
+0x801c3e2,0x3636,CAN IO 6 sw. ver. before dot
+0x801c440,0x3637,CAN IO 7 sw. ver. before dot
+0x801c4a4,0x3638,CAN IO 0 sw. ver. after dot
+0x801c4fe,0x3639,CAN IO 1 sw. ver. after dot
+0x801c564,0x363a,CAN IO 2 sw. ver. after dot
+0x801c5c0,0x363b,CAN IO 3 sw. ver. after dot
+0x801c634,0x363c,CAN IO 4 sw. ver. after dot
+0x801c692,0x363d,CAN IO 5 sw. ver. after dot
+0x801c702,0x363e,CAN IO 6 sw. ver. after dot
+0x801c760,0x363f,CAN IO 7 sw. ver. after dot
+0x801c7d2,0x3640,Inside temp [C] CAN IO Mini 0
+0x801c83c,0x3648,CAN IO Mini 0 sw. ver. before dot
+0x801c896,0x3650,CAN IO Mini 0 sw. ver. after dot
+0x801c906,0x3658,CAN IO Big sw. ver. before dot
+0x801c96c,0x3659,CAN IO Big sw. ver. after dot
+0x801c9ca,0x365a,Lambda module sw. ver. before dot
+0x801ca3e,0x365b,Lambda module sw. ver. after dot
+0x801cab0,0x366a,RadioGateway sw. ver. before dot
+0x801cb0a,0x366b,RadioGateway sw. ver. after dot
+0x801cb70,0x3666,Airflowmeter 1 sw. ver. before dot
+0x801cc04,0x3667,Airflowmeter 1 sw. ver. after dot
+0x801cc5c,0x373c,
+0x801ccb4,0x373d,
+0x801cd0c,0x3746,
+0x801cd64,0x3744,
+0x801cdbc,0x3745,
+0x801ce16,0x373f,
+0x801ce70,0x3740,
+0x801cec8,0x3741,
+0x801cf20,0x373e,
+0x801cf7c,0x3742,
+0x801cfe4,0x3743,
+0x801d04e,0x365c,Vide room 1 sw. ver. before dot
+0x801d0a8,0x365d,Vide room 2 sw. ver. before dot
+0x801d102,0x365e,Vide room 3 sw. ver. before dot
+0x801d166,0x365f,Vide room 4 sw. ver. before dot
+0x801d1e0,0x3660,Vide room 1 sw. ver. after dot
+0x801d23a,0x3661,Vide room 1 sw. ver. after dot
+0x801d294,0x3662,
+0x801d2fc,0x3663,
+0x801d35a,0x3664,
+0x801d3e6,0x3665,
+0x801d44c,0x3665,
+0x801d4b0,,
+0x801d518,,
+0x801d57a,0x404c,
+0x801d5d8,0x404d,
+0x801d636,0x404e,
+0x801d694,0x3728,
+0x801d6f0,0x5,
