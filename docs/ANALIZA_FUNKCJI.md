@@ -564,3 +564,19 @@ Zamyka te trzy wątki jako "bez wpływu na strukturę menu" – dalsze przeszuki
 "configuration"/"program" z `parametry.csv` losowo daje malejące zwroty; pozostałe otwarte wątki
 (funkcja zapisu do Historii alarmów, fizyczna ścieżka zapisu testu wyjścia) wymagają głębszej
 analizy statycznej (vtable/Ghidra), nie dalszych przebiegów crawlera.
+
+## Pass Ghidra #2 – Próba dynamicznego namierzenia instancji obiektu "historii" (vtable 0x80a43dc): negatyw
+
+Zahookowano (UC_HOOK_CODE + dekodowanie adresu efektywnego z `func_xref2_shared.build()`) każdy
+zapis do RAM (`0x20000000-0x20040000`), sprawdzając czy zapisywana wartość == adres vtable
+`0x80a43dc` (konstruktor klasy z dwiema tablicami, opisany w poprzednim wpisie). Testowano w 3
+scenariuszach: (1) cały boot od wektora resetu do pierwszego SVC, (2) `Gui()` + `start()` +
+`settle2()` (uruchomienie GUITask), (3) jak wyżej + nawigacja hamburger->MENU->Historia alarmów.
+**We wszystkich trzech – zero trafień.** Możliwe przyczyny: a) obiekt konstruowany przez
+`ldm/stm` (kopiowanie bloku), niewidoczne dla `MI` (buduje mapę tylko dla pojedynczych
+ldr/str/vldr/vstr), b) konstruktor w ogóle nieużywany w tej konfiguracji/ścieżce kodu (martwy
+kod/inny wariant ekranu), c) prosty linear-sweep capstone nie wystarcza do znalezienia pośrednich
+wywołań (wymaga realnego cross-referencingu jak w Ghidrze). Wątek "źródło danych ekranu Historii"
+pozostaje otwarty, ale **wymaga narzędzi poza obecnym zestawem** (Ghidra z pełną analizą, nie
+sam capstone/Unicorn) – rekomendacja: odłożyć do sesji z dostępem do Ghidry lub pogłębionego
+narzędzia statycznego, nie dalszych prób tym samym podejściem.
