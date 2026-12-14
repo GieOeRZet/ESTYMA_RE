@@ -538,3 +538,17 @@ samego węzła, bez nowych dzieci):
 pól na podekranie "SETTINGS", w pełni odkrywalną bez scrolla. Realne długie, przewijane listy
 (jeśli istnieją – np. harmonogram 24h, kalibracja paliwa, lista alarmów w Historii) pozostają
 osobnym, nierozwiązanym wątkiem – ale nie dotyczą tych czterech modułów.
+
+## Pass Ghidra #2 – `13573` (czujnik temp. zewn.) i `13830` (IN17 config): negatyw, brak nowych ekranów
+
+Przetestowano trzy nieprzetestowane wcześniej parametry typu "configuration" z `parametry.csv`:
+- `13573` "Outside temperature sensor configuration" (zakres 0-2), wartości 1 i 2,
+- `13830` "Input IN17 config" (zakres 0-2), wartość 1.
+
+Wynik (crawler maxnodes=14 maxdepth=4 bez scrolla, identyczny budżet jak udane rundy
+8453/8455/8456/kaskada): **żadna z trzech konfiguracji nie dodaje nowej pozycji menu** – drzewo
+identyczne jak domyślne (HEATING 1, MENU->ALARM HISTORY, INFO). Prawdopodobnie te parametry
+wpływają tylko na logikę odczytu/kalibracji czujnika (zewnętrzny czujnik temp., wejście cyfrowe
+IN17), bez własnego ekranu ustawień w GUI – albo sterują zachowaniem istniejącego ekranu
+(np. kalibracja czujnika zewnętrznego może być polem w ekranie pogodowym już odkrytym gdzie
+indziej). Zamyka wątek dla tych dwóch parametrów jako "bez wpływu na strukturę menu".
