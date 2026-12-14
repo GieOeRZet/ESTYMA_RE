@@ -47,6 +47,7 @@ else:   # krzywa grzewcza (pogodowa), 3 odcinki
 # 9. błędy czujnika pokojowego -> alarmy 0x14+n/0x18+n/0x50+n, awaryjnie calc = min(Tch_set_manual, CH_max)
 ```
 Parametry krzywej (domyślne z rejestru): −20 °C → 55, −10 °C → 50, 0 °C → 45, +10 °C → 30 [°C], max 70, współczynnik korekty 6, obniżenie 5, min dla pompy 20.
+**Weryfikacja numeryczna [W]** (`tools/ch_curve.py`, `docs/ch_curve_raw.json`): przy CH mode=1, program=3, brak czujnika pokojowego, temperatura zewnętrzna −15,1 °C → `CH temp calc`=52, −20,6 °C → 55, −23,4 °C → 56, a `CH needed temp`(0x22F5) = calc + 10 (CH delta source 0x22B1). Wzór dla x < −10 °C: `T(-10)*10 + (x+100)*(T(-20)-T(-10))*10/(-100)` zgodny z wartościami (50→55 °C).
 Pozycje [N]: dokładny kierunek korekty pokojowej i szczegóły trybu oszczędzania – do potwierdzenia na emulatorze (zmiana temp. pokojowej i obserwacja 0x22AD).
 
 ## Funkcja pokojowa – `0x0806E834` (odczyt czujników temperatury pokojowej)
