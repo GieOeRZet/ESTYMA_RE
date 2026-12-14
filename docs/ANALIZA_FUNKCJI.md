@@ -332,3 +332,27 @@ konfiguracji — do zbadania w kolejnej rundzie). Nie zbadano jeszcze, czy wynik
 jest czytany bezpośrednio przez logikę GUI (TouchGFX) do ukrywania pozycji menu, czy tylko przez
 logikę sterowania (EstymaTask) do włączania/wyłączania obiegów — **otwarte pytanie kluczowe dla
 pełnej mapy menu zależnej od konfiguracji**.
+
+## Pass Ghidra #2 – potwierdzenie: resolver `FUN_0802837c` bramkuje tiki obiegów (pewność: W)
+
+Dwa niezależne miejsca wywołania potwierdzają, że wynik resolvera `FUN_0802837c` (zapisany w
+jego obiekcie pod offsetem `+0x11`, odczytywany gettererm `FUN_080281e4`) **realnie bramkuje
+wykonanie tików obiegów**, nie tylko jest odczytywany biernie:
+- `FUN_080264f4` (**buffer_tick**, linia ok. 12730): `FUN_080281e4(*(param_1+0x8c))==0` → tick
+  bufora przechodzi od razu do stanu off/reset (etykieta `LAB_0802667e`).
+- Druga, bliźniacza funkcja (linia ok. 12935, offsety `+0x90` obiekt alarmów, `+0x94` licznik,
+  `+0xb0..+0xb4` pola progowe — **obwód CWU**, zgodnie z istniejącą dokumentacją `0x8071d38`/
+  pokrewnych): `FUN_080281e4(*(param_1+0x8c))==0` → `alarm_raise(obiekt, 0x1f)` **i**
+  `alarm_raise(obiekt, 0x20)`, po czym wyjście z funkcji. **To precyzuje wcześniejszy wpis w
+  tabeli ID alarmów** (ID 30/31=0x1e/0x1f, 32=0x20, przypisane dotąd ogólnikowo do "obwodu HW"):
+  ID **0x1f (31) i 0x20 (32) to konkretnie "moduł/obiekt CWU nie jest gotowy/wykryty"**
+  (brak potwierdzenia obecności przez centralny resolver konfiguracji), nie np. awaria czujnika.
+
+`*(param_1+0x8c)` w obu obiegach wskazuje na **ten sam, współdzielony obiekt resolvera**
+(`FUN_0802837c`), co dowodzi, że to jeden centralny mechanizm "czy ten obieg jest fizycznie/
+konfiguracyjnie obecny", używany jako pierwszy warunek w tiku **każdego** obiegu dodatkowego
+(bufor, CWU, zapewne solar/kaskada analogicznie – do potwierdzenia). To bezpośrednio wyjaśnia
+mechanizm stojący za „zależnie od konfiguracji” z celu tej sesji – na poziomie logiki sterującej
+(nie GUI) jest już potwierdzony na W. Powiązanie z widocznością pozycji menu GUI pozostaje
+otwarte (ekran mógłby albo czytać ten sam resolver, albo oddzielnie odpytywać parametry
+konfiguracyjne przez SDO/model TouchGFX).
