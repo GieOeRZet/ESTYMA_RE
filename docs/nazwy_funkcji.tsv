@@ -1,7 +1,7 @@
 addr	nazwa	opis	pewnosc
 0x080252d6	map_linear	interpolacja liniowa map(x,in_lo,in_hi,out_lo,out_hi,noclamp)	W
-0x08025104	alarm_set	ustaw bit alarmu (obiekt alarmow [0x20024794+0xC])	S
-0x08025198	alarm_clear	skasuj bit alarmu	S
+0x08025104	alarm_deactivate	skasuj bit "aktywny" dla pasujacego wpisu alarmu (obiekt alarmow [0x20024794+0xC])	S
+0x08025198	alarm_raise	zglos nowy alarm: jesli brak wpisu, dopisz do tablicy (20 wpisow po 0xC bajtow, ring bufor index @+0xFC), bity aktywny(0x10000)+niepotwierdzony(0x20000), znacznik czasu z RTC	S
 0x0802516c	alarm_test	testuj bit alarmu	S
 0x08069710	get_time_struct	wskaznik struktury czasu 0x20024880	W
 0x08069714	schedule_active	czy biezaca godzina aktywna w harmonogramie (RTC)	S
