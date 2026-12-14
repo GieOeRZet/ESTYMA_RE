@@ -115,3 +115,29 @@ wypróbowanym ustawieniu progu `13829`/trybu palnika. Otwarte do kolejnej rundy.
   pozycji menu ponad już znane (BOILER, BURNER+ustawienia, HEATING 1+ustawienia, ALARM HISTORY,
   INFO) – przy domyślnej konfiguracji i braku przewijania drzewo menu wydaje się już w pełni
   zbadane na tym poziomie głębokości.
+
+## 15. Dodatek – runda 2 crawlerów: pełne potwierdzenie menu zależnego od konfiguracji
+
+- **`8453 "Heating configuration"=2`** (`docs/menu_tree_ch2b.json`): potwierdzone, że ten
+  parametr to **liczba aktywnych obwodów CO (1-4)**, nie on/off – przy wartości 2 pojawia się
+  pełny, działający kafelek/ekran **"OGRZEWANIE 2"** w siatce szybkiego dostępu ekranu głównego
+  (`docs/menu_shots/2059013f.png`), identyczny layoutem do OGRZEWANIE 1. To rozstrzyga wcześniej
+  otwarty wątek (próba z `8293` per-obwodowym "CH program" nie dawała efektu).
+- **Bufor + kaskada razem** (`cfg {"8455":1,"13580":1,"13594":2}`, `docs/menu_tree_bufcasc.json`):
+  potwierdzone, że **oba** ekrany pojawiają się jednocześnie i niezależnie – "BUFFER" jako
+  4. pozycja listy MENU (podmienia "Historia alarmów" na tej pozycji, która przesuwa się dalej),
+  "CASCADE" jako kolejna pozycja po przewinięciu/kolejnym wejściu do MENU, z pełnym podekranem
+  "Master/Slave 1-3 power level, Slave boilers number". Menu nie jest więc zestawem rozłącznych
+  wariantów – każdy wykryty/skonfigurowany moduł dokłada swoją pozycję niezależnie od innych.
+- **Głębszy przebieg domyślny (maxdepth=5)** (`docs/menu_tree_broad_d5.json`): bez nowych pozycji
+  menu ponad znane wcześniej – przy konfiguracji domyślnej (tylko 1× CO, bez bufora/solaru/
+  kaskady) drzewo menu najwyraźniej jest już kompletnie zbadane na tym poziomie (bez przewijania
+  list ustawień wewnątrz ekranów, co pozostaje osobnym, kosztownym wątkiem).
+
+**Wniosek ogólny**: potwierdzono mechanizm „menu jako suma niezależnie włączanych modułów” -
+każdy z `8453` (liczba obwodów CO), `8455` (bufor), `8456` (solar), `13580`/`13594` (kaskada)
+niezależnie dokłada swoją pozycję/pozycje do listy MENU i/lub siatki szybkiego dostępu, zgodnie
+z wynikiem resolvera `FUN_0802837c` (dla modułów wykrywanych automatycznie) lub wprost z wartości
+parametru (dla liczby obwodów CO). To domyka główny cel sesji na poziomie koncepcyjnym; dalsza
+praca to już tylko wyczerpujące zebranie wszystkich kombinacji i głębsze przeszukanie (przewijanie
+list, głębsze menu ustawień) – następne rundy.
