@@ -62,8 +62,27 @@ Heartbeat węzła 4: ID 0x704, DLC 1, data `05` (operational), co 1 s. Okresowe 
 ## 6. Do zrobienia (otwarte)
 - Okresowe TX panelu (RPDO do CAN IO/BIG/GATEWAY, heartbeat własny, NMT/SYNC).
 - Pełne mapowanie bajtów TPDO → parametry rejestru (wejścia/wyjścia, tabele konfiguracji kanałów).
-- Logika sterowania kotłem (czy jest w panelu, czy w CAN IO BIG) — decyduje, czy zastąpienie panelu to tylko master CAN, czy pełny sterownik.
 - Weryfikacja na prawdziwej magistrali (sniffer) — **wszystko wyżej pochodzi z emulacji i kodu, nie z pomiaru na sprzęcie**.
+
+## 6a. Rozstrzygnięcie: logika sterowania jest w panelu, CAN IO BIG to "dumb I/O" [Ś]
+
+Odpowiedź na pytanie z §6 ("czy logika sterowania kotłem jest w panelu, czy w CAN IO BIG") —
+wynika już wprost z §7/§8: gdy panel ustawia **test wyjścia** przez SDO (np. `Boiler pump test`
+0x2286, `CH mixer test` 0x214A), zmienia się **natychmiast i bezpośrednio** konkretny bit w
+RPDO `0x256` wysyłanym DO modułu CAN IO BIG — moduł nie podejmuje żadnej decyzji, tylko
+odwzorowuje bit z ramki na przekaźnik/wyjście fizyczne. Podobnie w §8: realne dane z TPDO
+(temperatury) powodują, że **panel** przelicza logikę (krzywa grzewcza, histereza, stan palnika
+w `boiler_main_tick`/`ch_circuit_control`, wszystko już opisane w tym repozytorium) i dopiero
+**wynik** tej logiki wysyła jako bity RPDO do modułu. CAN IO BIG nigdy nie inicjuje zmiany stanu
+sam z siebie w żadnym z przechwyconych przebiegów.
+
+**Wniosek dla zastąpienia panelu**: to nie jest "tylko master CAN" — cała logika sterowania
+(krzywe grzewcze, histerezy, stan palnika, harmonogramy, alarmy, kaskada) **musi** zostać
+odtworzona w zastępczym urządzeniu; CAN IO BIG/CAN IO/VideRoom pozostają czystymi modułami I/O
+i można je zostawić bez zmian, komunikując się z nimi dokładnie tymi samymi RPDO/TPDO co panel
+(opisanymi w §3/§4/§7/§8/§9). To jest spójne z resztą tego repo (`docs/LOGIKA_PALNIKA.md`,
+`docs/MAPA_SYSTEMU.md`) — wszystkie opisane tam automaty stanów i regulatory działają **w
+obrazie panelu**, nie w modułach zewnętrznych.
 
 ## 7. Mapa wyjść CAN IO BIG (eksperyment emulacyjny, pewność: NISKA–ŚREDNIA)
 
@@ -100,3 +119,16 @@ Metoda: baza wszystkich słów TPDO = 2500, jedno słowo = 300; diff 655 paramet
 | CAN IO BIG TPDO3 (0x3D6) | w0 | **0x2110 Hot water 1 measured temperature** |
 | CAN IO BIG TPDO3 | w2 | **0x226C Burner feeder temperature [dC]** (zmienia też RPDO 0x250) |
 Skalowanie: 2500 → 281, 300 → 1150 (malejące; przeliczenie NTC z surowego ADC, nie liniowe) [Ś]. CAN IO BIG TPDO2 w1/w2, TPDO3 w1/w3, TPDO4 i CAN IO TPDO2–4 – brak reakcji w tym teście (inne kanały lub wartości poza zakresem NTC).
+
+## 9a. Dodatek – niezmapowane słowa TPDO CAN IO/BIG (CAN IO 0/1 TPDO2–4, BIG TPDO1 w0–w2/TPDO4)
+
+Sprawdzono, czy "CH sensor use" (0x22A5...) koduje indeks kanału CAN IO (hipoteza wyjaśniająca
+niezmapowane słowa z §9) — **nie**: to zwykła flaga 0/1 ("użyj/nie użyj"), nie indeks. Wiązanie
+czujnika pokojowego z konkretnym modułem CAN (VideRoom czy CAN IO) odbywa się przez osobny,
+jeszcze nieznaleziony mechanizm (prawdopodobnie przez numer węzła/kanału ustawiany gdzie indziej,
+albo sztywno 1:1 per obieg — CH1→VideRoom1 itd., skoro VideRoom ma własne węzły 0x64-0x67 osobne
+od CAN IO 0x40+). Pozostałe niezmapowane słowa TPDO (CAN IO 0/1 kanały analogowe 2-4, CAN IO BIG
+w0-w2 TPDO1, TPDO4) mogą być zwyczajnie nieużywane przez logikę tego FW (rezerwa/inne warianty
+produktu) – test wartością 300 nie dał żadnej reakcji w żadnym z nich. Wątek otwarty, ale niskiego
+priorytetu (nie blokuje zastąpienia panelu wg wniosku z §6a – liczy się to, co panel faktycznie
+czyta, a to już zmapowane w §9).
