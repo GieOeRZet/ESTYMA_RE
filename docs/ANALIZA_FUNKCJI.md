@@ -552,3 +552,15 @@ wpływają tylko na logikę odczytu/kalibracji czujnika (zewnętrzny czujnik tem
 IN17), bez własnego ekranu ustawień w GUI – albo sterują zachowaniem istniejącego ekranu
 (np. kalibracja czujnika zewnętrznego może być polem w ekranie pogodowym już odkrytym gdzie
 indziej). Zamyka wątek dla tych dwóch parametrów jako "bez wpływu na strukturę menu".
+
+## Pass Ghidra #2 – `13569`/`8194`/`8212`: negatyw (bez nowych ekranów)
+
+- `13569` "Autoconfig activation"=0: drzewo identyczne jak domyślne.
+- `8194` "Boiler program"=1: pokazuje ekran "BOILER" (Set temperature/Histeresis on/off) – ale
+  to ekran **już znany** z domyślnego drzewa (`menu_tree_broad.json`), nie nowy.
+- `8212` "Hot water 1 program"=2: drzewo identyczne jak domyślne.
+
+Zamyka te trzy wątki jako "bez wpływu na strukturę menu" – dalsze przeszukiwanie parametrów typu
+"configuration"/"program" z `parametry.csv` losowo daje malejące zwroty; pozostałe otwarte wątki
+(funkcja zapisu do Historii alarmów, fizyczna ścieżka zapisu testu wyjścia) wymagają głębszej
+analizy statycznej (vtable/Ghidra), nie dalszych przebiegów crawlera.
