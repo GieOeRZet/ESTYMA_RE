@@ -1,0 +1,73 @@
+"""Emulator Unicorn dla FW2213TK (STM32F4, Cortex-M4). Mapuje flash 0x08010000, RAM, CCM, peryferia jako RAM
+z hakami (RCC ready). Pozwala uruchomic Reset (init danych __main), a potem dowolne funkcje."""
+import sys;sys.path.insert(0,'/home/user/estyma_re/tools')
+from unicorn import *
+from unicorn.arm_const import *
+from fwlib import *
+import struct
+class Emu:
+    def __init__(s):
+        s.uc=Uc(UC_ARCH_ARM,UC_MODE_THUMB|UC_MODE_MCLASS)
+        try: s.uc.ctl_set_cpu_model(UC_CPU_ARM_CORTEX_M4)
+        except Exception as e: print('cpu model',e)
+        u=s.uc
+        u.mem_map(0x08010000,0x1f0000);u.mem_write(0x08010000,D)
+        u.mem_map(0x08000000,0x10000)           # bootloader (pusty)
+        u.mem_map(0x20000000,0x40000);u.mem_map(0x10000000,0x10000)
+        u.mem_map(0x40000000,0x20000000//8*1)  # peryferia (RAM)
+        u.mem_map(0xE0000000,0x100000);u.mem_map(0x1FFF0000,0x10000);u.mem_write(0x1FFF7A10,bytes(range(0x11,0x1d)))
+        u.mem_map(0xA0000000,0x1000);u.mem_map(0xC0000000,0x800000);u.mem_map(0xD0000000,0x800000)
+        u.mem_map(0x60000000,0x10000);u.mem_map(0x90000000,0x10000)
+        s.log=[];s.svc=0
+        u.hook_add(UC_HOOK_MEM_WRITE,s._w,begin=0x40023800,end=0x40023bff)
+        u.hook_add(UC_HOOK_INTR,s._intr)
+        s.spin={};s.periph_reads=[]
+        u.hook_add(UC_HOOK_MEM_READ,s._pr,begin=0x40000000,end=0x5fffffff)
+        u.hook_add(UC_HOOK_MEM_READ_UNMAPPED|UC_HOOK_MEM_WRITE_UNMAPPED|UC_HOOK_MEM_FETCH_UNMAPPED,s._unm)
+    def _w(s,uc,access,addr,size,val,ud):
+        # RCC: odbicie ready
+        if addr==0x40023800:
+            v=val&0xffffffff
+            if v&(1<<16): v|=1<<17
+            if v&(1<<24): v|=1<<25
+            if v&(1<<26): v|=1<<27
+            if v&(1<<28): v|=1<<29
+            if v&1: v|=2
+            uc.mem_write(addr,struct.pack('<I',v)); 
+        elif addr==0x40023808:
+            v=val&0xffffffff; v=(v&~0xc)|((v&3)<<2); uc.mem_write(addr,struct.pack('<I',v))
+    def _pr(s,uc,access,addr,size,val,ud):
+        # petla oczekiwania: ten sam PC czyta ten sam adres wielokrotnie -> przelaczaj 0/0xFFFFFFFF
+        pc=uc.reg_read(UC_ARM_REG_PC);k=(pc,addr);n=s.spin.get(k,0)+1;s.spin[k]=n
+        if n>50 and addr not in (0x40023800,0x40023808):
+            v=0xffffffff if (n//50)%2==1 else 0
+            uc.mem_write(addr,struct.pack('<I',v)[:4] if size>=4 else struct.pack('<I',v)[:size])
+    def _intr(s,uc,no,ud):
+        s.svc+=1; s.last_intr=no; uc.emu_stop()
+    def _unm(s,uc,acc,addr,size,val,ud):
+        # bit-band (0x42000000 -> 0x40000000, 0x22000000 -> 0x20000000)
+        for ab,bb in ((0x42000000,0x40000000),(0x22000000,0x20000000)):
+            if ab<=addr<ab+0x2000000:
+                off=addr-ab;pa=bb+(off>>5);bit=(off>>2)&7|((off>>2)&0x18 and 0)
+                bit=(off>>2)&0x1f  # numer bitu 0..31 w slowie
+                wa=bb+((off>>5)&~3);bit=((off>>2)&0x1f)
+                cur=struct.unpack('<I',bytes(uc.mem_read(wa,4)))[0]
+                if acc in (UC_MEM_WRITE_UNMAPPED,):
+                    v=(cur|(1<<bit)) if (val&1) else (cur&~(1<<bit))
+                    uc.mem_write(wa,struct.pack('<I',v&0xffffffff))
+                    if wa==0x40023800: s._w(uc,0,wa,4,v&0xffffffff,None)
+                else:
+                    uc.mem_write(addr&~3,struct.pack('<I',(cur>>bit)&1)) if False else None
+                return True
+        print('UNMAPPED',acc,hex(addr),hex(uc.reg_read(UC_ARM_REG_PC))); return False
+    def r(s,reg): return s.uc.reg_read(reg)
+    def w(s,reg,v): s.uc.reg_write(reg,v)
+    def rd(s,a,n): return bytes(s.uc.mem_read(a,n))
+    def wr(s,a,b): s.uc.mem_write(a,b)
+    def u32(s,a): return struct.unpack('<I',s.rd(a,4))[0]
+    def call(s,addr,args=(),maxins=2_000_000,lr=0x08001001):
+        u=s.uc
+        for i,a in enumerate(args[:4]): u.reg_write(UC_ARM_REG_R0+i,a)
+        u.reg_write(UC_ARM_REG_LR,lr)
+        u.emu_start(addr|1,lr&~1,count=maxins)
+        return u.reg_read(UC_ARM_REG_R0)

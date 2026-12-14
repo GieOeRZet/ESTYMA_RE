@@ -25,3 +25,26 @@ def dis(a,n=40,size=None):
         r.append(f'{i.address:08x}: {i.mnemonic} {i.op_str}')
         if len(r)>=n:break
     return r
+
+def lit_users(slot_val_or_addr, is_value=True):
+    """funkcje/instrukcje ldr rX,[pc,#i] ladujace dana wartosc (literal) - zwraca adresy instrukcji"""
+    import re
+    from capstone import Cs,CS_ARCH_ARM,CS_MODE_THUMB,CS_MODE_MCLASS
+    md=Cs(CS_ARCH_ARM,CS_MODE_THUMB|CS_MODE_MCLASS);md.skipdata=True
+    out=[]
+    for slot in refs_to(slot_val_or_addr):
+        lo=max(BASE,slot-0x400)
+        for i in md.disasm(D[lo-BASE:slot-BASE+4],lo):
+            m=re.match(r'(r\d+), \[pc, #(0x[0-9a-f]+|\d+)\]',i.op_str)
+            if m and i.mnemonic.startswith('ldr') and ((i.address+4)&~3)+int(m.group(2),0)==slot: out.append(i.address)
+    return sorted(set(out))
+
+def func_start(a,limit=0x1000):
+    """przyblizony poczatek funkcji: cofanie do 'push {...lr}' (T1 0xb5xx lub T2 e92d....)"""
+    x=a&~1
+    while x>a-limit:
+        h=u16(x)
+        if (h&0xfe00)==0xb400 and (h&0x100): return x   # push {.., lr}
+        if h==0xe92d and u16(x+2)&0x4000: return x
+        x-=2
+    return None
