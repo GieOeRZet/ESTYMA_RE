@@ -86,3 +86,15 @@ Podobiekt kotła pod offsetem `+8` to **tablica wskaźników do N "źródeł"** 
 - `FUN_08020E06/DD2/F30` – rozgłaszają wartość (odpowiednio pola `+0xA`,`+7`,`+0xD`) do wszystkich N źródeł (ustawienie np. zadanej temperatury/zezwolenia/potwierdzenia pracy).
 - `FUN_08020D74` – rozgłasza pole `+6`, ale z wyjątkiem: gdy źródło ma `+4==1` (aktywne/wybrane) a flaga globalna input `param_2==0`? — rozgłasza normalnie do wszystkich, inaczej tylko do źródeł z `+0xC==1`.
 To wygląda na mechanizm obsługujący **kilka fizycznych źródeł ciepła na kotle** (może to być też po prostu "drzwiczki" wielu modułów podajnika w jednym kotle, nie koniecznie kaskada sieciowa – kaskada sieciowa (CASCADE, node 0x78/0x7A-0x7F) ma odrębną logikę przez CAN, jeszcze nie zlokalizowaną). Wymaga dalszej weryfikacji (dynamicznej, przez wstrzyknięcie danych do tej tablicy w emulatorze) zanim zostanie nazwane ostatecznie.
+
+## Pass Ghidra #2 – regulator kaskady (pewność: S) – namierzony dzięki rozszerzonemu func_xref (scenariusz `cascade_master`)
+**`FUN_08020530`** – regulator poziomu mocy kaskady (histereza czasowa, krok ±1 "aktywny kocioł"):
+- `param_1+0x24` – wskaźnik obiektu źródła/bufora z polami: `+0x68` (aktywne/gotowe), `+0xAA` (próg mocy), `+0xAC` (aktualna moc×10), odczyt obciążenia przez `FUN_08026836(obj)` (prawdopodobnie % zapotrzebowania/energii bufora).
+- `param_1+0x17`/`+0x18` – progi **minimalnej/maksymalnej energii [%]** (par. `Cascade minimal/maximal energy [%]` 0x3515/0x3516).
+- `param_1+0x19`/`+0x1A` – **czas do zwiększenia/zmniejszenia poziomu mocy [min]** (par. 0x3517/0x3518), przeliczany ×60 na sekundy.
+- `param_1+0x1B` – **bieżący poziom mocy kaskady** (liczba aktywnych kotłów, par. `Cascade current power lvel` 0x3519), `+0x1C` – limit górny (liczba kotłów w kaskadzie, z `Cascade slaves number`+1).
+- `param_1+0x1E`/`+0x20` – liczniki czasu utrzymywania warunku (odpowiednio dla zwiększenia/zmniejszenia); gdy przekroczą próg czasowy → `+0x1B` zmienia się o ±1 (z ograniczeniem 1..+0x1C), liczniki zerowane. Gdy źródło nieaktywne (`+0x68==0`) – wszystko zerowane.
+- To jest klasyczny **regulator krokowy kaskady kotłów** (step controller): dokłada kolejny kocioł gdy zapotrzebowanie/obciążenie przekracza próg maksymalny przez zadany czas, zdejmuje gdy spada poniżej progu minimalnego.
+
+**`FUN_0807369E`** – obsługa odpowiedzi SDO/TPDO od kotła podrzędnego w kaskadzie: dekoduje odpowiedź SDO (ID `0x584+node`) na żądanie parametru `0x2001` (Boiler temp) lub ramkę `0x1EE+node`; przy poprawnym odczycie ustawia wartości wewnętrzne (`+0x10` = wynik, prawdopodobnie zadana temp. dla danego slave'a, z przeliczeniem przez funkcję odwrotną `0x0802534C` gdy `+0x12==1`). Wywoływana per-slave (3 instancje → zapis do param `0x200D/0x200E/0x200F` "Remote boiler N requested temp[C]").
+- Razem: `FUN_08020530` liczy ile kotłów podrzędnych ma pracować, a `FUN_0807369E`/otaczająca go pętla w `slave_poll 0x08073592` rozsyła do nich przez SDO zadaną temperaturę.
