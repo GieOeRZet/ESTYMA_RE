@@ -445,3 +445,25 @@ konkretnym wariancie firmware/modelu kotła (`0x370A "Boiler image selector"=3`,
 funkcja serwisowa wymagająca dodatkowego sprzętu diagnostycznego). **Zamykam ten kierunek badań
 na tę rundę** – temat zostaje otwarty, wymaga albo analizy I2C/SPI peryferiów (0x40013000 SPI1,
 0x40005400 I2C1 itp.), albo weryfikacji na realnym sprzęcie.
+
+## Pass Ghidra #2 – pełnozakresowy test peryferiów (APB/AHB + bit-band): zamknięcie rundy (pewność: W – metoda; S – wniosek)
+
+Ostatnie rozszerzenie (`tools/outtest_gpio.py`, zakres `0x40000000-0x50061000` + alias
+bit-band `0x42000000-0x44000000` – praktycznie cała przestrzeń peryferyjna STM32F4) dało 7
+dotkniętych adresów, **identycznych w każdym z 6 wariantów** (baseline + 5 testów wyjść):
+`0x40000034` (TIM2_CCR1, PWM dmuchawy – jak poprzednio), oraz `0x40024050,54,58,5c,0x40024154,
+0x40024174` – to zakres **BKPSRAM** (backup SRAM, `0x40024000` na STM32F42x), **już wcześniej
+udokumentowany** w `docs/LOGIKA_PALNIKA.md` jako okresowy zapis trwałego stanu palnika
+(`0x08062BC4/BC8`), niezwiązany z wyjściami testowymi.
+
+**Wniosek końcowy tej rundy**: przy pełnym pokryciu przestrzeni peryferyjnej MCU, parametry
+testowe wyjść (igniter/blower/storage_feeder/grate/burner_feeder) **nie generują żadnego
+możliwego do zaobserwowania zapisu peryferyjnego** poza istniejącą, niezwiązaną z nimi pracą
+PWM dmuchawy i zapisem stanu do BKPSRAM. To wyklucza zarówno hipotezę "CAN RPDO", jak i prostą
+hipotezę "GPIO/inny peryferał bezpośrednio". Pozostałe możliwości: (1) ścieżka zapisu wymaga
+dodatkowego wyzwolenia nieobecnego w czystym SDO-write (np. zatwierdzenie przez interfejs GUI,
+które wykonuje dodatkową logikę poza prostym ustawieniem parametru), (2) efekt jest realizowany
+przez obiekt zapłonnika/wyjścia wskazywany przez `FUN_08020640` (patrz `LOGIKA_PALNIKA.md`,
+`obj BO+0x198`), którego nie rozłożono jeszcze do końca – **następny krok, jeśli wątek wróci**:
+rozebrać `FUN_08020640` instrukcja po instrukcji zamiast metodą czarnej skrzynki. Zamykam ten
+wątek na tę sesję — brak dalszych tanich eksperymentów dynamicznych do wypróbowania.
