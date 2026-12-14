@@ -21,7 +21,7 @@ Cel projektu: **pełny reverse engineering** firmware `FW2213TK` (panel/sterowni
 | `LOGIKA_PALNIKA.md` | obiekt palnika 0x20020C4C, maszyna stanów, BKPSRAM, otwarte kwestie | średnia, w toku |
 | `tx_profile.md` | okresowy profil TX panelu | średnia |
 | `napisy.tsv` | 962 stringi z adresami | wysoka |
-| `func_param_xref.json` | mapa funkcja → parametry (R/W) z emulacji | w toku |
+| `FUNKCJE.md`, `func_param_xref.json` | katalog funkcji: które parametry czyta/zapisuje (z emulacji) | wysoka co do dostępu, niepełna |
 | `*_raw.json`, `sdo_scan.csv`, `rx_fuzz.json`, `ntc_cal.json` | surowe wyniki eksperymentów (patrz skrypty o tej samej nazwie w `tools/`) | dane |
 
 ## Wyniki w skrócie [wszystko z analizy statycznej + emulacji, NIE ze sprzętu]
