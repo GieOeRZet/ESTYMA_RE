@@ -132,3 +132,21 @@ w0-w2 TPDO1, TPDO4) mogą być zwyczajnie nieużywane przez logikę tego FW (rez
 produktu) – test wartością 300 nie dał żadnej reakcji w żadnym z nich. Wątek otwarty, ale niskiego
 priorytetu (nie blokuje zastąpienia panelu wg wniosku z §6a – liczy się to, co panel faktycznie
 czyta, a to już zmapowane w §9).
+
+## 9b. Dodatek – jak obieg CO wybiera źródło temperatury pokojowej (pewność: Ś)
+
+Rozbiór `ch_circuit_control 0x0806E3C4` w miejscu obsługi `Room temp sensor type` (typ 1/2/5 =
+moduł CAN/VideRoom, typ 3 = radiowy, typ 4 = styk termostatu): pole `r8+0x14` (osobne dla
+każdego obiegu) to **struktura ze wskaźnikami do kilku możliwych źródeł** – `[r8+0x14+4]` dla
+typu 1/2/5 (wywołanie wirtualne, odczyt temp. przez interfejs generyczny), `[r8+0x14+0xc]` dla
+typu 3 (radiowy, przez `FUN_0801FF24`), `[r8+0x14+0x10]` dla typu 4 (styk termostatu, odczyt
+bitu). **Wniosek**: który fizyczny moduł/węzeł CAN faktycznie karmi dany obieg, jest ustalane
+**raz, przy wiązaniu/konfiguracji obiegu** (wypełnienie tych wskaźników), nie przez dodatkowy
+parametr wybierany w locie – stąd `CH sensor use` to tylko flaga włącz/wyłącz, a nie indeks
+kanału. To wyjaśnia (pośrednio) **dlaczego dodatkowe słowa analogowe TPDO modułów CAN IO (poza
+już zmapowanymi w §9) nie reagowały w teście z §9a**: logika obiegu CO czyta temperaturę
+pokojową wyłącznie przez ten generyczny wskaźnikowy interfejs (najpewniej spięty z modułem
+VideRoom, który ma własne, osobne węzły CAN 0x64-0x67), a nie bezpośrednio z surowych słów
+analogowych modułu CAN IO. Miejsce, gdzie te wskaźniki są faktycznie wypełniane (prawdopodobnie
+jednorazowo przy starcie/wykryciu modułów), pozostaje niezlokalizowane – kolejny krok, jeśli
+temat wiązania modułów okaże się istotny dla ESP32.
