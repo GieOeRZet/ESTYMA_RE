@@ -21,6 +21,7 @@ Cel projektu: **pełny reverse engineering** firmware `FW2213TK` (panel/sterowni
 | `LOGIKA_PALNIKA.md` | obiekt palnika 0x20020C4C, maszyna stanów, BKPSRAM, otwarte kwestie | średnia, w toku |
 | `tx_profile.md` | okresowy profil TX panelu | średnia |
 | `napisy.tsv` | 962 stringi z adresami | wysoka |
+| `PINY.md` | mapa pinów MCU z konfiguracji GPIO (AF, kierunki) | wysoka konfiguracja, średnia nazwy sygnałów |
 | `KATALOG_FUNKCJI.tsv`, `PERYFERIA.md` | statyczny katalog 1353 funkcji (rozmiar, callees, stringi, peryferia) i mapa peryferiów | wysoka (statyczna) |
 | `ANALIZA_FUNKCJI.md` | pseudokod odtworzony: krzywa grzewcza CO, biblioteka pomocnicza | wysoka/średnia |
 | `FUNKCJE.md`, `func_param_xref.json` | katalog funkcji: które parametry czyta/zapisuje (z emulacji) | wysoka co do dostępu, niepełna |
