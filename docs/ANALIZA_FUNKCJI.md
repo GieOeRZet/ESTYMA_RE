@@ -356,3 +356,23 @@ mechanizm stojący za „zależnie od konfiguracji” z celu tej sesji – na po
 (nie GUI) jest już potwierdzony na W. Powiązanie z widocznością pozycji menu GUI pozostaje
 otwarte (ekran mógłby albo czytać ten sam resolver, albo oddzielnie odpytywać parametry
 konfiguracyjne przez SDO/model TouchGFX).
+
+## Pass Ghidra #2 – test wyjść (Out Test) vs RPDO: wynik negatywny, ale czysty i rozstrzygający (pewność: S)
+
+Powtórzono test parametrów "Igniter/Blower/Storage feeder/Grate/Burner feeder test" (`8836,
+8835, 8793, 8825, 8853`), tym razem z palnikiem **realnie wymuszonym w stanie 2 (praca/
+modulacja)** przez bezpośrednie poke'owanie obiektu palnika (`BO+0x11c=2` co tick + flagi bazowe
+`+0xF2=3,+0x1C4=1,+0x1C5=1,+0x1CB=0`, jak w `tools/state_graph.py`), zamiast bezczynnego biegu
+jak w poprzedniej (odrzuconej jako szum) próbie. `tools/outtest_working.py`: 6 biegów po 8000
+ticków (1 baseline "none" + 5 z pojedynczym testem aktywnym), odczyt ostatnich ramek RPDO
+`0x256/0x356/0x456`. Wynik: **identyczny, w pełni deterministyczny** dla wszystkich 6 wariantów
+(`1110(0x456)=0000d90200000000`, `854(0x356)=0000000000000000`, `598(0x256)=0008200000000000`)
+— brak jakiejkolwiek różnicy. W przeciwieństwie do poprzedniej próby (szum/jitter z powodu
+niezdeterminowanego stanu bezczynnego) ten wynik jest **czysty i powtarzalny**, więc traktuję
+go jako rozstrzygnięcie (nie tylko brak dowodu): **parametry testowe wyjść nie wpływają na te
+3 ramki RPDO, gdy palnik jest wymuszony w stanie "praca"**. Hipoteza wyjaśniająca (nie
+zweryfikowana): tryb "Out Test" w realnym sprzęcie prawdopodobnie działa tylko gdy palnik jest
+**wyłączony/bezczynny** (ręczny test serwisowy aktuatorów), a logika modulacji w stanie
+roboczym nadpisuje/ignoruje te flagi testowe — do potwierdzenia przez odwrotny eksperyment
+(stan 0/6 + test) w kolejnej rundzie. Zamyka obecną fazę wątku "mapowanie RPDO wyjść" jako
+**"nie w stanie pracy" – potwierdzone**, pozostawia otwarte: mapowanie w stanie bezczynnym.
