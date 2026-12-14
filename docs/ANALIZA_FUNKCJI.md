@@ -98,3 +98,10 @@ To wygląda na mechanizm obsługujący **kilka fizycznych źródeł ciepła na k
 
 **`FUN_0807369E`** – obsługa odpowiedzi SDO/TPDO od kotła podrzędnego w kaskadzie: dekoduje odpowiedź SDO (ID `0x584+node`) na żądanie parametru `0x2001` (Boiler temp) lub ramkę `0x1EE+node`; przy poprawnym odczycie ustawia wartości wewnętrzne (`+0x10` = wynik, prawdopodobnie zadana temp. dla danego slave'a, z przeliczeniem przez funkcję odwrotną `0x0802534C` gdy `+0x12==1`). Wywoływana per-slave (3 instancje → zapis do param `0x200D/0x200E/0x200F` "Remote boiler N requested temp[C]").
 - Razem: `FUN_08020530` liczy ile kotłów podrzędnych ma pracować, a `FUN_0807369E`/otaczająca go pętla w `slave_poll 0x08073592` rozsyła do nich przez SDO zadaną temperaturę.
+
+## Pass Ghidra #2 – dyspozytor kaskady `FUN_080204A4` (co 1 s) (pewność: S)
+Wołany co 10 ticków (1 s) gdy kaskada aktywna (`param_1+6==1`). Kroki:
+1. Woła regulator poziomu mocy `FUN_08020530` (patrz wyżej) → aktualizuje `+0x1B` (liczba kotłów, które mają pracować).
+2. Odczytuje tryb źródła `+0x6A` obiektu bazowego (`+0x24`) do `+0x12` (prawdopodobnie tryb pracy: zima/eko/wył.).
+3. Dla **4 jednostek** (kocioł master + do 3 slave, pola progów `+0x13`(master),`+0x14`(slave1),`+0x15`(slave2),`+0x16`(slave3) – próg poziomu mocy, przy którym dana jednostka ma zostać włączona): jeśli bieżący poziom mocy kaskady `+0x1B` < próg danej jednostki → wysyła komendę **7 (STOP/standby)**, inaczej wysyła bieżący tryb pracy `+0x12`. Master dostaje komendę przez zapis bajtu (`+0x38`), slave'y przez obiekty-polecenia (`+0x3C/0x40/0x44`, wywołanie vtbl+4 – prawdopodobnie kolejkujące wysyłkę SDO zapisu parametru trybu pracy do danego węzła CAN).
+- **Wniosek**: kaskada włącza kolejne kotły w ustalonej kolejności (progi rosnące master→slave1→slave2→slave3), nie naprzemiennie/rotacyjnie w tej wersji FW (brak tu licznika rotacji motogodzin – mogą go realizować same wartości progów ustawiane gdzie indziej, do zweryfikowania).
