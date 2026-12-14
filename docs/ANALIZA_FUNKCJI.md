@@ -496,3 +496,25 @@ dzielenie `sdiv` do uśredniania, reset bufora wartościami sentinel 0xffff) –
 filtra pomiarowego (np. uśrednianie odczytu czujnika/sygnału), **nie ma żadnych zapisów do
 przestrzeni peryferiów** (brak odwołań do adresów >=0x40000000). Wątek "fizyczny zapis wyjścia
 testowego" pozostaje otwarty – `FUN_08020640` odrzucony jako kandydat.
+
+## Pass Ghidra #2 – Retry ID alarmu -> nazwa: potwierdzony negatyw (inna kolejność też nic nie zmienia)
+
+Powtórzono próbę dynamicznego dopasowania ID->tekst na ekranie "Historia alarmów", tym razem
+podnosząc alarm (`alarm_raise(0x20024794,id)`) **przed** wejściem na ekran (poprzednio: po), dla
+15 różnych ID (w tym 0x1f/0x20 – CWU, 0x73 – CAN watchdog, oraz 1-10). Wynik: dla **każdego** ID
+ekran rysuje dokładnie ten sam zestaw tekstów (ID: 38,39,51,72,263,264,265,266,268,269,292,436,
+437,454,470) – prawdopodobnie stały "chrom" ekranu (nagłówki/pusta lista), bez realnej wstawki.
+**Potwierdza to wcześniejszy wniosek**: ekran Historii nie czyta z bufora aktywnych alarmów pod
+`0x20024794` wprost przez `alarm_raise` – musi istnieć osobna funkcja "zapisz zdarzenie do
+historii" (różna od `alarm_raise`, który tylko ustawia stan "aktywny"), jeszcze niezlokalizowana.
+Wątek pozostaje otwarty na przyszłą sesję (wymaga znalezienia funkcji zapisującej per-zdarzeniowy
+log, nie stanu aktywnego).
+
+## Pass Ghidra #2 – Scrollowane crawl-y BUFFER/CASCADE: porzucone (zbyt wolne, nie trafiły w gałąź)
+
+Dwie próby scrollowanego crawla (`doscroll=1`, maxnodes=6, maxdepth=2) celowane na ekrany
+ustawień BUFFER i CASCADE zostały przerwane po ~29 min realnego czasu – crawler w tym budżecie
+węzłów utknął w ogólnej gałęzi "MAIN/BURNER" (eksploracja kafelka palnika), nie docierając do
+hamburger->MENU->BUFFER/CASCADE. Potwierdza to wcześniejszy wniosek: `doscroll=1` jest przy
+obecnej szybkości emulacji niepraktyczny do eksploracji nawet wąsko ukierunkowanej – wymagałby
+albo dedykowanej nawigacji "na sztywno" (bez ogólnego BFS), albo przyspieszenia emulatora.
