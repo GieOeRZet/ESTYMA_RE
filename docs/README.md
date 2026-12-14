@@ -1,0 +1,35 @@
+# ESTYMA_RE – indeks dokumentacji (CZYTAJ NAJPIERW)
+
+Cel projektu: **pełny reverse engineering** firmware `FW2213TK` (panel/sterownik Estyma igneoTOUCH) tak, aby na jego podstawie dało się zbudować własny sterownik (z danych: sprzęt, protokół, logika, wzory, parametry). **Na razie NIE budujemy softu** – tylko analiza i dokumentacja. Nie dodawać niczego, o co użytkownik nie prosił.
+
+## Szybki start dla nowej sesji
+1. Plik: `docs/FW2213TK.bin` (sha256 `1d679d68…c5071`), surowy obraz Cortex-M4/Thumb-2, **baza 0x08010000** (offset pliku + 0x08010000). Bootloader (0x08000000–0xFFFF) poza plikiem.
+2. Narzędzia w `tools/` (Python 3, `pip install capstone unicorn`). Wspólne: `fwlib.py` (BASE, u32, dis, func_start), `cg.py` (zcache'owany dezasembler 0x08010000–0x080A6000), `emu.py`/`boot.py`/`sched.py` (emulator Unicorn: `Sim().run_estyma(ticków)`, `inject(id,data)`, `sdo_read/sdo_write`, ramki TX w `sm.frames`). **Uwaga:** przed `inject` zawsze `run_estyma(2000)`; hooków pamięci Unicorn (`HOOK_MEM_*` na zakresach) nie używać – psują emulację; używać hooka kodu.
+3. Eksperymenty uruchamiać na 4 procesach (`multiprocessing.Pool(4)`).
+
+## Mapa dokumentów
+| Plik | Zawartość | Pewność |
+|---|---|---|
+| `RAPORT_FW2213TK.md` | wstępny raport: baza, wektory, zegary, zadania RTOS, stringi, CRC | wysoka (stare części protokołu nieaktualne) |
+| `PROTOKOL_CAN.md` | **protokół CAN**: 125 kbit/s, SDO węzeł 4 (0x604/0x584), RX/TX mapy, TPDO/RPDO, §7 mapa wyjść, §8–9 wejścia | patrz tagi [W]=zweryfikowane w emulatorze, [Ś]/[N]=hipotezy |
+| `PARAMETRY.md`, `parametry.csv` | 655 parametrów z rejestru (id, nazwa, typ, min, max, domyślna, RW, adres RAM) | wysoka |
+| `LOGIKA_PALNIKA.md` | obiekt palnika 0x20020C4C, maszyna stanów, BKPSRAM, otwarte kwestie | średnia, w toku |
+| `tx_profile.md` | okresowy profil TX panelu | średnia |
+| `napisy.tsv` | 962 stringi z adresami | wysoka |
+| `func_param_xref.json` | mapa funkcja → parametry (R/W) z emulacji | w toku |
+| `*_raw.json`, `sdo_scan.csv`, `rx_fuzz.json`, `ntc_cal.json` | surowe wyniki eksperymentów (patrz skrypty o tej samej nazwie w `tools/`) | dane |
+
+## Wyniki w skrócie [wszystko z analizy statycznej + emulacji, NIE ze sprzętu]
+- Obraz: STM32F4 (LTDC/DMA2D), TouchGFX + FreeRTOS, taski GUI/Estyma/CanRx/CanTx.
+- Komunikacja wyłącznie CAN2, 125 kbit/s (potwierdzone przez użytkownika z dokumentacji producenta). Panel = serwer SDO węzła 4; moduły (CAN IO/MINI/BIG, lambda, gateway…) przez PDO.
+- Panel zawiera **pełną logikę kotła** (palnik, podajniki, PID, obiegi CO/CWU, kaskada…) – 655 parametrów.
+- Wejścia TPDO (temperatury) i część wyjść RPDO zmapowane; logika palnika (stany 0–10, `0x08062B0C`/`0x08062F20`) częściowo rozpracowana.
+
+## Jak odtwarzać kluczowe wyniki
+- parametry: `tools/params_live.py`; skan SDO: `tools/sdo_scan.py`; profil TX: `tools/tx_profile.py`; wejścia: `tools/chan_sweep.py`; wyjścia: `tools/io_map_par.py`, `tools/tpdo_inject.py`; palnik: `tools/burn_*.py`; kalibracja NTC: `tools/ntc_cal.py`; mapa funkcja→parametr: `tools/func_xref.py`.
+
+## Zakres „do zrobienia” (pełny RE)
+1. Katalog funkcji (nazwy z parametrów/stringów), 2. wzory i regulatory (PID, krzywe grzewcze, przeliczenia NTC/lambda), 3. maszyna stanów palnika i źródła żądania pracy, 4. pełna mapa wejść/wyjść modułów, 5. peryferia sprzętowe (GPIO/SPI/I2C/ADC/RTC/FMC), 6. harmonogramy/RTC, 7. alarmy/błędy.
+
+## Poza zakresem (nie zlecone)
+`esp32/estyma_gateway/` – szkic firmware ESP32 powstał z mojej inicjatywy; **nie rozwijać dopóki użytkownik o to nie poprosi**.
