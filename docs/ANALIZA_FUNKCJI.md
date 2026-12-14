@@ -195,3 +195,55 @@ TouchGFX czytający inną strukturę RAM lub kolejkę zdarzeń).
 
 Skrypty: `tools/alarm_scan.py` (skan statyczny literałów), `tools/alarmnames.py` (próba
 dynamicznego dopasowania ID→tekst, wynik: nieudana, zachowana do dalszych prób).
+
+## Pass Ghidra #2 – regulacja obwodu bufora (zasobnika ciepła) `FUN_080264f4`/`FUN_080266b8` (pewność: S)
+
+Znaleziono funkcję **obwodu bufora**, dotąd brakującą na liście otwartych wątków
+(`docs/MAPA_SYSTEMU.md`). Zidentyfikowana przez `func_param_xref.json`: `0x080266b8` czyta/pisze
+parametry `8469` (Buffer bottom set temperature), `8833` (Buffer minimal pump temperature),
+`12660` (Buffer internal energy [%]), `8466/8467` (Buffer top/bottom measured temperature),
+`12657..12659` (Buffer T1/T2/T3 measured temperature) — jednoznacznie obwód bufora.
+
+- **`FUN_080264f4`** (rozmiar 452B) — **główny tick obwodu bufora**, struktura analogiczna do
+  `boiler_main_tick (0x08068a68)`: woła `FUN_080266b8()` (odczyt czujników bufora, patrz niżej),
+  potem `FUN_080267c6(param_1)` (centralny agregator zapotrzebowania, wynik → `+0xb6`, dokładnie
+  jak w kotle/kaskadzie). Brama włączenia: `+0xa6==1 && +0xa7==1` (dwa warunki konfiguracyjne/
+  gotowości) inaczej stan `+0x6a=7` (off) i reset. Docelowa temperatura `+0xaa`: albo stała
+  `+0x9c`, albo z harmonogramu (`FUN_08020d50`/`FUN_08020cd2` na poddobiekcie `+8` — ten sam
+  mechanizm co `schedule_active`). Histereza wokół zmierzonej `+0xac` vs zadanej×10 ustawia
+  tryb pracy `+0x6a = +0x9e + hysteresis(+0xa1)`. Modulacja mocy `+0x6d`: jeśli włączona
+  (flaga `+0xa5`) i zapotrzebowanie centralne `+0xb6>29` → `0x50/0x3c/0x28` (80/60/40%) wg progów
+  50/80%, inaczej 100%. Druga histereza (`+0x72` vs `+0xae+próg×10`) steruje flagą pompy `+0x69`/
+  `+0x76`. Flaga ładowania/rozładowania bufora `+0xa8`. Na końcu woła na poddobiekcie `+8`
+  (tablica N "powiązanych obwodów/źródeł", patrz niżej): `FUN_08020d74` (rozgłoszenie
+  fault/potrzeby, warunkowe per-wpis flagą `+0xc`="aktywny"), `FUN_08020dd2` (rozgłoszenie
+  flagi, bezwarunkowe), `FUN_08020e06` (rozgłoszenie 16-bit temperatury = max(`+0x72`,`+0xac`)).
+- **`FUN_080266b8`** (270B) — odczyt/przeliczenie czujników bufora (T1/T2/T3, góra/dół),
+  zapis `12660` (energia bufora w %) używanej następnie przez `FUN_080264f4` jako próg modulacji
+  i przez centralny agregator demand.
+
+### Doprecyzowanie semantyki tablicy `obiekt+0x8` ("multi-source/door")
+
+Odkrycie, że **dokładnie te same funkcje** (`FUN_08020d74`/`FUN_08020dd2`/`FUN_08020dec`/
+`FUN_08020e06`/`FUN_08020e20`/`FUN_08020e44`) są wołane zarówno przez `boiler_main_tick`
+(kocioł) jak i `FUN_080264f4` (bufor) na ich WŁASNYCH poddobiektach `+8`, dowodzi że to
+**generyczny, wielokrotnego użytku mechanizm rozgłaszania stanu obwodu do powiązanej listy
+"odbiorców/peerów"** (tablica wskaźników, licznik w `+0x50`), używany identycznie przez każdy
+typ obwodu grzewczego (kocioł, bufor, prawdopodobnie też CH/solar/kaskada) — **nie** jest to
+coś specyficznego dla fizycznych czujników drzwi ani wyłącznie dla kaskady kotłów. Rozbiór
+`FUN_08020d74`: dla każdego wpisu `i` w tablicy (wskaźnik na obiekt peera) ustawia bajt
+`peer+6` na `param_2`, warunkowo zależnie od `peer+0xc` ("czy wpis aktywny") — czyli żywi
+najwyraźniej stan "fault/potrzeba" do pod-struktur `peer`. `FUN_08020dd2`/`FUN_08020dec`
+analogicznie ustawiają `peer+7`/`peer+8` bezwarunkowo. `FUN_08020e06` ustawia 16-bit `peer+0xa`
+(temperaturę). `FUN_08020e20` (używana w bramie decyzyjnej kotła `FUN_08069158`) zwraca true
+jeśli **którykolwiek** `peer+1` ma ustawiony bit awarii — czyli to międzyobwodowa blokada
+("nie grzej, jeśli powiązany obwód zgłasza awarię"). `FUN_08020e44` dodatkowo odczytuje
+podwójną referencję `**peer` (bajt spod wskaźnika we wskaźniku) z timeoutem `peer_count×600`
+ticków — zachowanie zgodne z wcześniejszym opisem "flaga po utrzymującym się stanie
+(np. wszystkie drzwi otwarte) dłużej niż próg", ale może równie dobrze dotyczyć utrzymującego
+się braku zapotrzebowania z żadnego powiązanego obwodu. **Wniosek końcowy**: to generyczny,
+reużywalny mechanizm "circuit link/interlock array", nie osobna struktura kaskady ani czujnik
+drzwi — temat uznaję za domknięty na poziomie S (średnia pewność, pełna pewność wymagałaby
+dynamicznego namierzenia wskaźników w RAM, co nie było celem tej sesji).
+
+Aktualizacja `docs/nazwy_funkcji.tsv`: `0x080264f4 buffer_tick`, `0x080266b8 buffer_update_temps`.

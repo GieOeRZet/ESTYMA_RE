@@ -46,3 +46,5 @@ addr	nazwa	opis	pewnosc
 0x080754a9	CanTxTask	zadanie nadawania CAN	W
 0x08074519	SystemInit	taktowanie, VTOR	W
 0x080a4645	__main	IAR init danych -> main	W
+0x080264f4	buffer_tick	glowny tick obwodu bufora (zasobnika ciepla): histereza, modulacja mocy wg zapotrzebowania centralnego, sterowanie pompa, rozgloszenie stanu do powiazanych obwodow	S
+0x080266b8	buffer_update_temps	odczyt/przeliczenie czujnikow bufora T1-T3 gora/dol, zapis energii bufora [%] (param 12660)	S

@@ -41,8 +41,18 @@ Pełny opis: `docs/PROTOKOL_CAN.md`, `docs/PARAMETRY.md` (655 parametrów). Reje
 `docs/EMULACJA_GUI.md` – emulacja TouchGFX 1:1, teksty `docs/TEKSTY_UI.tsv` (495×8 jęz.), crawler menu `tools/menucrawl.py` (wyniki w `docs/menu_shots/`, JSON drzewa w toku).
 
 ## 12. Otwarte wątki (do kolejnych rund)
-- Pełna lista ~20+ ID alarmów z nazwami (dopasowanie dynamiczne tekst↔ID).
-- Bufor ciepła: funkcja regulacji (T1/T2/T3, energia %) – jeszcze nie namierzona wprost (dostęp przez offsety struktury, nie literały).
-- Dokładna semantyka `boiler+0x8` (czy to fizyczna kaskada czy moduły podajnika/drzwiczek).
-- Pełne drzewo menu (crawler w toku – zależne od konfiguracji: domyślna/bufor/kaskada/solar).
-- Mapowanie bitów RPDO dla zapłonu/dmuchawy/podajników (wyjścia fizyczne per moduł CAN).
+- [CZĘŚCIOWO] Lista ID alarmów: 26/37/24 literałowych miejsc wywołania raise/deactivate/test
+  namierzonych statycznie (`tools/alarm_scan.py`, `docs/ANALIZA_FUNKCJI.md`), ale część ID jest
+  obliczana dynamicznie (np. `FUN_0806e834`: `idx+0x14`/`idx+0x18`) i nie mieści się w skanie.
+  Próba dynamicznego dopasowania ID→tekst na ekranie "Historia alarmów" nie powiodła się –
+  ekran czyta z innego źródła niż tablica aktywnych alarmów pod `0x20024794` (patrz ANALIZA_FUNKCJI.md).
+- [ZAMKNIĘTE] Bufor ciepła: `buffer_tick 0x080264f4` / `buffer_update_temps 0x080266b8` –
+  namierzone przez dynamiczny func_param_xref (dostęp do parametrów T1-T3/góra/dół/energia%).
+- [ZAMKNIĘTE, pewność S] Semantyka `obiekt+0x8`: generyczna, reużywalna tablica "powiązanych
+  obwodów/peerów" (rozgłoszenie fault/gotowość/temperatura), używana identycznie przez kocioł
+  i bufor – nie jest specyficzna dla kaskady ani czujników drzwi.
+- Pełne drzewo menu (crawler w toku – zależne od konfiguracji: domyślna/bufor/kaskada/solar;
+  pierwszy wynik: `docs/menu_tree_broad.json`, 10 węzłów, płytki przebieg bez przewijania).
+- Mapowanie bitów RPDO dla zapłonu/dmuchawy/podajników (wyjścia fizyczne per moduł CAN) –
+  próba pod emulacją dała wynik szumowy (wartości zmieniające się niezależnie od testowanego
+  wyjścia), odłożone do czasu dokładniejszej emulacji modułów/stanu palnika.
