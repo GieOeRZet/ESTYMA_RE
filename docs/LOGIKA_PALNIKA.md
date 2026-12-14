@@ -20,3 +20,17 @@ Surowe u16 w TPDO2 w0 CAN IO BIG → 0x2001 [dC]: raw<768 → 0 (zwarcie/brak), 
 - Źródło „żądania pracy” `obj+0x1C4`: nie znaleziono zapisów (tylko odczyty w 0x8062E36/0x8062E76 i ustawianie przez wskaźnik r5 w 0x08062B0C). Hipoteza: ustawiane pośrednio przez metodę wirtualną obiektu z `[obj+0x180]` (wynik 0/1/2 + odczyt temperatury `obj+0x112`, progi 0x2BC=70,0 °C i 0x2A8=68,0 °C przesuwane o 10·`obj+0x284`).
 - Osiem wariantów klas palnika (`mov r0,#0x1C6` w 0x0805FF64…0x080612E0) – inne typy paliw/palników; aktywny wariant zależy od parametrów (0x370A „Boiler image selector” = 3, tryb `obj+0xF2`).
 - Plan: wstrzyknąć stan obiektu (flaga 0x1C5=1, stan 0) oraz sprawdzić zapisy do RPDO podczas pracy; potem zmapować bity wyjść na zapalarkę/dmuchawę/podajniki.
+
+## Maszyna stanów palnika – wyniki eksperymentów z wymuszaniem flag (`tools/flag_sweep.py`, `flag_sweep2.py`, `state_graph.py`; surowe: `flag_sweep*_raw.json`, `state_graph_raw.json`) [W: zachowanie w emulatorze; Ś: nazwy]
+Obiekt palnika `BO=0x20020C4C`. Blok flag zdarzeń (bajty) od `BO+0x1C6`; wymuszenie flagi = 1 przy zimnym kotle (150 dC), tryb `BO+0xF2`=3, żądanie `BO+0x1C4`=1, `BO+0x1C5`=1:
+| Flaga | Efekt [W] | Interpretacja [Ś] |
+|---|---|---|
+| `+0x1CB` (domyślnie 1 po starcie) | =0 → stan 0 (wyłączony), dmuchawa 0 | „blokada/zezwolenie” – 1 wpuszcza w tryb oczekiwania (6→1) |
+| `+0x1C7` | w stanie 1 dmuchawa 20 → 1 % | tryb minimalnej dmuchawy / pauza |
+| **`+0x1DA`** | **stan 1 → stan 2**, dmuchawa 100→30 %, później „Burner power” 0x4005 → 30 % | warunek startu/pracy (np. rozpalenie zakończone); w stanie 2 działa funkcja `0x08063C04` (cykl podajnika wg `obj+0xFA`, moc dmuchawy z `obj+0x179`) |
+| **`+0x1EE`** | stan 2 → **stan 5**, dmuchawa 70 % (= „Modulation blower power on wood” 0x3000) | warunek zakończenia/wypalania [N] |
+| `+0x1C8` | w stanie 2 dmuchawa 30 → 1 % | |
+Sekwencja startowa (zimny kocioł): stan 0 → 6 (po inicjalizacji z BKPSRAM: flaga zapisu = 0) → 1 (dmuchawa 100 % kopniak, potem **20 %** = „Fireup blower power on wood” 0x3005) → [flaga 0x1DA] → 2 (dmuchawa **30 %** = „Blower power during fire up” 0x2289 / „Incandescing blower power on wood” 0x3006) → [flaga 0x1EE] → 5 (dmuchawa **70 %** = „Modulation blower power on wood” 0x3000).
+Nie znaleziono dotąd funkcji ustawiających flagi `+0x1DA`/`+0x1EE` (nie wykonują się w scenariuszach z modułami CAN IO bez żywych czujników spalin/jasności) – to kolejny cel (**źródło flag = logika wykrywania rozpalenia: temperatura spalin 0x2xxx, jasność płomienia 0x2250, czas minimalny rozpalania 0x370C=1 min, preheat zapalarki 0x370D=30 s**).
+Wymuszenie samego stanu `BO+0x11C` jest nadpisywane w pierwszym ticku (poke stanu nie ma efektu) – graf przejść z dowolnego stanu wymaga poke'owania flag zamiast stanu.
+Mapowanie parametrów dmuchawy na wartości zaobserwowane: 0x3005=20, 0x2289=30, 0x3006=30, 0x3000=70, 0x300C=50 (burning off), 0x3007/0x3705/0x3717=20 (pauza/hold).
