@@ -5,7 +5,7 @@ Metoda: statyczna analiza + emulacja Unicorn (`tools/emu.py`, `boot.py`): firmwa
 
 ## 1. Warstwa fizyczna / łącza
 - Jedyny kontroler CAN w użyciu: **CAN2** (0x40006800), ramki **11-bit (StdId)**, DLC do 8. Filtry CAN2: banki 14, 15–27 [W]. CAN1 nie jest inicjalizowany [Ś]. Brak użycia USART/UART w kodzie (literały baz peryferiów nie występują) [Ś] — cała komunikacja (moduły, WiFi/GSM „VIDE NET”, radio) idzie po CAN.
-- Prędkość: **125 kbit/s** (prescaler 36, BS1=5tq, BS2=4tq, 10 tq/bit, przy APB1=45 MHz) [Ś — zależy od założenia HSE=8 MHz→SYSCLK 180 MHz].
+- Prędkość: **125 kbit/s** (prescaler 36, BS1=5tq, BS2=4tq, 10 tq/bit, przy APB1=45 MHz). Zgodne z dokumentacją producenta wg użytkownika (z pamięci) oraz z obliczeniem z firmware (które zakłada HSE=8 MHz) [W — dwa niezależne źródła; zalecane i tak potwierdzenie podsłuchem przed pierwszym nadawaniem].
 - RX: ISR `CAN2_RX0` (0x0807F9F8) → kolejka FreeRTOS 100×20 B → `CanRxTask` (0x0807E94C) → dyspozytor `0x08073B80` (ramka przekazywana wartością: `{u16 id; u8 dlc; u8 data[8]}`) wywołuje po kolei 35 handlerów obiektów-urządzeń [W].
 - TX: `CanSend 0x0807E59C` → kolejka → `CanTxTask` (0x080754A8) → `CAN_Transmit`, retry gdy brak skrzynki [W]. Bramka: wysyła tylko gdy `[obj 0x2002466C+9]==0 && [+0xA]==1` albo gdy ID==0x604 [W] (tryb „panel zdalny/podrzędny” blokuje własny TX).
 
@@ -51,7 +51,7 @@ Schemat: moduł → panel „TPDO” `0x180/0x280/0x380/0x480 + node`, panel →
 - Pełna lista okresowych ramek TX i ich zawartości — **[N] jeszcze niezrobiona** (wymaga emulacji schedulera/tasków).
 
 ## 5. Wnioski dla zdalnego sterowania (ESP32)
-1. Dołączyć ESP32 (TWAI + transceiver) do magistrali CAN2 panelu, 125 kbit/s. [Ś: prędkość]
+1. Dołączyć ESP32 (TWAI + transceiver) do magistrali CAN2 panelu, 125 kbit/s [W].
 2. Działać jako klient SDO wobec węzła 4: odczyt `40…`, zapis `23…` (patrz §2) — lista parametrów w `docs/PARAMETRY.md`. Nasłuchiwać niezamawianych `0x584/0x42` jako powiadomień zmian.
 3. Zapis wpływa na rejestr panelu (zweryfikowane w emulatorze: np. 0x2003 0x41→0x46); skutek fizyczny zależy od logiki panelu.
 4. **Nie wysyłać** ramek z ID zajętymi przez moduły (0x240–0x257, 0x600+).

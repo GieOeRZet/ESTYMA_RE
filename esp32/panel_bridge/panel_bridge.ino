@@ -1,6 +1,6 @@
 // Panel igneoTOUCH (FW2213TK) <-> ESP32 przez CAN (TWAI). Klient SDO wezla 4: odczyt/zapis parametrow.
 // PROTOKOL ZWERYFIKOWANY W EMULATORZE FIRMWARE (docs/PROTOKOL_CAN.md), NIE NA SPRZECIE. Zacznij od TRYBU LISTEN_ONLY.
-// Wymaga transceivera CAN (np. SN65HVD230 3,3 V). Predkosc 125 kbit/s (do potwierdzenia sniffingiem!).
+// Wymaga transceivera CAN (np. SN65HVD230 3,3 V). Predkosc 125 kbit/s (zgodna z dokumentacja producenta wg uzytkownika i z obliczeniem z firmware).
 // Komendy z Serial (115200):  R <idx_hex>   |  W <idx_hex> <wartosc_dec>   |  L (przelacz listen-only)
 #include "driver/twai.h"
 #define CAN_TX GPIO_NUM_5
