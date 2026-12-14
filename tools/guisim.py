@@ -11,7 +11,12 @@ class Gui:
         u=s.u
         u.hook_add(UC_HOOK_CODE,s._qr,begin=0x080673b4,end=0x080673b5)
         u.hook_add(UC_HOOK_CODE,s._enq,begin=0x08066df0,end=0x08066df1)
-        s.pc=None
+        s.pc=None;s.touch=None;s.tids=[]
+        u.hook_add(UC_HOOK_MEM_READ,s._txr,begin=0x080697b8,end=0x080697b8+3960*4-1)
+        s.p2id={};s.drawn=[]
+        for i in range(3960): s.p2id[s.sm.e.u32(0x080697b8+4*i)]=i%495
+        u.hook_add(UC_HOOK_MEM_READ,s._str,begin=0x08074a2c,end=0x080a60b8)
+        u.hook_add(UC_HOOK_CODE,s._i2c,begin=0x08072280,end=0x08072281)
     def _qr(s,uc,a,sz,ud):
         s.qr+=1
         uc.reg_write(UC_ARM_REG_R0,1);uc.reg_write(UC_ARM_REG_PC,uc.reg_read(UC_ARM_REG_LR)|1)
@@ -28,6 +33,31 @@ class Gui:
                 for y in range(nl): uc.mem_write(dst+y*ds*2,row)
         except UcError as e: print('dma op err',op,hex(src),hex(dst),ns,nl)
         uc.reg_write(UC_ARM_REG_PC,uc.reg_read(UC_ARM_REG_LR)|1)
+    def _str(s,uc,acc,addr,size,val,ud):
+        k=s.p2id.get(addr)
+        if k is not None: s.drawn.append(k)
+    def _txr(s,uc,acc,addr,size,val,ud):
+        k=(addr-0x080697b8)//4;s.tids.append(k%495)
+    def _i2c(s,uc,a,sz,ud):
+        buf=uc.reg_read(UC_ARM_REG_R2);s.i2c=getattr(s,'i2c',0)+1
+        if s.touch: x,y=s.touch;x=x*8//3+1;y=y*1000//354+1;d=bytes([0x80|(x>>8)&0x3f,x&255,(y>>8)&0x3f,y&255])
+        else: d=bytes([0xc0,0,0xff,0xff])
+        uc.mem_write(buf,d)
+        uc.reg_write(UC_ARM_REG_PC,uc.reg_read(UC_ARM_REG_LR)|1)
+    def tap(s,x,y,down=3,after=6,chunk=4_000_000):
+        s.touch=(x,y)
+        for i in range(down): s.run(chunk)
+        s.touch=None
+        for i in range(after): s.run(chunk)
+    def swipe(s,x1,y1,x2,y2,steps=8,chunk=3_000_000,after=6):
+        for i in range(steps+1):
+            s.touch=(x1+(x2-x1)*i//steps,y1+(y2-y1)*i//steps);s.run(chunk)
+        s.touch=None
+        for i in range(after): s.run(chunk)
+    def settle(s,n=6,chunk=6_000_000):
+        for i in range(n): s.run(chunk)
+    def shot(s,path):
+        s.png(path,0xc0000000)
     def start(s):
         s.u.context_restore(s.ctx);s.u.reg_write(UC_ARM_REG_LR,0x08001001);s.pc=0x08072c8b|1
     def run(s,n):

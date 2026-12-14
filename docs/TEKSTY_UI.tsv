@@ -1,0 +1,496 @@
+id	cs	es	et	en	lt	pl	ro	sk
+0	Topný okruh 1 	Calefacción 1	Küte 1	Heating 1	Šildymas 1	Ogrzewanie 1	Încălzire 1	Ústredné kúren. 1 
+1	Topný okruh 2	Calefacción 2	Küte 2	Heating 2	Šildymas 2	Ogrzewanie 2	Încălzire 2	Ústredné kúren. 2
+2	TÚV	Agua caliente	Tarbevesi	Hot water	Karštas vanduo	Woda użytkowa	Apă caldă menajeră	TÚV
+3	Regulace 	Controlador	Kontroller	Controller	Valdiklis	Sterownik	Controler	Regulácia
+4	Hořák	Quemador	Põleti	Burner	Degiklis	Palnik	Arzător	Horák 
+5	Kotel	Caldera	Katel	Boiler	Katilas	Kocioł	Centrală	Kotol 
+6	Vypnuto	Apagado	Välja lülitatud	Turned off	Išjungtas	Wyłączony	Oprit	Vypnuty 
+7	Čištění 	Limpieza	Puhastus	Cleaning	Valymas	Czyszczenie	Curățare	Čistenie 
+8	Zapálení	Encendiendo	Süütamine	Firing up	Uždegimas	Rozpalanie	Aprindere	Rozhorenie 
+9	Rozhořívání	Incandescente	Stabiliseerimine	Incandescing	Pakaitinimas	Rozżarzanie	Incandescență	Žhavenie
+10	Výkon 1	Potencia 1	Võimsus 1	Power 1	Galia 1	Moc 1	Putere 1	Výkon 1
+11	Výkon 2	Potencia 2	Võimsus 2	Power 2	Galia 2	Moc 2	Putere 2	Výkon 2
+12	Modulace 	Modulación	Moduleerimine	Modulation	Moduliacija	Modulacja	Modulație	Modulácia 
+13	Vyhasínání	Apagando	Tühjaks põlenud	Burning off	Užgesinimas	Wygaszanie	Oprire ardere	Vyhasínanie 
+14	Udržování	Manteniendo	Ootel	Holding	Palaikymas	Podtrzymanie	Menținere	Udržiavanie
+15	Čekání	Standby	Pausil	Standby	Būdėjimo režimas	Postój	Standby	Pauza 
+16	Alarm 	Alarma	Häire	Alarm	Aliarmas	Alarm	Alarmă	Alarm 
+17	Stop 	Parar	Stop	Stop	Stop	Stop	Stop	Stop
+18	Práce 	En Trabajo	Töötab	Work	Darbas	Praca	Funcționare	Práca
+19	Proplach 	Elevando	Puhastus	Rinsing	Skalavimas	Przepłukiwanie	Clătire	Preplach
+20	Mrazová pojistka	Enfriando	Külmub	Freezing	Užšalimas	Zamarzanie	Îngheț	Mrazová poistka
+21	Přehřátí	Sobrecalentamiento	Ülekuumenemine	Overheat	Perkaitymas	Przegrzanie	Supraîncălzit	Prehriatie 
+22	Maximální teplota TÚV	Máx. T. agua	Tarbevesi Vesi MAX	Max water	Vanduo max	Woda max	Apă max.	Maximalna teplota TÚV
+23	Vypnutí 	Apagado	Välja lülitatud	Switched off	Išjungtas	Wyłączone	Oprit	Vypnutie
+24	Chlazení 	Enfriando	Jahutus	Cooling	Šaldymas	Chłodzenie	Răcire	Chladenie
+25	Test	Prueba	Test	Test	Testas	Test	Test	Test
+26	 	 	 	 	 	 	 	 
+27	Topení	Heating	Kütmine	Heating	Šildymas	Grzanie	Încălzire	Heating
+28	Dohřev	Overrun	Ületamine	Overrun	Inercija	Wybieg	Depășire	Overrun
+29	Čekám	Waiting	Ootab	Waiting	Laukimas	Oczekiwanie	Așteptare	Waiting
+30	Ochrana kotela	Boiler protection	Allika kaitse	Boiler protection	Šaltinio apsauga	Ochrona kotła	Protecție sursă	Ochrana kotela
+31	Alarm	Alarm	Häire	Alarm	Aliarmas	Alarm	Alarmă	Alarm
+32	Stop	Stop	Stop	Stop	Stop	Stop	Stop	Stop
+33	Summer	Summer	Summer	Summer	Summer	Lato	Vară	Summer
+34	Source is blocking	Source is blocking	Source is blocking	Source is blocking	Source is blocking	Źródło blokuje	Sursa e blocată	Source is blocking
+35	Teplota zadaná 	Ajustar temperatura [°C]	Set. temperatuur [°C]	Set temperature [°C]	Nustatyta temperatūra	Temperatura zadana  [°C]	Temperatură setată [°C]	Teplota zadaná 
+36	Teplota zadána automaticky 	La temperatura se ajusta\nAutomáticamente en este modo.	Temp on seatud automaatselt selles režiimis	The temperature is set\nautomatically in this mode.	Šiame režime temperatūra yra nustatoma automatiškai.	W tym trybie temperatura\nzadawana jest automatycznie.	Temperatura este setată automat\nîn acest mod	Teplota zadaná automaticky
+37	Palivo 	Combustible	Kütus	Fuel	Kuras	Paliwo	Combustibil	Palivo 
+38	Hlavní	PRINCIPAL	ESILEHT	MAIN	Pagrindinis langas	EKRAN GŁ.	PRINCIPAL	Hlavná
+39	Nabídka 	MENÚ	MENÜÜ	MENU	Meniu	MENU	MENIU	Ponuka
+40	Kotel 	CALDERA	KATEL	BOILER	Katilas	KOCIOŁ	CENTRALĂ	Kotol
+41	Hořák 	QUEMADOR	PÕLETI	BURNER	Degiklis	PALNIK	ARZĂTOR	Horák
+42	Okruh 1 	CALEFACCIÓN 1	KÜTTESÕLM 1	HEATING 1	Šildymas 1	OGRZEWANIE 1	ÎNCĂLZIRE 1	Obvod 1
+43	Okruh 2	CALEFACCIÓN 2	KÜTTESÕLM 2	HEATING 2	Šildymas 2	OGRZEWANIE 2	ÎNCĂLZIRE 2	Obvod 2
+44	Okruh 3	CALEFACCIÓN 3	KÜTTESÕLM 3	HEATING 3	Šildymas 3	OGRZEWANIE 3	ÎNCĂLZIRE 3	Obvod 3
+45	Okruh 4	CALEFACCIÓN 4	KÜTTESÕLM 4	HEATING 4	Šildymas 4	OGRZEWANIE 4	ÎNCĂLZIRE 4	Obvod 4
+46	TÚV	AGUA	TARBEVESI	WATER	Vanduo	WODA	APĂ	TÚV
+47	Akumulační nádrž	DEPOSITO INERCIA	AKUPAAK	BUFFER	Akumuliacinė talpa	BUFOR	PUFFER	Akumulačná nádrž
+48	Sklad paliva	FUEL STORAGE	KÜTUSE MAHUTI	FUEL STORAGE	FUEL STORAGE	MAGAZYN PALIWA	FUEL STORAGE	FUEL STORAGE
+49	Solar	CALEF. SOLAR	PÄIKESEKÜTE	SOLAR HEATING	Saulės kolektoriai	SOLARY	SOLAR	Solár 
+50	Nastavení	AJUSTES	SEADED	SETTINGS	Nustatymai	NASTAWY	SETĂRI	Nastavenie 
+51	Historie alarmů	HISTORIAL DE ALARMAS	HÄIRETE AJALUGU	ALARM HISTORY	Aliarmų istorija	HISTORIA ALARMÓW	ISTORIC ALARME	História alarmov 
+52	Info 	INFORMACIÓN	INFO	INFO	INFO	INFO	INFO	Info
+53	Konfigurace 	CONFIGURACIÓN	KONFIGURATSIOON	CONFIGURATION	Konfiguracija	KONFIGURACJA	CONFIGURARE	Konfigurácia
+54	Test výstupů	PRUEBA DE SALIDA	TESTIST VÄLJA	OUT TEST	Išėjimų testas	TEST WYJŚĆ	TEST IEȘIRI	Test
+55	Statistika 	ESTADÍSTICA	STATISTIKA	STATISTICS	Statistika	STATYSTYKI	STATISTICI	Štatistiky
+56	Program 	PROGRAMAR	AJAKAVA	SCHEDULE	Programa	PROGRAM	PROGRAM	Program
+57	Network	NETWORK	INTERNET	NETWORK	NETWORK	SIEĆ	REȚEA	NETWORK
+58	Kaskáda	CASCADE	KASKAAD JUHTIMINE	CASCADE	CASCADE	KASKADA	CASCADĂ	CASCADE
+59	INTERNET	INTERNET	INTERNET	INTERNET	INTERNET	INTERNET	INTERNET	INTERNET
+60	Kotel 	Caldera	Katel	Boiler	Katilas	Kocioł	Centrală	Kotol 
+61	Hořák	Quemador	Põleti	Burner	Degiklis	Palnik	Arzător	Horák
+62	Okruh 1	Calefacción 1	Küttesõlm 1	Heating 1	Šildymo kontūras 1	Ogrzewanie obwód 1	Încălzire 1	Obvod 1
+63	Okruh 2	Calefacción 2	Küttesõlm 2	Heating 2	Šildymo kontūras 2	Ogrzewanie obwód 2	Încălzire 2	Obvod 2
+64	Okruh 3	Calefacción 3	Küttesõlm 3	Heating 3	Šildymo kontūras 3	Ogrzewanie obwód 3	Încălzire 3	Obvod 3
+65	Okruh 4	Calefacción 4	Küttesõlm 4	Heating 4	Šildymo kontūras 4	Ogrzewanie obwód 4	Încălzire 4	Obvod 4
+66	TÚV	Agua caliente	Tarbevesi	Hot water	Karštas buitinis vanduo	Ciepła woda użytkowa	Apă caldă menajeră	TÚV
+67	Akumulační nádrž	Deposito inercia	Akupaak	Buffer	Akumuliacinė talpa	Bufor	Puffer	Akumulačná nádrž 
+68	Měření energie	Energy measure	Energia mõõtja	Energy measure	Energy measure	Pomiar energii	Măsurare energie	Energy measure
+69	Sklad paliva	Additional fuel storage	Lisa kütuse mahuti	Additional fuel storage	Additional fuel storage	Dodatkowy magazyn paliwa	Rezervor combustibil suplimentar	Additional fuel storage
+70	Kaskáda	Cascade	Kaskaad juhtimine	Cascade	Cascade	Kaskada	Cascadă	Cascade
+71	Solary 	Calefacción solar	Päikseküte	Solar heating	Saulės kolektoriai	Solary	Solar	Solár 
+72	Historie alarmů	Historial alarmas	Häire ajalugu	Alarm history	Aliarmų istorija	Historia alarmów	Istoric alarme	História alarmov 
+73	Jazyk (Language)                             CZ	Idioma (Language)                            ES	Keel (Language)                              EST	Language                                          EN	Kalba (Language)                              LT	Język (Language)                             PL	Limbă (Language)                            RO	Jazyk (Language)                             SK
+74	Informace o programu 	Información software	Tarkvara info	Software info	Informacija apie programą	Informacje o programie	Info program	Informácie o programe 
+75	Zvukový alarm 	Sonido alarma	Heli alarm	Sound alarm	Garsinis signalas	Alarm dźwiękowy	Alarmă acustică	Zvukový alarm
+76	Heslo (PIN)	Menú tecnico (PIN)	Menüü tasand (PIN)	Menu level (PIN)	Meniu lygis (PIN)	Poziom menu (PIN)	Nivel meniu (PIN)	Heslo (PIN)
+77	Konfigurace 	Configuración	Konfiguratsioon	Configuration	Konfiguracija	Konfiguracja	Configurare	Konfigurácia 
+78	Test výstupů	Prueba de salidas	Testist välja	Out test	Išėjimų testas	Test wyjść	Test ieșiri	Test
+79	Statistiky	Estadística	Statistika	Statistics	Statistika	Statystyki	Statistici	Štatistiky 
+80	Network	Network	Internet	Network	Network	Sieć	Rețea	Network
+81	Internet	Internet	Internet	Internet	Internet	Internet	Internet	Internet
+82	igneoTouch v	IgneoTouch v	igneoTouch v	igneoTouch v	igneoTouch v	igneoTouch v	igneoTouch v	igneoTouch v
+83	Regulace Estyma (www.estyma.pl)	Controlador de Estyma (www.estyma.pl)	Controller by Estyma (www.estyma.pl)	Controller by Estyma (www.estyma.pl)	Controller by Estyma (www.estyma.pl)	Controller by Estyma (www.estyma.pl)	Controller by Estyma (www.estyma.pl)	Regulácia Estyma (www.estyma.pl)
+84	Next service at 	Next service at 	Next service at 	Next service at 	Next service at 	Następny serwis 	Service următor 	Next service at 
+85	Dodej palivo 	Meter combustible	Käivita tigu käsitsi	Give fuel	Paduoti kurą	Podaj paliwo	Alimentare combustibil	Vlož palivo
+86	Typ paliva 	Tipo de combustible	Kütuse tüüp	Fuel type	Kuro tipas	Typ paliwa	Tip combustibil	Typ paliva 
+87	Vzduch min	Aire min (potencia 20%)	Õhk min (power 20%)	Air min (power 20%)	Oras min (galia 20%)	Powietrze MIN (moc 20%)	Aer min (putere 20%)	Vzduch min
+88	Vzduch max	Air max (potencia 100%)	Õhk max (power 100%)	Air max (power 100%)	Oras max (galia 100%)	Powietrze MIN (moc 100%)	Aer max (putere 100%)	Vzduch max
+89	Optický senzor [jas]	Umbral de luminosidad	Leegi heleduse alumine piir	Brightness threshold	Foto riba	Próg foto	Prag fotocelulă	Foto čidlo 
+90	Čas vyhasínání [min]	Tiempo apagado llama [min]	Tühjakspõlemise aeg [min]	Burning off time [min]	Užgesinimo laikas [min]	Czas wygaszania [min]	Timp de stingere [min]	Čas vyhasínania [min]
+91	Pelety 	Pellet	Pelletid	pellets	granulės	pellets	peleți	Pelety 
+92	Dřevo	Madera	Halupuu	wood	malkos	drewno	lemne	Drevo
+93	Teplota komfortní [°C]	Temperatura de confort [°C]	Mugavus temperatuur [°C]	Comfort temperature [°C]	Komfortinė temperatūra	Temperatura komfortowa [°C]  	Temperatură de confort [°C]	Teplota komfortná [°C]
+94	Teplota ekonomická [°C]	Temperatura económica [°C]	Ökonoomne temperatuur [°C]	Economical temperature [°C]	Ekonominė temperatūra	Temperatura ekonomiczna [°C] 	Temperatură economică [°C]	Teplota ekonomická [°C]
+95	Program	Programa	Programm	Program	Programa	Program	Program	Program 
+96	Ruční dohřev	Calentar ahora	Küta kohe	Heat now	Šildyti dabar	Zagrzej teraz	Încălzire acum	Zohrej teraz
+97	Hystereze [°C]	Histéresis [°C]	Hüsterees [°C]	Histeresis [°C]	Diapazonas	Histereza [°C]	Histereză [°C]	Hysterézia [°C]
+98	Hystereze zapnutí [°C]	Histéresis encendido [°C]	Hüsterees sees [°C]	Histeresis on [°C]	Įjungimo diapazonas	Histereza załączenia [°C]	Histereză pornire [°C]	Hysterézia zapnutia [°C]
+99	Hystereze vypnutí [°C]	Histéresis apagado [°C]	Hüsterees väljas [°C]	Histeresis off [°C]	Išjungimo diapazonas	Histereza wyłączenia [°C]	Histereză oprire [°C]	Hysterézia vypnutia [°C]
+100	Zdroj 	Fuente	Kütteallikad	Source	Šaltinis	Źródło	Sursă	Zdroj 
+101	Zvýšení teploty zdroje [°C]	Aumentar la temp. de la fuente [°C]	Tõsta kütteallika temperatuuri	Increase source temperature [°C] 	Šaltinio temperatūros pakelimas	Zwiększenie temperatury źródła [°C]	Creștere temperatură la sursă [°C]	Zvýšenie teploty zdroja [°C]
+102	Teplota maximální [°C]	Temp. Máx. [°C] 	Max temp. [°C] 	Max temp. [°C] 	Max temperatūra	Temp. maksymalna [°C]	Temp. maximă [°C]	Teplota maximálna [°C] 
+103	Delta T spuštění čerpadla [°C]	Delta temp. Encendido bomba [°C]	Delta temp pump sees [°C] 	Delta temperature pump on [°C] 	Siurblio įsijungimo delta	Delta załączenia pompy [°C]	Delta temperatură pornire pompă [°C]	Delta spustenia čerpadla [°C]
+104	Test čerpadla	Prueba de bomba	Pumba test	Pump test	Siurblio testas	Test pompy      	Test pompă	Test čerpadla
+105	Antilegionella	Antilegionella	Antilegionella	Antilegionella	Antilegionella	Antylegionella	Antilegionella	Antilegionella
+106								
+107	Režim práce kotle	Modo de trabajo	Töö režiim	Work mode	Darbo režimas	Tryb pracy  	Mod funcționare	Režim práce kotla 
+108	Pokojový termostat 	Sensor habitación	Ruumi temp andur	Room sensor	Kambario daviklis	Czujnik pokojowy	Senzor cameră	Izbový termostat
+109	Kalibrace pokojového termostatu [°C]	Sensor Habitación calib. [°C]	Ruumi temp anduri calib. [°C]	Room sensor calib.  [°C]	Kambario dav. Kalibracija	Kalibracja czujnika pok. [°C]	Calibrare senzor cameră  [°C]	Kalibrácia izbového termostatu [°C]
+110	Čidlo ÚT	Sonda Cir. Calefacción 	K. Sõlme andur	HC sensor	Kontūro daviklis	Czujnik CO	Senzor IC	Čidlo ÚK
+111	Teplota ÚT při -20 °C [°C]	Temp. Circ. Calef. para -20°C [°C]	Temp K.Sõlm -20°C [°C]	Temp. HC for -20°C [°C]	Paduodama temperatūra prie -20	Temperatura CO dla -20°C [°C]	Temp. IC pentru -20°C [°C]	Teplota ÚK pri -20°C [°C]
+112	Teplota ÚT při -10 °C [°C]	Temp. Circ. Calef. para -10°C [°C]	Temp K.Sõlm -10°C [°C]	Temp. HC for -10°C [°C]	Paduodama temperatūra prie -10	Temperatura CO dla -10°C [°C]	Temp. IC pentru -10°C [°C]	Teplota ÚK pri -10°C [°C]
+113	Teplota ÚT při 0 °C [°C]	Temp. Circ. Calef. para 0°C [°C]	Temp K.Sõlm -0°C [°C]	Temp. HC for 0°C [°C]	Paduodama temperatūra prie 0	Temperatura CO dla  0°C [°C]	Temp. IC pentru 0°C [°C]	Teplota ÚK pri  0°C [°C]
+114	Teplota ÚT při  10 °C [°C]	Temp. Circ. Calefc. durante 10°C [°C]	Temp K.Sõlm -10°C [°C]	Temp. HC for 10°C [°C]	Paduodama temperatūra prie 10	Temperatura CO dla 10°C [°C]	Temp. IC pentru 10°C [°C]	Teplota ÚK pri 10°C [°C]
+115	Faktor snížení teploty okruhu [°C/°C]	Factor corr. Temp Cir. Calef. [°C/°C]	Temp K.Sõlm korrekts. Factor [°C/°C]	Temp HC corr. factor [°C/°C]	Korekcijos faktorius	Wsp. korekcji t. CO [°C/°C]	Factor corecție temp. IC [°C/°C]	Zníženie teploty ÚK [°C/°C]
+116	Min. tep. zapnutí čerpadla ÚT [°C]	Min. temp. bomba  circ. calefa.[°C]	Min Temp K.Sõlm pump [°C]	Min HC temp. pump [°C]	min kontūro temp. siurbliui	MIN temperatura CO pomp [°C]	Temp. MIN pompă IC [°C]	Minimálna teplota čerpadla ÚK [°C]
+117	Čas servopohonu [s]	Tiempo válvula mezcladora [s]	3-tee ajami aeg [s]	Mixing valve time [s]	Pavaros greitis [s]	Czas mieszacza [s]	Timp vană amestec [s]	Čas servopohonu [s]
+118	Teplota ÚT zadaná ručne 	Ajuste manual temp. Circ. Calefac [°C]	K. Sõlme temp käsitsi [°C]	HC temp. set manually [°C]	Kontūro temp. užduota rankiniu būdu	Temperatura CO zadana ręcznie [°C]	Setare manuală temp. IC [°C]	Teplota ÚK zadaná ručne 
+119	Priorita TÚV	Prioridad de agua caliente	S. tarbevee eelistus	Hot water priority	Karšto buitinio vandens prioritetas	Priorytet CWU   	Prioritate ACM	Priorita TÚV
+120	Test čerpadla 	Prueba bomba	Pumba test	Pump test	Siurblio testas	Test pompy      	Test pompă	Test čerpadla
+121	Test servopohonu 	Prueba válvula mezcladora	3-tee test	Mixing valve test	Pavaros testas	Test mieszacza  	Test vană amestec	Test servopohonu 
+122	Čerpadlo stálý běh 	Bomba continua	Pump konstant.	Pump constant	Pastovus siurblys	Stała pompa	Pompă permanentă	Stale čerpadlo
+123	Dopravník skladu paliva(1)	Fuel storage transporter(1)	Kütuse mahuti transportöör(1)	Fuel storage transporter(1)	Fuel storage transporter(1)	Magazyn paliwa transport(1)	Alimentator combustibil(1)	Fuel storage transporter(1)
+124	Podavač zásobníku(2)	Fuel storage feeder(2)	Kütuse mahuti tigu(2)	Fuel storage feeder(2)	Fuel storage feeder(2)	Magazyn paliwa podajnik(2)	Alimentator combustibil(2)	Fuel storage feeder(2)
+125	Podavač hořáku 	Alimentador quemador	Põleti söötja	Burner feeder	Degiklio padavimo mechanizmas	Podajnik palnika	Snec arzător	Podavač horáku
+126	Výkon odtahového ventilátoru [%]	Función extra extractor humos [%]	Suitsugaasi ventilaator [%]	Extra exhaust fan [%]	Ištraukimo ventiliatorius [%]	Wentylator wspomagający [%]	Ventilator exhaustare extra [%]	ventilátor odťahový  [%]
+127	IN17 configuration	IN17 configuration	IN17 configuration	IN17 configuration	IN17 configuration	Konfiguracja IN17	Configurație IN17	IN17 configuration
+128	Interval čištění hořáku [h]	Intervalo de limpieza [h]	Puhastuse sagedus [h]	Cleaning interval [h]	Valymo intervalas [h]	Odstęp czyszczenia [h]	Interval curățare [h]	Interval čistenia [h]
+129	Korekce rozhořívací dávky paliva [%]	Encendido combustible [%]	Leegi stabiliseerim. kütuse kogus [%]	Incandenscing fuel [%]	Kuro dozė pakaitinimui [%]	Rozżarzanie paliwo [%]	Combustibil incandescență [%]	Korekcia štartovacej dávky paliva [%]
+130	Postupné snížení výkonu	Stepped power reduction	Astmeline võimsuse vähendamine	Stepped power reduction	Stepped power reduction	Stopniowa redukcja mocy	Reducerea treptată a puterii	Stepped power reduction
+131	Senzor rezervy paliva 	Fuel reserve sensor	Lisa kütuse mahuti andur	Fuel reserve sensor	Fuel reserve sensor	Czujnik rezerwy paliwa	Senzor rezervă combustibil	Fuel reserve sensor
+132	Max. počet cyklů	Max cycles number	Max tsüklite arv	Max cycles number	Max cycles number	Maksymalna liczba cykli	Număr maxim cicluri	Max cycles number
+133	Zapnout alarm čištění výměníku	Activate clean exchanger alarm	Aktiveeri katla puhastuse alarm	Activate clean exchanger alarm	Activate clean exchanger alarm	Aktywuj alarm wyczyść wymiennik	Activează alarmă curățare schimbător	Activate clean exchanger alarm
+134	Zapnout alarm čištění hořáku	Activate clean burner alarm	Aktiveeri põleti puhastuse alarm	Activate clean burner alarm	Activate clean burner alarm	Aktywuj alarm wyczyść palnik	Activează alarmă curățare arzător	Activate clean burner alarm
+135	Clear all alarms	Clear all alarms	Clear all alarms	Clear all alarms	Clear all alarms	Wyczyść alarmy	Șterge alarmele	Clear all alarms
+136	Čas čistení výměnníku [s]	Tiempo de limpieza intercambi. [s]	Katla puhastuse aeg [s]	Exchanger cleaning time [s]	Šilumokaičio valymo laikas [s]	Czas czyszczenia wymiennika [s]	Timp curățare schimbător [s]	Čas čistenia výmenníka [s]
+137	Běh šneku hořáku při vyhasínání [s]	Burning off burner feeder work [s]	Tühjaks põlemise aeg [s]	Burning off burner feeder work [s]	Burning off burner feeder work [s]	Podajnik palnika w wygaszaniu [s]	Funcționare șnec la stingere [s]	Burning off burner feeder work [s]
+138	Teplota minimální (horní) [°C]	Min. temperatura (Arriba) [°C]	Min.temp (ülemine) [°C]	Min. temp. (top) [°C] 	Min temp. (viršutinė)	Temp. minimalna (góra) [°C]	Temp. min. (sus) [°C]	Teplota minimálna (horná) [°C]
+139	Teplota maximální (dolní) [°C]	Max. temperatura (Abajo) [°C]	Max-temp (alumine) [°C]	Max. temp. (bottom) [°C] 	Max temp. (apatinė)	Temp. maksymalna (dół) [°C]  	Temp. max (jos) [°C]	Teplota maximálna (dolná) [°C]
+140	Min. tep. zapnutí čerpadla [°C]	Temperatura mínima bomba [°C]	Min pumba temp [°C]	Min pump temperature [°C] 	Min siurblių temp.	Minimalna temp. pomp [°C]	Temperatură minimă pompă [°C]	Minimálna teplota čerpadla [°C]
+141	Automatická teplota horní [°C]	Temp. Arriba modo automático [°C]	Automaatne temp (ülemine) [°C]	Automatic temp. top [°C]	Automatinė viršutinė temp.	Automatyczna temp. góra [°C]	Temp. superioară automată [°C]	Automatická teplota horná [°C]
+142	Výkon ventilátoru [%]	Potencia del soplador [%]	Vent.võimsus modulatsioon [%]	Blower power modulation [%]	Vantiliatoriaus galia	Moc dmuchawy modulacja [%]	Modulare putere ventilator [%]	Výkon ventilátora [%]
+143	Korekce vzduchu [%]	Corrección del aire [%]	Õhu korrektsioon [%]	Air correction [%]	Oro korekcija	Korekta powietrza [%]	Corecție aer [%]	Korekcia vzduchu [%]
+144	Podávání max. [s]	Alimentación max [s]	Söötmise aeg max [s]	Feeding max [s]	Max padavimas	Podawanie max [s]	Alimentare max [s]	Podávanie max. [s]
+145	Startovací dávka paliva [s]	Predosis combustible [s]	Kütuse eelkogus [s]	Fuel predose [s]	Pirminė kuro dozė [s]	Wstępna dawka paliwa [s]	Prealimentare combustibil [s]	Štartovacia dávka paliva [s]
+146	Startovací dávka paliva [g]	Predosis combustible [g]	Kütuse eelkogus [g]	Fuel predose [g]	Pirminė kuro dozė [g]	Wstępna dawka paliwa [g]	Prealimentare combustibil [g]	Štartovacia dávka paliva [g]
+147	Výkon min [%]	Potencia mínima [%]	Min võimsus [%]	Min power [%]	Min galia	Moc min [%]	Putere minimă [%]	Výkon min [s]
+148	Výkon max [%]	Potencia máxima [%]	Max võimsus [%]	Max power [%]	Max galia	Moc max [%]	Putere maximă [%]	Výkon max [s]
+149	Vydatnost podavače [kg/h]	Prueba masa de combustible [kg /h]	Test kütuse kaal [kg/h]	Test fuel mass [kg/h]	Kuro kiekio testas	Ilość paliwa test [kg/h]	Test masă combustibil [kg/h]	Množstvo paliva test [kg/h]
+150	Výhřevnost paliva [kW/kg]	Valor calorífico del combust.[kWh/kg]	Kütuse energia väärtus [kWh/kg]	Fuel calorific value [kWh/kg]	Kaloringumas	Wartość opałowa [kWh/kg]	Putere calorică combustibil [kWh/kg]	Výhrevnosť paliva [kWh/kg]
+151	Regulace Lambda	Control lambda	Lambda kontroll	Lambda control	Lambda valdymas	Sterowanie Lambda	Control Lambda	Regulácia Lambda
+152	Kyslík pro výkon 30%	Potencia de oxígeno 30%	O2 võimsusel 30%	Oxygen power 30%	Deguonis prie 30%	Tlen dla mocy 30%	Oxigen pentru putere 30%	Kyslík pre výkon 30%
+153	Kyslík pro výkon 100%	Potencia de oxígeno 100%	O2 võimsusel 100%	Oxygen power 100%	Deguonis prie 100%	Tlen dla mocy 100%	Oxigen pentru putere 100%	Kyslík pre výkon 100%
+154	Počet čištění hořáku	Número limpieza de parrilla	Resti puhastus nr	Grate cleaning number	Lėkštelės valymo skaičius	Liczba czyszczeń rusztu	Număr curățări grătar	Počet prečistení horáku
+155	Výkon ventilátoru zapálení [%]	Potencia soplado encendido [%]	Vent võimsus süütamisel [%]	Blower firing up power [%]	Vent.  galia uždegimo metu	Moc dmuchawy rozpalanie [%]	Putere ventilator la aprindere [%]	Výkon ventilátora rozhorenie [%]
+156	Čas rozhoření [min]	Tiempo de encendido [min]	Leegi stabiliseerimise aeg [min]	Incandescing time [min]	Pakaitinimo laikas	Czas rozżarzania [min]	Timp incandescență [min]	Čas rozhorenia [min]
+157	Útlum hořáku	Inercia del quemador [min]	Põleti inerts [min]	Burner inertia [min]	Degiklio intertiškumas	Bezwładność palnika [min]	Inerție arzător [min]	Útlm horáku 
+158	Tichá práce čištění roštu	Parrilla modo silencio	Resti puhastus vaikne	Grate silence mode	Degiklio tylusis režimas	Tryb cichy rusztu	Mod silențios grătar	Tichá práca roštu 
+159	Tichá práce čištění výmněníku	Modo silencio del intercambiador	Katla puhastus vaikne	Exchanger silence mode	Šilumokaičio tylusis režimas	Tryb cichy wymiennika	Mod silențios schimbător	Tichá práca výmenníku
+160	Min. teplota spalin [°C]	Temp. mínima gases de escape [°C]	Min suitsugaasi temp [°C]	Min exhaust gas temperature [°C]	Min išmetamųjų dūmų temp.	Minimalna temp. spalin [°C]	Temp. min. gaze evacuare [°C]	Min exhaust gas temperature [°C]
+161	Max. teplota spalin [°C]	Temp. máxima gases de escape [°C]	Max suitsugaasi temp [°C]	Max exhaust gas temperature [°C]	Max išmetamųjų dūmų temp.	Maksymalna temp. spalin [°C]	Temp. max. gaze evacuare [°C]	Max exhaust gas temperature [°C]
+162	Optimální teplota spalin [°C]	Temp. nominal gases de escape [°C]	Nominaalne suitsug. temp [°C]	Nominal exhaust gas temperature [°C]	Nominali išmet. dūmų temp.	Nominalna temp. spalin [°C]	Temp. gaze evacuare la putere nominală [°C]	Nominal exhaust gas temperature [°C]
+163	Minimální teplota zpátečky [°C]	Temperatura mínima de retorno [°C]	Min tagasivoolu temp	Min return temperature [°C]	Min grįžtama temp.	Minimalna temp. powrotu [°C]	Temperatură minimă de retur [°C]	Minimálna teplota spiatočky [°C]
+164	Čidlo zpátečky	Sonda temp. Retorno caldera	Tagasivoolu andur	Return to boiler sensor	Grįžtamos temp. daviklis	Czujnik powrotu do kotła	Senzor retur la centrală	Čidlo spiatočky 
+165	Číslo profilu	Número de perfil	Profiili nr	Profile number	Profilio numeris	Numer profilu	Număr profil	Číslo profilu 
+166	Typ čidla spalin	Tipo sonda EGT	EGT anduri tüüp	EGT sensor type	Išmetamųjų dūmų daviklio tipas	Typ czujnika spalin	Tip senzor evacuare gaze	EGT sensor type
+167	Čas podávání šneku zásobníku [s] 	Storage feeder period [s]	Mahuti teo periood [s]	Storage feeder period [s]	Storage feeder period [s]	Okres podajnika zasobnika [s]	Perioada alimentator rezervor [s]	Storage feeder period [s]
+168	Minimální čas zapálení [min]	Minimal fire up time [min]	Min süütamise aeg [min]	Minimal fire up time [min]	Minimal fire up time [min]	Minimalny czas rozpalania [min]	Timp minim aprindere [min]	Minimal fire up time [min]
+169	Snížení teploty ÚT [°C]	Temp. baja Circ. Calef. [°C]	K.Sõlme temp langetus [°C]	CH temperature lowering [°C]	Paduodamos temp. mažinimas	Obniżenie temperatury CO [°C]	Scădere temperatură IC [°C]	Zníženie teploty ÚK [°C]
+170	Čidlo venkovní teploty	Sensor temperatura exterior	Välisõhu andur	Outside temperature sensor	Lauko temp. daviklis	Czujnik temperatury zewnętrznej	Senzor temperatură exterioară	Čidlo vonkajšej teploty 
+171	Počet okruhů ÚT	Número circuitos calefacción	Keskkütte Sõlme nr	Heating curcuits number	Šildymo kontūrų kiekis	Ilość obwodów grzewczych	Număr circuite de încălzire	Počet okruhov ÚK
+172	Ruční	manual	Käsitsi režiim	manual	rankinis	ręczny	manual	Ručný 
+173	Ekvitermní	modo clima	Automaatne režiim	weather	oru / nuo lauko temp.	pogodowy	vreme	Pohodový
+174	Sweep mode	Sweep mode	Sweep mode	Sweep mode	Sweep mode	Tryb kominiarz	Sweep mode	Sweep mode
+175	Není	ninguna	puudus	none	nėra	brak	lipsă	Chýba 
+176	CPT1	CTP1	CTP1	CTP1	CTP-01	CTP1	CTP1	CTP1
+177	CPT2	CTP2	CTP2	CTP2	CTP-02	CTP2	CTP2	CTP2 
+178	CTZ1	CTZ1	CTZ1	CTZ1	CTZ1	CTZ1	CTZ1	CTZ1
+179	videRoom	videROOM	videROOM	videROOM	videROOM	videROOM	videROOM	videRoom
+180	Univerzální	termostato	Termostaat	thermostat	termostatas	termostat	termostat	Termostat
+181	CAN	CAN	CAN	CAN	CAN	CAN	CAN	CAN
+182	KTY84-130	KTY130	KTY84-130	KTY84-130	KTY84-130	KTY84-130	KTY84-130	KTY84-130
+183	PT1000	PT1000	PT1000	PT1000	PT1000	PT1000	PT1000	PT1000
+184	heat meter	heat meter	heat meter	heat meter	heat meter	ciepłomierz	contor căldură	heat meter
+185	flow meter	flow meter	flow meter	flow meter	flow meter	przepływomierz	debitmetru	flow meter
+186	Běh dopravníku (1) [s]	Transporting motor (1) work time [s]	Transportööri mootori (1) tööaeg [s]	Transporting motor (1) work time [s]	Transporting motor (1) work time [s]	Praca silnika transportującego (1) [s]	Timp funcționare alimentator (1) [s]	Transporting motor (1) work time [s]
+187	Prostoj dopravníku (1) [s]	Transporting motor (1) pause time [s]	Transportööri mootori (1) pausiaeg [s]	Transporting motor (1) pause time [s]	Transporting motor (1) pause time [s]	Pauza silnika transportującego (1) [s]	Pauză funcționare alimentator (1) [s]	Transporting motor (1) pause time [s]
+188	Čas podávání šneku zásobníku (2) [s] 	Feeder (2) work time [s]	Teo (2) tööaeg [s]	Feeder (2) work time [s]	Feeder (2) work time [s]	Praca silnika podajnika (2) [s]	Timp funcționare alimentator (2) [s]	Feeder (2) work time [s]
+189	Prostoj šneku zásobníku (2) [s]	Feeder (2) pause time [s]	Teo (2) pausiaeg [s]	Feeder (2) pause time [s]	Feeder (2) pause time [s]	Pauza silnika podajnika (2) [s]	Pauză funcționare alimentator (2) [s]	Feeder (2) pause time [s]
+190	Průtok [l/min]	Caudal [l/min]	Läbivool [l/min]	Flow [l/min]	Srautas	Przepływ [l/min]	Flux [l/min]	Prietok [l/min]
+191	Delta zapnutí [°C]	Interruptor Delta ON [°C]	Delta T lülitus sisse [°C]	Delta switch on  [°C]	Įsijungimo delta	Delta załączenia [°C]	Delta pornire [°C]	Delta zapnutia [°C]
+192	Delta vypnutí [°C]	Interruptor Delta OFF [°C]	Delta T lülitus välja [°C]	Delta switch off  [°C]	Išsijungimo delta	Delta wyłączenia  [°C]	Delta oprire [°C]	Delta vypnutia [°C]
+193	Vydatnost tepla [kj/(kg*K]	Calor específico líquido [kJ/(kg* K)]	Vedeliku energia mahutuvus [kJ/(kg*K)]	Liquid specific heat [kJ/(kg*K)]	Savitoji šiluminė talpa	Ciepło właściwe [kJ/(kg*K)]	Căldura specifică a lichidului [kJ/(kg*K)]	Výdatnosť tepla [kJ/(kg*K]
+194	Maximální teplota [°C]	Temp. del agua máx.[°C]	Max S.TV temp [°C]	Max water temp.  [°C]	Max vandens temp.	Temperatura maksymalna wody  [°C]	Temp. max apă [°C]	Maximálna teplota  [°C]
+195	Max. teplota soláru (poruchová) [°C]	Temp. solar máxima (Alarma)[°C]	Max päiksekütte temp (häire) [°C]	Max solar temp. (alarm) [°C]	Max kolektorių temp. (aliarmas)	Max temp kolektora (alarmowa) [°C]	Temp. max solar (alarmă) [°C]	Max. teplota soláru (poruchová) [°C]
+196	Min. teplota soláru (poruchová) [°C]	Temp. mínima solar (Alarma) [°C]	Min päiksekütte temp (häire) [°C]	Min solar temp. (alarm)  [°C]	Min kolektorių temp. (aliarmas)	Min temp kolektora (alarmowa)  [°C]	Temp. min solar (alarmă) [°C]	Min.teplota soláru (poruchová) [°C]
+197	Objem zásobníku [kg]	Capaci. del depósito de combus.[kg]	Kütusemahuti maht [kg]	Fuel tank capacity [kg]	Kuro talpykla [kg]	Pojemność zbiornika paliwa [kg]	Capacitate rezervor combustibil [kg]	Objem zásobníka [kg]
+198	Rezerva zásobníku [kg]	Reserva del depósito de combus.[kg]	Kütusemahuti reserv [kg]	Fuel tank reserve [kg]	Talpyklos rezervas [kg]	Rezerwa zbiornika paliwa [kg]	Rezervă rezervor combustibil [kg]	Rezerva zásobníka [kg]
+199	Rezerva zásobníku STOP [kg]	Parada de reserva de combustib. [kg]	Kütuse reserv stop [kg]	Fuel reserve stop [kg]	Talpyklos rezervas stop [kg]	Rezerwa paliwa stop [kg]	Stop rezervă combustibil [kg]	Rezerva zásobníka stop [kg]
+200	Modul Lambda sonda	Módulo Lambda	Lambda moodul	Lambda module	Modulis Lambda	Moduł Lambda	Modul Lambda	Modul Lambda sonda 
+201	Noční režim od	Horas de silencio desde	Vaikne aeg alates	Silence hours from	Tylos režimas nuo	Cisza nocna od	Ore silențioase de la	Nočný režim od
+202	Noční režim do	Horas de silencio a	Vaikne aeg kuni	Silence hours to	Tylos režimas iki	Cisza nocna do	Ore silențioase până la	Nočný režim do
+203	Snížení teploty pro ochranu zpátečky	CH temp. lowering to protect return	K.Sõlme temp alandus katla kaitseks	CH temp. lowering to protect return	Paduod. temp. mažin. apsa. nuo grįžta.	Obniżenie Tco dla ochrony powrotu	Scădere temp. IC pentru protecție retur	CH temp. lowering to protect return
+204	Voltage of retracted grate [V]	Voltage of retracted grate [V]	Voltage of retracted grate [V]	Voltage of retracted grate [V]	Voltage of retracted grate [V]	Napięcie gdy ruszt schowany [V]	Voltaj minim grătar [V]	Voltage of retracted grate [V]
+205	Voltage of extended grate [V]	Voltage of extended grate [V]	Voltage of extended grate [V]	Voltage of extended grate [V]	Voltage of extended grate [V]	Napięcie gdy ruszt wysunięty [V]	Voltaj maxim grătar [V]	Voltage of extended grate [V]
+206	Grate position (minimal power) [%]	Grate position (minimal power) [%]	Grate position (minimal power) [%]	Grate position (minimal power) [%]	Grate position (minimal power) [%]	Pozycja rusztu (moc minimalna) [%]	Poziție grătar (putere minimă) [%]	Grate position (minimal power) [%]
+207	Grate work	Grate work	Grate work	Grate work	Grate work	Praca rusztu	Funcționare grătar	Grate work
+208	Změna kotle	Cambio Fuente	Katla vahetus	Boiler change	Katilo keitimas	Zmiana kotła	Schimbare centrală	Boiler change
+209	Zadej PIN	Ingrese PIN	Sisesta PIN	Enter PIN	Įrašyk PIN	Wpisz PIN	Tastați PIN	Zadaj PIN
+210	F(30%) [m/s]	F(30%) [m/s]	F(30%) [m/s]	F(30%) [m/s]	F(30%) [m/s]	F(30%) [m/s]	Flux aer (30%) [m/s]	F(30%) [m/s]
+211	F(100%) [m/s]	F(100%) [m/s]	F(100%) [m/s]	F(100%) [m/s]	F(100%) [m/s]	F(100%) [m/s]	Flux aer (100%) [m/s]	F(100%) [m/s]
+212	Hlavní modul IO	Módulo principal IO	Peamoodul IO	Main module IO	Pagrindinis modulis	Główny moduł IO	Modul IO principal	Hlavný modul IO
+213	Pondělí	Lunes	Esmaspäev	Monday	Pirmadienis	Poniedziałek	Luni	Pondelok 
+214	Úterý	Martes	Teisipäev	Tuesday	Antradienis	Wtorek	Marți	Utorok
+215	Středa	Miércoles	Kolmapäev	Wednesday	Trečiadienis	Środa	Miercuri	Streda
+216	Čtvrtek	Jueves	Neljapäev	Thursday	Ketvirtadienis	Czwartek	Joi	Štvrtok
+217	Pátek	Viernes	Reede	Friday	Penktadienis	Piątek	Vineri	Piatok
+218	Sobota	Sábado	Laupäev	Saturday	Šeštadienis	Sobota	Sâmbătă	Sobota
+219	Neděle	Domingo	Pühapäev	Sunday	Sekmadienis	Niedziela	Duminică	Nedeľa
+220	Po	LU	Es	Mo	Pr	Pn	Lu	Po
+221	Út	MA	Te	Tu	A	Wt	Ma	Ut
+222	St	MI	Ko	We	T	Śr	Mi	St
+223	Čt	JU	Ne	Th	K	Cz	Jo	Št
+224	Pá	VI	Re	Fr	Pn	Pt	Vi	Pi
+225	So	SA	La	Sa	Š	Sb	Sâ	So
+226	Ne	DO	Pü	Su	S	Nd	Du	Ne
+227	Kopírování na jiné dny	Copia en otros días	Kopeeri teistele päevadele	Copy on other days	Kopijuoti į kitas dienas	Kopiuj na inne dni	Copiează pe alte zile	Kopírovanie na iné dni 
+228	Kopírování 	COPIAR	KOPEERI	COPY	Kopijuoti	Kopiuj	Copiază	Kopirovanie
+229	Automatické nastavení	Autoconfiguración	Auto konfiguratsioon	Autoconfiguration	Autokonfiguracija	Autokonfiguracja	Autoconfigurare	Automatické nastavenie
+230	Podavač	Alimentador	Söötja (tigu)	Feeder	Padavimo mechanizmas	Podajnik	Snec alimentare	Podávač
+231	Čerpadlo kotlové	Bomba de caldera	Katla pump	Boiler pump	Katilo siurblys	Pompa kotłowa	Pompă centrală	Čerpadlo kotlové
+232	Rošt	Parrilla	Rest	Grate	Ardėliai	Ruszt	Grătar	Rošt
+233	Čištění výmněníku	Limpiador del intercambiador	Katla puhastaja	Exchanger cleaner	Šilumokaitis	Wymiennik	Sistem curățare schimbător	Čistenie výmenníka
+234	Žhavič	Encendedor	Süütja	Igniter	Uždegimo tenas	Zapalarka	Rezistență	Špirála
+235	Ventilátor	Soplador	Ventilaator	Blower	Vent.	Dm.	Ventilator	Ventilátor
+236	Čerpadlo solár	Bomba solar	Päiksekütte pump	Solar pump	Saulės k. siurblys	Pompa solarna	Pompă solar	Čerpadlo solár 
+237	Odtah. ventilátor	Test Escape Humos	SuitVent	ExhaustF	Ištraukimo vent.	WentWyc	Ventilator exhaustare	Odtah.vent
+238	Čerpadlo TÚV	Bomba de agua caliente	S.Tarbevee pump	Hot water pump	Karšto vandens siurblys	Pompa CWU	Pompă ACM	Čerpadlo TÚV
+239	Circ. Čerpadlo TÚV	Circ. Bomba de agua caliente	S. Circ. Tarbevee pump	Hot water circulation pump	Circ. Karšto vandens siurblys	Pompa cyrkulacyjna CWU	Recirculare ACM	Circ. Čerpadlo TÚV
+240	Circulation [min]	Circulation [min]	Circulation [min]	Circulation [min]	Circulation [min]	Cyrkulacja praca [min]	Timp recirculare [min]	Circulation [min]
+241	Circulation pause [min]	Circulation pause [min]	Circulation pause [min]	Circulation pause [min]	Circulation pause [min]	Cyrkulacja pauza [min]	Pauză recirculare [min]	Circulation pause [min]
+242	Čerpadlo ÚT 	Circ. Calef.  bomba	K.Sõlme pump 	CH pump	Kontūro siurblys 	Pompa CO	Pompă IC 	Čerpadlo ÚK 
+243	Servopohon ÚT 	Válvula de mezcla Circ. Calef. 	K.Sõlme 3-tee ventiil	CH mixing valve	Kontūro pavara 	Mieszacz CO	Vană amestec IC	Servopohon ÚK 
+244	Servopohon zpátečky	Válvula mezcladora retorno caldera	Katla rets. Seguventiil	Boiler ret. mixing valve	Grįžtamo pavara	Mieszacz powrotu	Vană retur centrală	Servopohon spiatočky 
+245	Sekundární vzduch	Sekundární vzduch	Sekundaar õhk	Air secondary	Air secondary	Powietrze wtórne	Aer secundar	Sekundárny vzduch
+246	Sekundární modulace MIN [%]	Sekundární modulace MIN [%]	Sekundaar õhk min [%]	Secondary modulation MIN [%]	Secondary modulation MIN [%]	Wtórne modulacja MIN [%]	Modulație secundară MIN [%]	Sekundárna modulácia MIN [%]
+247	Sekundární modulace MAX [%]	Sekundární modulace MAX [%]	Sekundaar max min [%]	Secondary modulation MAX [%]	Secondary modulation MAX [%]	Wtórne modulacja MAX [%]	Modulație secundară MAX [%]	Sekundárna modulácia MAX [%]
+248	Počet zapálení	Contador de encendidos	Süütamiste loendaja	Fire up counter	Uždegimų skaitiklis	Licznik rozpaleń	Contor aprindere	Počet zapálení
+249	Průměrná doba zapálení [s]	Promedio de tiempo de encend. [s]	Keskmine süütmaise aeg [s]	Average fire up time [s]	Vidutinis uždegimo laikas	Średni czas rozpalania [s]	Timp mediu de aprindere [s]	Priemerná doba zapálenia [s]
+250	Prům. výkon hořáku za 50 hod. [%]	Potencia media del soplador 50h [%]	Keskmine vent võimsus 50 h [%]	Average blower power 50 hours [%]	Vidutinis degiklio galing. per 50 val.	Średnia moc palnika z 50 godzin [%]	Putere medie arzător în 50 ore [%]	Priem. výkon horáku za 50 hod. [%]
+251	Čas práce podavače 1 [h]	Alimentador 1 tiempo de trabajo [h]	Söötja 1 tööaeg [h]	Feeder 1 work time [h]	Padavimo mechanizmo 1 darbo laikas	Czas pracy podajnika 1 [h]	Timp funcționare snec 1 [h]	Čas práce podávača 1 [h]
+252	Kyslík při výkonu 30% [%]	Oxígeno promedio 30% de poten. [%]	Keskmine O2 30% võimsusel [%]	Average oxygen 30% power [%]	Vid. deguonies kiekis prie 30%	Średni tlen dla mocy 30% [%]	Oxigen mediu la putere 30% [%]	Kyslík pri výkone 30% [%]
+253	Kyslík při výkonu 50% [%]	Oxígeno promedio 50% de poten. [%]	Keskmine O2 50% võimsusel [%]	Average oxygen 50% power [%]	Vid. deguonies kiekis prie 50%	Średni tlen dla mocy 50% [%]	Oxigen mediu la putere 50% [%]	Kyslík pri výkone 50% [%]
+254	Kyslík při výkonu 70% [%]	Oxígeno promedio 70% de poten. [%]	Keskmine O2 70% võimsusel [%]	Average oxygen 70% power [%]	Vid. deguonies kiekis prie 70%	Średni tlen dla mocy 70% [%]	Oxigen mediu la putere 70% [%]	Kyslík pri výkone 70% [%]
+255	Kyslík při výkonu 90% [%]	Oxígeno promedio 90% de poten. [%]	Keskmine O2 90% võimsusel [%]	Average oxygen 90% power [%]	Vid. deguonies kiekis prie 90%	Średni tlen dla mocy 90% [%]	Oxigen mediu la putere 90% [%]	Kyslík pri výkone 90% [%]
+256	Počet čištění výmněníku	Número limpiezas del intercambiador	Katla puhastuse loendaja	Exchanger cleaning number	Šilumokaičio valymo skaitiklis	Liczba czyszczeń wymiennika	Număr curățare schimbător	Počet čistení výmenníka
+257	Počet prěhřátí kotle	Boiler overheat number	Katla Ülekuumenemise loendaja	Boiler overheat number	Boiler overheat number	Liczba przegrzań kotła	Număr supraîncălzire centrală	Počet prehriatí kotla
+258	Power supply failure count	Power supply failure count	Power supply failure count	Power supply failure count	Power supply failure count	Liczba zaników zasilania	Număr scăderi de tensiune	Power supply failure count
+259	Grate unblock try count	Grate unblock try count	Grate unblock try count	Grate unblock try count	Grate unblock try count	Liczba prób odblokowania rusztu	Număr încercări deblocare grătar	Grate unblock try count
+260	Čas práce podavače 2 [h]	Alimentador 2 tiempo de trabajo [h]	Transportöör 2 tööaeg [h]	Feeder 2 work time [h]	Padavimo mechanizmo 2 darbo laikas	Czas pracy podajnika 2 [h]	Timp funcționare snec 2 [h]	Čas práce podávača 2 [h]
+261	Celková spotřeba paliva [kg]	Consumo total de combustible [kg]	Kogu kütuse tarbimine [kg]	Total fuel consumption [kg]	Bendras sunaudoto kuro kiekis	Całkowite zużycie paliwa [kg]	Consum total combustibil [kg]	Celková spotreba paliva [kg]
+262	Name	Name	Name	Name	Name	Nazwa	Nume	Name
+263	Počet: 	NO: 	NO: 	NO: 	NR: 	NR: 	NR: 	Počet: 
+264	Kód: 	CÓDIGO: 	Kood: 	CODE: 	KODAS: 	KOD: 	COD: 	Kód: 
+265	Začátek:	Elevar a:	Tekkis:	Arise at:	Atsirado:	Powstanie:	Apărut la:	Začiatok:
+266	Potvrzení:	Confirmar.:	Kinnitati:	Confirm.:	Patvirtinta:	Potwierdz.:	Confirmat.:	Potvrdenie:
+267	Aktivní	ACTIVO	AKTIIVNE	ACTIVE	AKTYVUS	AKTYWNY	ACTIV	Aktívny 
+268	Neaktivní	INACTIVO	MITTEAKTIIVNE	INACTIVE	NEAKTYVUS	NIEAKTYWNY	INACTIV	Neaktívny 
+269	Potvrď	CONFIRMAR	KINNITA	CONFIRM	PATVIRTINTI	POTWIERDŹ	CONFIRMĂ	Potvrď
+270	Žádný popis	Sin descripción	Kirjeldus puudub	No description	Nėra aprašymo	Brak opisu	Fără descriere	Žiadny popis 
+271	Přehřátí procesoru	Sobrecalentamiento de la CPU	CPU ülekuumenemine	CPU overheating	Procesoriaus perkaitimas	Przegrzanie procesora	Procesor supraîncălzit	Prehriatie procesora 
+272	Chybí plamen / palivo	No hay fuego/combustible	Pole tuld/kütust	No fire/fuel	Nėra kuro/ugnies	Brak ognia/opału	Lipsă flacără / combustibil	Chýba plamen
+273	Nepodařilo se vystřelit	No se pudo encender	Süttimine ebaõnnestus	Firing up failed	Nepavyko įsijungti	Nieudane rozpalanie	Aprindere eșuată	Nepodarilo sa spusti
+274	Přehřátí hořáku	Sobrecalentamiento del quemador	Põleti ülekuumenemine	Burner overheating	Degiklio perkaitimas	Przegrzanie palnika	Arzător supraîncălzit	Prehriatie horáku 
+275	Poškození kotlového čidla	Daño del sensor  caldera	Katla anduri viga	Damage of the boiler sensor	Pažeistas katilo daviklis	Uszkodzenie czujnika kotla	Senzor centrală deteriorat	Poškodenie kotlového čidla
+276	Přehřátí kotle	Sobrecalentamiento de la caldera	Katel ülekuumenemine	Boiler overheating	Katilo perkaitimas	Przegrzanie kotła	Supraîncălzire centrală	Prehriatie kotla 
+277	Reset procesoru	Reinicio de la CPU	CPU reset	CPU reset	Procesoriaus perkrovimas	Reset procesora	Resetare procesor	Reset procesora 
+278	STB	STB	STB	STB	STB	STB	STB	STB
+279	Komunikace s modulem 0	Comunicación con el módulo 0	Kommunikatsioon mooduliga 0	Communication with the module 0	Komunikacija su moduliu 0	Komunikacja z modułem 0	Comunicare cu modul 0	Komunikácia s modulom 0
+280	Komunikace s modulem 1	Comunicación con el módulo 1	Kommunikatsioon mooduliga 1	Communication with the module 1	Komunikacija su moduliu 1	Komunikacja z modułem 1	Comunicare cu modul 1	Komunikácia s modulom 1
+281	Komunikace s modulem 2	Comunicación con el módulo 2	Kommunikatsioon mooduliga 2	Communication with the module 2	Komunikacija su moduliu 2	Komunikacja z modułem 2	Comunicare cu modul 2	Komunikácia s modulom 2
+282	Komunikace s modulem 3	Comunicación con el módulo 3	Kommunikatsioon mooduliga 3	Communication with the module 3	Komunikacija su moduliu 3	Komunikacja z modułem 3	Comunicare cu modul 3	Komunikácia s modulom 3
+283	Komunikace s modulem 4	Comunicación con el módulo 4	Kommunikatsioon mooduliga 4	Communication with the module 4	Komunikacija su moduliu 4	Komunikacja z modułem 4	Comunicare cu modul 4	Komunikácia s modulom 4
+284	Komunikace s modulem 5	Comunicación con el módulo 5	Kommunikatsioon mooduliga 5	Communication with the module 5	Komunikacija su moduliu 5	Komunikacja z modułem 5	Comunicare cu modul 5	Komunikácia s modulom 5
+285	Komunikace s modulem 6	Comunicación con el módulo 6	Kommunikatsioon mooduliga 6	Communication with the module 6	Komunikacija su moduliu 6	Komunikacja z modułem 6	Comunicare cu modul 6	Komunikácia s modulom 6
+286	Komunikace s modulem 7	Comunicación con el módulo 7	Kommunikatsioon mooduliga 7	Communication with the module 7	Komunikacija su moduliu 7	Komunikacja z modułem 7	Comunicare cu modul 7	Komunikácia s modulom 7
+287	Poškození čidla TÚV	Fallo Sensor  A.C.S.	S.Tarbevee anduri lühis	Short HW sensor	Boilerio daviklio trumas jungimas	Zwarcie czujnika CWU	Scurtcircuit senzor ACM	Poškodenie čidla TÚV
+288	Rozpojení čidla TÚV	Sonda A.C.S. rota	S.Tarbevee andur katki	HW Sensor break	Pažeistas boilerio daviklis	Przerwa czujnika CWU	Lipsă semnal senzor ACM	Rozpojenie čidla TÚV 
+289	Poškození termostatu	Fallo Sensor Habitación	Ruumi anduri lühis	Short room sensor	Kambario daviklio trumpas jungimas	Zwarcie czujnika pokojowego	Scurtcircuit senzor cameră	Poškodenie termostatu 
+290	Rozpojení termostatu	Sonda habitación rota	Ruumi andur katki	Room sensor break	Pažeistas kambario daviklis	Przerwa czujnika pokojowego	Lipsă semnal senzor cameră	Rozpojenie termostatu 
+291	Chyba vyhasínání	Error apagado llama	Tühjakspõlemine	Burning off error	Užgesinimo klaida	Błąd wygaszania	Eroare la stingere	Chyba vyhasínania 
+292	Komunikace s modulem Lambda	Comunicación con el módulo Lambda	Kommunikatsioon Lambda mooduliga	Communication with the Lambda module	Komunikacija su moduliu Lambda	Komunikacja z modułem Lambda	Comunicare cu modul Lambda	Komunikácia s modulom Lambda 
+293	Přehřátí soláru	Sobrecalentamiento de colectores solares	Päikseküte ülekuumenemine	Solar collectors overheating	Saulės kolektorių perkaitimas	Przegrzanie solarów	Supraîncălzire panouri solare	Prehriatie solárov 
+294	Zamrzaní soláru	Colectores solares congelados	Päikseküte külmumine	Solar collectors freezing	Saulės kolektorių užšalimas	Zamarzanie solarów	Înghețare panouri solare	Zamŕzanie solárov 
+295	Chyba čištění hořáku	Error de limpieza de la rejilla	Resti puhastuse viga	Grate cleaning error	Lėkštelės išsivalymo klaida	Błąd czyszczenia rusztu	Eroare curățare grătar	Chyba čistenie horáku 
+296	Chyba čištění  	Error de limpieza	Puhastuse viga	Cleaning error	Išsivalymo klaida	Błąd czyszczenia	Eroare la curățare	Chyba čistenia
+297	Otevřené dvířka kotle	Boiler door open	Katla uks lahti	Boiler door open	Boiler door open	Otwarte drzwi kotła	Ușă centrală deschisă	Boiler door open
+298	Komunikace s modulem BIG	Comunicación con el módulo BIG	Kommunikatsioon mooduliga BIG	Communication with the module BIG	Komunikacija su moduliu BIG	Komunikacja z modułem BIG	Comunicare cu modul BIG	Komunikácia s modulom BIG 
+299	Poškození termostatu 1	Daños sensor habitación 1	Ruumiandur 1 viga	Room sensor 1 damage	Pažeistas kambario daviklis 1	Uszkodzenie czujnika pokojowego 1	Senzor cameră 1 deteriorat	Poškodenie temostatu 1
+300	Poškození termostatu 2	Daños sensor habitación 2	Ruumiandur 2 viga	Room sensor 2 damage	Pažeistas kambario daviklis 2	Uszkodzenie czujnika pokojowego 2	Senzor cameră 2 deteriorat	Poškodenie temostatu 2
+301	Poškození termostatu 3	Daños sensor habitación 3	Ruumiandur 3 viga	Room sensor 3 damage	Pažeistas kambario daviklis 3	Uszkodzenie czujnika pokojowego 3	Senzor cameră 3 deteriorat	Poškodenie temostatu 3
+302	Poškození termostatu 4	Daños sensor habitación 4	Ruumiandur 4 viga	Room sensor 4 damage	Pažeistas kambario daviklis 4	Uszkodzenie czujnika pokojowego 4	Senzor cameră 4 deteriorat	Poškodenie temostatu 4
+303	Poškození čidla ÚT1	Daños sensor Circ. Calef. 1	K.Sõlme 1 anduri viga	CH1 temp. sensor damage	Pažeistas paduodamos temp. daviklis 1	Uszkodzenie czujnika temperatury CO1	Senzor temperatură IC 1 deteriorat	Poškodenie čidla ÚK1
+304	Poškození čidla ÚT2	Daños sensor Circ. Calef. 2	K.Sõlme 2 anduri viga	CH2 temp. sensor damage	Pažeistas paduodamos temp. daviklis 2	Uszkodzenie czujnika temperatury CO2	Senzor temperatură IC 2 deteriorat	Poškodenie čidla ÚK2
+305	Poškození čidla ÚT3	Daños sensor Circ. Calef. 3	K.Sõlme 3 anduri viga	CH3 temp. sensor damage	Pažeistas paduodamos temp. daviklis 3	Uszkodzenie czujnika temperatury CO3	Senzor temperatură IC 3 deteriorat	Poškodenie čidla ÚK3
+306	Poškození čidla ÚT4	Daños sensor Circ. Calef. 4	K.Sõlme 4 anduri viga	CH4 temp. sensor damage	Pažeistas paduodamos temp. daviklis 4	Uszkodzenie czujnika temperatury CO4	Senzor temperatură IC 4 deteriorat	Poškodenie čidla ÚK4
+307	Poškození čidla ÚT1	CH1 max temp. exceeded	CH1 max temp. exceeded	CH1 max temp. exceeded	CH1 max temp. exceeded	Przekroczenie temp. maksymalnej CO1	Depășire temperatură IC1	CH1 max temp. exceeded
+308	CH2 max temp. exceeded	CH2 max temp. exceeded	CH2 max temp. exceeded	CH2 max temp. exceeded	CH2 max temp. exceeded	Przekroczenie temp. maksymalnej CO2	CH2 max temp. exceeded	CH2 max temp. exceeded
+309	CH3 max temp. exceeded	CH3 max temp. exceeded	CH3 max temp. exceeded	CH3 max temp. exceeded	CH3 max temp. exceeded	Przekroczenie temp. maksymalnej CO3	CH3 max temp. exceeded	CH3 max temp. exceeded
+310	CH4 max temp. exceeded	CH4 max temp. exceeded	CH4 max temp. exceeded	CH4 max temp. exceeded	CH4 max temp. exceeded	Przekroczenie temp. maksymalnej CO4	CH4 max temp. exceeded	CH4 max temp. exceeded
+311	Poškození čidla podavače hořáku	Daño del quemador/sensor del alimentador	Põleti/söötja anduri viga	Burner/feeder sensor damage	Pažeistas degiklio daviklis	Uszkodzenie czujnika palnika/podajnika	Senzor arzător/snec deteriorat	Poškodenie čidla podávača horáku
+312	Přehřátí podavače hořáku	Quemador/alimentador sobrecalentado	Põleti/söötja ülekuumenenud	Burner/feeder overheated	Degiklio perkaitimas	Przegrzanie palnika/podajnika	Arzător/snec supraîncălzit	Prehriatie  podávača horáku
+313	Komunikace s modulem Lambda	Comunicación con el módulo Lambda	Kommunikatsioon Lambda mooduliga	Communication with the module Lambda	Komunikacija su moduliu Lambda	Komunikacja z modułem Lambda	Comunicare cu modul Lambda	Komunikace s modulem Lambda
+314	Sklad paliva prázdný / senzor max	Fuel storage no fuel/sensor max	Kütuse mahuti MIN MAX viga	Fuel storage no fuel/sensor max	Fuel storage no fuel/sensor max	Magazyn paliwa brak paliwa/czujnik max	Rezervor lipsă combustibil/senzor max	Fuel storage no fuel/sensor max
+315	Komunikace s modulem Mini 7	Komunikace s modulem Mini 7	Kommunikatsioon mooduliga Mini 7	Communication with the module Mini 7	Komunikacija su moduliu Mini 7	Komunikacja z modułem Mini 7	Comunicare cu modul Mini 7	Komunikácia s modulom Mini 7
+316	Komunikace s modulem Mini 4	Komunikace s modulem Mini 4	Kommunikatsioon mooduliga Mini 4	Communication with the module Mini 4	Komunikacija su moduliu Mini 4	Komunikacja z modułem Mini 4	Comunicare cu modul Mini 4	Komunikácia s modulom Mini 4
+317	Komunikace s modulem Mini 3	Komunikace s modulem Mini 3	Kommunikatsioon mooduliga Mini 3	Communication with the module Mini 3	Komunikacija su moduliu Mini 3	Komunikacja z modułem Mini 3	Comunicare cu modul Mini 3	Komunikácia s modulom Mini 3
+318	Komunikace s modulem Mini 2	Komunikace s modulem Mini 2	Kommunikatsioon mooduliga Mini 2	Communication with the module Mini 2	Komunikacija su moduliu Mini 2	Komunikacja z modułem Mini 2	Comunicare cu modul Mini 2	Komunikácia s modulom Mini 2
+319	Komunikace s modulem Mini 0	Komunikace s modulem Mini 0	Kommunikatsioon mooduliga Mini 0	Communication with the module Mini 0	Komunikacija su moduliu Mini 7	Komunikacja z modułem Mini 0	Comunicare cu modul Mini 0	Komunikácia s modulom Mini 0
+320	Vyčistit výměník	Clean exchanger	Puhasta katel	Clean exchanger	Clean exchanger	Wyczyść wymiennik	Curățați schimbătorul de căldură	Clean exchanger
+321	Vyčistit hořák	Burner need cleaning	Puhasta põleti	Burner need cleaning	Burner need cleaning	Wyczyść palnik	Curățați arzătorul	Burner need cleaning
+322	Recommended annual boiler service	Recommended annual boiler service	Recommended annual boiler service	Recommended annual boiler service	Recommended annual boiler service	Zalecany coroczny przegląd kotła	Service anual recomandat la centrală	Recommended annual boiler service
+323	Airflow to low	Airflow to low	Airflow to low	Airflow to low	Airflow to low	Przepływ powietrza za niski	Flux aer prea mic	Airflow to low
+324	Airflow sensor 1 not calibrated	Airflow sensor 1 not calibrated	Airflow sensor 1 not calibrated	Airflow sensor 1 not calibrated	Airflow sensor 1 not calibrated	Przepływomierz powietrza 1 nieskalibrowany	Debitmetrul aer 1 nu este calibrat	Airflow sensor 1 not calibrated
+325	Komunikace s airflow meter 1	Komunikace s airflow meter 1	Kommunikatsioon airflow meter 1	Communication with airflow meter 1	Komunikacija su airflow meter 1	Komunikacja z przepływomierzem 1	Comunicare cu debitmetru aer 1	Komunikácia s airflow meter 1
+326	Airflow sensor damage	Airflow sensor damage	Airflow sensor damage	Airflow sensor damage	Airflow sensor damage	Przepływomierz powietrza uszkodzony	Debitmetru aer deteriorat	Airflow sensor damage
+327	Battery low in room sensor 1	Battery low in room sensor 1	Battery low in room sensor 1	Battery low in room sensor 1	Battery low in room sensor 1	Słaba bateria w czujniku pokojowym 1	Baterie descărcată senzor cameră 1	Battery low in room sensor 1
+328	Battery low in room sensor 2	Battery low in room sensor 2	Battery low in room sensor 2	Battery low in room sensor 2	Battery low in room sensor 2	Słaba bateria w czujniku pokojowym 2	Baterie descărcată senzor cameră 2	Battery low in room sensor 2
+329	Battery low in room sensor 3	Battery low in room sensor 3	Battery low in room sensor 3	Battery low in room sensor 3	Battery low in room sensor 3	Słaba bateria w czujniku pokojowym 3	Baterie descărcată senzor cameră 3	Battery low in room sensor 3
+330	Battery low in room sensor 4	Battery low in room sensor 4	Battery low in room sensor 4	Battery low in room sensor 4	Battery low in room sensor 4	Słaba bateria w czujniku pokojowym 4	Baterie descărcată senzor cameră 4	Battery low in room sensor 4
+331	Battery low in outside sensor	Battery low in outside sensor	Battery low in outside sensor	Battery low in outside sensor	Battery low in outside sensor	Słaba bateria w czujniku zewnętrznym	Baterie descărcată senzor exterior	Battery low in outside sensor
+332	Boiler pressure	Boiler pressure	Boiler pressure	Boiler pressure	Boiler pressure	Ciśnienie kotła	Presiune centrală termică	Boiler pressure
+333	Nastavení času	Poner en hora	Seadista aeg	Set time	Nustatyti laiką	Ustaw czas	Setare timp	Nastavenie času 
+334	Nastavení datumu	Establece la fecha	Seadista kuupäev	Set date	Nustatyti datą	Ustaw datę	Setare dată	Nastavenie dátumu 
+335	Leden\n\nÚnor\n\nBřezen\n\nDuben\n\nKvěten\n\nČerven\n\nČervenec\n\nSrpen\n\nZáří\n\nŘíjen\n\nListopad\n\nProsinec	Enero\n\nFebrero\n\nMarzo\n\nAbril\n\nMayo\n\nJunio\n\nJulio\n\nAgosto\n\nSeptiembre\n\nOctubre\n\nNoviembre\n\nDiciembre	Jaanuar\n\nVeebruar\n\nMärts\n\nAprill\n\nMai\n\nJuuni\n\nJuuli\n\nAugust\n\nSeptember\n\nOktoober\n\nNovember\n\nDetsember	January\n\nFebruary\n\nMarch\n\nApril\n\nMay\n\nJune\n\nJuly\n\nAugust\n\nSeptember\n\nOctober\n\nNovember\n\nDecember	Sausis\n\nVasaris\n\nKovas\n\nBalandis\n\nGegužė\n\nBirželis\n\nLiepa\n\nRugpjūtis\n\nRugsėjis\n\nSpalis\n\nLapkritis\n\nGruodis	Styczeń\n\nLuty\n\nMarzec\n\nKwiecień\n\nMaj\n\nCzerwiec\n\nLipiec\n\nSierpień\n\nWrzesień\n\nPaździernik\n\nListopad\n\nGrudzień	Ianuarie\n\nFebruarie\n\nMartie\n\nAprilie\n\nMai\n\nIunie\n\nIulie\n\nAugust\n\nSeptembrie\n\nOctobrie\n\nNoiembrie\n\nDecembrie	Január\n\nFebruár\n\nMarec\n\nApríl\n\nMáj\n\nJún\n\nJúl\n\nAugust\n\nSeptember\n\nOktóber\n\nNovember\n\nDecember
+336	Jas=	Brillo=	Leegi heledus=	brightness=	ryškumas=	jasność=	luminozitate=	Jas=
+337	Otáčky=	RPM=	Põleti vent RPM=	RPM=	apsukos=	obroty=	RPM=	Otáčky=
+338	Teplota=	Temperature=	Põleti temp.=	burner temperature=	temperatūra=	T. palnika=	temperatură=	Teplota=
+339	Tlak=	Presión=	Katla rõhk=	Pressure=	spaudimas=	Ciśnienie=	Presiune=	Pressure=
+340	Vyrobená energie [kWh]=	Total energy [kWh]=	Tood. enenergia [kWh]=	Total energy [kWh]=	Total energy [kWh]=	Energia łącznie [kWh]=	Total energy [kWh]=	Total energy [kWh]=
+341	Teplota zpátečky=	T. returno=	Katla temp.=	T. return=	grįžtama temp.=	T. powrotu=	T. retur=	Teplota spiatočky=
+342	Kyslík=	Oxígeno=	O2=	oxygen=	deguonis=	tlen[%]=	oxigen=	Kyslík=
+343	Příkon kotle [kW]=	Potencia [kW]=	Võimsus [kW]=	power[kW]=	galia [kW]=	moc[kW]=	putere[kW]=	Výkon [kW]=
+344	Příkon kotle [%]=	Potencia [%]=	Võimsus [%]=	power[%]=	galia [%]=	moc[%]=	putere[%]=	Výkon [%]=
+345	Spotřeba [kg/h]=	fuel[kg/h]=	Kütuse tarb.[kg/h]=	fuel[kg/h]=	fuel[kg/h]=	spalanie[kg/h]=	fuel[kg/h]=	fuel[kg/h]=
+346	AIR[m/s]=	AIR[m/s]=	AIR[m/s]=	AIR[m/s]=	AIR[m/s]=	AIR[m/s]=	AIR[m/s]=	AIR[m/s]=
+347	ETA[%]=	ETA[%]=	ETA[%]=	ETA[%]=	ETA[%]=	ETA[%]=	ETA[%]=	ETA[%]=
+348	Výkonová hranice 	Power level 	Võimsuse aste 	Power level 	Power level 	Stopień mocy 	Power level 	Power level 
+349	Zavři	CERRADO	Kinni	CLOSE	UŽDARYTI	CLOSE	ÎNCHIS	Zatvor
+350	Otevři	ABIERTO	Lahti	OPEN	ATIDARYTI	OPEN	DESCHIS	Otvor
+351	Poškození čidla TÚV	Sonda A.C.S. dañada	S.Tarbevee anduri viga	Hot water sensor damage	Pažeistas karšto vandens šildytuvo daviklis	Uszkodzenie czujnika ciepłej wody	Senzor apă caldă menajeră deteriorat	Poškodenie čidla TÚV
+352	Poškození horního čidla Aku nádrže	Sonda Sup. Inecia dañada	Akupaagi ülemise anduri viga	Buffer top sensor damage	Pažeistas akumuliacinės talpos virš. daviklis	Uszkodzenie czujnika buffora góra	Senzor superior puffer deteriorat	Poškodenie horného čidla Akumulačnej nádrže 
+353	Poškození dolního čidla Aku nádrže	Sonda Inf. Inecia dañada	Akupaagi alumise anduri viga	Buffer bottom sensor damage	Pažeistas akumuliacinės talpos apat. daviklis	Uszkodzenie czujnika buffora dół	Senzor inferior puffer deteriorat	Poškodenie dolného čidla Akumulačnej nádrže 
+354	Poškození čidla solárního panelu	Sonda Solar dañada	Päiksekütte T1 anduri viga	Solar sensor damage	Pažeistas saulės kolektorių daviklis	Uszkodzenie czujnika kolektora solarnego	Senzor solar deteriorat	Poškodenie čidla solárneho panelu
+355	Poškození čidla solárního zásobníku 	Sonda Deposito Solar dañada	Päiksekütte T2 anduri viga	Solar tank sensor damage	Pažeistas saulės kolektorių talpos daviklis	Uszkodzenie czujnika zbiornika solarnego	Senzor rezervor solar deteriorat	Poškodenie čidla solárneho zásobníka
+356	Poškození čidla zpátečky solarů	Sonda retorno Dep. Solar dañada	Päiksekütte T3 anduri viga	Return to solar sensor damage	Pažeistas saulės kolektorių grįžtamas daviklis	Uszkodzenie czujnika powrotu solarów	Senzor retur solar deteriorat	Poškodenie čidla spiatočky solárov 
+357	Poškození čidla solaru T4	Sonda Solar  T4 dañada	Päiksekütte T4 anduri viga	Solar T4 sensor damage	Pažeistas solar T4 daviklis	Uszkodzenie czujnika solar T4	Senzor solar T4 deteriorat	Poškodenie čidla soláru T4
+358	Rezerva paliva 	Reserva de combustible	Kütuse reserv	Fuel reserve	Kuro rezervas	Rezerwa paliwa	Rezervă combustibil	Rezerva paliva 
+359	Chybí palivo 	Depósito de combustible vacío	Kütusemahuti tühi	Fuel tank empty	Nėra kuro	Brak paliwa	Rezervor gol	Chýba palivo
+360	STB	STB	STB	STB	STB	STB	STB	STB
+361	Otevření bezpečnostního okruhu hořáku	Circuito seguridad del quemador abierto	Põleti turvalüliti häire	Burner safety circuit open	Saugumo grandies nutrukimas	Przerwanie obwodu bezpieczeństwa palnika	Circuit de siguranță arzător deschis	Otvorenie bezpečnostného okruhu horáka
+362	Poškození čidla zpátečky 	Sonda circ. Retorno caldera dañada	Tagasivoolu temp anduri häire	Return to boiler sensor damage	Pažeistas grįžtamos temp. daviklis	Uszkodzenie czujnika powrotu do kotla	Senzor retur centrală deteriorat	Poškodenie čidla spiatočky  
+363	Velmi nízký kyslík	Oxygen level very low	O2 tase väga madal	Oxygen level very low	Oxygen level very low	Poziom tlenu bardzo niski	Nivel oxigen prea scăzut	Oxygen level very low
+364	Oběhové čerpadlo	Bomba de carga	Katla rets. Pump	loading pump	Pakrovimas	ładująca	pompă încărcare	Obehová
+365	Zkratové čerpadlo 	Guardia de regreso	Katla tagasivoolu t. järgi pump	return guard	Grįžtamo apsauga	ochrony powrotu	protecție retur	Skratové čerpadlo 
+366	buffer	buffer	buffer	buffer	buffer	buforowa	puffer	buffer
+367	Pelety 	Pellets	Pellet	pellets	Granulės	pellet	peleți	Pelety 
+368	Dřevo 	Madera	Halupuu	wood	Malkos	drewno	lemne	Drevo 
+369	Dřevo->pelety 	Madera-> pellets	Halupuu->Pellet	wood->pellets	Malkos -> granulės	drewno->pellet	lemne->peleți	Drevo->pelety 
+370	Výkon ventilátoru rozhoření [%]	Soplador en incandescencia	Vent. stabiliseerimine	Blower in incandescing	Ventiliatoriaus galia pakaitinimo metu	Moc dmuchawy rozżarzanie [%]	Ventilator la incandescență [%]	Výkon ventilátora rozhorenie [%]
+371	Výkon ventilátoru útlum [%]	Soplador en espera/pausa	Vent.  ootel/paus	Blower in hold/pause	Ventiliatoriaus galia palaikymo metu	Moc dmuchawy podtrzymanie [%]	Ventilator la stingere [%]	Výkon ventilátora útlm [%]
+372	Kotlové čerpadlo	Bomba de caldera	Katla pump	Boiler pump	Katilo siublys	Pompa kotłowa	Pompă centrală	Kotlové čerpadlo 
+373	Hallova sonda ventilátoru	Soplador con HALL	Vent RPM anduriga	Blower with HALL	Ventiliatorius su HALL	Dmuchawa z HALL	Ventilator cu HALL	Ventilátor s HALL
+374	Teplota spalin [°C]=	EGT=	Põleti EGT [°C]=	EGT[°C]=	išmetamųjų dūmų temp.=	spaliny[°C]=	Evacuare[°C]=	T. spalín=
+375	Pohyb roštu v modulaci [s]	Parrilla mover en la modulación [s]	Resti liikumine moduleerimisel [s]	Grate move in modulation [s]	Lėkštelės žingsnis moduliacijos metu	Czas ruchu rusztu [s]	Mișcare grătar timp [s]	Pohyb roštu v modulácii [s]
+376	Interval pohybu roštu [kg]	Grate interval in modulation [kg]	Resti intervall moduleerimisel [kg]	Grate interval in modulation [kg]	Grate interval in modulation [kg]	Ruch rusztu [kg]	Mișcare grătar greutate [kg]	Grate interval in modulation [kg]
+377	Předehřev žhaviče [s]	Igniter preheat time [s]	Süütaja eelkütte aeg [s]	Igniter preheat time [s]	Igniter preheat time [s]	Czas rozgrzewania zapalarki [s]	Timp încălzire aprinzător [s]	Igniter preheat time [s]
+378	Poškození ventilátoru hořáku	Daño soplador del encendido	Ventilaator vigane	Burner blower damage	Pažeistas ventiliatorius	Uszkodzenie dmuchawy palnika	Ventilator arzător deteriorat	Poškodenie ventilátora horáka
+379	Poškození venkovního čidla	Outside temp. sensor damage	Outside temp. sensor damage	Outside temp. sensor damage	Outside temp. sensor damage	Uszkodzenie czujnika temp. zewnętrznej	Senzor temp. exterioară deteriorat	Outside temp. sensor damage
+380	Kaskáda master	Maestro en cascada	Kaskaad master	Cascade master	Kaskada - pagrindinias	Kaskada master	Cascadă master	Kaskáda master
+381	Senzor tlaku	Sensor de presión	Rõhu andur	Pressure sensor	Spaudimo daviklis	Czujnik ciśnienia	Senzor presiune	Pressure sensor
+382	Doběh čerpadla kotle[min]	Tiempo recirculación bomba [min]	Pumpa ületöötamise aega [min]	Pump overrun time [min]	Siurblio inercija	Wybieg pompy [min]	Timp depășire pompă [min]	Dobeh čerpadla [min]
+383	Výkon hořáku [kW]	Výkon nominálny [kw]	Nominaal võimsus [kW]	Nominal power [kW]	Nominali galia	Moc nominalna [kW]	Putere nominală [kW]	Výkon nominálny [kw]
+384	Podavač hořáku [% pod.zásobníku]	Podavač hořáku [% podavač zásobníku]	Söötja [% transportöörist]	Burner feed. [% storage feed.]	Degiklio pad.	Pod. palnika [% pod. zasobnika]	Snec arzător. [% snec rezervor.]	Podávač horáka [% podávač zásobníka]
+385	Ventilátor zapálení (drěvo)	Ventilátor rozhoření (drěvo)	Süütab halupuuga	Fireup blower on wood	Vent. uždegimo metu (malkos)	Rozpalanie dmuchawa (drewno)	Ventilator la aprindere (lemne)	Ventilátor rozhorenie (drevo)
+386	Ventilátor rozhoření (drěvo)	Korekce ventiátoru (drěvo)	Stabiliseerib halupuuga	Incandescing blower on wood	Vent. pakaitinimo metu (malkos)	Rozżarzanie dmuchawa (drewno)	Ventilator la incandescență (lemne)	Korekcia ventiátora (drevo)
+387	Modulace ventilátoru (dřevo)	Soplador sobre madera	Vent halupuuga	Blower on wood	Vent. moduliacijos metu (malkos)	Modulacja dmuchawa (drewno)	Ventilator la modulație (lemne)	Modulácia ventilátora (drevo)
+388	Útlum ventilátoru (drěvo)	Útlum ventilátoru (drěvo)	Vent.  ootel/paus	Blower in hold/pause	Vent. palaikymo metu (malkos)	Podtrzymanie dmuchawa (drewno)	Ventilator la menținere (lemne)	Útlm ventilátora (drevo)
+389	Výkon ventilátoru vyhasínaní [%]	Výkon ventilátoru vyhasínaní [%]	Tühjaks põlenud [%]	Blower in burning off [%]	Blower in burning off [%]	Moc dmuchawy wygaszanie [%]	Ventilator la stingere [%]	Výkon ventilátora vyhasínanie [%]
+390	Min.otáčky ventilátoru RPM [*100]	Minimal blower RPM [*100]	Min vent RPM [*100]	Minimal blower RPM [*100]	Minimal blower RPM [*100]	Minimalne obroty dmuchawy [*100]	Rotație min ventilator [*100]	Minimal blower RPM [*100]
+391	Interval čištění výměníku [min]	Exchanger cleaning interval [min]	Katla puhastuse intervall [min]	Exchanger cleaning interval [min]	Exchanger cleaning interval [min]	Interwał czyszcz. wymiennika [min]	Interval curățare schimbător [min]	Exchanger cleaning interval [min]
+392	Master úroveň výkonu	Master power level	Pea võimsus	Master power level	Master power level	Master stopień mocy	Nivel putere master	Master power level
+393	Slave 1 úroveň výkonu	Slave 1 power level	Lisa võimsus 1	Slave 1 power level	Slave 1 power level	Slave 1 stopień mocy	Nivel putere Slave 1	Slave 1 power level
+394	Slave 2 úroveň výkonu	Slave 2 power level	Lisa võimsus 2	Slave 2 power level	Slave 2 power level	Slave 2 stopień mocy	Nivel putere Slave 2	Slave 2 power level
+395	Slave 3 úroveň výkonu	Slave 3 power level	Lisa võimsus 3	Slave 3 power level	Slave 3 power level	Slave 3 stopień mocy	Nivel putere Slave 3	Slave 3 power level
+396	Hranice pro zvýšení výkonu [%]	Threshold for power increase [%]	Min energia [%]	Threshold for power increase [%]	Threshold for power increase [%]	Próg zwiększania stopnia mocy [%]	Prag creștere treaptă de putere [%]	Threshold for power increase [%]
+397	Hranice pro snížení výkonu [%]	Threshold for power decrease [%]	Max energia [%]	Threshold for power decrease [%]	Threshold for power decrease [%]	Próg zmniejszania stopnia mocy [%]	Prag scădere treaptă de putere [%]	Threshold for power decrease [%]
+398	Čas pro zvýšení výkonu [min]	Time to increase power level [min]	Aeg võimsuse tõstmiseks [min]	Time to increase power level [min]	Time to increase power level [min]	Opóźn. zwiększ. stopnia mocy [min]	Întârziere creștere treaptă de putere  [min]	Time to increase power level [min]
+399	Čas pro snížení výkonu [min]	Time to decrease power level [min]	Aeg võimsuse alandamiseks [min]	Time to decrease power level [min]	Time to decrease power level [min]	Opóźn. zmniejsz. stopnia mocy [min]	Întârziere scădere treaptă de putere  [min]	Time to decrease power level [min]
+400	Interval modulace čištění [min]	Interval full blower modulation [min]	Vent puhastuse intervall moduleer.[min]	Interval cleaning modulation(blower) [min]	Interval full blower modulation [min]	Interwał przedmuchu modulacja [min]	Timp pauză insuflare în modulație [min]	Interval full blower modulation [min]
+401	Čas modulace čištění [min]	Time full blower modulation [min]	Vent puhastuse aeg moduleerimisel [min]	Time cleaning modulation(blower) [min]	Time full blower modulation [min]	Czas przedmuchu modulacja [min]	Timp insuflare în modulație [min]	Time full blower modulation [min]
+402	Poškození čidla spalin 	Poškození čidla spalin 	EGT anduri viga	EGT sensor damage	Pažeistas išmetamųjų dūmų temp. daviklis	Uszkodzenie czujnika temperatury spalin	Senzor gaze evacuare deteriorat	Poškodenie čidla spalín 
+403	Počet kotlů Slave	Slave boilers number	Slave boilers number	Slave boilers number	Slave boilers number	Liczba kotłów slave	Număr centrale Slave	Slave boilers number
+404	Čas udržování [min]	Pause time [min]	Pause time [min]	Pause time [min]	Pause time [min]	Czas pauzy [min]	Timp pauză [min]	Pause time [min]
+405	Výkon udržování [%]	Pause power [%]	Pause power [%]	Pause power [%]	Pause power [%]	Moc w pauzie [%]	Putere în pauză [%]	Pause power [%]
+406	Ventilátor v udržování [%]	Pause blower [%]	Pause blower [%]	Pause blower [%]	Pause blower [%]	Dmuchawa w pauzie [%]	Ventilator în pauză [%]	Pause blower [%]
+407	Průměr venkovní teploty [h]	Outside temperature averaging [h]	Outside temperature averaging [h]	Outside temperature averaging [h]	Outside temperature averaging [h]	Uśrednianie temp. zewnętrznej [h]	Temperatură exterioară medie [h]	Outside temperature averaging [h]
+408	Transport. motor (1) overrun time [s]	Transport. motor (1) overrun time [s]	Transport. motor (1) overrun time [s]	Transport. motor (1) overrun time [s]	Transport. motor (1) overrun time [s]	Wybieg silnika transportującego (1) [s]	Timp depășire  alimentator (1)  [s]	Transport. motor (1) overrun time [s]
+409	Copy settings from other controller	Copy settings from other controller	Copy settings from other controller	Copy settings from other controller	Copy settings from other controller	Kopiuj nastawy z innego sterownika	Copiați setările de pe alt controler	Copy settings from other controller
+410	Burner feeder work time [s]	Burner feeder work time [s]	Burner feeder work time [s]	Burner feeder work time [s]	Burner feeder work time [s]	Praca podajnika palnika [s]	Timp funcționare alimentator arzător [s]	Burner feeder work time [s]
+411	Interval pohybu roštu [min]	Grate interval in modulation [min]	Resti intervall moduleerimisel [min]	Grate interval in modulation [min]	Grate interval in modulation [min]	Ruch rusztu interwał [min]	Interval grătar în modulație [min]	Grate interval in modulation [min]
+412	Summer threshold temperature [C]	Summer threshold temperature [C]	Summer threshold temperature [C]	Summer threshold temperature [C]	Summer threshold temperature [C]	Temperatura przełączenia na lato [C]	Temperatură comutare pe vară [C]	Summer threshold temperature [C]
+413	Automatic summer recognition	Automatic summer recognition	Automatic summer recognition	Automatic summer recognition	Automatic summer recognition	Automatyczny tryb lato	Trecere automată în mod vară	Automatic summer recognition
+414	Airflow meter	Airflow meter	Airflow meter	Airflow meter	Airflow meter	Przepływomierz powietrza	Debitmetru aer	Airflow meter
+415	Minimal pressure [bar]	Minimal pressure [bar]	Minimal pressure [bar]	Minimal pressure [bar]	Minimal pressure [bar]	Ciśnienie min. [bar]	Presiune minimă [bar]	Minimal pressure [bar]
+416	Maximal pressure [bar]	Maximal pressure [bar]	Maximal pressure [bar]	Maximal pressure [bar]	Maximal pressure [bar]	Ciśnienie max. [bar]	Presiune maximă [bar]	Maximal pressure [bar]
+417	Auto clock synchronization	Auto clock synchronization	Auto clock synchronization	Auto clock synchronization	Auto clock synchronization	Auto synchronizacja zegara	Sincronizare automată oră	Auto clock synchronization
+418	Remote changes	Remote changes	Remote changes	Remote changes	Remote changes	Zmiany zdalne	Modificări de la distanță	Remote changes
+419	PP - fuel predose [s]	PP - fuel predose [s]	PP - fuel predose [s]	PP - fuel predose [s]	PP - fuel predose [s]	PP - dawka wstępna [s]	Prealimentare combustibil din rezervor [s]	PP - fuel predose [s]
+420	Outside sensor calib. [°C]	Outside sensor calib. [°C]	Outside sensor calib. [°C]	Outside sensor calib. [°C]	Outside sensor calib. [°C]	Kalibracja czujnika zew. [°C]	Calibrare senzor exterior [°C]	Outside sensor calib. [°C]
+421	Power modulation rate	Power modulation rate	Power modulation rate	Power modulation rate	Power modulation rate	Szybkość modulacji mocy	Viteza de modulare a puterii	Power modulation rate
+422	CH expansion module type	CH expansion module type	CH expansion module type	CH expansion module type	CH expansion module type	Moduł rozrzerzający obwody CO	Modul extindere circuit IC	CH expansion module type
+423	senzor rezervy paliva 	sensor reserva de combustible	kütuse mahuti andur	fuel reserve sensor	kuro lygio minimumo daviklis	czujnik rezerwy paliwa	senzor rezervă combustibil	snímanie rezervy paliva 
+424	exhaust gas temp. sensor	exhaust gas temp. sensor	exhaust gas temp. sensor	exhaust gas temp. sensor	exhaust gas temp. sensor	czujnik temp. spalin	senzor gaze evacuare	exhaust gas temp. sensor
+425	WiFi	WiFi	WiFi	WiFi	WiFi	WiFi	WiFi	WiFi
+426	A	A	A	A	A	A	A	A
+427	OFF	OFF	OFF	OFF	OFF	OFF	OFF	OFF
+428	ON	ON	ON	ON	ON	ON	ON	ON
+429								
+430	1\n\n2\n\n3\n\n4\n\n5\n\n6\n\n7\n\n8\n\n9\n\n10\n\n11\n\n12\n\n13\n\n14\n\n15\n\n16\n\n17\n\n18\n\n19\n\n20\n\n21\n\n22\n\n23\n\n24\n\n25\n\n26\n\n27\n\n28	1\n\n2\n\n3\n\n4\n\n5\n\n6\n\n7\n\n8\n\n9\n\n10\n\n11\n\n12\n\n13\n\n14\n\n15\n\n16\n\n17\n\n18\n\n19\n\n20\n\n21\n\n22\n\n23\n\n24\n\n25\n\n26\n\n27\n\n28	1\n\n2\n\n3\n\n4\n\n5\n\n6\n\n7\n\n8\n\n9\n\n10\n\n11\n\n12\n\n13\n\n14\n\n15\n\n16\n\n17\n\n18\n\n19\n\n20\n\n21\n\n22\n\n23\n\n24\n\n25\n\n26\n\n27\n\n28	1\n\n2\n\n3\n\n4\n\n5\n\n6\n\n7\n\n8\n\n9\n\n10\n\n11\n\n12\n\n13\n\n14\n\n15\n\n16\n\n17\n\n18\n\n19\n\n20\n\n21\n\n22\n\n23\n\n24\n\n25\n\n26\n\n27\n\n28	1\n\n2\n\n3\n\n4\n\n5\n\n6\n\n7\n\n8\n\n9\n\n10\n\n11\n\n12\n\n13\n\n14\n\n15\n\n16\n\n17\n\n18\n\n19\n\n20\n\n21\n\n22\n\n23\n\n24\n\n25\n\n26\n\n27\n\n28	1\n\n2\n\n3\n\n4\n\n5\n\n6\n\n7\n\n8\n\n9\n\n10\n\n11\n\n12\n\n13\n\n14\n\n15\n\n16\n\n17\n\n18\n\n19\n\n20\n\n21\n\n22\n\n23\n\n24\n\n25\n\n26\n\n27\n\n28	1\n\n2\n\n3\n\n4\n\n5\n\n6\n\n7\n\n8\n\n9\n\n10\n\n11\n\n12\n\n13\n\n14\n\n15\n\n16\n\n17\n\n18\n\n19\n\n20\n\n21\n\n22\n\n23\n\n24\n\n25\n\n26\n\n27\n\n28	1\n\n2\n\n3\n\n4\n\n5\n\n6\n\n7\n\n8\n\n9\n\n10\n\n11\n\n12\n\n13\n\n14\n\n15\n\n16\n\n17\n\n18\n\n19\n\n20\n\n21\n\n22\n\n23\n\n24\n\n25\n\n26\n\n27\n\n28
+431	\n29	\n29	\n29	\n29	\n29	\n29	\n29	\n29
+432	\n30	\n30	\n30	\n30	\n30	\n30	\n30	\n30
+433								
+434								
+435	\n31	\n31	\n31	\n31	\n31	\n31	\n31	\n31
+436	<	<	<	<	<	<	<	<
+437	>	>	>	>	>	>	>	>
+438	ABC	ABC	ABC	ABC	ABC	ABC	ABC	ABC
+439	abc	abc	abc	abc	abc	abc	abc	abc
+440	123.0	123.0	123.0	123.0	123.0	123.0	123.0	123.0
+441	?!&	?!&	?!&	?!&	?!&	?!&	?!&	?!&
+442	s	s	s	s	s	s	s	s
+443								
+444								
+445	s	s	s	s	s	s	s	s
+446								
+447								
+448								
+449								
+450	kg	kg	kg	kg	kg	kg	kg	kg
+451	°C	°C	°C	°C	°C	°C	°C	°C
+452	%	%	%	%	%	%	%	%
+453	kg	kg	kg	kg	kg	kg	kg	kg
+454	%	%	%	%	%	%	%	%
+455	mV	mV	mV	mV	mV	mV	mV	mV
+456	s	s	s	s	s	s	s	s
+457								
+458								
+459								
+460								
+461								
+462								
+463	P=W	P=W	P=W	P=W	P=W	P=W	P=W	P=W
+464	°C	°C	°C	°C	°C	°C	°C	°C
+465								
+466								
+467	mA	mA	mA	mA	mA	mA	mA	mA
+468								
+469	OFF	OFF	OFF	OFF	OFF	OFF	OFF	OFF
+470								
+471								
+472								
+473								
+474								
+475								
+476	 = 	 = 	 = 	 = 	 = 	 = 	 = 	 = 
+477	E	E	E	E	E	E	E	E
+478	BIG	BIG	BIG	BIG	BIG	BIG	BIG	BIG
+479	MINI	MINI	MINI	MINI	MINI	MINI	MINI	MINI
+480	STD	STD	STD	STD	STD	STD	STD	STD
+481	$	$	$	$	$	1234567890:.,/ -+	$	$
+482	$	$	$	$	$	1234567890:.,/ -+	$	$
+483	$	$	$	$	$	1234567890:.,/ -+	$	$
+484	$	$	$	$	$	1234567890:.,/ -+	$	$
+485	$	$	$	$	$	1234567890:.,/ -+	$	$
+486	$	$	$	$	$	1234567890:.,/ -+	$	$
+487	$	$	$	$	$	abcdefghijklmnoprstuwxyz= 	$	$
+488	$	$	$	$	$	ABCDEFGHIJKLMNOPRSTUWXYZV	$	$
+489	$	$	$	$	$	 ;?@)(*'&#"!\]^_`{|}~	$	$
+490	$	$	$	$	$	abcdefghijklmnopqrstuwxyzv= °	$	$
+491	$	$	$	$	$	ABCDEFGHIJKLMNOPRSTUWXYZV	$	$
+492								
+493								
+494								
