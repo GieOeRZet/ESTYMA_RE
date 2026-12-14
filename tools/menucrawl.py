@@ -16,12 +16,12 @@ HDR=[(410,20)]
 CAND=ROWS+GRID+BOTTOM+HDR
 def isph(i): return S[3][i].strip('\x02 ')=='' or S[3][i].startswith('\x02')
 class Crawl:
-    def __init__(s,cfg=None,maxnodes=400):
+    def __init__(s,cfg=None,maxnodes=400,maxdepth=7,doscroll=True):
         s.g=Gui();s.g.start();s.g.settle2(maxn=40)
         if cfg:
             for pid,v in cfg.items(): s.poke(int(pid,0) if isinstance(pid,str) else pid,v)
             s.g.settle2(maxn=20)
-        s.nodes={};s.log=[];s.maxn=maxnodes;s.t0=time.time();s.edges=[]
+        s.nodes={};s.log=[];s.maxn=maxnodes;s.t0=time.time();s.edges=[];s.maxdepth=maxdepth;s.doscroll=doscroll
     def poke(s,pid,v):
         n,t=PINFO[pid];a=[x[3] for x in P if x[0]==pid][0];sz=SZ.get(t,4)
         s.g.u.mem_write(a,int(v).to_bytes(sz,'little',signed=v<0))
@@ -47,11 +47,11 @@ class Crawl:
         return {}
     def explore(s,name,sn,depth,path):
         g=s.g;c0=Counter();bl=s.baseline(sn);key=s.key(bl)
-        if key in s.nodes or len(s.nodes)>=s.maxn or depth>7: return key
+        if key in s.nodes or len(s.nodes)>=s.maxn or depth>s.maxdepth: return key
         node={'name':name,'path':path,'texts':[S[3][i] for i in key],'ids':list(key),'rows':[],'scrolls':0};s.nodes[key]=node
         s.shotsave(hashlib.md5(repr(key).encode()).hexdigest()[:8]);node['shot']=hashlib.md5(repr(key).encode()).hexdigest()[:8]
         print('  '*depth+'NODE',name,[S[3][i][:18] for i in key][:6],'t=%d'%(time.time()-s.t0),flush=True)
-        for scroll in range(0,5):
+        for scroll in range(0,(5 if s.doscroll else 1)):
             if scroll:
                 g.restore(sn)
                 h0=g.fbhash()
@@ -69,11 +69,14 @@ class Crawl:
                 row={'scroll':scroll,'tap':pos}
                 if d: row.update(kind='direct',params={hex(k):v for k,v in d.items()})
                 elif new:
-                    row.update(kind='nav');snc=g.snap()
-                    row['child']=s.explore('%s>%s,%s'%(name,pos[0],pos[1]),snc,depth+1,path+[(scroll,pos)])
-                    row['child']=repr(row['child'])
-                elif g.fbhash()!=s.fbbase(sn2,blc) and pos[1]<240 and pos[0]<300 and pos[1]>60:
-                    # popup edycji?
+                    row.update(kind='nav')
+                    if depth<s.maxdepth:
+                        snc=g.snap()
+                        row['child']=s.explore('%s>%s,%s'%(name,pos[0],pos[1]),snc,depth+1,path+[(scroll,pos)])
+                        row['child']=repr(row['child'])
+                    else:
+                        row['child']=None;row['texts']=[S[3][i] for i in k2][:8]
+                elif g.fbhash()!=s.fbbase(sn2,blc) and pos[1]<240 and pos[0]<300 and pos[1]>60 and s.doscroll:
                     dd=s.edit(sn2,c,blc,pos)
                     delta=sorted(((c[i]-blc.get(i,0),i) for i in c if not isph(i)),reverse=True)
                     lab=delta[0][1] if delta and delta[0][0]>40 else None
@@ -97,7 +100,10 @@ class Crawl:
         s.explore('main',sn,0,[])
 if __name__=='__main__':
     out=sys.argv[1];cfg=json.load(open(sys.argv[2])) if len(sys.argv)>2 and sys.argv[2]!='-' else None
-    c=Crawl(cfg,int(sys.argv[3]) if len(sys.argv)>3 else 400)
+    maxn=int(sys.argv[3]) if len(sys.argv)>3 else 400
+    maxdepth=int(sys.argv[4]) if len(sys.argv)>4 else 7
+    doscroll=(sys.argv[5]!='0') if len(sys.argv)>5 else True
+    c=Crawl(cfg,maxn,maxdepth,doscroll)
     try: c.run()
     finally:
         json.dump({repr(k):v for k,v in c.nodes.items()},open(out,'w'),ensure_ascii=False,indent=1)
