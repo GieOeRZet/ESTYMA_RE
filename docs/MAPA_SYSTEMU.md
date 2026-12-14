@@ -56,3 +56,17 @@ Pełny opis: `docs/PROTOKOL_CAN.md`, `docs/PARAMETRY.md` (655 parametrów). Reje
 - Mapowanie bitów RPDO dla zapłonu/dmuchawy/podajników (wyjścia fizyczne per moduł CAN) –
   próba pod emulacją dała wynik szumowy (wartości zmieniające się niezależnie od testowanego
   wyjścia), odłożone do czasu dokładniejszej emulacji modułów/stanu palnika.
+
+## 13. Dodatek – regulacja O2 (lambda), runda 4 dynamicznego mapowania
+
+Parametry progu O2 (`8526` "Oxygen for 30% power", `8530` "Oxygen for 100% power", `14109`
+"Oxygen target [0.1%]", `13829` "Lambda oxygen control" enable) **nie są dotykane przez żadną
+z 71 zmapowanych dotąd funkcji** nawet po dedykowanym scenariuszu z symulowanymi ramkami CAN
+modułu Lambda (węzeł 0x50) i włączonym `13829=1` (`tools/func_xref4.py`, scenariusz
+`lambda_o2_ctrl`). Jedyna funkcja dotykająca tematu Lambda to generyczny watchdog komunikacji
+`0x8073d38` (odczyt/zapis `8480` surowe O2, `14111` uśrednione O2, `8483` obecność modułu,
+`13914/13915` wersja SW modułu) — sam odbiór/dekodowanie danych, bez regulacji. Prawdopodobna
+przyczyna: pętla regulacji O2 uruchamia się tylko gdy palnik jest w stanie "praca"/modulacja
+(nasze scenariusze nie doprowadzają realnie do tego stanu bez pełnej symulacji czujników
+płomienia/temperatury), albo funkcja jest osiągalna tylko przy konkretnym, nie dotąd
+wypróbowanym ustawieniu progu `13829`/trybu palnika. Otwarte do kolejnej rundy.
