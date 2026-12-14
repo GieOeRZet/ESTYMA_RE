@@ -1,0 +1,53 @@
+# Analiza funkcji (pseudokod odtworzony z dezasemblacji)
+Metoda: `tools/annot.py <adres>` (dezasemblacja + parametry odczytane/zapisane w emulacji), `tools/structmap.py` (nazwy pól struktury z rejestru parametrów). Pewność: [W] – wynika wprost z kodu/emulacji, [Ś] – interpretacja średniej pewności, [N] – hipoteza.
+Uwaga: w rejestrze (`parametry.csv`) kolumna `min` bywa śmieciem (wskaźnik/tag zamiast wartości) – dla takich parametrów zakres min trzeba ustalać z kodu setera.
+
+## Biblioteka pomocnicza
+| Adres | Funkcja | Pewność |
+|---|---|---|
+| `0x080252D6` | `map(x, in_lo, in_hi, out_lo, out_hi, noclamp)` – interpolacja liniowa: `out_lo + (x-in_lo)*(out_hi-out_lo)/(in_hi-in_lo)`; przy `noclamp==0` ogranicza x do przedziału wejściowego (arg `out_hi` i `noclamp` na stosie) | [W] |
+| `0x08025104 / 0x08025198 / 0x0802516C` | alarmy: ustaw / skasuj / testuj bit alarmu o numerze r1 w obiekcie alarmów (`[0x20024794+0xC]`) | [Ś] |
+| `0x08069710` | zwraca wskaźnik struktury czasu (0x20024880) | [W] |
+| `0x08069714(tablica_harmonogramu)` | odczyt RTC (0x08028F18 czas, 0x08028FF8 data), dzień tygodnia = (dzień mod 7); zwraca czy bieżąca godzina jest „aktywna” w harmonogramie | [Ś] |
+| `0x0806955A / 0x08069554` | ustawienie/zmiana stanu pompy/zaworu (obj+0x48) | [N] |
+| globalna struktura `0x20024794` | `[+0]` s16 temp. zewnętrzna [dC], `[+2]` temp. odczytana z czujnika pokojowego, `[+4]` obiekt, `[+8]` obiekt konfiguracji (`+0xF` = „Heating configuration” 0x2105 = liczba obiegów CO), `[+0xC]` obiekt alarmów | [Ś] |
+
+## Obieg CO (grzewczy) – `0x0806E3C4` (obiekt per obieg; wywoływany co tick zadania)
+Pola struktury (`r7 = obj+0x78`, `r5 = obj+6`, `r4 = obj+0x98`), nazwy z rejestru:
+`+0 CH comf temp set(0x2032) +2 CH eco temp set(0x2048) +4 CH res(0x2166) +6 Room temp hysteresis(0x22BD) +8 CH temp calc(0x22AD) +A CH program(0x2064) +B CH thermostat state(0x2301) +C Room sensor cal(0x22C1) +E CH room set temp adjustment(0x2305) +10 Room temp sensor type(0x22A1) +11 CH sensor use(0x22A5) +12 CH mode(0x2142) +13 Tch set manual(0x2146) +16 CH temp for -20C(0x22C5) +17 …-10C(0x400C) +18 …0C(0x22C9) +19 …+10C(0x22CD, w firmware błędnie nazwany „-20C”) +1A CH max temp(0x22D5) +1B CH correction factor(0x22D9) +1E CH temp lowering(0x22E5) +1F Min CH temp for pump(0x22E9) +21 Permament pump(0x22F1)`.
+
+Pseudokod [W dla struktury, Ś dla znaczenia):
+```
+if circuit_index >= HeatingConfiguration: wyzeruj wyjścia; return
+# 1. zadana temperatura pokojowa CH res [dC]  (70 = 7,0 °C = tryb przeciwzamrożeniowy/OFF)
+switch CH_program:                      # tbb @0x806E3EE
+  0: res = 70                           # wyłączony / ochrona
+  1: res = eco_set
+  2: res = schedule_active(obj+0xBC) ? comf_set : eco_set   # program czasowy (RTC)
+  3: res = comf_set
+if adjustment == -100: res = 70 elif res != 70: res += adjustment     # 0x2305
+# 2. histereza termostatu pokojowego (flaga obj+0x9E)
+if room_temp >= res:               flag_satisfied = 1
+if res - hysteresis >= room_temp:  flag_satisfied = 0
+# 3. temperatura zasilania CH temp calc [C] (0x22AD)
+if CH_mode == 0: calc = Tch_set_manual
+else:   # krzywa grzewcza (pogodowa), 3 odcinki
+   x = T_out - res + 200   (gdy czujnik pokojowy typ 0 lub 4: x = T_out)     # [dC]
+   if x >= 0:      calc = map(x, 0,100, T0*10, T+10*10 ,noclamp=1)/10         # 0..+10 °C: z "CH temp for 0C" do "…+10C"
+   elif x >= -100: calc = map(x, 0,-100, T0*10, T-10*10, 1)/10                # -10..0 °C
+   else:           calc = map(x, -100,-200, T-10*10, T-20*10, 1)/10           # -20..-10 °C
+   # korekta od temp. pokojowej (gdy jest czujnik): ± (room - res) * CorrectionFactor / 10
+   if room < res: calc -= (res-room)*factor/10   (ślad 0x806E5B4: odejmowanie)   # kierunek do weryfikacji [N]
+   if room > res: calc += (room-res)*factor/10
+# 4. obniżenie nocne: gdy program 2 i harmonogram nieaktywny albo program 0/eco: calc -= CH_temp_lowering (0x22E5)
+# 5. limity: calc = clamp(calc, 0, CH_max_temp(0x22D5)); jeśli res == 70: calc = 7
+# 6. tryb ograniczania zużycia energii (0x22F9): licznik/zmniejszanie calc o 'lowering' (rampa +1 co ~600 ticków)
+# 7. CH needed temp (0x22F5) = calc + CH delta source (0x22B1)
+# 8. pompa obiegu: histereza względem "Min CH temp for pump"(0x22E9): pompa ON gdy calc > min lub Permanent pump
+# 9. błędy czujnika pokojowego -> alarmy 0x14+n/0x18+n/0x50+n, awaryjnie calc = min(Tch_set_manual, CH_max)
+```
+Parametry krzywej (domyślne z rejestru): −20 °C → 55, −10 °C → 50, 0 °C → 45, +10 °C → 30 [°C], max 70, współczynnik korekty 6, obniżenie 5, min dla pompy 20.
+Pozycje [N]: dokładny kierunek korekty pokojowej i szczegóły trybu oszczędzania – do potwierdzenia na emulatorze (zmiana temp. pokojowej i obserwacja 0x22AD).
+
+## Funkcja pokojowa – `0x0806E834` (odczyt czujników temperatury pokojowej)
+Dla każdego obiegu: typ czujnika `Room temp sensor type` (0x22A1..): 1,2,5 = czujnik z modułu VideRoom/CAN (wywołanie wirtualne `obj+0x14+4`), 3 = czujnik radiowy (`0x0801FF24`), 4 = styk termostatu (stan bitu), 0 = brak. `Room measured temp` (0x2016..) = odczyt + `Room sensor cal` (0x22C1..). Brak odpowiedzi → alarm (bity `0x14+n`, `0x18+n`) [Ś].

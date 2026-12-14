@@ -37,7 +37,7 @@ def job(a):
     from sched import Sim
     from fwlib import func_start
     from unicorn import UC_HOOK_CODE
-    MI=build();sm=Sim();sm.run_estyma(2000);X=collections.defaultdict(lambda:{'R':set(),'W':set()});fs={}
+    MI=build();sm=Sim();sm.run_estyma(2000);X=collections.defaultdict(lambda:{'R':set(),'W':set()});fs={};IM=collections.defaultdict(set)
     def h(uc,addr,size,ud):
         m=MI.get(addr)
         if not m: return
@@ -50,21 +50,24 @@ def job(a):
             if i:
                 f=fs.get(addr)
                 if f is None: f=fs[addr]=func_start(addr) or 0
-                X[f]['W' if isw else 'R'].add(i);break
+                X[f]['W' if isw else 'R'].add(i);IM[addr].add(i);break
     sm.e.uc.hook_add(UC_HOOK_CODE,h,begin=0x08010000,end=0x080a6000)
     for step in range(ticks//250):
         sm.inject(0x756,b'\x05',1)
         sm.inject(0x2d6,struct.pack('<4H',raw(b),0,0,raw(100)));sm.inject(0x3d6,struct.pack('<4H',raw(400),0,raw(250),0))
         for off,v in pokes: sm.e.uc.mem_write(BO+off,bytes([v]))
         sm.run_estyma(250)
-    return name,{hex(f):{'R':sorted(v['R']),'W':sorted(v['W'])} for f,v in X.items()}
+    return name,{hex(f):{'R':sorted(v['R']),'W':sorted(v['W'])} for f,v in X.items()},{hex(a):sorted(v) for a,v in IM.items()}
 if __name__=='__main__':
     base=[(0xf2,3),(0x1c4,1),(0x1c5,1),(0x1cb,0)]
     jobs=[('idle',300,[],20000),('burn150',150,base,20000),('burn500',500,base,20000),('burn800',800,base,20000)]
     res=mp.Pool(4).map(job,jobs,chunksize=1)
     M={}
-    for n,x in res:
+    IMM={}
+    for n,x,im in res:
+        for a,v in im.items(): IMM.setdefault(a,set()).update(v)
         for f,v in x.items():
             m=M.setdefault(f,{'R':set(),'W':set()});m['R']|=set(v['R']);m['W']|=set(v['W'])
     json.dump({f:{'R':sorted(v['R']),'W':sorted(v['W'])} for f,v in sorted(M.items())},open('/home/user/estyma_re/docs/func_param_xref.json','w'))
+    json.dump({a:sorted(v) for a,v in IMM.items()},open('/home/user/estyma_re/docs/insn_param_map.json','w'))
     print(len(M),'funkcji z dostepem do parametrow')
