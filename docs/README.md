@@ -7,6 +7,11 @@ Cel projektu: **pełny reverse engineering** firmware `FW2213TK` (panel/sterowni
 2. Narzędzia w `tools/` (Python 3, `pip install capstone unicorn`). Wspólne: `fwlib.py` (BASE, u32, dis, func_start), `cg.py` (zcache'owany dezasembler 0x08010000–0x080A6000), `emu.py`/`boot.py`/`sched.py` (emulator Unicorn: `Sim().run_estyma(ticków)`, `inject(id,data)`, `sdo_read/sdo_write`, ramki TX w `sm.frames`). **Uwaga:** przed `inject` zawsze `run_estyma(2000)`; hooków pamięci Unicorn (`HOOK_MEM_*` na zakresach) nie używać – psują emulację; używać hooka kodu.
 3. Eksperymenty uruchamiać na 4 procesach (`multiprocessing.Pool(4)`).
 
+## Opis obrazu i zasady od użytkownika (punkt odniesienia)
+- Plik: surowy obraz, bez ELF/HEX, bez symboli; ARM Cortex-M, Thumb-2, little-endian; tablica wektorów od offsetu 0 (słowo 0 = SP, słowo 1 = Reset); adres w pamięci = offset + 0x08010000; wskaźniki w pliku są adresami w pamięci.
+- Capstone: `Cs(CS_ARCH_ARM, CS_MODE_THUMB | CS_MODE_MCLASS)`, `skipdata=True`. Oryginał do odczytu: `analiza/FW2213TK_kopia.bin` (read-only; kopia w `docs/FW2213TK.bin`).
+- Zasady: wyniki zapisywać z podaniem jak do nich doszedłem (adresy, instrukcje) i z poziomem pewności; własnych plików nie nazywać jak moduły standardowe; `python3 -I` nieobowiązkowe (użytkownik zezwolił na własny sposób pracy). Wspomniany `analiza/tools/bin_arm_dump.py` nie istnieje w repo (używamy `tools/cg.py`).
+
 ## Mapa dokumentów
 | Plik | Zawartość | Pewność |
 |---|---|---|
