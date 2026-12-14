@@ -51,8 +51,19 @@ Pełny opis: `docs/PROTOKOL_CAN.md`, `docs/PARAMETRY.md` (655 parametrów). Reje
 - [ZAMKNIĘTE, pewność S] Semantyka `obiekt+0x8`: generyczna, reużywalna tablica "powiązanych
   obwodów/peerów" (rozgłoszenie fault/gotowość/temperatura), używana identycznie przez kocioł
   i bufor – nie jest specyficzna dla kaskady ani czujników drzwi.
-- Pełne drzewo menu (crawler w toku – zależne od konfiguracji: domyślna/bufor/kaskada/solar;
-  pierwszy wynik: `docs/menu_tree_broad.json`, 10 węzłów, płytki przebieg bez przewijania).
+- Pełne drzewo menu – zależne od konfiguracji: zebrano płytkie drzewa bez przewijania dla
+  3 konfiguracji (`docs/menu_tree_broad.json` 10 węzłów, `menu_tree_cascade.json` 13 węzłów z
+  ekranem CASCADE/Master+Slave power level, `menu_tree_buffer.json` 13 węzłów z ekranem Buffer
+  min/max temp). Próba przebiegu z przewijaniem (`doscroll=1`) ponownie okazała się
+  niepraktycznie wolna (>500s realnego czasu emulacji na pojedynczym węźle z wieloma polami
+  nastaw) – przerwana. Crawler z przewijaniem wymaga albo znacznie mniejszego zakresu
+  kandydatów na węzeł, albo szybszej emulacji; na razie pełne drzewo budowane ręcznie/częściowo
+  (parametry per ekran znane z `docs/parametry.csv` + `docs/TEKSTY_UI.tsv`, połączenie z
+  `FUN_0802837c` – resolverem obecności podsystemów – jako źródłem reguł widoczności).
+- **Nowo znaleziony kluczowy element** `FUN_0802837c` (0x0802837c) – centralny resolver
+  obecności/konfiguracji podsystemów (bufor/CH1-4/solar/kaskada), prawdopodobnie źródło reguł
+  "które ekrany menu pokazać zależnie od wykrytej konfiguracji". Powiązanie z kodem GUI
+  (TouchGFX) – nie zbadane, priorytet na kolejną rundę.
 - Mapowanie bitów RPDO dla zapłonu/dmuchawy/podajników (wyjścia fizyczne per moduł CAN) –
   próba pod emulacją dała wynik szumowy (wartości zmieniające się niezależnie od testowanego
   wyjścia), odłożone do czasu dokładniejszej emulacji modułów/stanu palnika.
