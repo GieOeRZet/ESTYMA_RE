@@ -41,3 +41,9 @@ Cel projektu: **pełny reverse engineering** firmware `FW2213TK` (panel/sterowni
 
 ## Poza zakresem (nie zlecone)
 `esp32/estyma_gateway/` – szkic firmware ESP32 powstał z mojej inicjatywy; **nie rozwijać dopóki użytkownik o to nie poprosi**.
+
+
+## Dekompilacja Ghidra
+- `docs/dekompilacja/FW2213TK_ghidra.c` – dekompilacja 2555/2557 funkcji (Ghidra 11.4, autogenerowana, nazwy tylko z `docs/nazwy_funkcji.tsv`; pewność: surowy wynik dekompilatora, wymaga ręcznej weryfikacji).
+- `docs/nazwy_funkcji.tsv` – nazwy funkcji (W=wysoka, S=średnia pewność).
+- `tools/ghidra/` – skrypty i README odtwarzające proces.
