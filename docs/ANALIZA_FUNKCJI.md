@@ -406,3 +406,25 @@ wartość trafia do pól obiektu palnika i dalej przez wywołanie wirtualne (`0x
 nie zostało jeszcze rozłożone. **Kolejny krok**: prześledzić `0x08026310` i dalsze wywołania
 wirtualne aż do faktycznego zapisu (CAN TX albo GPIO/TIM peryferia) – to jedyna droga do
 ostatecznego zamknięcia wątku mapowania wyjść fizycznych.
+
+## Pass Ghidra #2 – pierwsze potwierdzenie fizycznego wyjścia: dmuchawa = PWM na TIM2 CH1 (0x40000034) (pewność: W)
+
+Śledzenie zapisów do obszaru peryferiów STM32F4 (`tools/outtest_gpio.py`, dekodowanie adresu
+efektywnego przez `UC_HOOK_CODE` zgodnie z zasadą projektu – bez `UC_HOOK_MEM_*`) podczas
+wymuszonej pracy palnika (stan 2) pokazało **dokładnie jeden** dotknięty adres peryferyjny we
+wszystkich wariantach: **`0x40000034`** = rejestr **TIM2_CCR1** (compare/capture kanału 1,
+standardowa mapa rejestrów ogólnego timera STM32F4: CR1=0x00…ARR=0x2C…CCR1=0x34). To **pierwsze
+twarde potwierdzenie, że przynajmniej jedno wyjście fizyczne (dmuchawa, sterowana przez rampę
+`0x080258d8` czytającą `8835` "Blower test") jest generowane lokalnie przez PWM na TIM2**, a
+nie przesyłane przez CAN RPDO – potwierdza hipotezę z poprzedniego wpisu i wyjaśnia, czemu
+ramki `0x256/0x356/0x456` nigdy się nie zmieniały w testach wyjść.
+
+Ten sam adres pojawia się identycznie we **wszystkich** wariantach (także "none"), co sugeruje,
+że to po prostu ciągła praca PWM dmuchawy w wymuszonym stanie 2, niezależna od badanych flag
+testowych igniter/storage_feeder/grate/burner_feeder – te prawdopodobnie sterują zwykłymi
+wyjściami cyfrowymi (GPIO ODR/BSRR), nieuchwyconymi przez obecny dekoder instrukcji (adresowanie
+GPIO bywa przez `orr`/`and`/`bfi` na rejestrze, nie tylko `ldr`/`str` z literalnym offsetem) albo
+wymagają osobnego wyzwolenia/zbocza nieuchwyconego w tym scenariuszu. **Kolejny krok**: rozszerzyć
+dekoder instrukcji o `orr`/`bic`/`bfi`/`strb` z adresowaniem bit-band (0x42000000+), oraz
+sprawdzić GPIOx_BSRR (zwykle GPIOA=0x40020000, GPIOB=0x40020400, ... krok 0x400) w tym samym
+oknie czasowym.
