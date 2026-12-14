@@ -319,9 +319,21 @@ warunki `+0x18`/`+0x1c` per obiekt, i dwa warunki przy `+0x78+{0x7c,0x78}`) i na
 ustawia pakiet bitów obecności/wykrycia: `+0x10` (bufor obecny?), `+0x11`, `+0x12` (którykolwiek
 CH aktywny), `+0x13` (wybrany "zwycięski" indeks/tryb), `+0x15`, oraz licznik/indeks aktywnego
 obiegu `+0xf` (iterowany 0..3, z flagą `+0x89` ustawianą na "wybranym" obiekcie CH). Czyta
-jednocześnie parametry `8453` (Heating configuration), `8456` (Buffer configuration),
-`13568`/`13570` (prawdopodobnie kaskada/solar), `13605` (Additional fuel storage), pisze `8454`
-("efektywna konfiguracja" — dokładnie to pole czyta potem `HW circuit 0x8071d38`).
+jednocześnie parametry `8453` (Heating configuration), `8456` (Solar configuration – korekta: nie "Buffer configuration" jak omyłkowo wcześniej, prawdziwy "Buffer configuration" to `8455`),
+`13568`/`13570` (prawdopodobnie kaskada/solar), `13605` (Additional fuel storage), pisze `8454`.
+
+**Doprecyzowanie (ważne)**: `8454` to w `docs/parametry.csv` wprost **"Hot water configuration"**
+– zwykły, zapisywalny parametr włączający obieg CWU, czytany dalej przez `HW circuit 0x8071d38`
+jako brama "czy obieg CWU jest aktywny". To, że `FUN_0802837c` **pisze** do niego, a nie tylko
+czyta, oznacza że **firmware automatycznie nadpisuje ustawienie "Hot water configuration" na
+podstawie wykrycia modułu/czujnika CWU** (wynik zapytań przez vtable do pod-obiektów modułów).
+To prawdopodobnie **dokładnie mechanizm stojący za "menu zależne od wykrytego sprzętu"** z celu
+tej sesji: użytkownik nie tyle ręcznie włącza CWU/bufor/solar, co firmware wykrywa fizyczną
+obecność modułu na CAN i **sam ustawia** odpowiedni parametr "...configuration", co z kolei
+(przez te same parametry odczytywane przez GUI/model ekranu Konfiguracja) decyduje, które
+pozycje menu są widoczne. Wniosek częściowy (S) — należałoby to jeszcze potwierdzić dynamicznie:
+wysłać fałszywą odpowiedź "moduł obecny" przez odpowiedni wskaźnik vtable i zobaczyć czy `8454`
+się realnie zmienia.
 
 **To jest centralny resolver "co jest fizycznie/konfiguracyjnie obecne"** — dokładnie ten rodzaj
 mechanizmu, którego brakowało do wyjaśnienia, jak firmware decyduje, które ekrany/obiegi są
@@ -376,3 +388,21 @@ zweryfikowana): tryb "Out Test" w realnym sprzęcie prawdopodobnie działa tylko
 roboczym nadpisuje/ignoruje te flagi testowe — do potwierdzenia przez odwrotny eksperyment
 (stan 0/6 + test) w kolejnej rundzie. Zamyka obecną fazę wątku "mapowanie RPDO wyjść" jako
 **"nie w stanie pracy" – potwierdzone**, pozostawia otwarte: mapowanie w stanie bezczynnym.
+
+## Pass Ghidra #2 – test wyjść vs RPDO: wynik negatywny potwierdzony też w stanie bezczynnym (pewność: S)
+
+Odwrotny eksperyment (`tools/outtest_idle.py`): palnik wymuszony w stanie 0 (wyłączony) i 6
+("gotowy po resecie"), z każdym z 5 parametrów testowych po kolei aktywnym. Wynik: **również
+brak jakiejkolwiek różnicy** w ramkach `0x256/0x356/0x456` względem baseline, w obu stanach —
+odrzuca hipotezę "test działa tylko gdy palnik nie pracuje" z poprzedniego wpisu. Połączenie obu
+czystych (deterministycznych, powtarzalnych) wyników – pracujący i bezczynny – prowadzi do
+nowej, mocniejszej hipotezy: **wyjścia fizyczne (zapalarka/dmuchawa/podajniki) tego kontrolera
+mogą być sterowane lokalnie przez peryferia STM32 (PWM/GPIO) bezpośrednio na tej płycie, a nie
+przesyłane przez CAN/RPDO do zewnętrznego modułu wykonawczego** – co tłumaczyłoby, czemu żadna
+z 3 obserwowanych ramek RPDO się nie zmienia niezależnie od testowanego wyjścia czy stanu
+palnika. Pobieżny rozbiór funkcji rampy dmuchawy `0x080258d8` (czyta `8835` Blower test) nie
+pokazuje bezpośrednich zapisów do rejestrów peryferyjnych (0x4000xxxx) w pierwszej części kodu –
+wartość trafia do pól obiektu palnika i dalej przez wywołanie wirtualne (`0x08026310`), które
+nie zostało jeszcze rozłożone. **Kolejny krok**: prześledzić `0x08026310` i dalsze wywołania
+wirtualne aż do faktycznego zapisu (CAN TX albo GPIO/TIM peryferia) – to jedyna droga do
+ostatecznego zamknięcia wątku mapowania wyjść fizycznych.
