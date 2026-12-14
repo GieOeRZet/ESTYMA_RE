@@ -518,3 +518,23 @@ węzłów utknął w ogólnej gałęzi "MAIN/BURNER" (eksploracja kafelka palnik
 hamburger->MENU->BUFFER/CASCADE. Potwierdza to wcześniejszy wniosek: `doscroll=1` jest przy
 obecnej szybkości emulacji niepraktyczny do eksploracji nawet wąsko ukierunkowanej – wymagałby
 albo dedykowanej nawigacji "na sztywno" (bez ogólnego BFS), albo przyspieszenia emulatora.
+
+## Pass Ghidra #2 – Weryfikacja: ekrany BUFFER/CASCADE/HEATING-2/SOLAR NIE wymagają przewijania
+
+Analiza istniejących (już zebranych, bez scrolla) drzew crawlera (`menu_tree_bufcasc.json`,
+`menu_tree_ch2b.json`, `menu_tree_solar.json`) pokazuje, że wszystkie podekrany ustawień nowo
+odkrytych modułów są **już w pełni zebrane** bez potrzeby przewijania list — każdy ma małą,
+stałą liczbę pól, w pełni odwiedzonych przez generyczny BFS (wszystkie taps prowadzą do tego
+samego węzła, bez nowych dzieci):
+- **BUFFER/SETTINGS**: 2 pola (Min. temp. top, Max. temp. bottom).
+- **CASCADE/SETTINGS** (MAIN/SETTINGS pod "Power level"): 5 pól (Master/Slave1-3 power level,
+  Slave boilers number).
+- **HEATING 2/SETTINGS**: 6 pól (Comfort/Economical temp, Histeresis, Work mode [manual/weather –
+  oba warianty przechwycone], Room sensor calib.).
+- **SOLAR HEATING/SETTINGS**: 3 pola (Flow, Delta switch on/off).
+
+**Wniosek**: wcześniejsza próba scrollowanego crawla tych ekranów (porzucona jako zbyt wolna) była
+**niepotrzebna** – te konkretne ekrany nie mają przewijanych list, tylko siatkę 2x2(+pasek dolny)
+pól na podekranie "SETTINGS", w pełni odkrywalną bez scrolla. Realne długie, przewijane listy
+(jeśli istnieją – np. harmonogram 24h, kalibracja paliwa, lista alarmów w Historii) pozostają
+osobnym, nierozwiązanym wątkiem – ale nie dotyczą tych czterech modułów.
