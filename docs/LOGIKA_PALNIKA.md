@@ -15,3 +15,8 @@ Wszystko z analizy statycznej + emulacji Unicorn (bez sprzętu). Pewność: Ś =
 3. Brakuje jeszcze: źródła „żądania pracy” (zapisy do `obj+0x1C4` nie pojawiły się w 12 000 ticków – ustawiane prawdopodobnie przez logikę zapotrzebowania kotła w 0x08068A68 po spełnieniu warunków: harmonogram czasu RTC, `0x2208` histereza, `0x2003` temperatura zadana) – **kolejny krok**.
 ## Skalowanie NTC (`tools/ntc_cal.py`, `docs/ntc_cal.json`)
 Surowe u16 w TPDO2 w0 CAN IO BIG → 0x2001 [dC]: raw<768 → 0 (zwarcie/brak), 768→1013, 1536→665, 2048→514, 3008→282, 3968→17, ≥4032 → przekroczenie (~65500 = ujemne). Zależność odwrotna, nieliniowa [W]. Wartości po filtrze mogą różnić się o kilkanaście % od odczytu chwilowego.
+
+## Otwarte (kolejne przebiegi)
+- Źródło „żądania pracy” `obj+0x1C4`: nie znaleziono zapisów (tylko odczyty w 0x8062E36/0x8062E76 i ustawianie przez wskaźnik r5 w 0x08062B0C). Hipoteza: ustawiane pośrednio przez metodę wirtualną obiektu z `[obj+0x180]` (wynik 0/1/2 + odczyt temperatury `obj+0x112`, progi 0x2BC=70,0 °C i 0x2A8=68,0 °C przesuwane o 10·`obj+0x284`).
+- Osiem wariantów klas palnika (`mov r0,#0x1C6` w 0x0805FF64…0x080612E0) – inne typy paliw/palników; aktywny wariant zależy od parametrów (0x370A „Boiler image selector” = 3, tryb `obj+0xF2`).
+- Plan: wstrzyknąć stan obiektu (flaga 0x1C5=1, stan 0) oraz sprawdzić zapisy do RPDO podczas pracy; potem zmapować bity wyjść na zapalarkę/dmuchawę/podajniki.
