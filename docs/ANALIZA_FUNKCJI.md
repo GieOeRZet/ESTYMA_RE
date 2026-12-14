@@ -247,3 +247,20 @@ drzwi — temat uznaję za domknięty na poziomie S (średnia pewność, pełna 
 dynamicznego namierzenia wskaźników w RAM, co nie było celem tej sesji).
 
 Aktualizacja `docs/nazwy_funkcji.tsv`: `0x080264f4 buffer_tick`, `0x080266b8 buffer_update_temps`.
+
+## Pass Ghidra #2 – magazyn paliwa zewnętrzny (fuel storage), sterowniki silników `FUN_080756d4`/`FUN_080756ee` (pewność: S)
+
+Przez `func_param_xref.json` zlokalizowano funkcje dotykające parametrów magazynu paliwa
+(`13598..13611`, "External fuel storage motor 1/2 test/state", transport/pause/overrun times,
+czujnik rezerwy, max liczba cykli): `0x080756d4` (reset/init: zeruje tryb testu, ustawia stan=6),
+`0x080756ee` (**ten sam wzorzec co generyczny sterownik pompy/mieszacza `0x0806967c`/
+`0x08069428`**: 3-stanowe nadpisanie testowe pole `+0xc`: 1=wymuś 0/off, 2=wymuś 1/on, inaczej
+normalny tryb z pola `+0xd`; wynik zapisywany też do powiązanego pod-obiektu `+8` i wołany przez
+wskaźnik na funkcję w jego vtable `*piVar3+8` — identyczny schemat jak przy generycznych
+sterownikach wyjść). Potwierdza to wcześniejszy wniosek: firmware ma jeden uniwersalny
+"wzorzec sterownika wyjścia z nadpisaniem testowym", reużywany dla pomp, mieszaczy, silników
+transportera paliwa itd. `0x807423c` (wcześniej namierzona jako "moduł komunikacyjny",
+alarm ID 150/151) czyta `13609`/`13611` (czujnik rezerwy / max cykli) — potwierdza, że to
+uchwyt komunikacji z modułem zewnętrznego magazynu paliwa (CAN). `0x8063f88` reużywa też pola
+silnika 2 magazynu (`13599`,`13603`) razem z parametrami podajnika palnika (`8785,8786,8793,8813`)
+— wskazuje na współdzielony blok logiki "podajnik/transporter" między palnikiem a magazynem.
