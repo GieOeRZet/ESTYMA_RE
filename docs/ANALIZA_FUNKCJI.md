@@ -487,3 +487,12 @@ Dodatkowo potwierdzono crawlerem z `cfg {"8455":1 (Buffer), "13580":1, "13594":2
 (`docs/menu_tree_bufcasc.json`, w toku): pozycja menu nr 4 zmienia się z "Historia alarmów" na
 **"BUFFER"** (z podekranem "Min. temp. (top)"/"Max. temp. (bottom)") – dalsze pozycje
 (w tym ewentualny CASCADE) wymagają przewinięcia listy, do potwierdzenia po zakończeniu przebiegu.
+
+## Pass Ghidra #2 – FUN_08020640: NIE jest ścieżką zapisu wyjścia fizycznego (negatyw)
+
+Zdysasemblowano statycznie `0x08020640` (kandydat z wątku "output test" jako "obiekt zapłonnika").
+Wynik: to **generyczna funkcja uśredniająca/licznikowa** (ring-buffer 10 próbek, licznik próbek,
+dzielenie `sdiv` do uśredniania, reset bufora wartościami sentinel 0xffff) – wzorzec typowy dla
+filtra pomiarowego (np. uśrednianie odczytu czujnika/sygnału), **nie ma żadnych zapisów do
+przestrzeni peryferiów** (brak odwołań do adresów >=0x40000000). Wątek "fizyczny zapis wyjścia
+testowego" pozostaje otwarty – `FUN_08020640` odrzucony jako kandydat.
