@@ -428,3 +428,20 @@ wymagają osobnego wyzwolenia/zbocza nieuchwyconego w tym scenariuszu. **Kolejny
 dekoder instrukcji o `orr`/`bic`/`bfi`/`strb` z adresowaniem bit-band (0x42000000+), oraz
 sprawdzić GPIOx_BSRR (zwykle GPIOA=0x40020000, GPIOB=0x40020400, ... krok 0x400) w tym samym
 oknie czasowym.
+
+## Pass Ghidra #2 – rozszerzony test peryferiów (+GPIO): nadal tylko TIM2_CCR1 (pewność: S)
+
+Rozszerzono zakres śledzenia z `tools/outtest_gpio.py` o obszar GPIO (AHB1, `0x40020000-
+0x40023000`, GPIOA..GPIOI). Wynik identyczny jak poprzednio: **jedyny dotknięty adres to nadal
+`0x40000034` (TIM2_CCR1)**, żadnych zapisów do GPIO ODR/BSRR w 6000-tickowym oknie testowym,
+dla żadnego z 5 wariantów testu wyjść ani baseline. Możliwe przyczyny (nierozstrzygnięte):
+(a) wyjścia cyfrowe (zapalarka/podajniki/kratka) są na tej płycie sterowane przez zewnętrzny
+układ (ekspander I2C/SPI, nie bezpośrednio GPIO STM32) – spójne z architekturą modułową CAN
+widoczną w całym firmware; (b) dekoder instrukcji (`func_xref2_shared.build()`) nie łapie
+wszystkich form adresowania (post-indexed, DMA deskryptory, zapis przez `orr`/`bfi` na już
+załadowanym rejestrze bazowym caczonym poza oknem hooka); (c) parametry testowe w tym
+konkretnym wariancie firmware/modelu kotła (`0x370A "Boiler image selector"=3`, patrz
+`docs/LOGIKA_PALNIKA.md`) rzeczywiście nie są podłączone do żadnego wyjścia (martwy kod /
+funkcja serwisowa wymagająca dodatkowego sprzętu diagnostycznego). **Zamykam ten kierunek badań
+na tę rundę** – temat zostaje otwarty, wymaga albo analizy I2C/SPI peryferiów (0x40013000 SPI1,
+0x40005400 I2C1 itp.), albo weryfikacji na realnym sprzęcie.
