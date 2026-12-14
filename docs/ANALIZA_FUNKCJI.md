@@ -467,3 +467,23 @@ przez obiekt zapłonnika/wyjścia wskazywany przez `FUN_08020640` (patrz `LOGIKA
 `obj BO+0x198`), którego nie rozłożono jeszcze do końca – **następny krok, jeśli wątek wróci**:
 rozebrać `FUN_08020640` instrukcja po instrukcji zamiast metodą czarnej skrzynki. Zamykam ten
 wątek na tę sesję — brak dalszych tanich eksperymentów dynamicznych do wypróbowania.
+
+## Pass Ghidra #2 – rozstrzygnięcie: `8453 "Heating configuration"` = liczba aktywnych obwodów CO (1-4), nie zwykły on/off (pewność: W)
+
+Zakres parametru `8453` w `docs/parametry.csv` to 0-4 (kolumna "min" to śmieć/tag jak w
+wielu innych wpisach, prawdziwy zakres to kolumna "max"=4). Test crawlerem z `cfg {"8453":2}`
+(`docs/menu_tree_ch2b.json`) **potwierdza wprost**: na ekranie głównym, w siatce szybkiego
+dostępu (pozycja `330,225`), pojawia się nowy kafelek **"OGRZEWANIE 2" (HEATING 2)** – pełny,
+działający ekran obwodu CO2 z ikoną grzejnika, przełącznikiem trybu i wykresem harmonogramu
+24h – identyczny layoutem do CO1. Wcześniejsza próba z `8293` (CH2 program) samodzielnie **nie
+dawała** tego efektu – **rozstrzygnięty mechanizm**: to `8453` (nie per-obwodowy "program")
+decyduje, ile z 4 instancji struktury CO (patrz wcześniejszy wpis o rozstawie adresów RAM co
+0xD8 bajtów) jest aktywnych i widocznych w GUI. To bezpośrednie, w pełni potwierdzone dynamicznie
+(nie tylko statycznie) zamknięcie wątku "menu zależne od konfiguracji" dla obwodów CO – dokładnie
+analogicznie jak resolver `FUN_0802837c` dla bufora/CWU/solar (ale dla CO mechanizm jest prostszy:
+wprost liczba z parametru użytkownika, bez pośredniczącego "wykrywania modułu").
+
+Dodatkowo potwierdzono crawlerem z `cfg {"8455":1 (Buffer), "13580":1, "13594":2 (kaskada)}`
+(`docs/menu_tree_bufcasc.json`, w toku): pozycja menu nr 4 zmienia się z "Historia alarmów" na
+**"BUFFER"** (z podekranem "Min. temp. (top)"/"Max. temp. (bottom)") – dalsze pozycje
+(w tym ewentualny CASCADE) wymagają przewinięcia listy, do potwierdzenia po zakończeniu przebiegu.
