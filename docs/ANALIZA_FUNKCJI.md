@@ -105,3 +105,11 @@ Wołany co 10 ticków (1 s) gdy kaskada aktywna (`param_1+6==1`). Kroki:
 2. Odczytuje tryb źródła `+0x6A` obiektu bazowego (`+0x24`) do `+0x12` (prawdopodobnie tryb pracy: zima/eko/wył.).
 3. Dla **4 jednostek** (kocioł master + do 3 slave, pola progów `+0x13`(master),`+0x14`(slave1),`+0x15`(slave2),`+0x16`(slave3) – próg poziomu mocy, przy którym dana jednostka ma zostać włączona): jeśli bieżący poziom mocy kaskady `+0x1B` < próg danej jednostki → wysyła komendę **7 (STOP/standby)**, inaczej wysyła bieżący tryb pracy `+0x12`. Master dostaje komendę przez zapis bajtu (`+0x38`), slave'y przez obiekty-polecenia (`+0x3C/0x40/0x44`, wywołanie vtbl+4 – prawdopodobnie kolejkujące wysyłkę SDO zapisu parametru trybu pracy do danego węzła CAN).
 - **Wniosek**: kaskada włącza kolejne kotły w ustalonej kolejności (progi rosnące master→slave1→slave2→slave3), nie naprzemiennie/rotacyjnie w tej wersji FW (brak tu licznika rotacji motogodzin – mogą go realizować same wartości progów ustawiane gdzie indziej, do zweryfikowania).
+
+## Pass Ghidra #2 – klasyfikacja alarmów `FUN_0802503C` (pewność: S)
+Funkcja licząca aktywne alarmy wg kategorii (dla ekranu "Historia alarmów"/ikony na pasku): przechodzi tablicę 20 wpisów alarmów (ten sam format co `alarm_raise`), zlicza:
+- **wszystkie aktywne** (bit 0x10000 ustawiony),
+- **"krytyczne"**: tylko ID **0x33 (51)** i **0x8C (140)**,
+- **"kategoria/przypomnienia"**: ID z tabeli `DAT_0802524C` = **{0x32(50), 0xA1(161), 0xA0(160), 0x34(52), 0xFB(251), 0xFC(252), 0xFD(253), 0xFE(254), 0xFA(250)}** – tu mieszczą się m.in. `0xA0/0xA1` (przegrzanie kotła, patrz `boiler_main_tick`), czyli przegrzania są traktowane jako „przypomnienie/informacja”, nie jako alarm krytyczny blokujący pracę.
+Selektor `param_2`: 0→suma wszystkich aktywnych, 1→tylko z kategorii przypomnień, 2→tylko krytyczne (0x33/0x8C), 3→aktywne pomniejszone o krytyczne i o kategorię (czyli "zwykłe" alarmy robocze).
+Do zweryfikowania: pełna lista 20+ ID alarmów z nazwami (częściowo w `docs/TEKSTY_UI.tsv` id 270-331, ale bez numerycznego ID – wymaga dopasowania dynamicznego).
