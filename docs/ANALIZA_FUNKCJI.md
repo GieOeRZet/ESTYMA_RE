@@ -296,3 +296,15 @@ którego nasze scenariusze (poke tylko `Heating configuration=1`) nie wyzwoliły
 obiekt czytany jest przez wskaźnik przekazywany z zewnątrz (nie literałem) i wymaga osobnego
 scenariusza z SDO ustawiającym `CH program` na "Harmonogram"/"Komfort" wprost. Pozostaje
 otwarte dla kolejnej rundy dynamicznego mapowania.
+
+## Pass Ghidra #2 – potwierdzenie dynamiczne `ch_circuit_control 0x0806e3c4` (pewność: W)
+
+Scenariusz: `Heating configuration=1`, `CH1 program=2 (Harmonogram)`, `CH1 comfort=22.0°C`,
+`CH1 eco=18.0°C`, `CH1 schedule monday=0xFFFFFF` (cała doba), 30000 ticków. Potwierdzono
+dynamicznie, że `ch_circuit_control 0x0806e3c4` (nazwa nadana wcześniej statycznie) rzeczywiście
+czyta `8242` (CH comf temp), `8264` (CH eco temp), `8292` (CH program), `8893` (Room temp
+hysteresis), `8865` (Room temp sensor type) oraz szereg pokrewnych id (8869,8877,8881,8917,
+8933,8937,8945,8949-8953,8965,8514,8518,8550,8214,8453) — pisze `8550,8877,8949-8952`.
+Potwierdzono też, że `schedule_active 0x08069714` czyta `8486` (CH schedule monday) — czyli
+jest współdzielona między obwodem CWU i CH, zgodnie z wcześniejszym opisem ogólnego mechanizmu
+harmonogramu. Zaktualizowano `docs/func_param_xref.json` (72 funkcje).
