@@ -308,3 +308,27 @@ hysteresis), `8865` (Room temp sensor type) oraz szereg pokrewnych id (8869,8877
 Potwierdzono też, że `schedule_active 0x08069714` czyta `8486` (CH schedule monday) — czyli
 jest współdzielona między obwodem CWU i CH, zgodnie z wcześniejszym opisem ogólnego mechanizmu
 harmonogramu. Zaktualizowano `docs/func_param_xref.json` (72 funkcje).
+
+## Pass Ghidra #2 – centralny resolver obecności podsystemów `FUN_0802837c` (pewność: S)
+
+Funkcja `0x0802837c` (256B, czytana z `param_1+0x84` tablicy 4 elementów — prawdopodobnie
+obiekty obiegów CH1-4) odpytuje przez wskaźniki na vtable (`(**(code**)(*obj+4))(obj,&out)`)
+każdy z kilku pod-modułów (bufor `+0x6c`, coś przy `+0x70`/`+0x68+0xb8` prawdopodobnie solar/
+kaskada, 4×CH przy `+0x74+{8,c,10,14}`, w pętli 4 obiekty CH przy `+0x84` sprawdzające dwa
+warunki `+0x18`/`+0x1c` per obiekt, i dwa warunki przy `+0x78+{0x7c,0x78}`) i na tej podstawie
+ustawia pakiet bitów obecności/wykrycia: `+0x10` (bufor obecny?), `+0x11`, `+0x12` (którykolwiek
+CH aktywny), `+0x13` (wybrany "zwycięski" indeks/tryb), `+0x15`, oraz licznik/indeks aktywnego
+obiegu `+0xf` (iterowany 0..3, z flagą `+0x89` ustawianą na "wybranym" obiekcie CH). Czyta
+jednocześnie parametry `8453` (Heating configuration), `8456` (Buffer configuration),
+`13568`/`13570` (prawdopodobnie kaskada/solar), `13605` (Additional fuel storage), pisze `8454`
+("efektywna konfiguracja" — dokładnie to pole czyta potem `HW circuit 0x8071d38`).
+
+**To jest centralny resolver "co jest fizycznie/konfiguracyjnie obecne"** — dokładnie ten rodzaj
+mechanizmu, którego brakowało do wyjaśnienia, jak firmware decyduje, które ekrany/obiegi są
+aktywne zależnie od wykrytej konfiguracji (temat wprost z celu sesji: "menu z zależnościami
+jak w binarce, zależnie od konfiguracji, wykrytego modelu kotła"). Wywoływana z `0x08028... `
+(kontekst `FUN_0802847c` zaraz po niej, prawdopodobnie kontynuacja tej samej inicjalizacji
+konfiguracji — do zbadania w kolejnej rundzie). Nie zbadano jeszcze, czy wynik `+0x10.."+0x15`
+jest czytany bezpośrednio przez logikę GUI (TouchGFX) do ukrywania pozycji menu, czy tylko przez
+logikę sterowania (EstymaTask) do włączania/wyłączania obiegów — **otwarte pytanie kluczowe dla
+pełnej mapy menu zależnej od konfiguracji**.
