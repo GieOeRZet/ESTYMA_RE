@@ -1,0 +1,17 @@
+# Logika palnika / kotła – ustalenia z emulacji (stan: w toku)
+Wszystko z analizy statycznej + emulacji Unicorn (bez sprzętu). Pewność: Ś = średnia, N = niska.
+
+## Obiekty i adresy [W = zweryfikowane w emulatorze]
+- **Obiekt kotła** (klasa z `0x08068A68`, ~1 s tick: licznik `[obj+0x210+0x1c]` modulo 10): duży obiekt, wskaźnik palnika w `[obj+0x8c]`; stan palnika kopiowany do `obj+0xc` = parametr 0x2007 (RAM 0x20020F6C) [W].
+- **Obiekt palnika** @ `0x20020C4C` [W]: bajt stanu `+0x11C` (RAM 0x20020D68), tryb pracy `+0xF2`, bajt „żądanie pracy” `+0x1C4` (RAM 0x20020E10), flaga „aktywny” `+0x1C5`, licznik ticków `+0x234`. Funkcja głównego tyknięcia: **0x08062B0C**; maszyna stanów (tbb, stany 0..10): **0x08062F20**; ścieżka stanu „bezczynny/wyłączony”: 0x08063240; reset: 0x08063690.
+- Tick palnika wywoływany z planisty zadań `0x080247C8` (lista obiektów z licznikami) z EstymaTask [W].
+- **Stan trwały w BKPSRAM (0x40024154)**: przy starcie (0x08063FC2) stan = `[node]`, flaga = `[node+0x20]`; gdy flaga = 0 → stan 6 [W]. Zapis zwrotny przy każdym ticku (0x08062BC4/BC8). Wniosek: stan palnika przeżywa reset zasilania [Ś].
+- Stan 6 po zimnym starcie (pusty BKPSRAM) = „zatrzymany/gotowy po resecie”; wyjście z 6 wymaga ustawienia stanu 0 i żądania pracy (`+0x1C4` = 1/2) [W: wymuszenie zapisu stanu 0 → palnik przechodzi do 0, dmuchawa 100→0, podajnik 1→0].
+- Wyjścia palnika (parametry): 0x2251 podajnik zasobnika, 0x2252 podajnik palnika, 0x2253 zapalarka, 0x2254 dmuchawa [%] (zapis dmuchawy: funkcja 0x080258D8, rampa ze skokiem do 100 %, potem wartość docelowa; w stanie 6 po inicjalizacji 100→50).
+
+## Wnioski z przebiegów (`tools/burn_run.py`, `burn_trace.py`, `burn_force.py`; surowe `docs/burn_*_raw.json`)
+1. Temperatury z TPDO (kocioł/podajnik/CWU/zewn.) przy braku żądania pracy **nie uruchamiają** palnika – stan pozostaje 6 niezależnie od 150..850 dC kotła i programu 0x2002 = 1/2/3 [W].
+2. Samo wymuszenie `+0x1C4` nie wystarcza (stan 6 blokuje, bo flaga `+0x1C5` nigdy się nie ustawia); po ręcznym wyzerowaniu stanu palnik wchodzi w stan 0 i wyłącza wyjścia [W].
+3. Brakuje jeszcze: źródła „żądania pracy” (zapisy do `obj+0x1C4` nie pojawiły się w 12 000 ticków – ustawiane prawdopodobnie przez logikę zapotrzebowania kotła w 0x08068A68 po spełnieniu warunków: harmonogram czasu RTC, `0x2208` histereza, `0x2003` temperatura zadana) – **kolejny krok**.
+## Skalowanie NTC (`tools/ntc_cal.py`, `docs/ntc_cal.json`)
+Surowe u16 w TPDO2 w0 CAN IO BIG → 0x2001 [dC]: raw<768 → 0 (zwarcie/brak), 768→1013, 1536→665, 2048→514, 3008→282, 3968→17, ≥4032 → przekroczenie (~65500 = ujemne). Zależność odwrotna, nieliniowa [W]. Wartości po filtrze mogą różnić się o kilkanaście % od odczytu chwilowego.
