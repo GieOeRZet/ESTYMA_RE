@@ -83,6 +83,37 @@ Pełny opis: `docs/PROTOKOL_CAN.md`, `docs/PARAMETRY.md` (655 parametrów). Reje
   próba pod emulacją dała wynik szumowy (wartości zmieniające się niezależnie od testowanego
   wyjścia), odłożone do czasu dokładniejszej emulacji modułów/stanu palnika.
 
+## 16. Dodatek – runda 3: mapa menu pogłębiona (BUFFER/CASCADE/HEATING-2/SOLAR bez scrolla domknięte), seria negatywów parametrycznych
+
+- **[ZAMKNIĘTE]** Ekrany BUFFER/CASCADE/HEATING-2/SOLAR (SETTINGS) są **w pełni zebrane bez
+  przewijania** – każdy ma małą, stałą liczbę pól (2–7), odkrywalną zwykłym BFS bez scrolla.
+  Wcześniejsza ocena "wymaga scrolla" była błędna dla tych 4 ekranów – scroll pozostaje otwartym
+  wątkiem tylko dla ewentualnych innych, faktycznie długich list (harmonogram 24h, historia
+  alarmów), nie dla ustawień modułów.
+- **Seria testów nowych/nieprzetestowanych parametrów konfiguracyjnych z `parametry.csv`** –
+  wszystkie dały negatyw (brak nowych ekranów menu): `13573` (czujnik temp. zewn., wart. 1 i 2),
+  `13830` (IN17 config, wart. 1), `13569` (autoconfig=0), `8194` (Boiler program=1 – pokazuje
+  już znany ekran BOILER), `8212` (Hot water 1 program=2). Wniosek: większość parametrów typu
+  "configuration"/"program" w CSV **nie** steruje widocznością menu – tylko `8453`/`8455`/`8456`
+  (liczba CH / bufor / solar) i para kaskady (`13580`/`13594`) to robią; reszta to parametry
+  logiki regulacji/kalibracji bez własnego ekranu.
+- **Alarm ID→nazwa, retry**: potwierdzony negatyw niezależnie od kolejności wywołań – ekran
+  Historii nie reaguje na `alarm_raise` wcale (ten sam, stały zestaw tekstów dla każdego z 15
+  testowanych ID). Analiza statyczna funkcji klasyfikującej (`FUN_0802503C`, wywoływana z
+  `0x08024e6c`) ujawniła, że obiekt nadrzędny ma **dwie odrębne tablice**: aktywne alarmy
+  (20×0xC B, offset `+0xc`) ORAZ osobny log/historię (10×0x18 B, zerowany przez `FUN_08024f98`)
+  – potwierdza wcześniejszą hipotezę "osobne źródło danych dla ekranu Historii". Konstruktor tego
+  obiektu (`~0x801ddc0`, vtable `0x80a43dc`) zlokalizowany statycznie, ale wywoływany przez
+  wskaźnik (brak literalnego `bl`) – adres instancji (globalnej) nieznaleziony w tej rundzie;
+  wymaga analizy w Ghidrze z pełnym cross-referencingiem (poza zasięgiem prostego skanu
+  capstone/linear-sweep). Wątek pozostaje otwarty, z konkretniejszym tropem niż wcześniej.
+- **Wyjście fizyczne testu**: `FUN_08020640` (kandydat "obiekt zapłonnika") odrzucony – to
+  generyczny filtr uśredniający, bez zapisów do peryferiów. Wątek pozostaje otwarty bez nowego
+  tropu.
+- **Ocena ogólna**: mapa menu zależna od konfiguracji jest już praktycznie kompletna na poziomie
+  "które moduły dodają jakie ekrany". Dalsze zyski wymagają albo głębszej pracy w Ghidrze
+  (alarm history, wyjścia fizyczne), albo innego kierunku pracy wskazanego przez użytkownika.
+
 ## 13. Dodatek – regulacja O2 (lambda), runda 4 dynamicznego mapowania
 
 Parametry progu O2 (`8526` "Oxygen for 30% power", `8530` "Oxygen for 100% power", `14109`
