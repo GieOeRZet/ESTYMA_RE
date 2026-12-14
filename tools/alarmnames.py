@@ -31,13 +31,10 @@ if __name__=='__main__':
     out={}
     for aid in ids:
         g.restore(sn_menu)
-        g.drawn=[]
-        g.tap(200,225,4,4);g.settle2()
-        before=set(g.drawn)
         raise_alarm(g,aid)
         g.drawn=[]
-        g.settle2()
+        g.tap(200,225,4,4);g.settle2()
         after=g.drawn[:]
-        out[aid]=sorted(set(after)-before)
+        out[aid]=sorted(set(after))
         print(aid,hex(aid),out[aid])
     json.dump(out,open('/tmp/cr/alarmnames_raw.json','w'))
