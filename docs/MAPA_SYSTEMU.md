@@ -10,7 +10,7 @@ Ten dokument to skrócony, uporządkowany przewodnik po logice całego firmware'
 Obiekt `BO=0x20020C4C`. Maszyna stanów: 0 wył. → 1 rozpalanie (`burner_fireup`, detekcja płomienia po ≥ `Burner inertia`×60 ticków, timeout 10 min) → 2 praca (detekcja utraty płomienia po 3 min / timeout 30 min) → 5 wygaszanie → 8 dogaszanie. Detektor płomienia: jasność > próg przez 51 próbek. Zapłon: `BO+0x118=1` w 5. ticku rozpalania. Statystyki wydajności podajnika: bufor pierścieniowy 20 próbek, średnia ważona (`FUN_08063D44/DD8`).
 
 ## 3. Kocioł (pojedynczy) – `boiler_main_tick 0x08068A68`
-Decyzja grzania (`FUN_08069158`): źródło gotowe + płomień + brak alarmu 3 + temp. poniżej progu. Liczniki przegrzania → alarmy 0xA0/0xA1. Agregator wielu "drzwiczek"/źródeł wejściowych (`boiler+0x8`, tablica N obiektów, pewność S – potrzebuje weryfikacji czy to kaskada fizyczna czy moduły podajnika).
+Decyzja grzania (`FUN_08069158`): źródło gotowe + płomień + brak alarmu 3 + temp. poniżej progu. Liczniki przegrzania → alarmy 0xA0/0xA1. `obiekt+0x8` (pkt 9) – generyczna tablica rozgłoszeniowa do powiązanych obwodów, nie kaskada/drzwiczki (zamknięte, pewność S).
 
 ## 4. Kaskada kotłów (nowe, pewność S)
 - `FUN_08020530` – regulator krokowy poziomu mocy (histereza czasowa wg `Cascade minimal/maximal energy[%]` i `…time to inc/dec power level[min]`).
@@ -21,7 +21,22 @@ Decyzja grzania (`FUN_08069158`): źródło gotowe + płomień + brak alarmu 3 +
 Program: 0 wył / 1 eco / 2 harmonogram (`schedule_active 0x08069714`, maska bitowa 24h×7 dni) / 3 komfort. Krzywa grzewcza 3-punktowa (`map_linear 0x080252D6`). Czujnik pokojowy: `room_sensor_read 0x0806E834`.
 
 ## 6. CWU – `FUN_08071D38`
-Histereza załącz/wyłącz, cyrkulacja co interwał, pompa przez generyczny sterownik.
+Histereza załącz/wyłącz, cyrkulacja co interwał, pompa przez generyczny sterownik. Bramkowana
+przez resolver konfiguracji (pkt 6b) – gdy nieaktywna: `alarm_raise(0x1f)`+`alarm_raise(0x20)`.
+
+## 6a. Bufor ciepła (zasobnik) – `buffer_tick 0x080264f4` / `buffer_update_temps 0x080266b8`
+Histereza wokół T1-T3/góra/dół, modulacja mocy wg centralnego zapotrzebowania (`FUN_080267C6`),
+rozgłoszenie stanu do powiązanych obwodów (pkt 9, tablica `obiekt+0x8`). Bramkowana przez
+resolver konfiguracji (pkt 6b).
+
+## 6b. Resolver konfiguracji/obecności podsystemów – `FUN_0802837c`
+Centralny mechanizm decydujący, które obiegi (bufor/CH1-4/solar/kaskada/CWU) są fizycznie
+obecne – odpytuje moduły CAN przez vtable, **sam nadpisuje** parametry "...configuration"
+(np. `8454` "Hot water configuration") na podstawie wykrycia. Wynik bramkuje tiki obiegów
+(potwierdzone dla bufora i CWU: `FUN_080281e4(*(obj+0x8c))==0` → obieg nieaktywny/alarm).
+To prawdopodobnie główny mechanizm stojący za "menu zależne od wykrytej konfiguracji" – **wciąż
+nie potwierdzono wprost powiązania z GUI** (czy TouchGFX czyta też ten sam resolver, czy tylko
+parametry "...configuration" przez SDO/model ekranu Konfiguracja – efekt praktyczny jest ten sam).
 
 ## 7. Solar – `FUN_08073798`
 Progi delta zał/wył, przegrzanie kolektora/zbiornika, zamarzanie; liczenie mocy z przepływu i ciepła właściwego.
