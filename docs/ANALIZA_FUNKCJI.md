@@ -280,3 +280,19 @@ jednoznacznie "solar"** — to ogólny komunikat "utracono komunikację z moduł
 zależy od tego, który z wielu takich obiektów wywołał `alarm_raise`. Koryguje wcześniejszy wpis
 w tabeli ID alarmów (sekcja "mapa ID alarmów" wyżej) — kolumnę "moduł/domysł" dla ID 115
 należy czytać jako "generyczny watchdog komunikacji (instancja per moduł)", nie wyłącznie solar.
+
+## Pass Ghidra #2 – potwierdzenie 4 instancji obwodu CH (CH1-4) wprost z adresów RAM (pewność: W)
+
+Parametry obwodów grzewczych (np. `8242-8245` "CH comf temp set", `8264-8267` "CH eco temp
+set", `8292-8295` "CH program", `8486-8501` harmonogramy dzień-po-dniu) występują w
+`docs/parametry.csv` jako 4 kolejne wpisy o adresach RAM różniących się o stałe **0xD8 bajtów**
+(np. `0x20020964, 0x20020a3c, 0x20020b14, 0x20020bec`) — jednoznaczny dowód na **4 identyczne
+instancje struktury obwodu CH (CH1..CH4)**, rozmiar struktury 0xD8 (216) bajtów, obsługiwane
+przez jeden współdzielony kod (podobnie jak potwierdzono wcześniej dla pompy/mieszacza/
+sterowników wyjść). Dynamiczny skan parametrów (4 rundy, 71 funkcji) **nie wykrył** jednak
+żadnej funkcji czytającej/piszącej te konkretne adresy — prawdopodobnie dlatego, że odczyt
+zachodzi dopiero przy konkretnym programie (`CH program` z harmonogramem) i aktywnym obiegu,
+którego nasze scenariusze (poke tylko `Heating configuration=1`) nie wyzwoliły w pełni, albo
+obiekt czytany jest przez wskaźnik przekazywany z zewnątrz (nie literałem) i wymaga osobnego
+scenariusza z SDO ustawiającym `CH program` na "Harmonogram"/"Komfort" wprost. Pozostaje
+otwarte dla kolejnej rundy dynamicznego mapowania.
