@@ -14,16 +14,34 @@ class Emu:
         u.mem_map(0x08010000,0x1f0000);u.mem_write(0x08010000,D)
         u.mem_map(0x08000000,0x10000)           # bootloader (pusty)
         u.mem_map(0x20000000,0x40000);u.mem_map(0x10000000,0x10000)
-        u.mem_map(0x40000000,0x20000000//8*1)  # peryferia (RAM)
+        u.mem_map(0x40000000,0x2000000)  # peryferia (RAM)
         u.mem_map(0xE0000000,0x100000);u.mem_map(0x1FFF0000,0x10000);u.mem_write(0x1FFF7A10,bytes(range(0x11,0x1d)))
         u.mem_map(0xA0000000,0x1000);u.mem_map(0xC0000000,0x800000);u.mem_map(0xD0000000,0x800000)
         u.mem_map(0x60000000,0x10000);u.mem_map(0x90000000,0x10000)
+        u.mem_map(0x42000000,0x2000000);u.mem_map(0x22000000,0x2000000)
+        u.hook_add(UC_HOOK_MEM_WRITE,s._bbw,begin=0x42000000,end=0x43ffffff)
+        u.hook_add(UC_HOOK_MEM_WRITE,s._bbw,begin=0x22000000,end=0x23ffffff)
+        u.hook_add(UC_HOOK_MEM_READ,s._bbr,begin=0x42000000,end=0x43ffffff)
+        u.hook_add(UC_HOOK_MEM_READ,s._bbr,begin=0x22000000,end=0x23ffffff)
         s.log=[];s.svc=0
         u.hook_add(UC_HOOK_MEM_WRITE,s._w,begin=0x40023800,end=0x40023bff)
         u.hook_add(UC_HOOK_INTR,s._intr)
         s.spin={};s.periph_reads=[]
         u.hook_add(UC_HOOK_MEM_READ,s._pr,begin=0x40000000,end=0x5fffffff)
         u.hook_add(UC_HOOK_MEM_READ_UNMAPPED|UC_HOOK_MEM_WRITE_UNMAPPED|UC_HOOK_MEM_FETCH_UNMAPPED,s._unm)
+    @staticmethod
+    def _bbdec(addr):
+        ab=0x42000000 if addr>=0x40000000 else 0x22000000
+        bb=0x40000000 if ab==0x42000000 else 0x20000000
+        off=addr-ab;return bb+((off>>5)&~3),(off>>2)&0x1f
+    def _bbw(s,uc,access,addr,size,val,ud):
+        wa,bit=s._bbdec(addr);cur=struct.unpack('<I',bytes(uc.mem_read(wa,4)))[0]
+        v=(cur|(1<<bit)) if (val&1) else (cur&~(1<<bit));v&=0xffffffff
+        uc.mem_write(wa,struct.pack('<I',v))
+        if wa==0x40023800: s._w(uc,0,wa,4,v,None)
+    def _bbr(s,uc,access,addr,size,val,ud):
+        wa,bit=s._bbdec(addr);cur=struct.unpack('<I',bytes(uc.mem_read(wa,4)))[0]
+        uc.mem_write(addr&~3,struct.pack('<I',(cur>>bit)&1))
     def _w(s,uc,access,addr,size,val,ud):
         # RCC: odbicie ready
         if addr==0x40023800:
