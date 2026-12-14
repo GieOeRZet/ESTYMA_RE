@@ -7,7 +7,7 @@ def attach(e,frames):
         if addr==SEND:
             p=uc.reg_read(UC_ARM_REG_R1);b=bytes(uc.mem_read(p,11))
             frames.append((struct.unpack('<H',b[:2])[0],b[2],b[3:11],uc.reg_read(UC_ARM_REG_LR)))
-            uc.reg_write(UC_ARM_REG_PC,uc.reg_read(UC_ARM_REG_LR)&~1)  # return
+            uc.reg_write(UC_ARM_REG_PC,uc.reg_read(UC_ARM_REG_LR)|1)  # return
     e.uc.hook_add(UC_HOOK_CODE,h,begin=SEND,end=SEND+1)
 def fmt(f): return f'id={f[0]:03x} dlc={f[1]} data={f[2].hex(" ")} (lr={f[3]:#x})'
 if __name__=='__main__':

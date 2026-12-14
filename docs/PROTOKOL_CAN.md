@@ -56,6 +56,9 @@ Schemat: moduł → panel „TPDO” `0x180/0x280/0x380/0x480 + node`, panel →
 3. Zapis wpływa na rejestr panelu (zweryfikowane w emulatorze: np. 0x2003 0x41→0x46); skutek fizyczny zależy od logiki panelu.
 4. **Nie wysyłać** ramek z ID zajętymi przez moduły (0x240–0x257, 0x600+).
 
+## 5b. Okresowe TX panelu (symulacja, docs/tx_profile.md) [Ś]
+Heartbeat węzła 4: ID 0x704, DLC 1, data `05` (operational), co 1 s. Okresowe RPDO do modułów 0x200/0x300/0x400/0x500 + node (CAN IO 0x40–0x47 co 5 s, BIG 0x56 co 2–5 s, lambda 0x250 co 200 ms, 0x254/0x255 i SLAVE 0x26F–0x271 co 1 s, gateways 0x278..0x27F co 5 s), 0x201 co 1 s (zawartość `00 00 10 0e`, znaczenie [N]), odpytywanie SLAVE: 0x605–0x607 co 0,8 s (`40 01 20 01` oraz `20 04 30 01`). Zawartości z symulacji bez modułów (same zera) — wartości rzeczywiste zależą od stanu kotła.
+
 ## 6. Do zrobienia (otwarte)
 - Okresowe TX panelu (RPDO do CAN IO/BIG/GATEWAY, heartbeat własny, NMT/SYNC).
 - Pełne mapowanie bajtów TPDO → parametry rejestru (wejścia/wyjścia, tabele konfiguracji kanałów).
