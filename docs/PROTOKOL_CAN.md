@@ -77,3 +77,10 @@ Metoda: `tools/io_map_par.py` (4 procesy) – po bootcie emulatora i 8000 tickac
 | Boiler return mixer test (0x216D) | 0x245 i 0x27D | bajt0 `00` → `04` |
 
 Wnioski: bajt0 RPDO 0x256 niesie wyjścia przekaźnikowe (pompy/mieszacz), polaryzacja pomp odwrotna (stan bazowy 0x22 = pompy „włączone" w idle emulatora – do weryfikacji na sprzęcie). Pozostałe testy (zapalarka, dmuchawa, podajniki, wentylator spalin, ruszt, itd.) nie zmieniły żadnego RPDO w warunkach emulacji bez modułów/czujników – wymagają stanu kotła (temperatury z TPDO). Wszystko wyłącznie z emulacji, niezweryfikowane na sprzęcie.
+
+## 8. Wstrzykiwanie symulowanych TPDO (`tools/tpdo_inject.py`, surowe: `docs/tpdo_inject_raw.json`) [emulacja, pewność niska–średnia]
+4 przebiegi równolegle: (0) bez wejść, (1) tylko heartbeat 0x740–0x757, (2) heartbeat + TPDO1–4 (0x180/280/380/480+node, 4×u16 = wartość) dla węzłów 0x40–0x57.
+- Sam heartbeat nie zmienia żadnych RPDO – panel potrzebuje danych TPDO.
+- Wartości 2500 w TPDO: parametr 0x2001 (temp. kotła?) = 281; wartości 300: 0x2001 = 1150 → odwrotna zależność (typowa dla przeliczenia NTC z surowego ADC) [Ś]. Zmieniają się: 0x201 (`00 00 10 0e` → `00 00 08 07`), 0x245/0x27D bajt0 = 02, 0x250 = 01, 0x256 bajt0 gaśnie, 0x356/0x456 niosą u16 LE (`cf 02`=719, `d9 02`=729 – wyjścia analogowe/PWM?), 0x556 bajt1 04→02.
+- Przy wartości 300: 0x256 bajt1 `08`→`0c`, 0x340 bajt2 = 01, 0x440 bajt0 = 01, 0x445 bajt2 = 01 – kolejne wyjścia załączone.
+- Wniosek: logika sterowania reaguje na wejścia TPDO; kolejnym krokiem jest ustalenie, który kanał TPDO to która sonda (sweep pojedynczych kanałów).
