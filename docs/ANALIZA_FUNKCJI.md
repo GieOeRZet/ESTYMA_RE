@@ -130,3 +130,68 @@ Bufor pierścieniowy 20 próbek (`BO+0x238`, indeks `BO+0x260`), aktualizowany c
 
 ## Pass Ghidra #2 – odbiór danych z modułu Lambda `FUN_08073E10` (pewność: S)
 Dekoduje TPDO modułu Lambda (węzeł 0x50): **TPDO1** (`0x180+node`) → bajty: `+0x29`/`+0x28` i `+0x1E`/`+0x1F` (prawdopodobnie napięcie sondy/temperatura spalin w dwóch formatach). **TPDO2** (`0x280+node`) → trzy słowa `+0x22/+0x24/+0x26` (kandydaci: tlen docelowy, tlen zmierzony, temperatura spalin) i słowo `+0x20` = **zawartość tlenu ×10** (dzielone przez 10 do `+6` = `Lambda oxygen [%]`). Flaga poprawności komunikacji (`+0xA`) ustawiana tylko gdy wartość `+0x24` mieści się w oknie ok. 600±300 (zakres sensowny dla temperatury spalin w dziesiątych °C) **i** dwie flagi `+0x44`/`+0x1A` aktywne (moduł obecny + autodetekcja OK).
+
+## Pass Ghidra #2 – mapa ID alarmów: miejsca wywołania `alarm_raise`/`alarm_deactivate`/`alarm_test` (pewność: S)
+
+Statyczny skan (`tools/alarm_scan.py`) wszystkich `bl`/`blx` do `alarm_raise (0x08025198)`,
+`alarm_deactivate (0x08025104)`, `alarm_test (0x0802516c)`, z cofnięciem do 6 instrukcji
+wstecz w poszukiwaniu `movs/mov.w/movw r1,#imm` bezpośrednio zasilającego argument ID
+(r0=wskaźnik obiektu alarmów, r1=ID — potwierdzone w rozbiorze `alarm_raise`/`alarm_deactivate`:
+`adds r0,#0xc; ldr r3,[r0]; uxth r4,r3; cmp r4,r1` — pętla po 20 wpisach co 0x18 bajtów).
+
+Znaleziono **26** miejsc wywołania `alarm_raise`, **37** `alarm_deactivate`, **24** `alarm_test`
+z ID zapisanym jako literał (część wywołań — patrz niżej — używa ID obliczanego dynamicznie
+i nie jest tu uwzględniona). Literały ID pogrupowane wg funkcji wołającej (adres funkcji →
+nazwa z `docs/nazwy_funkcji.tsv` jeśli znana):
+
+| ID (dec/hex) | funkcja wołająca | moduł/domysł |
+|---|---|---|
+| 1,2,3,4,5,6 | `0x8068fe4` (CH-circuit, wywoływana z `boiler_main_tick 0x8068a68`), `0x8062e76` (feeder temp.) | prawdopodobnie: 1=przegrzanie CPU? 2=brak ognia/paliwa, 3=nieudane rozpalanie, 4=przegrzanie palnika, 5=uszkodzenie czujnika kotła, 6=przegrzanie kotła — dopasowanie wg kolejności w `docs/TEKSTY_UI.tsv` id 271–276 (NIEPOTWIERDZONE dynamicznie, patrz niżej) |
+| 30,31,32 (0x1e,0x1f,0x20) | `0x8071dd4` (obwód HW) | prawdopodobnie czujnik CWU (Short/Break HW sensor i pokrewne) |
+| 36 (0x24) | `0x80266b8` (bufor, patrz "Buffer internal energy") | alarm bufora |
+| 40,41,42 (0x28,0x29,0x2a) | `0x80286ae`/`0x8028768` | nieokreślony moduł |
+| 50 (0x32) | `0x8064162` | nieokreślony |
+| 52 (0x34) | `0x8028768` | nieokreślony |
+| 53 (0x35) | `0x8068a68` (boiler_main_tick) | **0xA0/0xA1 (160/161, patrz niżej) to przegrzanie; 53 to inny alarm główny kotła** |
+| 115 (0x73) | `0x8073d38` (solar) | alarm obwodu solarnego (przegrzanie/zamarzanie kolektora) |
+| 139 (0x8b) | `0x8063240` | podajnik/palnik |
+| 140 (0x8c) | `0x806391c` | podajnik/palnik — **to samo ID 0x8c potwierdzone wcześniej jako próg w logice rozpalania palnika** |
+| 150,151 (0x96,0x97) | `0x807423c` | moduł komunikacyjny (CAN?) |
+| 160,161 (0xa0,0xa1) | `0x8068a68` (boiler_main_tick) | **potwierdzone we wcześniejszej analizie: liczniki przegrzania → `alarm_raise/deactivate(0xa0/0xa1)`** = przegrzanie kotła (para alarm/potwierdzenie) |
+| 200,201 (0xc8,0xc9) | `0x8062b0c` | podajnik |
+| 203 (0xcb) | `0x8062db2` | podajnik |
+| 250 (0xfa) | `0x80286ae` | nieokreślony |
+
+### Dynamiczne ID (nie-literałowe) — `FUN_0806e834`
+
+Funkcja `0x0806e834` (obsługa pojedynczego "źródła"/kanału w tablicy wielo-źródłowej, patrz
+sekcja o `boiler+0x8`) **oblicza ID alarmu w locie**: `alarm_deactivate(obj, idx+0x14)` oraz
+`alarm_raise(obj, idx+0x18)`, gdzie `idx` to indeks źródła/kanału (`ldrb r0,[r6]`, pole
+offsetu `+0`). To wyjaśnia, dlaczego część ID z tabeli tekstów (np. "Communication with the
+module 0..7", id tekstu 279–286, prawdopodobnie ID alarmu 0x14+n / 0x18+n dla n=0..7) **nie
+pojawia się** w statycznym skanie literałów — są budowane z indeksu kanału, nie z literału.
+Wniosek: pełna przestrzeń ID alarmów jest szersza niż 26/37/24 literały znalezione statycznie;
+dynamiczny skan (patrz niżej) będzie potrzebny do jej domknięcia.
+
+### Próba dynamicznego dopasowania ID→nazwa (ekran "Historia alarmów") — NIEUDANA, udokumentowana jako otwarty wątek
+
+Spróbowano wywołać `alarm_raise(0x20024794, id)` bezpośrednio w emulatorze (`Emu.call`,
+analogicznie do `Sim.inject`) i zaobserwować ekran GUI "Historia alarmów" (`tools/alarmnames.py`).
+Zapis do tablicy przy `0x20024794` **działa poprawnie** (potwierdzone diff'em pamięci: bajt
+indeksu ring-bufora pod `+0xFC` inkrementuje się, wpis z ID trafia do tablicy), ale ekran
+"Historia alarmów" **nie pokazuje nowego wpisu** — pozostaje pusty nawet po `settle2()`.
+Wniosek: tablica pod `0x20024794` to **tablica alarmów aktywnych** (używana przez
+`alarm_test`/logikę sterowania — np. blokadę grzania przy aktywnym ID 3), a ekran
+"Historia alarmów" czyta z **innego, osobnego źródła danych** (prawdopodobnie log
+historyczny/zdarzeń, zapisywany przez inny, jeszcze nieznaleziony mechanizm — możliwe że
+poprzez SDO/CAN do innego węzła, albo przez osobną strukturę w pamięci nieadresowaną literałem
+0x20024794, tylko przez wskaźnik przekazywany z innej, nieustalonej jeszcze funkcji). Literał
+`0x20024794` występuje w całym obrazie **tylko raz** (`0x0806ea1c`, wewnątrz `0x0806e834`) —
+wszystkie pozostałe wywołania `alarm_raise/deactivate/test` dostają wskaźnik obiektu
+przekazany przez wywołującego (łańcuch `self`), a nie z literału — stąd obiekt "historii"
+może być osobnym, analogicznie przekazywanym wskaźnikiem gdzie indziej. **Otwarte**:
+znaleźć funkcję zasilającą listę ekranu Historia alarmów (prawdopodobnie Model/Presenter
+TouchGFX czytający inną strukturę RAM lub kolejkę zdarzeń).
+
+Skrypty: `tools/alarm_scan.py` (skan statyczny literałów), `tools/alarmnames.py` (próba
+dynamicznego dopasowania ID→tekst, wynik: nieudana, zachowana do dalszych prób).
