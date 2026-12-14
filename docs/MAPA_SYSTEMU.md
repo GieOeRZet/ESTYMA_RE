@@ -96,3 +96,22 @@ przyczyna: pętla regulacji O2 uruchamia się tylko gdy palnik jest w stanie "pr
 (nasze scenariusze nie doprowadzają realnie do tego stanu bez pełnej symulacji czujników
 płomienia/temperatury), albo funkcja jest osiągalna tylko przy konkretnym, nie dotąd
 wypróbowanym ustawieniu progu `13829`/trybu palnika. Otwarte do kolejnej rundy.
+
+## 14. Dodatek – 3 kolejne drzewa menu z crawlera (solar/CH2/broad głębszy)
+
+- **Solar aktywny** (`cfg {"8456":1}`, `docs/menu_tree_solar.json`): potwierdzony ekran
+  **"SOLAR HEATING"** zamiast "Ogrzewanie obwód 1" na 3. pozycji listy MENU – menu **jest**
+  zależne od konfiguracji (co najmniej na poziomie podmiany pozycji listy), z polami "Flow
+  [l/min]", "Delta switch on/off [°C]" – zgodnie z opisaną logiką `FUN_08073798`.
+- **Próba CH2** (`cfg {"8453":1,"8293":2}` – włączenie "CH program" obwodu 2 na "Harmonogram",
+  `docs/menu_tree_ch2.json`): **"Ogrzewanie obwód 2" NIE pojawiło się** w niewinniętej (bez
+  przewijania) liście MENU – lista pozostała identyczna jak domyślna (Kocioł/Palnik/Ogrzewanie
+  obwód 1/Historia alarmów). Wniosek częściowy: albo CH2-4 wymagają osobnego parametru "liczba
+  obwodów" (nieznalezionego dotąd w `parametry.csv`), albo są dostępne tylko po przewinięciu listy
+  niezależnie od tego pojedynczego ustawienia, albo ten wariant GUI/produktu ogranicza widoczny
+  wybór do jednego obwodu CH mimo 4 instancji struktury w pamięci. Do zweryfikowania: przewinięta
+  wersja tej samej konfiguracji.
+- **Głębszy przebieg domyślny** (`docs/menu_tree_broad_deeper.json`, maxdepth=4): bez nowych
+  pozycji menu ponad już znane (BOILER, BURNER+ustawienia, HEATING 1+ustawienia, ALARM HISTORY,
+  INFO) – przy domyślnej konfiguracji i braku przewijania drzewo menu wydaje się już w pełni
+  zbadane na tym poziomie głębokości.
