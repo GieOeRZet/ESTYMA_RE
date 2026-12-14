@@ -264,3 +264,19 @@ alarm ID 150/151) czyta `13609`/`13611` (czujnik rezerwy / max cykli) — potwie
 uchwyt komunikacji z modułem zewnętrznego magazynu paliwa (CAN). `0x8063f88` reużywa też pola
 silnika 2 magazynu (`13599`,`13603`) razem z parametrami podajnika palnika (`8785,8786,8793,8813`)
 — wskazuje na współdzielony blok logiki "podajnik/transporter" między palnikiem a magazynem.
+
+## Pass Ghidra #2 – korekta: `FUN_08073d38` to generyczny watchdog komunikacji modułu (nie tylko solar) (pewność: S)
+
+Wcześniej `0x8073d38` była przypisana jako "obwód solarny" (z racji sąsiedztwa z dekoderem
+Lambda `0x08073e10` i tabelą dyspozytorską modułów CAN `DAT_08073ce8..DAT_08073d34`, która woła
+rejestr funkcji per-moduł: solar, lambda, SDO server/client, kaskada (`FUN_0807369e`×3 dla
+slave1-3) itd.). Rozbiór pokazuje, że `FUN_08073d38` to w rzeczywistości **ogólny watchdog
+komunikacji z modułem CAN**: licznik brakujących ramek `param_1+0x18`; po przekroczeniu progu
+(100) podnosi `alarm_raise(obiekt, 0x73)` (ID 115) i zeruje flagę gotowości `param_1+0xd`;
+inaczej zależnie od `(*(param_1+0x14))+0x13` albo `alarm_raise` albo `alarm_deactivate(...,0x73)`.
+To ta sama funkcja-szablon instancjowana per moduł (solar, lambda, itd. — tabela dyspozytorska
+wywołuje wiele takich uchwytów z różnymi `param_1`), więc **alarm ID 0x73 (115) nie jest
+jednoznacznie "solar"** — to ogólny komunikat "utracono komunikację z modułem X", którego X
+zależy od tego, który z wielu takich obiektów wywołał `alarm_raise`. Koryguje wcześniejszy wpis
+w tabeli ID alarmów (sekcja "mapa ID alarmów" wyżej) — kolumnę "moduł/domysł" dla ID 115
+należy czytać jako "generyczny watchdog komunikacji (instancja per moduł)", nie wyłącznie solar.
