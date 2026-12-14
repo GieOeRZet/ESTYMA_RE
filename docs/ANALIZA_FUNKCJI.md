@@ -113,3 +113,11 @@ Funkcja licząca aktywne alarmy wg kategorii (dla ekranu "Historia alarmów"/iko
 - **"kategoria/przypomnienia"**: ID z tabeli `DAT_0802524C` = **{0x32(50), 0xA1(161), 0xA0(160), 0x34(52), 0xFB(251), 0xFC(252), 0xFD(253), 0xFE(254), 0xFA(250)}** – tu mieszczą się m.in. `0xA0/0xA1` (przegrzanie kotła, patrz `boiler_main_tick`), czyli przegrzania są traktowane jako „przypomnienie/informacja”, nie jako alarm krytyczny blokujący pracę.
 Selektor `param_2`: 0→suma wszystkich aktywnych, 1→tylko z kategorii przypomnień, 2→tylko krytyczne (0x33/0x8C), 3→aktywne pomniejszone o krytyczne i o kategorię (czyli "zwykłe" alarmy robocze).
 Do zweryfikowania: pełna lista 20+ ID alarmów z nazwami (częściowo w `docs/TEKSTY_UI.tsv` id 270-331, ale bez numerycznego ID – wymaga dopasowania dynamicznego).
+
+## Pass Ghidra #2 – centralny agregator zapotrzebowania na ciepło `FUN_080267C6` (pewność: S)
+Kluczowa funkcja licząca **% zapotrzebowania na moc** (0–100%), wspólna podstawa dla modulacji palnika na pojedynczym kotle i dla regulatora kaskady (`FUN_08026836` to zwykły getter tej wartości z `obj+0xB6`, ustawianej w `FUN_080264F4` co tyk obiektu źródła):
+- Uśrednia **zadane temperatury do 5 odbiorców** (`obj+0xAC/0xAE/0xB0/0xB2/0xB4`) z pominięciem wyłączonych (flagi `obj+0x96..0x9A`), licząc tylko aktywne (dzielnik `obj+0x94` = liczba aktywnych odbiorców).
+- Wzór: `zapotrzebowanie[%] = clamp( (śr._zadana − temp._źródła[obj+0xA3]) × 100 / (temp._max[obj+0x9E] − temp._źródła), 0, 100 )`.
+- Innymi słowy: im dalej bieżąca temperatura źródła od uśrednionej temperatury zadanej (w stosunku do rozpiętości do maksimum), tym wyższe żądane % mocy palnika/kaskady.
+- 5 odbiorców prawdopodobnie odpowiada: CO (zagregowane z aktywnych obiegów), CWU, bufor, (+ 2 zapasowe/rozszerzenia) – do potwierdzenia przez dynamiczne wstrzyknięcie wartości per-slot.
+To domyka obraz regulacji mocy: **jeden wspólny sygnał zapotrzebowania napędza zarówno modulację palnika pojedynczego kotła, jak i krokowy regulator kaskady** (`FUN_08020530`/`FUN_080204A4`).
