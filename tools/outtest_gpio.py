@@ -1,7 +1,7 @@
-"""Sledzi zapisy do obszaru peryferiow (0x40000000-0x40023000, GPIO/TIM/DMA stm32f4) w trakcie
-testu wyjsc fizycznych -- UC_HOOK_CODE z dekodowaniem adresu efektywnego (nie UC_HOOK_MEM_*,
-zgodnie z zasada projektu: range mem hooks psuja emulacje). Sprawdza hipoteze 'wyjscia
-sterowane lokalnie (PWM/GPIO), nie przez CAN RPDO'."""
+"""Sledzi zapisy do calej przestrzeni peryferiow APB1/APB2/AHB1/AHB2 (0x40000000-0x50061000)
+plus alias bit-band (0x42000000-0x44000000) w trakcie testu wyjsc fizycznych -- UC_HOOK_CODE
+z dekodowaniem adresu efektywnego (nie UC_HOOK_MEM_*, zgodnie z zasada projektu: range mem
+hooks psuja emulacje). Szerszy nastepca outtest_gpio (ktory lapal tylko TIM2_CCR1)."""
 import sys,json,collections;sys.path.insert(0,'/home/user/estyma_re/tools')
 from sched import Sim
 from func_xref2_shared import build,UR
@@ -19,7 +19,7 @@ def run(test_idx,MI,ticks=6000):
         if not isw: return
         base=uc.reg_read(UR[b]) if b<15 else 0
         ea=(base+val)&0xffffffff
-        if 0x40000000<=ea<0x40023000:
+        if (0x40000000<=ea<0x50061000) or (0x42000000<=ea<0x44000000):
             writes[(ea,)]+=1
     sm.e.uc.hook_add(UC_HOOK_CODE,h,begin=0x08010000,end=0x080a6000)
     if test_idx: sm.sdo_write(test_idx,1)
