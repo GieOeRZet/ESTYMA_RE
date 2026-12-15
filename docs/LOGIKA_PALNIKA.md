@@ -283,3 +283,13 @@ Stałe żądanie CWU (zasobnik 17 °C < 40 °C), temperatura kotła zmieniana co
 - **Pompa kotła (0x2277)**: załącza się przy odczycie rosnącym między 33,5 i 38,1 °C (≈ 35 °C), wyłącza przy spadku między 36,3 i 31,8 °C (≈ 32–35 °C).
 - **Pompa CWU (0x2278)**: załącza się między 42,8 i 46,8 °C (≈ 45 °C, „Boiler minimal pump temperature” 0x2207 = 45), wyłącza między 45,3 i 40,8 °C (≈ 41–45 °C) – histereza ok. 4 °C; wymaga aktywnego żądania CWU (flaga odbiornika 1) i gorącego źródła; gdy żądania brak → pompa 0.
 Wniosek: pompa odbiornika rusza dopiero, gdy kocioł jest „gorący” (≥ ≈ 45 °C), pompa kotła wcześniej (≈ 35 °C) – ochrona przed wychłodzeniem wymiennika [Ś]. Dokładne progi/histerezy z kodu do potwierdzenia [N].
+
+## Runda 21 – obiekt pompy z kodu (`0x0806967C..0x08069706`)
+
+Wspólny sterownik wszystkich pomp (kotła 0x2277, CWU 0x2278, CO 0x2299–0x229C, solar 0x311C, cyrkulacja 0x3749 – to ta sama funkcja, kolejne obiekty). Pola obiektu pompy: `+0x0C` tryb, `+0x0D` wartość ręczna/testowa, `+0x15` żądanie automatyki, `+0x06` stan wyjściowy, `+0x08` obiekt wyjścia (sprzętowy), `+0x10` licznik bezczynności, `+0x14` licznik ćwiczenia. [W]
+
+- **Wybór stanu** (`0x08069684..0x0806969A`): tryb 1 → pompa 0 (wymuszone wyłączenie); tryb 2 → zawsze `+0x0D` (ręczne/test: parametry „pump test” 0x2286, 0x2296, 0x229D…); inny tryb (automatyka) → 1, gdy żądanie `+0x15 == 1`, w przeciwnym razie `+0x0D`. Stan trafia do wyjścia przez metodę vtable `+8` obiektu wyjścia; dla wyjścia w trybie 1 → 0, w trybie 2 → 1 (polaryzacja wyjścia). [W]
+- **Ćwiczenie pompy (anti-seize)** (`0x080696D6..0x08069706`): gdy pompa stoi (`+0x06==0`) licznik `+0x10` rośnie co wywołanie; po przekroczeniu `0x69781` (= 432 001 wywołań) wymusza żądanie `+0x15=1`, a licznik `+0x14` ogranicza to ćwiczenie do 51 wywołań (`0x33`), po czym żądanie opada. Przy tiku 1 s: **co 5 dni pompa załączana na ≈51 s**, żeby się nie zatarła. [W co do mechanizmu, Ś co do okresu wywołań]
+- Samo **wyliczenie żądania `+0x15`** (progi temperaturowe) leży poza tą funkcją – w emulacji progi pomp zmierzono (pompa kotła ≈35 °C, pompa CWU ≈45 °C z histerezą ≈4 °C, runda 20); odnalezienie kodu wystawiającego `+0x15` pozostaje [N].
+
+Dla sterownika zastępczego: pompa = {tryb: wył./ręczny/auto; żądanie z automatyki; ćwiczenie co 5 dni 51 s}.
