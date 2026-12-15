@@ -1,0 +1,238 @@
+"""Klasyfikacja funkcji FW2213TK: biblioteka (TouchGFX / FreeRTOS / HAL STM32 / runtime IAR) vs aplikacja Estymy
+(logika kotla / GUI Estymy) vs dane blednie wziete za kod.
+Granice funkcji: naglowki z docs/dekompilacja/FW2213TK_ghidra.c (Ghidra headless). Cechy z capstone:
+stale z literal pool i par movw/movt, wywolania bl/blx, wskazniki do funkcji i vtable (krawedzie posrednie),
+osiagalnosc z korzeni (taski, wektory). Wynik: docs/klasyfikacja_funkcji.tsv + podsumowanie na stdout."""
+import os,json,re,struct,csv,collections,sys
+from capstone import *
+from capstone.arm import *
+D=open('/home/user/estyma_re/docs/FW2213TK.bin','rb').read();B=0x08010000;CODE_END=0x080a6000
+def u32(a): return struct.unpack_from('<I',D,a-B)[0]
+
+# --- funkcje z Ghidry
+F=[]
+for m in re.finditer(r'^// ===== (\S+) @ (0x[0-9a-f]+) size=(\d+) =====',open('/home/user/estyma_re/docs/dekompilacja/FW2213TK_ghidra.c').read(),re.M):
+    F.append((int(m.group(2),16),int(m.group(3)),m.group(1)))
+F.sort();starts=[a for a,_,_ in F];S=set(starts)
+import bisect
+def owner(x):
+    i=bisect.bisect_right(starts,x)-1
+    if i>=0 and starts[i]<=x<starts[i]+max(F[i][1],2): return starts[i]
+    return None
+NAMES={}
+for l in open('/home/user/estyma_re/docs/nazwy_funkcji.tsv'):
+    p=l.rstrip('\n').split('\t')
+    if p and p[0].startswith('0x'): NAMES[int(p[0],16)&~1]=p[1]
+PARAM_RAM=set()
+for r in csv.DictReader(open('/home/user/estyma_re/docs/parametry.csv')):
+    try: PARAM_RAM.add(int(r['ram'],16))
+    except: pass
+XREF=set(int(k,16) for k in json.load(open('/home/user/estyma_re/docs/func_param_xref.json')))
+
+def kind(c):
+    if 0x20000000<=c<0x20030000: return 'ram'
+    if 0x10000000<=c<0x10010000: return 'ccm'
+    if 0x40000000<=c<0x50070000 or 0xA0000000<=c<0xA0001000: return 'mmio'
+    if 0xE0000000<=c<0xE0100000: return 'core'
+    if 0xC0000000<=c<0xC1000000: return 'fb'
+    if B<=c<CODE_END: return 'code'
+    if CODE_END<=c<B+len(D): return 'asset'
+    return None
+
+md=Cs(CS_ARCH_ARM,CS_MODE_THUMB|CS_MODE_MCLASS);md.detail=True;md.skipdata=True
+info={}
+for a,sz,nm in F:
+    sz=max(sz,2);ins=list(md.disasm(D[a-B:a-B+sz],a))
+    n=len(ins);skip=sum(1 for i in ins if i.mnemonic=='.byte')
+    consts=[];adrs=[];calls=set();flags=set();movw={}
+    for i in ins:
+        mn=i.mnemonic
+        if mn=='.byte': continue
+        if mn in('bl','blx') and i.operands and i.operands[0].type==ARM_OP_IMM:
+            calls.add(i.operands[0].imm&~1)
+        elif mn in('b','b.w') and i.operands and i.operands[0].type==ARM_OP_IMM:
+            t=i.operands[0].imm&~1
+            if t in S and t!=a and not(a<=t<a+sz): calls.add(t)   # tail call
+        if mn.startswith('ldr') and len(i.operands)==2 and i.operands[1].type==ARM_OP_MEM and i.operands[1].mem.base==ARM_REG_PC:
+            ad=((i.address+4)&~3)+i.operands[1].mem.disp
+            if B<=ad<B+len(D)-3: consts.append(u32(ad))
+        if mn in('adr','adr.w') and len(i.operands)==2 and i.operands[1].type==ARM_OP_IMM:
+            adrs.append(((i.address+4)&~3)+i.operands[1].imm)
+        elif mn in('add','addw','add.w') and len(i.operands)==3 and i.operands[1].type==ARM_OP_REG and i.operands[1].reg==ARM_REG_PC and i.operands[2].type==ARM_OP_IMM:
+            adrs.append(((i.address+4)&~3)+i.operands[2].imm)
+        if mn in('movw',) and i.operands[1].type==ARM_OP_IMM: movw[i.operands[0].reg]=i.operands[1].imm
+        if mn=='movt' and i.operands[0].reg in movw: consts.append((i.operands[1].imm<<16)|movw[i.operands[0].reg])
+        if mn in('svc','cpsid','cpsie','ldrex','strex','wfi','dsb','isb') or (mn=='msr' and 'basepri' in i.op_str) or (mn=='mrs' and ('psp' in i.op_str or 'basepri' in i.op_str)): flags.add('rtos_ins')
+        if mn.startswith('v') and mn not in('vpush','vpop'): flags.add('fpu')
+    info[a]=dict(size=sz,n=n,skip=skip,consts=consts,adrs=adrs,calls=calls,flags=flags,name=nm)
+
+# --- krawedzie posrednie: wskazniki do funkcji i vtable ladowane z literal pool
+def table_funcs(c,maxw=96):
+    out=[];zeros=0
+    for k in range(maxw):
+        ad=c+4*k
+        if not(B<=ad<B+len(D)-3): break
+        v=u32(ad)
+        if v==0: zeros+=1
+        elif v&1 and (v&~1) in S: out.append(v&~1);zeros=0
+        else: break
+        if zeros>4: break
+    return out
+for a,x in info.items():
+    ind=set()
+    for c in x['consts']:
+        if kind(c)=='code':
+            if c&1 and (c&~1) in S: ind.add(c&~1)
+            elif not c&1: ind.update(table_funcs(c))
+    x['ind']=ind
+
+# --- korzenie
+ROOTS={'BOOT':{u32(B+4)&~1,0x08072d82},'LOGIKA':{0x08072c94},'GUI':{0x08072c8a},'CAN':{0x0807e94c,0x080754a8},
+       'ISR':{u32(B+o)&~1 for o in range(8,0x1ac,4)}-{0}}
+# pokrycie dynamiczne z emulatora (tools/pokrycie.py): wykonane bloki -> funkcje-wlasciciele jako dodatkowe korzenie
+DYN=collections.defaultdict(set)
+_pj='/home/user/estyma_re/docs/pokrycie_dynamiczne.json'
+if os.path.exists(_pj):
+    for ph,bl in json.load(open(_pj)).items():
+        g={'BOOT':'BOOT','LOGIKA':'LOGIKA','CAN':'CAN','GUI':'GUI'}.get(ph,ph)
+        for b in bl:
+            o=b if b in info else owner(b)
+            if o: DYN[o].add(g)
+    for a,gs in DYN.items():
+        for g in gs: ROOTS[g].add(a)
+reach=collections.defaultdict(set)
+for g,rs in ROOTS.items():
+    st=[r for r in rs if r in info];seen=set(st)
+    while st:
+        f=st.pop();reach[f].add(g)
+        for t in info[f]['calls']|info[f]['ind']:
+            t=t if t in info else owner(t)
+            if t and t not in seen and not(g!='GUI' and t==0x08072c8a): seen.add(t);st.append(t)
+callers=collections.defaultdict(set)
+for a,x in info.items():
+    for t in x['calls']|x['ind']:
+        o=t if t in info else owner(t)
+        if o: callers[o].add(a)
+
+# --- kotwice modulow bibliotek ze sciezek zrodel (IAR trzyma stringi asercji przy kodzie modulu)
+TGFX_STR=[m.start()+B for m in re.finditer(rb'touchgfx\\framework\\source',D)]
+EST_STR=[m.start()+B for m in re.finditer(rb'igneoTFT\\gui\\src',D)]
+def refs_str(x,lst): return any(any(s-0x100<=c<=s+0x10 for s in lst) for c in x['consts']+x['adrs'] if kind(c)=='code')
+
+FREERTOS_ANCHORS={0x080677c2,0x08068118,0x08068174}
+
+cls={}
+for a,x in info.items():
+    k=collections.Counter(kind(c) for c in x['consts'])
+    ram=[c for c in x['consts'] if kind(c)=='ram']
+    par=any(c in PARAM_RAM for c in ram) or any(0x20020000<=c<0x20025000 for c in ram)
+    g=reach.get(a,set())
+    why=[]
+    if x['n']==0 or x['skip']>0.05*max(x['n'],1):
+        c,why='DANE',['zle dekodowanie (%d/%d)'%(x['skip'],x['n'])]
+    elif a in NAMES or a in XREF:
+        c,why='APP_LOGIKA',['nazwana/xref parametrow']
+    elif a in FREERTOS_ANCHORS or ('rtos_ins' in x['flags'] and k['mmio']==0 and not par):
+        c,why='FREERTOS',['instr. systemowe (svc/basepri/ldrex/cpsid)']
+    elif k['mmio'] and not par:
+        c,why='HAL_STM32',['MMIO peryferiow']
+    elif k['core'] and not par:
+        c,why='FREERTOS' if 'rtos_ins' in x['flags'] else 'HAL_STM32',['rejestry rdzenia (SCB/NVIC/SysTick)']
+    elif refs_str(x,EST_STR):
+        c,why='GUI_ESTYMA',['asercja z gui/src Estymy']
+    elif refs_str(x,TGFX_STR):
+        c,why='TOUCHGFX',['asercja z touchgfx/framework']
+    elif par and g & {'LOGIKA','CAN','BOOT','ISR'}:
+        c,why='APP_LOGIKA',['RAM aplikacji/parametrow, osiagalna z '+','.join(sorted(g))]
+    elif par:
+        c,why='GUI_ESTYMA',['RAM aplikacji/parametrow, osiagalna tylko z GUI' if g else 'RAM aplikacji, brak osiagalnosci']
+    elif g and g<= {'GUI'}:
+        c,why='TOUCHGFX?',['tylko z GUITask, bez RAM aplikacji']
+    elif not ram and not k['mmio'] and len(g)>=2:
+        c,why='RUNTIME',['brak globali, wspolna dla %s'%','.join(sorted(g))]
+    elif g & {'LOGIKA','CAN'}:
+        c,why='APP_LOGIKA?',['osiagalna z logiki/CAN, bez bezposr. RAM parametrow']
+    elif g:
+        c,why='INNE?',['osiagalna z '+','.join(sorted(g))]
+    else:
+        c,why='NIEOSIAGALNA',['brak sciezki z korzeni (wolana posrednio nieznanym sposobem?)']
+    cls[a]=(c,why,g,k,len(callers[a]))
+
+# --- tablice wskaznikow funkcji (vtable): metody jednej klasy = jeden modul
+VT=[];o=0
+while o<len(D)-4:
+    run=[];k=o;z=0
+    while k<len(D)-4:
+        v=struct.unpack_from('<I',D,k)[0]
+        if v&1 and (v&~1) in S: run.append(v&~1);z=0
+        elif v==0 and run and z<2: z+=1
+        else: break
+        k+=4
+    if len(run)>=3: VT.append((B+o,run));o=k
+    else: o+=4
+VTCNT=collections.Counter(f for _,r in VT for f in set(r))
+for _ in range(2):
+    for ta,run in VT:
+        if len(run)>40: continue   # tablica wektorow / duze tablice dyspozytorskie
+        sure=collections.Counter(cls[f][0] for f in run if f in cls and not cls[f][0].endswith('?') and cls[f][0] not in('NIEOSIAGALNA','DANE','RUNTIME'))
+        if not sure: continue
+        top,cnt=sure.most_common(1)[0]
+        if cnt*2<sum(sure.values()): continue
+        for f in run:
+            if VTCNT[f]>=3: continue   # metoda dziedziczona z klasy bazowej - nie nalezy do tej klasy
+            if f in cls and cls[f][0] in('NIEOSIAGALNA','INNE?','TOUCHGFX?'):
+                cls[f]=(top+'?',cls[f][1]+['vtable %#x: wiekszosc %s'%(ta,top)],cls[f][2],cls[f][3],cls[f][4])
+
+# --- doprecyzowanie przez sasiedztwo: TOUCHGFX?/NIEOSIAGALNA otoczone przez jedna klase
+order=starts
+for _ in range(2):
+    for i,a in enumerate(order):
+        c=cls[a][0]
+        if c in('TOUCHGFX?','NIEOSIAGALNA','INNE?'):
+            nb=[cls[order[j]][0].rstrip('?') for j in range(max(0,i-3),min(len(order),i+4)) if j!=i and cls[order[j]][0] not in('NIEOSIAGALNA','INNE?','DANE')]
+            if nb:
+                top,cnt=collections.Counter(nb).most_common(1)[0]
+                if cnt>=4: cls[a]=(top+'?',cls[a][1]+['sasiedztwo: %s'%top],cls[a][2],cls[a][3],cls[a][4])
+
+# --- kierunek wywolan bl (bez wirtualnych): biblioteka nie wola bezposrednio aplikacji.
+#     APP: domkniecie w gore (wolajacy) od pewnej aplikacji; LIB: domkniecie w dol (wolane) od pewnej biblioteki.
+dcall=collections.defaultdict(set);dcaller=collections.defaultdict(set)
+for a,x in info.items():
+    for t in x['calls']:
+        o=t if t in info else owner(t)
+        if o and o!=a: dcall[a].add(o);dcaller[o].add(a)
+APPSEED={a for a in info if a in NAMES or a in XREF or any(c in PARAM_RAM for c in info[a]['consts'])}
+LIBSEED={a for a in info if cls[a][0] in('TOUCHGFX','FREERTOS')}
+def clos(seed,edges):
+    seen=set(seed);st=list(seed)
+    while st:
+        f=st.pop()
+        for t in edges[f]:
+            if t not in seen: seen.add(t);st.append(t)
+    return seen
+APPUP=clos(APPSEED,dcaller);LIBDN=clos(LIBSEED,dcall)
+for a in info:
+    c,why,g,k,nc=cls[a]
+    if c=='DANE': continue
+    inA,inL=a in APPUP,a in LIBDN
+    if inA and inL: why=why+['KONFLIKT: wola aplikacje i jest wolana przez biblioteke']
+    elif inL and not c.startswith(('TOUCHGFX','FREERTOS','HAL','RUNTIME')):
+        c,why=('RUNTIME?' if len(dcaller[a])>=3 and not k['ram'] else 'TOUCHGFX?'),why+['wolana bezposrednio z biblioteki']
+    elif inA and c in('NIEOSIAGALNA','INNE?','TOUCHGFX?','RUNTIME?','RUNTIME'):
+        tgt='GUI_ESTYMA?' if (g<= {'GUI'} or not g) else 'APP_LOGIKA?'
+        c,why=tgt,why+['wola bezposrednio kod aplikacji']
+    cls[a]=(c,why,g,k,nc)
+print('seed app',len(APPSEED),'-> w gore',len(APPUP),'| seed lib',len(LIBSEED),'-> w dol',len(LIBDN),'| konflikty',len(APPUP&LIBDN))
+
+for a in info:
+    if VTCNT[a]>=3:
+        c,why,g,k,nc=cls[a]; cls[a]=(c,why+['metoda bazowa w %d vtable'%VTCNT[a]],g,k,nc)
+with open('/home/user/estyma_re/docs/klasyfikacja_funkcji.tsv','w') as f:
+    f.write('addr\tsize\tklasa\tnazwa\tosiagalna_z\tn_wywolujacych\tram\tmmio\tuzasadnienie\n')
+    for a,sz,nm in F:
+        c,why,g,k,nc=cls[a]
+        f.write(f"{a:#010x}\t{sz}\t{c}\t{NAMES.get(a,nm)}\t{','.join(sorted(g))}\t{nc}\t{k['ram']}\t{k['mmio']}\t{'; '.join(why)}\n")
+tot=collections.Counter();byt=collections.Counter()
+for a,sz,nm in F: tot[cls[a][0]]+=1;byt[cls[a][0]]+=sz
+print('funkcji',len(F),'bajtow',sum(byt.values()))
+for c,n in tot.most_common(): print(f'{c:14s} {n:5d} funkcji {byt[c]:7d} B ({100*byt[c]/sum(byt.values()):.0f}%)')
