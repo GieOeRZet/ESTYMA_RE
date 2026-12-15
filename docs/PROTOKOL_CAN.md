@@ -193,3 +193,18 @@ wstecz od wywołania, poza zasięgiem prostego skanu. Wniosek empiryczny: **ESP3
 CAN nie musi wysyłać NMT/SYNC — panel i moduły działają bez nich** (brak odpowiedzi na ich
 nieobecność w całym zaobserwowanym oknie), ale to obserwacja czasowo ograniczona (62 s), nie
 dowód negatywny na zawsze.
+
+## 3b. Dodatek – VideRoom: mapowanie bajtów TPDO1 (0x1E4-0x1E7) nieudane, wymaga parowania PIN
+
+Próba zmapowania bajtów 0-4 ramki TPDO1 VideRoom ("6B: stan pokoju") na parametry rejestru:
+testowano wartości (200 i bit=1) na każdym bajcie, zarówno bez konfiguracji, jak i po ustawieniu
+`Room temp sensor type` (8865/8866/8867/8868, wartości 1/2/5) + `CH sensor use` (8869) dla obiegu
+CH1 — **zero reakcji** w żadnym wariancie (poza bajtem 5 = wersja SW, już znana). Również ramki
+na COB-ID TPDO2/3 domniemanych (0x2E4/0x3E4) nie wywołały żadnej reakcji (moduł VideRoom
+prawdopodobnie wysyła tylko TPDO1, 6 B). Hipoteza: powiązanie konkretnego modułu VideRoom z
+obiegiem CO **nie** jest realizowane prostym `Room temp sensor type`=CAN, tylko przez osobny
+mechanizm parowania z użyciem `VideRoom PIN` (0x2170/8560, istniejący parametr RO) — moduł i
+panel muszą się "sparować" (PIN) zanim dane TPDO zaczną być konsumowane; sama obecność ramki na
+właściwym COB-ID nie wystarcza w tej emulacji. Wątek pozostaje otwarty — wymaga znalezienia
+funkcji obsługującej parowanie PIN (prawdopodobnie w kodzie ekranu GUI "videROOM", `docs/TEKSTY_UI.tsv`
+wpis 179), nie dalszego zgadywania wartości bajtów.
