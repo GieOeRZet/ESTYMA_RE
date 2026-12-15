@@ -79,3 +79,17 @@ Skrypt zaczepia się na funkcjach zgłaszania (`0x08025198`) i kasowania (`0x080
 kolejność zgłoszeń: 6 (t=860) → 2 (864) → 1 (882, skasowanie 2) → 4 (882, skasowanie 6) → 30 (882, czujnik CWU). Czyli odczyt 0 najpierw daje błędne „przegrzanie/limit” (6, 2), a po ok. 20 s uznanie czujnika za uszkodzony (1 – czujnik kotła, 4 – czujnik palnika, 30 – czujnik CWU). Kasowanie 30 jest w `0x08071D40`. [W]
 
 **Wniosek dla sterownika zastępczego:** (1) wykrywanie modułu = licznik nieodpowiedzi >50 z decyzją co 10; (2) odczyt czujnika 0 NIE może być interpretowany jako temperatura 0 °C – musi dać alarm czujnika (1/4/30) po ≈20 s, a pośrednie alarmy 2/6 są zjawiskiem przejściowym. [Ś]
+
+### Alarmy czujników: 36 (temp. zewnętrzna), 250, 40–43 (solary) – analiza statyczna (runda 21)
+
+**Wspólny wzorzec statusu czujnika** (spójny z alarmami 1, 3, 30–32): sterownik czujnika zwraca status: `0` = brak czujnika/nieaktywny, `1` = zwarcie, `2` = przerwa, inna wartość = poprawny odczyt. Alarm zgłaszany jest tylko dla statusu 1 lub 2 (`cmp r,#2; cmpne r,#1`), kasowany dla 0 i wartości poprawnych. [W]
+
+**Solary 40–43 (`0x080738A0..0x08073994`):** czterema czujnikami (kolektor 40, zbiornik 41, powrót 42, T4 43) zajmuje się jedna funkcja, wykonywana tylko gdy włączony jest moduł solarny (`[obiekt+0x14]→[+0x12] ≠ 0`). Odczyty trafiają do `+0x3C/+0x3E/+0x40/+0x42` obiektu solarnego. Status 1/2 → `raise` (`0x8073912`, `0x8073938`, `0x807396C`); status 0 → `clear` i ustawiony bajt „czujnik nieobecny” (`+0x44..+0x46` = 1); inny → kasowanie bez flagi. Liczniki `+0x34/+0x36/+0x38` zerowane przy każdym odczycie. [W]
+
+**Alarm 36 (temp. zewnętrzna, `0x080286AE..0x0802874C`):** tryb czujnika `[obiekt+0xD]`: 1 = czujnik przewodowy, 2 = czujnik radiowy/CAN. 
+- Tryb 1: status 1 lub 2 → licznik prób (bajt, start 10, `0x080286D8` ustawia 10 przy poprawnym odczycie); gdy licznik spadnie do 0 → `raise 36` (`0x08028714`), każda nieudana próba dekrementuje o 1. [W]
+- Tryb 2: status ≠ 4 → ten sam licznik 10 prób → `raise 36` (`0x08028734`). [W]
+- Poprawny odczyt: `clear 36` (`0x080286D2`) i odnowienie licznika na 10. [W]
+- **Alarm 250** (`0xFA`) – tryb 2 przy statusie 0: gdy odczyt `[+0x1C]` < 2500 (`0x9C4`) i drugi licznik `[r6+2]` (początkowo 10800 = `0x2A30` tików) dobiegnie zera → `raise 250`; skasowanie po odczycie ≥ 2500 z przeładowaniem licznika na 10800. Interpretacja: brak ważnej temperatury zewnętrznej przez 10800 tików (≈3 h przy tiku 1 s). [Ś]
+
+Wniosek dla sterownika zastępczego: wszystkie alarmy czujników mają ten sam schemat „status → raise/clear”; temperatura zewnętrzna tolerowana jest 10 nieudanych odczytów, a alarm 250 po ≈3 h. 
