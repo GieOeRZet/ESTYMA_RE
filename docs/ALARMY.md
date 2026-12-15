@@ -40,3 +40,21 @@
 
 Alarmy zatrzymujące palnik (pętla `0x08062B0C`): 4, 6, 51, 200, 201 → `0x08063840` (stan 10) [W – potwierdzone w kodzie]. 140 → `0x08063804` [W]. 131 `0x080637FC` (próg 36001) [W].
 Tekst + logika progów: patrz notatki użytkownika w `LOGIKA_PALNIKA.md` (runda 8); progi do weryfikacji alarm po alarmie [N].
+
+## Weryfikacja progów w kodzie (runda 9) – [W] = zgodne z kodem
+
+| alarm | warunek w kodzie | uwagi |
+|---|---|---|
+| 1 czujnik kotła | status odczytu 1 lub 2 → zgłoś (`0x806902C`); 0 → skasuj (`0x8069010`) [W] | |
+| 3 czujnik powrotu | jw., aktywny tylko gdy `[[obj+8]+0x15]≠0` (czujnik powrotu włączony), inaczej kasowany (`0x806906E`) [W] | zgodne z notatką |
+| 2 przegrzanie kotła | temp (0,1 °C, `[sl+0x16]`) > **900** (90,0 °C) zgłoś; < **880** (88,0 °C) skasuj (`0x8068E4A..E6A`) [W] | |
+| 4 czujnik palnika | status 1/2 → zgłoś (`0x8062EBE`), inaczej skasuj (`0x8062EA6`) [W] | |
+| 6 przegrzanie palnika | `BO+0x112` (0,1 °C) > `limit·10 + 0x2BC` (**+70,0 °C**) zgłoś; < `limit·10 + 0x2A8` (**+68,0 °C**) skasuj; `limit = BO+0x284` (bajt) [W] | |
+| 4/6/7 wyłączone | gdy `BO+0x17D==1` i żądanie `BO+0x1C4≠0` → skasowane 6, 4, 7 (`0x8062EFA`) [W] | wariant bez czujnika palnika? [N] |
+| 5 STB | wejście `[x+6]≠0` i brak obejścia (`[x+7]==0`) → zgłoś; `[x+6]==0` → skasuj; obejście → bez zmian (`0x8069090..A4`) [W] | |
+| 52 przegląd | termin `[r5]≠0` i `termin < teraz` i `ostatnie_potw + 0x127500 s (14 dni) < teraz` → zgłoś (`0x80287B6`); termin 0 → skasuj [W] | notatka: „po terminie o >14 dni” – dokładnie: po 14 dniach od ostatniego potwierdzenia |
+| 160 wymiennik / 161 palnik | suma spalonego paliwa `[[obj+0xAC+0x1C]+0x14]` ≥ ostatnie_czyszczenie + okres (`u16 [x+4]` / `[x+2]`) i flaga włączenia `[x+1]` / `[x+0]` → zgłoś `0xA0` (160, `0x8068B66`) / `0xA1` (161, `0x8068B38`); po zgłoszeniu ostatnie_czyszczenie = suma; gdy suma < ostatnie → wyrównanie w dół [W] | to jest „czyszczenie”: alarm serwisowy, nie stan 7 |
+| 131 | licznik `[BO+0x1F6]` ≥ 0x8CA1 (36001) w gałęzi wygaszania → `0x80637FC` [W] | |
+| 140 | `0x80630C8` (stan 2: 18000 tików bez płomienia), `0x8063ACE` (modulacja: licznik `BO+0x150+0xC` ≥ 0xBB9=3001), `0x801F77E` [W] | |
+| 203 tlen | ostatnio zweryfikowane `0x08062E0A..`: tlen < 0x32 (5,0 %) i w stanie 5, licznik ≥ 0x2329 (9001) → zgłoś `0xCB` (203) [W] | |
+| 53 ciśnienie | licznik 300 przebiegów (`0x12C`), zgłoś `0x35` (53) przy wyjściu poza min·100..max·100; kasowanie z zapasem `2·100` [W] | źródło min/max (0x3129/0x312A) [N] |
