@@ -23,7 +23,7 @@ class Sim:
             if s.t>=s.t_end: uc.emu_stop(); s.stop=True
         u.hook_add(UC_HOOK_CODE,delay_hook,begin=DELAYUNTIL,end=DELAYUNTIL+1)
     started=False
-    def run_estyma(s,ticks=1000,maxins=400_000_000):
+    def run_estyma(s,ticks=1000,maxins=4_000_000_000):
         s.t_end=s.t+ticks
         u=s.e.uc
         if not s.started:
