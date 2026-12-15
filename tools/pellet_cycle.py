@@ -14,6 +14,8 @@ def tk(T,flame):
     sm.inject(0x4d6,struct.pack('<4H',0,0,0,3000 if flame else 4500))
     sm.run_estyma(1000,maxins=4_000_000_000)
 for _ in range(5): tk(30,0)
+BT=int(__import__("os").environ.get("BT","0"))
+if BT: sm.sdo_write(10655,BT)
 u.mem_write(BO+0x1cb,bytes([0]));u.mem_write(BO+0x11c,bytes([0]))
 prev=-1;T=30
 for t in range(N):

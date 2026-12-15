@@ -462,3 +462,16 @@ Pytanie użytkownika: czy ten sam soft obsługuje różne kotły zależnie od wy
 - **Typ/konfiguracja realnie zmieniająca logikę** (wszystko parametry, nie kod): `0x299F` Burning type (0 pellet / 1 drewno / 2 drewno→pellet [Ś]), `0x2105` Heating configuration (liczba obwodów CO 0..4), `0x2106` Hot water configuration, `0x2107` Buffer configuration, `0x2108` Solar configuration, `0x3500` Main module type, `0x3502` CH expansion module type, `0x3505` czujnik zewn., `0x3525` Additional fuel storage, `0x3707` EGT sensor type, `0x3629` Energy meter type, tryby CO ręczny/pogodowy; oraz wykryte moduły CAN (autokonfiguracja `0x3501`, resolver `0x0802837C`).
 - `0x2125 Device type`=1000070001 i `0x3712 Blower type`=3 (RO) – identyfikacja/tylko odczyt, niepodpięte do logiki w testach [Ś].
 **Wniosek dla zamiennika sterownika:** logikę trzeba zbudować jako jedną maszynę z parametrami konfiguracyjnymi powyżej; „wybór kotła” = zestaw nastaw (Burning type, konfiguracje hydrauliczne, zestaw modułów), a nie osobne algorytmy.
+
+### Runda 43 – Burning type 1/2 (drewno) vs 0 (pellet): porównanie cykli [W emulacja]
+`BT=1|2 FOFF=1150 TMAX=100 TSTEP=0.2 tools/pellet_cycle.py 450 700 1700` (to samo wymuszenie temperatury/płomienia):
+| | Burning type 0 (pellet) | Burning type 1 i 2 (drewno / drewno→pellet) |
+|---|---|---|
+| start | 7 Czyszczenie (dmuchawa 100 %, 383 s) | od razu 1 Rozpalanie (dmuchawa 20 % = 0x3005) |
+| 1→2 | po wykryciu płomienia (+76 s), do 600 s | stały timeout 600 s |
+| Rozżarzanie | dmuchawa 40 %, 60 s | dmuchawa 30 % (0x3006), 180 s |
+| Modulacja | PID + tabela blower char (dm 32→40 %), podajniki sterowane | dmuchawa stała 70 % (0x3000 Modulation on wood), brak PID mocy |
+| koniec (`mode=2`) | 6 Wygaszanie (dm 50 %) → 0 po zgaśnięciu płomienia | 8 Podtrzymanie (dm 20 % = 0x3717..), pozostaje w 8 |
+| nieudane rozpalanie | 3 próby 7→1, alarm 139 | nie testowano |
+Typ 2 w tej konfiguracji nie różni się od 1 (różnica „→pellet” wymaga dodatkowego warunku, np. płomień/temperatura spalin; do zbadania, czytniki `BO+0x1C4`: `0x8062E68/E82`).
+Wniosek: **dwa niezależne algorytmy spalania w jednym obrazie** – pellet (sterowany mocą, z czyszczeniem i wygaszaniem) oraz drewno (ręczne zasypywanie, dmuchawa stała, podtrzymanie). Zamiennik musi zaimplementować oba, przełączane parametrem 10655.
