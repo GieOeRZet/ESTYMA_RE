@@ -221,3 +221,16 @@ Bez pokowania stanu (jednorazowa inicjalizacja jak wcześniej), krok = 1000 tick
 | ~2350 (T≈47 °C) | **8→5** (mode 3), bez przechodzenia przez 0 | 70 % | 0 |
 | ~2650 (T≈55 °C) | znów 5→8 | 20 % | 0 |
 Wniosek [W emulacji]: normalna praca to **5 ⇄ 8 z histerezą ok. 8 °C** (zadana 65 °C, parametry „Boiler on histeresis” 10, „off histeresis” 0; progi przełączania wypadły przy ≈55 i ≈47 °C w skali emulacji – skala NTC niedokładna, wartości bezwzględne [N]); 8→0 następuje dopiero przy `mode 1`/0 (wyłączenie, alarm, zniesienie zezwolenia), nie z samego osiągnięcia zadanej. Podajniki (8785/8786) i zapalarka w całym cyklu 0 % – nie sterują się z tego harmonogramu w emulacji [N].
+
+## Naturalny cykl – zdarzenia z zapisem stanu (runda 13, bieg zakończony: 5000 kroków ≈ 4,2 mln ticków ≈ 70 min) [W w emulacji]
+Czasy z hooka zapisu `BO+0x11C` (1 tik emulatora = 1 ms; 1 tik palnika = 100 ms), liczone od startu rozpalania:
+| zdarzenie | czas | miejsce zapisu |
+|---|---|---|
+| start 0→1 (mode=3) | 0 s | `0x80631EA` |
+| **1→2** | **600,0 s** (10 min dokładnie) | `0x8063044` |
+| **2→5** | **180,2 s** po wejściu w 2 (3 min, płomień potwierdzony) | `0x80630F2` |
+| **5→8** (mode 2) | po 462 s modulacji | `0x806318C` |
+| **8→5** (mode 3) | po 1071 s podtrzymania | `0x80630F2` |
+| 5→8 ponownie | po 357 s | `0x806318C` |
+| 8→5, 5→8 | okres powtarza się: ≈ 357 s modulacja + ≈ 1071 s podtrzymanie (tu: model temperatury, czasy zależą od tempa nagrzewania/stygnięcia) | |
+**8→0 nie wystąpiło** w całym biegu (70 min): przy realnej zadanej 65 °C palnik pracuje cyklicznie 5⇄8, a stan 0 pojawia się dopiero przy `mode` 0/1 (wyłączenie kotła, brak zezwolenia, alarm). Moc palnika: 30 % w stanach 1–2 i na początku modulacji, spada do 0 przy zbliżaniu do zadanej (podajniki 0, zapalarka 0, jasność płomienia 100). Dmuchawa: 20 % (1) → 30 % (2) → 70 % (5) → 20 % (8). Czasy 600 s i 180 s są sztywne (z kodu), pozostałe wynikają z temperatury [Ś].
