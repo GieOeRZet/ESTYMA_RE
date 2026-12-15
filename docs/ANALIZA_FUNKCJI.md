@@ -588,3 +588,14 @@ Dekodowanie wartości domyślnej z `parametry.csv` (`4194240 = 0x3FFF80`) dla **
 tygodnia CO/CWU: bity 6–21 ustawione (16 bitów) = **godziny 06:00–21:59 "komfort"**, reszta doby
 "ekonomiczny". To typowy fabryczny harmonogram (budzenie 6:00, koniec komfortu 22:00) – potwierdza
 poprawność wcześniejszej interpretacji bez potrzeby dalszej emulacji.
+
+## Pass Ghidra #2 – VideRoom PIN: ekran niedostępny bez symulacji wykrycia modułu (CAN)
+
+Ekran "videROOM PIN" (`docs/TEKSTY_UI.tsv` #179, string `0x0806f860` "videRoom PIN %d") nie
+występuje w żadnym dotychczas zebranym drzewie menu (`docs/menu_tree_*.json`) — wymaga
+prawdopodobnie flagi "moduł wykryty" (analogicznej do `0x20024675` dla panelu głównego), czyli
+**symulacji heartbeat/TPDO modułu VideRoom RÓWNOCZEŚNIE z nawigacją GUI** (menucrawl.py obecnie
+nie wstrzykuje ramek CAN podczas chodzenia po menu). To wymaga nowego narzędzia łączącego
+`Gui()` z okresowym wstrzykiwaniem CAN w tle (podobnie jak `sched.Sim.inject`, ale wywoływane
+między krokami `g.run()`) – nie zrobione w tej rundzie, odłożone jako konkretne zadanie na
+kolejną (narzędzie: "gui + wstrzykiwanie CAN w tle" – rozszerzenie `guisim.py` lub nowy skrypt).
