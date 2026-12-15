@@ -239,3 +239,12 @@ Sweep TPDO1: `0x54`→ w0 wersja SW (`Airflowmeter 1 sw. ver.` 0x3666/0x3667), w
 flow` (0x371A/14106); `0x55`→ w3 = `Airflowmeter 2 flow` (0x371E/14110). Potwierdza i precyzuje
 wpis "Przepływomierze" z §3 – to mierniki przepływu **powietrza spalania** (nie przepływu solaru,
 który najwyraźniej idzie inną ścieżką, niezlokalizowaną w tej rundzie).
+
+## 3e. Węzeł 0x57 (drugi TPDO CAN IO BIG?) – efekty złożone, niejednoznaczne [N]
+
+Sweep TPDO2-4 węzła 0x57 powoduje szerokie efekty uboczne (zmiana stanu palnika 0x2007 10→0,
+zera w parametrach statystyk 0x2250/0x2280, zmiany w blokach 0x4007+/0x4011+ nieoznaczonych w
+CSV) niezależnie od testowanego słowa — wygląda to na zbiorczy efekt "obecności/timeoutu modułu"
+a nie czyste mapowanie danych na pojedynczy parametr. Zgodne z §3 (CAN IO BIG 0x56+0x57 razem),
+ale dokładna semantyka 0x57 pozostaje niejednoznaczna – wymaga ostrożniejszej izolacji (osobno
+heartbeat vs TPDO, dłuższe okno ustabilizowania) niż prosty sweep słów; odłożone, niski priorytet.
