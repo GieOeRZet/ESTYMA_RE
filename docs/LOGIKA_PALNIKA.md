@@ -206,3 +206,18 @@ Dane z kotła użytkownika (0x2003 zadana ręczna 60–80, domyślnie 65; 0x2004
 - **0** → jak 2, ale tylko przy aktywnym harmonogramie (AUTO wg harmonogramu);
 - dodatkowo: gdy „Boiler on/off” (`[kocioł+0x87]`=0) lub „Burner external permission” (`[kocioł+0xAC]`=0) → wynik **7**; wynik wg trybu jest podnoszony do dolnego limitu (`[+0x1E0]`, ok. 60) i ograniczany górnym (`[+0x1DE]`).
 Wynik 7 = „brak grzania”. Potwierdza hipotezę użytkownika: 1 i 3 = MAN, 0 i 2 = AUTO. W emulacji ustawienie 0x2002=3 daje realną zadaną (u nas 65 °C zamiast 7), co umożliwia naturalny cykl 5→8→0.
+
+## NATURALNY cykl z realną zadaną (65 °C, program 3) – wynik `tools/burner_real_cycle.py` (runda 12) [W emulacji]
+
+Bez pokowania stanu (jednorazowa inicjalizacja jak wcześniej), krok = 1000 ticków emulatora = 10 tików palnika ≈ 1 s, model temperatury: +0,015 °C/krok w stanach 1–2, +0,03 w stanie 5, −0,01 poza grzaniem; płomień obecny od kroku 5.
+| krok (~s) | zdarzenie | dmuchawa | moc % |
+|---|---|---|---|
+| 0–550 | stan 1 Rozpalanie | 20 % | 30 |
+| ~560–600 | **1→2** po 10 min (timeout 6001 tików) | 30 % | 30 |
+| ~750–800 | **2→5** po ok. 3 min z potwierdzonym płomieniem (zgodne z handlerem stanu 2) | 70 % | 30 |
+| 800–1200 | 5 Modulacja: **moc 30→18→4→0 %** gdy temp. rośnie 42→51 °C (spadek ≈ −4 %/°C, wygładzony średnią 20 próbek) | 70 % | 30→0 |
+| ~1250 (T≈55 °C) | **5→8** (mode 2) | 20 % | 0 |
+| 1300–2300 | 8 Podtrzymanie; temp. opada | 20 % | 0 |
+| ~2350 (T≈47 °C) | **8→5** (mode 3), bez przechodzenia przez 0 | 70 % | 0 |
+| ~2650 (T≈55 °C) | znów 5→8 | 20 % | 0 |
+Wniosek [W emulacji]: normalna praca to **5 ⇄ 8 z histerezą ok. 8 °C** (zadana 65 °C, parametry „Boiler on histeresis” 10, „off histeresis” 0; progi przełączania wypadły przy ≈55 i ≈47 °C w skali emulacji – skala NTC niedokładna, wartości bezwzględne [N]); 8→0 następuje dopiero przy `mode 1`/0 (wyłączenie, alarm, zniesienie zezwolenia), nie z samego osiągnięcia zadanej. Podajniki (8785/8786) i zapalarka w całym cyklu 0 % – nie sterują się z tego harmonogramu w emulacji [N].
