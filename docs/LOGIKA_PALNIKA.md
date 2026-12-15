@@ -333,3 +333,8 @@ Funkcja obwodu CO (jeden z czterech: CO1..CO4) kończy się wywołaniem `0x08069
 - Po każdym przebiegu inkrementowany licznik cykli `[r4+8]` (`0x0806E82C`).
 
 Wniosek: dla sterownika zastępczego obwód CO = (zadana z krzywej/harmonogramu → histereza 1 °C → flaga żądania → pompa ON/OFF z 10‑tikowym dobiegiem, zadana 7 przy braku żądania).
+
+## Runda 25 – program 1 pompy kotła i zabezpieczenie 98,3 °C
+
+- **`0x08069158` (pompa kotła, program 1)** [W]: żądanie = 1 tylko gdy jednocześnie: odbiornik aktywny (`[+0x8C+0x1C]→[+0x15]==1`), palnik pracuje (`[obiekt+0x11E]≠0`), brak blokady (`0x0802516C(...,3)==0` – alarm 3 nieaktywny), temperatura kotła `[+0x82]/10` jest **niższa niż próg `[+0x204] − 1 °C`** (próg = temperatura wymagana przez odbiorniki) oraz `0x08020E20` zgłasza zapotrzebowanie odbiorników. Czyli program 1 = „pompa tylko gdy kocioł jest jeszcze poniżej zadanej i ktoś potrzebuje ciepła”.
+- **Zabezpieczenie nadmiarowe `0x080691AA`** [W]: gdy temperatura kotła `[+0x7C] ≥ 0x3DF` (**98,3 °C**) i flaga `[+0x22B]==0` → uruchomienie procedury awaryjnej `0x080208AC` (zrzut ciepła/wymuszenie pomp i zaworów) i `[+0x22B]=1`; flaga kasowana dopiero przy `< 0x37A` (**89,0 °C**). Histereza 9,3 °C. To zabezpieczenie niezależne od alarmu 2 (>90 / <88 °C).
