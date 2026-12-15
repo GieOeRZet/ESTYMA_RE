@@ -362,6 +362,11 @@ Poprawka: wczesniejsza teza "8483 lambda dodaje wentylator i 100 w PALNIK" byla 
 ### Kody alarmow (rejestr 16400+ -> tekst, widok HISTORIA ALARMOW)
 1 czujnik kotla; 2 przegrzanie kotla; 3 czujnik powrotu; 4 czujnik palnika/podajnika; 5 STB; 6 przegrzanie palnika/podajnika; 7 przerwanie obwodu bezpieczenstwa palnika; 8 czujnik temp. spalin; 20-23 czujniki pokojowe 1-4; 24-27 czujniki CO1-CO4; 30 czujnik CWU; 31 bufor gora; 32 bufor dol (9-19, 28-29 bez tekstu w zakresie 0-32). Dodatkowo alarm komunikacji z modulem Lambda.
 
+## 3c. Pokrycie bitmap (przebieg GUI-1: `tools/ekrany_bitmapy.py`)
+Dla każdego widoku podmieniano po kolei parametry czytane przy renderze (`ekrany_wiazania.json`) na kilka wartości i zapisywano nowe odczyty tablicy BitmapData. Wynik: `docs/bm_<widok>.json` (baza + {parametr:{wartość:[bitmapy]}}), `docs/bitmapy_wyzwalacze.json` (bitmapa → [widok, parametr, wartość]), `docs/bitmapy_pokrycie.json`.
+- **150 z 188 bitmap** zaobserwowano w jakimkolwiek renderze (wcześniej 76 w jednej konfiguracji); 140 w stanie bazowym, 10 wyzwalanych parametrem: bitmapy 11/12 (inny kocioł) ← 14090=1/2; 53 ← 13826 (rezerwa paliwa); 106 ← 8559 (stan mieszacza CO); 125 ← 8292=3 (program CO); 139–143 ← 8823 (pompa kotła; ikony animowane).
+- **38 niewidzianych** (`zasoby/ekrany/niewidziane_bitmapy.png`), rozpoznane wzrokiem **[N]**: popup edycji (102 „−”, 110 „OK”, 117 „+”, 164/166 suwak pionowy), ikony pozycji menu/ustawień (90 komunikaty, 92/93 klucz 2/3 = poziomy serwisowe, 95 sieć, 97 dźwięk alarmu, 98 statystyki, 100 przełącznik, 101 WiFi, 1, 16, 18), ikony kafli (145/147 obwód CO 1/2, 176 CWU, 44/45 płomień, 183 kocioł-stop, 173 kominiarz, 33 dom, 55 wykres), znaczniki stanów (120/121 płatek śniegu, 129 MAN, 136 zegar M, 151/152 kontrolka, 57/60/61, 26, 27, 64). Pojawiają się w oknach popup i na ekranach/stanach niewyrenderowanych jump-renderem (popup, ekrany serwisowe).
+
 ## 4. Niewiadome (jawnie)
 
 - Popupy: 4 typy opisane w P8 (suwak, klawiatura, edytor harmonogramu, tri-state testu); pelna lista parametrow za wierszami KONFIGURACJA/NASTAWY czesciowa (suwak 8195/8712/8849 potwierdzone) **[Ś]**.
