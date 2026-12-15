@@ -234,3 +234,11 @@ Czasy z hooka zapisu `BO+0x11C` (1 tik emulatora = 1 ms; 1 tik palnika = 100 ms)
 | 5→8 ponownie | po 357 s | `0x806318C` |
 | 8→5, 5→8 | okres powtarza się: ≈ 357 s modulacja + ≈ 1071 s podtrzymanie (tu: model temperatury, czasy zależą od tempa nagrzewania/stygnięcia) | |
 **8→0 nie wystąpiło** w całym biegu (70 min): przy realnej zadanej 65 °C palnik pracuje cyklicznie 5⇄8, a stan 0 pojawia się dopiero przy `mode` 0/1 (wyłączenie kotła, brak zezwolenia, alarm). Moc palnika: 30 % w stanach 1–2 i na początku modulacji, spada do 0 przy zbliżaniu do zadanej (podajniki 0, zapalarka 0, jasność płomienia 100). Dmuchawa: 20 % (1) → 30 % (2) → 70 % (5) → 20 % (8). Czasy 600 s i 180 s są sztywne (z kodu), pozostałe wynikają z temperatury [Ś].
+
+## Czyszczenie rusztu siedzi W stanie 1 (Rozpalanie), nie jako osobny stan 7 (runda 14) [Ś]
+Zgodnie z opisem użytkownika (po Wygaszaniu → 0 Wyłączony → Czyszczenie → Rozpalanie) w kodzie znaleziono ogon funkcji rozpalania `0x0806340A..0x080634FA` (tuż przed `0x080634FE`), który realizuje **czyszczenie rusztu przed zapłonem**:
+- licznik `[r6+4]` (tiki w fazie) ≥ 0x65 (101) i brak flagi `[r5+0x1D]`;
+- licznik wykonanych czyszczeń `[r6]` < **`BO+0x12A` = „Grate cleaning number” (0x2258, 1–3)**;
+- włączone, gdy **`BO+0xBE` = „Is grate cleaning on” (0x218A) == 1** i spełnione warunki (`[BO+0xBA]`, flagi `[r5]`, `[r7+0x1C]`, wynik `0x80285AC`);
+- wtedy wywołanie **`0x08064232`** (ruch rusztu = wyjście rusztu) i `[r6]++`; poza tym licznik `[r6+2]` do 0x12C (300) i flaga `[r6+6]` (zakończenie fazy).
+Wniosek: **czyszczenie to podfaza stanu 1**, liczba czyszczeń = „Grate cleaning number”; etykieta „Czyszczenie” (7) w tabeli GUI nie jest nigdzie ustawiana. W naszej emulacji ścieżka nie działa (brak wywołania: flagi rusztu niewłączone) – do sprawdzenia po włączeniu „Is grate cleaning on” i konfiguracji rusztu. Okresowe alarmy 160/161 (suma paliwa) to oddzielne przypomnienie serwisowe.
