@@ -134,3 +134,33 @@ Długi bieg z żądaniem utrzymanym stale (bez zdejmowania SDO), 2 405 000 tick�
 `0x08063804`: ustawia `BO+0x11C=10` (Alarm), zeruje `BO+0x1F6` i `BO+0x132`, woła `0x8063cca` (reset zapalarki), potem **`alarm_test(obiekt BO+0x1a0, id=0x8C)`** (`0x802516c`).
 Przyczyna najprawdopodobniej: **param 10649 „Burner max continuous work time [h]”** (`0x2999`, domyślnie 3h, zakres 1–12h, RAM `BO+0x13C`=`0x20020d88`) – kod tuż przed wejściem w tę gałąź (`0x080637d0-0x080637ec`) porównuje licznik czasu pracy z progiem `0x8ca1` (36001) obliczonym z tego parametru. **Sens praktyczny**: to bezpiecznik chroniący przed palnikiem działającym bez końca bez zakończenia cyklu (np. gdy temperatura nigdy nie osiąga zadanej – dokładnie nasz scenariusz testowy, w którym temperatura kotła była utrzymywana na stałe 15°C) – **w pełni sensowne, zgodne z uwagą użytkownika o roli temperatury zadanej/histerezy**: jeśli boiler nigdy „nie mówi dość”, po ok. 3h (parametr konfigurowalny) palnik uznaje to za usterkę i przechodzi w alarm zamiast pracować bez końca.
 **Wniosek końcowy sesji**: potwierdzony pełny, poprawny model nazw stanów (z GUI) + dwa niezależne mechanizmy bezpieczeństwa czasowego: (a) timeout rozpalania 10 min (stan 1→2, param pewnie `Min fire up time`/stały 6001), (b) timeout pracy ciągłej 3h (stan 2→10 Alarm, param 10649). Stan 7 (Czyszczenie) pozostaje niezbadany – wymaga symulacji zużycia paliwa w kg, nie czasu; **kolejny krok**: zasymulować narastający licznik zużycia (np. przez param `Feeder rate [dkg/h]` 0x2272) i sprawdzić czy po przekroczeniu `Clean burner monit period [kg]` (300kg) pojawia się stan 7.
+
+## Stan 7 „Czyszczenie” – znaleziony mechanizm wejścia, ale ślepy zaułek w obecnej konfiguracji [W/Ś]
+
+Statyczna analiza całego firmware (pełny disasm, szukanie wszystkich odwołań do `BO+0x11C`) **nie znalazła żadnego miejsca z literałem `#7` zapisywanym do stanu** – zapisy literałowe znalezione to tylko 1, 2, 5, 8, 10 (plus re-asercja przy zimnym starcie). To wyklucza prostą „gdzieś w kodzie jest `state=7`” i każe szukać zapisu przez **wartość z rejestru, nie literał**.
+
+Znaleziono właściwy mechanizm: dyspozytor **`0x08063240`** (wywoływany z `0x08063f88`, patrz niżej) czyta `mode=BO+0xF2` i `stan=BO+0x11C`, po czym robi **`tbb [pc,r1]`** – 11-wpisową tablicę skoków indeksowaną AKTUALNYM stanem (0..10), dającą osobny handler dla KAŻDEGO stanu (w przeciwieństwie do głównego dyspozytora `0x08062f20`, gdzie stany 3/4/6/7/9 dzielą jeden pusty handler). Tabela:
+
+| stan | target |
+|---|---|
+| 0 | `0x806326c` |
+| 1 | `0x80632b4` |
+| 2 | `0x80632f6` |
+| 3 | `0x80633c4` |
+| 4 | `0x80633c4` |
+| 5 | `0x8063314` |
+| 6 | `0x806339e` |
+| **7** | **`0x806327c`** |
+| 8 | `0x8063354` |
+| 9 | `0x80633c4` |
+| 10 | `0x806338e` |
+
+Handler stanu 7 (`0x806327c`) okazał się jednak być **tą samą logiką „bramki wyjścia/blokady”** co dla stanu 1 (sprawdza flagi `BO+0x1C6`, `+0x1D4`, `+0x1D5`, `+0x1D6` – pauza/zacięcie/drzwi/alarm) – czyli **obsługuje zachowanie W TRAKCIE stanu 7, a nie WEJŚCIE do niego**. Nie tłumaczy to, skąd bierze się przejście na 7.
+
+**Prawdziwy kandydat na wejście do stanu 7**: dyspozytor `0x08063f88` (ten sam, który wywołuje `0x80631c6` co tick) na końcu robi **wywołanie wirtualne**: `r0=[BO+0x1B0]` (wskaźnik na pod-obiekt „wariantu palnika”), `r1=[r0]` (vtable), `r1=[r1+8]` (3. wpis vtable, offset+8), `bx r1` – to jest zależna-od-wariantu-palnika logika okresowa (prawdopodobnie tu żyje liczenie masy paliwa/cykl czyszczenia dla palników retortowych/rusztowych).
+
+**Sprawdzone w emulatorze** (`Sim()`, po starcie): `BO+0x1B0` → obiekt `0x20014448` → vtable `0x080a1c28` → slot+8 = **`0x0801ff3a`**. Ta funkcja to **trywialny reset pod-obiektu** (`strh r1,[r0,#0x18]`=0; `strb r1,[r0,#6]`=2; `bx lr`) – **nie zawiera żadnej logiki czyszczenia/masy paliwa**.
+
+**Wniosek**: wejście do stanu 7 jest zaimplementowane per-wariant palnika poprzez polimorfizm (C++ vtable) – różne klasy/warianty palnika (wspomniane wcześniej „8 wariantów klas palnika”) mają różną logikę w tym slocie. W **obecnie zainstancjowanym w naszej emulacji wariancie obiekt vtable=0x080a1c28 ten slot jest pusty/no-op** – co oznacza, że **ten konkretny wariant palnika w ogóle nie implementuje czyszczenia rusztu**, niezależnie od czasu czy symulowanego zużycia paliwa. To **strukturalne**, a nie czasowe/masowe wyjaśnienie, dlaczego stan 7 nigdy się nie pojawił w żadnym naszym teście – **koryguje wcześniejszą hipotezę** (symulacja narastającego zużycia paliwa w kg nic by tu nie dała, bo trafiony kod po prostu nic nie robi w tym wariancie).
+
+**Nierozwiązane**: nie wiemy, który parametr konfiguracyjny wybiera wariant palnika (klasę C++) – żaden z `docs/PARAMETRY.md`/`parametry.csv` nie nazywa się wprost „typ/model palnika”. Możliwe, że wybór wariantu jest **stały dla tego obrazu firmware** (jeden model kotła = jeden skompilowany wariant, nie runtime-switch), co by tłumaczyło czemu w ogóle nie widzimy w kodzie osobnej ścieżki „ustaw klasę X”. **Kolejny krok (jeśli kontynuować)**: poszukać w firmware innych obiektów tego samego kształtu (inny vtable adres) pod tym samym wzorcem wywołania z `0x08063f88`/`BO+0x1B0`, żeby sprawdzić, czy istnieje w ogóle w tym obrazie wariant z realną logiką czyszczenia, czy stan 7 jest tu całkowicie martwym kodem GUI (sama nazwa w tabeli tekstów, ale bez implementacji w tym modelu kotła).
