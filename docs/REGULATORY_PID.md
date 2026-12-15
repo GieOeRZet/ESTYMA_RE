@@ -145,3 +145,17 @@ Zapisy „Blower power [%]” (0x4007, RAM `0x20020C9A`) w pełnym cyklu zimnego
 - Tabele „blower char. 1–5” (0x2261–0x2265) i „exh. fan char.” **nie są czytane w stanach 1–2** (jedynym czytnikiem poza ogólną synchronizacją parametrów `0x08021664` nie było żadnego kodu sterującego) – charakterystyka mocy→dmuchawa dotyczy wyłącznie modulacji (stan 5). [W]
 - Obroty dmuchawy (0x299C) = 0 w całym cyklu – dmuchawa sterowana jest z modułu CAN, panel nie widzi obrotów (brak tachometru w emulacji). [W]
 - Wyjście PID i moc mierzona: w stanach 1–2 `PID%` = 0 (regulator wyłączony, flaga `+0x18` = 0, włącza się w stanie 5 – `0x08069264`), `moc` (16389) = 30 stała (bufor ustawiony na 30 w stanach 1–2, runda 7). [W]
+
+## Runda 31 – weryfikacja modelu PID, moc → dmuchawa, korekta „pułapu” (`pid_neg.py`, `pid_cap.py`)
+
+**1. Model PID potwierdzony liczbowo [W].** W teście `pid_neg` (nastawa zadanej 45 °C została odrzucona – zakres 0x2003 to 60–80, zadana pozostała 65 °C) skok z PV = 55,5 na 63,6 °C (e: 95 → 14 dC, zestaw 1 bez ×5): 
+- krok 1: `Δu = Kp·(14−95) + Ki·14 + Kd·(14−2·95+95) = 0,06·(−81) + 0,008·14 + 0,4·(−81) ≈ −37` → wyjście obcięte do dołu: **50 %** (obserwowane 50); 
+- krok 2: `e=14, e₁=14, e₂=95`: `Kd·(14−28+95) = +32,4` → **82 %** (obserwowane 82); 
+- dalej stałe 82 (`Ki·14 = 0,11 %`/krok – poniżej rozdzielczości). 
+Skoki 100 → 50 → +4/krok przy e ≥ 100 zgadzają się z tym samym wzorem (runda 29). Wniosek: wzór `u += a0·e + a1·e₁ + a2·e₂`, gałęzie nastaw i obcięcie do [Min, Max] są odtworzone dokładnie. Zerwanie członu różniczkującego daje charakterystyczny „impuls i odbicie” po zmianie uchybu.
+
+**2. Moc palnika dąży do wyjścia PID z ograniczeniem tempa [W].** W teście `pid_cap` (odbiornik wirtualny 0x300F = 30) wyjście PID skakało 50…100 %, natomiast „moc” (16389) rosła płynnie: 29 → 34 → 43 → 50 → 52 → 56 → 64 % (≈ +5…9 % na 60 s) – to rampa mocy (parametr „Pwr reg. speed”/ogranicznik), nie skok. 
+
+**3. Przeliczenie mocy na dmuchawę (stan 5) [W – dopasowanie do 7 punktów].** Obserwowane pary (moc %, dmuchawa %): (29, 32), (34, 33), (43, 35), (50, 37), (56, 39), (64, 41). Dopasowuje się **interpolacja liniowa tabeli „blower char. 1–5” (30, 35, 40, 47, 55 %) rozpiętej na poziomach mocy 20 / 40 / 60 / 80 / 100 %**: np. 29 % → 30 + 5·(9/20) = 32,2; 43 % → 35,8; 50 % → 37,5; 64 % → 41,4. Pasuje do wszystkich punktów (±1 %). Poniżej 20 % – wartość pierwszego punktu (30 %) [Ś]. 
+
+**4. KOREKTA wcześniejszego „pułapu mocy z odbiorników”.** Przy odbiorniku wirtualnym 30 % moc rosła do 64 %, więc **pułap = suma żądań odbiorników NIE obowiązuje w tej postaci** – w teście moc nie była ograniczona do 30 %. Argumenty `0x0806C3A` (PID, cap) przekazywane do palnika mają inne znaczenie niż opisano w rundzie 30; dokładna rola `cap` pozostaje [N]. Wcześniejsze zdanie „faktyczna moc palnika nie przekracza sumy mocy żądanych przez odbiorniki” należy uznać za **niepotwierdzone**.
