@@ -316,9 +316,55 @@ Baza: konfiguracja domyslna (menu_tree_broad_deeper.json). Pewnosc: S (osiagalno
   - - main>35,250>200,75 tap [35, 250] -> EDYCJA 0x3628
 
 
+## 3b. Wyniki sondowania emulatorem (przebiegi 1–10, `tools/ekrany_skok.py`, `ekrany_stany.py`, `ekrany_popupy.py`, `ekrany_edycje.py`, `ekrany_scroll.py`, `ekrany_menu_koniec.py`)
+Pewnosc: S (zachowanie emulatora; hash obrazu zalezny od momentu zrzutu, porownywane zestawy tekstow/bitmap).
+
+### P1 (KOCIOŁ/PALNIK)
+- 14090 Boiler image selector: 0 i 3 = ten sam obrazek (wysoki czerwony), 1 = szafka z podajnikiem, 2 = duży z lejem -> OSIA MODELU KOTŁA (bitmapy 11/12/13). Dotyczy main + KOCIOŁ.
+- 13578 return temp sensor=1 -> w KOCIOŁ pojawia się "T. powrotu=0.0"; 13581 pressure sensor=1 -> "Ciśnienie=0.0"; 13865 energy meter 1/2 -> format głównej liczby bez dziesiętnych.
+- 8483 lambda=1 -> PALNIK: pasek dolny z ikoną wentylatora + wartość '100' (moduł lambda) .
+- widok 0x804d19c czyta CH (8865,8869,8292..) = CO ; 0x804d5d0 czyta Hot water 1 = CWU.
+### P1 korekta (uwaga użytkownika): wniosek "8483 lambda dodaje wentylator i 100" był NIEPEWNY: render bazowy PALNIK złapany w trakcie rysowania (settle za krótki); ikona wentylatora i ikona wykresu obecne też w bazie; zestawy text/bitmap identyczne. -> powtórka P3 z EXTRA=3 settle.
+### P2 (CO / CWU)
+- CO (0x804d19c): 8865 room temp sensor type i 8869 CH sensor use zmieniają obecność dużej liczby temp. pokojowej (0.0) i formatu; 8292 CH program=1 zmienia globalnie bitmapy paska (28,32,51,52..) i ikonę trybu (off/eco/comf/zegar).
+- CWU (0x804d5d0): 8212 program 1/2/3 -> ikona trybu (księżyc eco / zegar / słońce comf), bitmapy 126,124; 14153 circ pump=1 -> bitmapy 139-143 (ikona pompy cyrkulacyjnej).
+- UWAGA metodologiczna: nagłówek 'KOCIOŁ' widoczny na ekranie CO/CWU = nieodświeżony tytuł (artefakt jump-render), nie realny tytuł. fb zależy od czasu settle -> porównywać zestawy text/bitmap, nie fb.
+### P3 KOREKTA PALNIK (zweryfikowane z EXTRA=3 settle, uwaga użytkownika słuszna)
+- Wentylator + liczba (100) w dolnym lewym rogu PALNIK są w BAZIE (8483=0) i zależą od dmuchawy: 8788 Burner blower=50 -> pokazuje "50"; 8844=50 też zmienia. NIE od modułu lambda.
+- 8483 lambda=1 dodaje WYŁĄCZNIE wiersz "tlen[%]=0.0" (w bazie pusta luka między jasność a T. palnika). 8835 blower test: bez wpływu na ten ekran.
+### P4 (BUFOR/SOLARY/MAGAZYN/KASKADA – wartości dynamiczne)
+- BUFOR: dwie główne temp. (górna/dolna z 8466/8467, zadane 8832/8469 w "65°C"); lewa kolumna 3 czujników T1..T3 (12657-12659) widoczna tylko gdy czujniki obecne (> -300); render przy 8466=600 pokazuje "60.0".
+- SOLARY: status tekst "Stop"/"Praca" z 12576, moc "P=...W" z 8449, T kolektora z 8457; pompa 12572 -> ikona w dolnym pasku (trójkąt w kółku).
+- MAGAZYN PALIWA: kropka czujnika poziomu (13604/13610) zmienia kolor (szara->zielona); silniki 13602/13603 -> ikona w dolnym pasku (ślimak).
+- KASKADA: liczba kart kotłów = 1 + 13594 (slave count) (przy 13594=0 brak kart); każda karta: temp., numer poziomu mocy (13585-13588) w prawym dolnym rogu; "Stopień mocy" + licznik czasu zawsze; 8202-8204 temp. slave.
+### P5 (statusy; jeden boot ekrany_stany.py)
+- 8199 Burner state -> tekst statusu na main: 0 Wyłączony, 1 Rozpalanie, 2 Rozżarzanie, 3 Moc 1, 4 Moc 2, 5 Modulacja, 6 Wygaszanie, 7 Czyszczenie, 8 Podtrzymanie, 9 Postój, 10 Alarm, >=11 brak tekstu (tekst id: 6,8,9,10,11,12,13,7,14,15,16).
+- 8957 CH status (ekran CO) -> 0 Wyłączony(6), 1 Grzanie(27), 2 Wybieg(28), 3 Oczekiwanie(29), 4 Stop(32), 5 Ochrona kotła(30), 6 Alarm(31), 7 Lato(33), 8 Źródło blokuje(34), >=9 Wyłączony.
+- 8197 Boiler on/off nie zmienia tekstów main (zmienia tylko ikonę zasilania).
+- Język 5 = polski w tabeli tekstów (S[5]).
+### P6 (TEST WYJŚĆ / HISTORIA ALARMÓW)
+- TEST WYJŚĆ (widok 0x8050bc0): zestaw tekstów/bitmap identyczny dla 8454,8456,13605,8453=1/2,8455,13580/13594,8483 => lista testów statyczna (nie zależy od tych osi); filtrowanie wierszy ewentualnie od obecności modułów [N].
+- HISTORIA ALARMÓW: wpis alarmu (16461 liczba, 16400+ rejestr, 16420+ timestamp) -> tekst alarmu (np. 5 -> "STB" id 360). Do enumeracji kodów alarmów.
+### P7 kody alarmów (rejestr 16400+ -> tekst): 1 czujnik kotła(275), 2 przegrzanie kotła(276), 3 czujnik powrotu(362), 4 czujnik palnika/podajnika(311), 5 STB(360), 6 przegrzanie palnika/podajnika(312), 7 przerwanie obwodu bezpieczeństwa(361), 8 czujnik temp.(402); 9..32 brak tekstu (w zakresie 0-32).
+### P8 popupy edycji (ekrany_edycje.py)
+- 4 typy okien: (1) SUWAK numeryczny (tytuł+wartość+min/max+suwak, −/+ w (150,205)/(300,205), OK (415,230)) – NASTAWY: 8195 Boiler set manual temp (60-80), 8712 on hysteresis, 8849 off hysteresis (+ "Moc dmuchawy modulacja" wiersz 4 niezbadany); (2) KLAWIATURA (zakładki ABC/abc/123.0/?!&) – INTERNET: 3 pola (SSID/KEY/…), (3) EDYTOR HARMONOGRAMU dnia (PROGRAM: wiersze Poniedziałek..; przyciski Pn..Nd, Kopiuj), (4) TEST WYJŚĆ: wiersze z 3-stanowym przełącznikiem A/OFF/ON (parametr testu, np. 0x311f).
+- Przyciski dolnego paska PALNIK i CO otwierają NASTAWY (nie popup).
+- Pozostałe widoki (KOCIOŁ/BUFOR/SOLARY/MAGAZYN/KASKADA): dolny pasek -> NASTAWY, brak popupów w polu listy.
+### P9 listy przewijane
+- MENU (wszystkie opcje wł.): Kocioł, Palnik, Ogrzewanie obwód 1, Ciepła woda użytkowa, Bufor, Dodatkowy magazyn paliwa, Kaskada, Solary, Historia alarmów, Informacje o programie, Poziom menu (PIN), Konfiguracja – 3 przewinięcia (4 okna po ~4 wiersze).
+- TEST WYJŚĆ: 5 okien przewijania; wiersze: Magazyn paliwa transport/podajnik, Podajnik palnika, Podajnik, Pompa kotłowa, Ruszt, Wymiennik, Zapalarka, Dm., Pompa solarna, WentWyc, Pompa CWU, Pompa cyrkulacyjna CWU, Pompa CO¹, Mieszacz CO¹ (CLOSE/OPEN), Mieszacz powrotu; tryb A/OFF/ON.
+- PROGRAM: 2 przewinięcia (dni Pn..Nd). KOCIOŁ: 1 (zmiana ekranu). NASTAWY/PALNIK/KASKADA/INTERNET/ALARMY: brak nowych tekstów przy swipe (hash zmienny = animacja).
+### P10 koniec MENU
+- "Historia alarmów" -> HISTORIA ALARMÓW (NR, KOD, Powstanie, Potwierdz., NIEAKTYWNY, POTWIERDŹ; alarm "Komunikacja z modułem Lambda"); "Informacje o programie" -> INFO (igneoTouch v.., Controller by Estyma); "Konfiguracja" -> ekran KONFIGURACJA: Moc dmuchawy modulacja [%], Rezerwa zbiornika paliwa, Uśrednianie temp. zewnętrznej, Temperatura przełączenia ..., Auto synchronizacja zegara, Kalibracja czujnika zew. (edycja: suwak / klawiatura numeryczna 123.0); "Poziom menu (PIN)" -> okno "Wpisz PIN" (klawiatura).
+
+Poprawka: wczesniejsza teza "8483 lambda dodaje wentylator i 100 w PALNIK" byla bledna (patrz P3).
+
+### Kody alarmow (rejestr 16400+ -> tekst, widok HISTORIA ALARMOW)
+1 czujnik kotla; 2 przegrzanie kotla; 3 czujnik powrotu; 4 czujnik palnika/podajnika; 5 STB; 6 przegrzanie palnika/podajnika; 7 przerwanie obwodu bezpieczenstwa palnika; 8 czujnik temp. spalin; 20-23 czujniki pokojowe 1-4; 24-27 czujniki CO1-CO4; 30 czujnik CWU; 31 bufor gora; 32 bufor dol (9-19, 28-29 bez tekstu w zakresie 0-32). Dodatkowo alarm komunikacji z modulem Lambda.
+
 ## 4. Niewiadome (jawnie)
 
-- Okna edycji (popupy) i listy przewijane: częściowo w drzewie (wiersze `EDYCJA`), pełny katalog popupów nie zrobiony **[N]**.
+- Popupy: 4 typy opisane w P8 (suwak, klawiatura, edytor harmonogramu, tri-state testu); pelna lista parametrow za wierszami KONFIGURACJA/NASTAWY czesciowa (suwak 8195/8712/8849 potwierdzone) **[Ś]**.
 - Oś modelu kotła, obecność modułów (heartbeat/TPDO) i wartości dynamiczne (alarmy) nieprzebadane **[N]**.
 - Dwie triady asercji bez referencji w kodzie (0x8075df6.., 0x8075f40..) – widoki wylinkowane **[Ś]**.
 - Widoki 0x804d19c/0x804d5d0: dokładna rola (CO/CWU, A/B) do potwierdzenia **[N]**.
