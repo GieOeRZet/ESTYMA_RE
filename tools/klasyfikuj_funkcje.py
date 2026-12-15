@@ -13,7 +13,52 @@ def u32(a): return struct.unpack_from('<I',D,a-B)[0]
 F=[]
 for m in re.finditer(r'^// ===== (\S+) @ (0x[0-9a-f]+) size=(\d+) =====',open('/home/user/estyma_re/docs/dekompilacja/FW2213TK_ghidra.c').read(),re.M):
     F.append((int(m.group(2),16),int(m.group(3)),m.group(1)))
-F.sort();starts=[a for a,_,_ in F];S=set(starts)
+F.sort()
+# --- luki poza granicami Ghidry (Ghidra pokryla ~250 KB z ~600 KB kodu): kandydaci na poczatki funkcji =
+#     cele BL (z dekodowania enkodowania T1 na kazdym polslowie, cel zaczyna sie od PUSH lub jest w katalogu/wykonany),
+#     poczatki ze starego katalogu, wykonane bloki zaczynajace sie od PUSH (docs/pokrycie_dynamiczne.json)
+def _gaps():
+    g=[];cur=B+0x1ac
+    for a,sz,_ in F:
+        if a-cur>=16: g.append((cur,a))
+        cur=max(cur,a+max(sz,2))
+    if CODE_END-cur>=16: g.append((cur,CODE_END))
+    return g
+def _is_push(a):
+    h=struct.unpack_from('<H',D,a-B)[0]
+    return (h&0xFF00)==0xB500 or (h&0xFF00)==0xB400 or h==0xE92D
+CAT=set()
+for l in open('/home/user/estyma_re/docs/KATALOG_FUNKCJI.tsv'):
+    if l.startswith('0x'): CAT.add(int(l.split('\t')[0],16)&~1)
+EXE=set()
+_pj0='/home/user/estyma_re/docs/pokrycie_dynamiczne.json'
+if os.path.exists(_pj0):
+    for bl_ in json.load(open(_pj0)).values(): EXE.update(bl_)
+BLT=collections.Counter()
+for o in range(0,CODE_END-B-4,2):
+    h1,h2=struct.unpack_from('<HH',D,o)
+    if (h1&0xF800)==0xF000 and (h2&0xD000)==0xD000:
+        S_=(h1>>10)&1;J1=(h2>>13)&1;J2=(h2>>11)&1;I1=1-(J1^S_);I2=1-(J2^S_)
+        off=(S_<<24)|(I1<<23)|(I2<<22)|((h1&0x3FF)<<12)|((h2&0x7FF)<<1)
+        if S_: off-=1<<25
+        t=B+o+4+off
+        if B<=t<CODE_END: BLT[t]+=1
+GAPS=_gaps();ADDED=[]
+for g0,g1 in GAPS:
+    term=set()
+    for o in range(g0,g1-2,2):
+        h=struct.unpack_from('<H',D,o-B)[0]
+        if (h&0xFF00)==0xBD00 or h==0x4770 or (h==0xE8BD and struct.unpack_from('<H',D,o-B+2)[0]&0x8000):
+            x=o+(4 if h==0xE8BD else 2)
+            while x<g1-2 and struct.unpack_from('<H',D,x-B)[0] in(0,0xBF00,0x46C0): x+=2
+            if x<g1-2 and _is_push(x): term.add(x)
+    c=sorted({x for x in (CAT|set(BLT)|EXE) if g0<=x<g1 and (x in CAT or _is_push(x) or (x in BLT and x in EXE))}|term|{g0})
+    for i,x in enumerate(c):
+        e=c[i+1] if i+1<len(c) else g1
+        if e-x>=4: ADDED.append((x,e-x,'LUKA_%08x'%x))
+F+=ADDED;F.sort()
+print('luki',len(GAPS),'bajtow',sum(b-a for a,b in GAPS),'-> dodane funkcje',len(ADDED))
+starts=[a for a,_,_ in F];S=set(starts)
 import bisect
 def owner(x):
     i=bisect.bisect_right(starts,x)-1
@@ -146,9 +191,9 @@ for a,x in info.items():
         c,why='APP_LOGIKA',['RAM aplikacji/parametrow, osiagalna z '+','.join(sorted(g))]
     elif par:
         c,why='GUI_ESTYMA',['RAM aplikacji/parametrow, osiagalna tylko z GUI' if g else 'RAM aplikacji, brak osiagalnosci']
-    elif g and g<= {'GUI'}:
+    elif g and g<= {'GUI','BOOT'} and 'GUI' in g:
         c,why='TOUCHGFX?',['tylko z GUITask, bez RAM aplikacji']
-    elif not ram and not k['mmio'] and len(g)>=2:
+    elif not ram and not k['mmio'] and 'GUI' in g and g & {'LOGIKA','CAN'}:
         c,why='RUNTIME',['brak globali, wspolna dla %s'%','.join(sorted(g))]
     elif g & {'LOGIKA','CAN'}:
         c,why='APP_LOGIKA?',['osiagalna z logiki/CAN, bez bezposr. RAM parametrow']
@@ -227,6 +272,10 @@ print('seed app',len(APPSEED),'-> w gore',len(APPUP),'| seed lib',len(LIBSEED),'
 for a in info:
     if VTCNT[a]>=3:
         c,why,g,k,nc=cls[a]; cls[a]=(c,why+['metoda bazowa w %d vtable'%VTCNT[a]],g,k,nc)
+for a,sz,nm in F:
+    c,why,g,k,nc=cls[a]
+    if nm.startswith('LUKA_') and sz>4096 and c!='DANE' and not c.endswith('?'):
+        cls[a]=(c+'?',why+['duzy blok z luki Ghidry (%d B) bez wykrytych granic - klasa z fragmentu'%sz],g,k,nc)
 with open('/home/user/estyma_re/docs/klasyfikacja_funkcji.tsv','w') as f:
     f.write('addr\tsize\tklasa\tnazwa\tosiagalna_z\tn_wywolujacych\tram\tmmio\tuzasadnienie\n')
     for a,sz,nm in F:
@@ -236,3 +285,11 @@ tot=collections.Counter();byt=collections.Counter()
 for a,sz,nm in F: tot[cls[a][0]]+=1;byt[cls[a][0]]+=sz
 print('funkcji',len(F),'bajtow',sum(byt.values()))
 for c,n in tot.most_common(): print(f'{c:14s} {n:5d} funkcji {byt[c]:7d} B ({100*byt[c]/sum(byt.values()):.0f}%)')
+
+STRONA={'APP_LOGIKA':'APLIKACJA','GUI_ESTYMA':'APLIKACJA','TOUCHGFX':'BIBLIOTEKA','FREERTOS':'BIBLIOTEKA','HAL_STM32':'BIBLIOTEKA','RUNTIME':'BIBLIOTEKA','DANE':'DANE'}
+st=collections.Counter()
+for a,sz,nm in F:
+    c=cls[a][0];base=c.rstrip('?');side=STRONA.get(base,'NIEUSTALONE')
+    st[(side,'S/N' if c.endswith('?') else ('-' if side=='NIEUSTALONE' else 'W'))]+=sz
+tot=sum(st.values())
+for k,v in sorted(st.items()): print('%-12s %-4s %7d B (%2.0f%%)'%(k[0],k[1],v,100*v/tot))

@@ -182,3 +182,79 @@ list, głębsze menu ustawień) – następne rundy.
 - Testy podajników są impulsowe (autokasowanie ~1 s, `0x08063F88`).
 - Konsekwencja dla zastąpienia panelu: znany jest komplet bitów, którymi panel steruje wyjściami
   przez CAN IO BIG / CAN IO 0 / moduły 0x27x.
+
+## 18. Klasyfikacja funkcji: biblioteka vs aplikacja (`tools/klasyfikuj_funkcje.py`)
+
+Wynik: `docs/klasyfikacja_funkcji.tsv` (addr, size, klasa, nazwa, osiągalna_z, n_wywołujących, ram, mmio, uzasadnienie).
+Klasa z `?` = średnia/niska pewność (S/N), bez `?` = wysoka (W).
+
+**Granice funkcji:** 2555 funkcji z Ghidry pokrywa tylko 250 KB z ~612 KB kodu (0x08010000–0x080A6000).
+Emulator wykonał 1998 bloków poza tymi granicami (głównie 0x08011000–0x0801E000 przy starcie).
+Luki (360, 362 KB) podzielono na 367 dodatkowych „funkcji” `LUKA_xxxxxxxx`. Początki wzięto z celów BL zaczynających się od PUSH, ze starego katalogu i z wykonanych bloków.
+Duże bloki z luk (powyżej 4 KB) mają klasę obniżoną do `?`, bo granice wewnątrz nie zostały wykryte.
+Przykład: `LUKA_08011ce8` (48 KB, wykonywana przy starcie, liczne zapisy stałych do RAM parametrów), najpewniej rejestracja/inicjalizacja tablicy parametrów [N].
+
+**Dowody (w kolejności siły):**
+1. Asercje ze ścieżkami źródeł (odwołania `ldr`/`adr` do stringów). `touchgfx\framework\source\…` daje 24 kotwice TouchGFX (Color, Application, Bitmap, Slider, CanvasWidget, Canvas, LCD16bpp, HAL, DMA). `igneoTFT\gui\src` daje GUI Estymy [W].
+2. Funkcje nazwane, xref parametrów i dostęp do adresów RAM parametrów (`parametry.csv`) wskazują aplikację [W].
+3. Instrukcje systemowe (svc/basepri/ldrex/cpsid) i kotwice FreeRTOS wskazują FreeRTOS. MMIO peryferiów wskazuje HAL [W].
+4. Kierunek wywołań BL: biblioteka nie woła bezpośrednio aplikacji. Wołający aplikację to aplikacja (domknięcie w górę: 109→273 funkcji). Wołani przez bibliotekę to biblioteka (39→71). **Konfliktów: 0**, czyli reguła spójna [W].
+5. Pokrycie dynamiczne (`tools/pokrycie.py` → `docs/pokrycie_dynamiczne.json`): faza start 4167 bloków, logika 1905, CAN 198, GUI 7295. Funkcja wykonana tylko w GUI i bez RAM aplikacji to `TOUCHGFX?`. Funkcja bez globali, wykonywana w GUI i w logice/CAN, to `RUNTIME` [S].
+6. Vtable: 297 tablic metod, 789 funkcji. Klasa większości w tablicy przechodzi na nieustalone metody. Metody obecne w 3+ tablicach to metody bazowe (dziedziczone) i nie są przypisywane [S].
+7. Sąsiedztwo adresowe (IAR układa moduł w ciągły blok) [N].
+
+**Wynik (bajty kodu, 612 KB):**
+
+| strona | pewne (W) | średnie/niskie (S/N) |
+|---|---|---|
+| APLIKACJA Estymy (logika + GUI) | 91 KB (15%) | 113 KB (18%) |
+| BIBLIOTEKI (TouchGFX, FreeRTOS, HAL, runtime IAR) | 32 KB (5%) | 169 KB (28%) |
+| DANE w obszarze kodu (tablice, źle dekodowane) | 66 KB (11%) | — |
+| NIEUSTALONE | 46 KB (7%) | 96 KB (16%) |
+
+Szacunek całości: aplikacja ok. 1/3, biblioteki ok. 1/3, dane ok. 1/10 obszaru kodu, reszta nieustalona.
+Biblioteki to głównie TouchGFX (`TOUCHGFX?` 96 KB). Moduły TouchGFX i GUI Estymy są przemieszane w 0x0803C000–0x08068000.
+Logika kotła skupia się w 0x08010000–0x08030000 i 0x0806E000–0x08076000.
+
+**Ograniczenia:** klasa `TOUCHGFX?` opiera się głównie na kryterium „wykonywane tylko w GUI, bez RAM aplikacji”. Część z tych funkcji to widgety Estymy bez dostępu do parametrów.
+Precyzyjny podział wymagałby sygnatur TouchGFX (FLIRT/BSim z biblioteki `touchgfx_core.a` tej samej wersji), których nie mamy.
+
+**Mapa obszarów (16 KB, dominujące klasy):**
+
+| obszar (16 KB) | dominujące klasy (% bajtów) |
+|---|---|
+| 0x08010000 | APP-logika 99 |
+| 0x0801c000 | APP-logika 68, ? 19 |
+| 0x08020000 | ? 63, APP-logika 34 |
+| 0x08024000 | APP-logika 50, ? 24, LIB-runtime 19 |
+| 0x08028000 | DANE 79 |
+| 0x0802c000 | DANE 99 |
+| 0x08030000 | LIB-HAL 99 |
+| 0x08038000 | DANE 93 |
+| 0x0803c000 | LIB-TouchGFX 64, APP-GUI 32 |
+| 0x08040000 | LIB-TouchGFX 49, APP-GUI 35 |
+| 0x08044000 | LIB-TouchGFX 75, APP-GUI 22 |
+| 0x08048000 | ? 38, APP-GUI 26, LIB-TouchGFX 25 |
+| 0x0804c000 | APP-GUI 36, LIB-TouchGFX 35, DANE 18 |
+| 0x08050000 | LIB-TouchGFX 45, APP-GUI 34, ? 11 |
+| 0x08054000 | ? 34, LIB-TouchGFX 34, APP-GUI 29 |
+| 0x08058000 | APP-GUI 39, LIB-TouchGFX 21, DANE 19 |
+| 0x0805c000 | APP-GUI 55, LIB-TouchGFX 25, ? 14 |
+| 0x08060000 | APP-GUI 37, APP-logika 34, ? 17 |
+| 0x08064000 | APP-logika 26, LIB-FreeRTOS 23, LIB-TouchGFX 22 |
+| 0x08068000 | LIB-FreeRTOS 72, APP-logika 14, ? 10 |
+| 0x0806c000 | LIB-FreeRTOS 33, APP-logika 22, ? 21 |
+| 0x08070000 | APP-logika 49, LIB-HAL 29, ? 11 |
+| 0x08074000 | ? 66, APP-logika 20 |
+| 0x08078000 | LIB-HAL 91 |
+| 0x0807c000 | ? 56, APP-GUI 31 |
+| 0x08080000 | APP-GUI 89, ? 10 |
+| 0x08084000 | APP-GUI 54, ? 45 |
+| 0x08088000 | ? 97 |
+| 0x0808c000 | ? 98 |
+| 0x08090000 | LIB-FreeRTOS 97 |
+| 0x08094000 | ? 98 |
+| 0x08098000 | LIB-TouchGFX 96 |
+| 0x0809c000 | LIB-TouchGFX 50, ? 36, LIB-FreeRTOS 12 |
+| 0x080a0000 | ? 57, LIB-TouchGFX 41 |
+| 0x080a4000 | LIB-TouchGFX 37, APP-logika 37, ? 23 |
