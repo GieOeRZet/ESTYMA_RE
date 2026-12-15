@@ -267,3 +267,22 @@ Precyzyjny podział wymagałby sygnatur TouchGFX (FLIRT/BSim z biblioteki `touch
 - Wyjście: `zasoby/bitmapy/bmp_NNN_WxH.png` (188 plików), `zasoby/bitmapy.tsv` (id, adresy, wymiary, alfa, duplikaty), `zasoby/arkusz_bitmap.png` (przegląd z numerami).
 - Zawartość: schemat podajnik/zasobnik (0), 3 modele kotłów (11–13), palnik (17), ikony obiegów CO/CWU/solar/pompy/wentylatora/WiFi/zegara/trybów (AUTO/MAN/eco/comfort), przyciski OK/+/−, suwaki, paski temperatury, osie czasu 0–24.
 - Teksty UI wyciągnięto wcześniej: `docs/TEKSTY_UI.tsv`, `docs/napisy.tsv`. **Fonty** (glyph tables TouchGFX) jeszcze nie wyciągnięte.
+
+## 20. Zasoby GUI: fonty TouchGFX (`tools/wyciagnij_fonty.py` → `zasoby/fonty/`, `zasoby/fonty.tsv`)
+
+- **6 fontów** (ConstFont). Deskryptory 4-słowowe od ~0x08051920: `{obiekt RAM 0x2002457x–0x2002461x, wskaźnik kerning 0x080A5B3C+, tablica GlyphNode, piksele}` [W].
+- **GlyphNode = 14 B**: `u32 dataOffset, u16 unicode, u8 szer, u8 wys, u8 top, i8 left, u8 advance, u8 0xFF, u16 0` [W]. Pierwszy rekord tablicy to nagłówek (unicode 0x02).
+- **Piksele: A4** (4 bit alfa), ciasno upakowane (bez wyrównania wierszy do bajtu), **niższy nibble = pierwszy piksel** [W]. Potwierdzone wizualnie i po rozmiarach: 0,50 B/px dla każdego glifu.
+- Spójność układu danych (koniec jednego fontu = początek następnego): font 1 → 5 (0x08039E20), font 3 → 6 (0x0802D90C), font 6 → 2 (0x080319B4) [W].
+
+| font | wys. | glify | tablica | piksele | uwagi |
+|---|---|---|---|---|---|
+| 1 | 21 | 151 (0x20–0x21B) | 0x08068218 | 0x08037978 | Latin + PL/CZ/RO, krój typu Roboto Condensed |
+| 2 | 27 | 126 | 0x0806DCD0 | 0x080319B4 | j.w. |
+| 3 | 36 | 94 | 0x0806EAFC | 0x08029490 | j.w. |
+| 4 | 13 | 75 (0x20–0x17D) | 0x0806F030 | 0x0806D598 | mały |
+| 5 | 60 | 18 (0x20–0x3A) | 0x08074730 | 0x08039E20 | cyfry/duże wartości |
+| 6 | 86 | 18 (0x20–0x3A) | 0x0807483C | 0x0802D90C | największe cyfry |
+
+- Piksele fontów leżą **w obszarze kodu** (0x08029490–0x0803BDEF, 0x0806D598), wstawione między funkcje. To wyjaśnia bloki „DANE”/źle zdekodowane w klasyfikacji §18 (0x08029490, 0x080319B4, 0x08037978 itd.).
+- Wyjście: arkusze `zasoby/fonty/font_N_hXX.png` (glify ×2) i `zasoby/fonty.tsv` (font, unicode, znak, wymiary, top/left/advance, offset).
