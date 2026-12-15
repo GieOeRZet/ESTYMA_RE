@@ -373,3 +373,7 @@ Dla każdego widoku podmieniano po kolei parametry czytane przy renderze (`ekran
 - Oś modelu kotła, obecność modułów (heartbeat/TPDO) i wartości dynamiczne (alarmy) nieprzebadane **[N]**.
 - Dwie triady asercji bez referencji w kodzie (0x8075df6.., 0x8075f40..) – widoki wylinkowane **[Ś]**.
 - Widoki 0x804d19c/0x804d5d0: dokładna rola (CO/CWU, A/B) do potwierdzenia **[N]**.
+
+### Aktualizacja pokrycia bitmap (dalsze sondy, `tools/ekrany_sciezki.py`)
+Dalsze celowane ścieżki (KONFIGURACJA, SIEĆ, ekran CO=2 obwody, histereza PALNIK, historia alarmów z wpisem, powiadomienie serwisowe) dały **3 kolejne** bitmapy: 102/110/117 to przyciski popupu suwaka liczbowego ("−", "OK", "+") — ten sam popup występuje pod wieloma ekranami (NASTAWY, KONFIGURACJA, INTERNET, MENU), więc wcześniej liczyły się jako "niewidziane" tylko dlatego, że żaden z pierwszych 18 jump-renderów nie otwierał popupu.
+**Pokrycie: 153/188 (81%).** Pozostałe 35 (`zasoby/ekrany/niewidziane_bitmapy.png`) nie zostały wywołane mimo sond w: KONFIGURACJA (pełna lista + popupy), SIEĆ, ekran CO z 2 obwodami, histereza PALNIK (drag), HISTORIA ALARMÓW z aktywnym wpisem, powiadomienie o przeglądzie serwisowym. Prawdopodobnie wymagają: stanu z żywej magistrali CAN (obecność/brak modułu, błąd komunikacji), rzadkich kombinacji parametrów, lub są przygotowane na warianty sprzętu nieużywane w tej instalacji (np. inny model kotła/palnika). Dalsze poszukiwanie ma malejący zwrot — zawieszone na rzecz drzewa widgetów.
