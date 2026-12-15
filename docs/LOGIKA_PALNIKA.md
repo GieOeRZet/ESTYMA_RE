@@ -182,3 +182,17 @@ Notatki użytkownika z innego kotła (adres tam + 0x10000 = adres w naszym obraz
 - Próg `0x8ca1` (36001) przy `0x080637E2` zgłasza **alarm 131 „błąd wygaszania”** (`movs r1,#0x83`), nie alarm pracy ciągłej.
 - Czyszczenie to **alarmy serwisowe 160/161** (suma spalonego paliwa ≥ ostatnie czyszczenie + okres: `0x3128`=1500 kg wymiennik, `0x3127`=300 kg palnik), a nie osobny stan – spójne z brakiem zapisu stanu 7 w kodzie. Stany 3, 4, 6, 7, 9 pozostają etykietami GUI [Ś].
 - Pozostałe warunki alarmów (przegrzanie kotła 90/88 °C, palnika limit+70/+68 °C, STB, ciśnienie, tlen w stanie 5 itd.) z notatek – **do weryfikacji w kodzie** [N] przed uznaniem za potwierdzone.
+
+## Cykl 0→1→2→5→8→0 – stan wiedzy po porównaniu z opisem zewnętrznym (runda 10)
+
+| przejście | z kodu/emulacji | uwagi |
+|---|---|---|
+| źródło żądania `BO+0x1C4` | **param 10655 „Burning type” (zapisywalny, SDO/GUI)** [W]; w kodzie brak wewnętrznego zapisu | kto ustawia go w pracy normalnej (panel/logika kotła) – otwarte |
+| 0→1 | wymaga: `BO+0x1C4≠0`, **`mode(BO+0xF2)==3`** (wylicza kocioł z temperatury, wymaga modułu CAN w sieci), `BO+0x15A≠1`, **`BO+0x1CB==0`** (nie „=1”: jest to flaga blokady, oscyluje co tik w stanie 1) [W] | opis zewnętrzny myli polaryzację `+0x1CB` |
+| 1→2 | w emulacji **zawsze przez timeout 6001 tików (10 min), niezależnie od płomienia** (`0x80631C6`, `BO+0x1DA`) [W]; procedura `0x080634FE` z detektorem płomienia jest wołana z selektora (`0x8063352`) przy powtórce/próbie, nie na ścieżce obserwowanej [Ś] | |
+| 2→5 | `BO+0x1EE==1` (selektor `0x8063302` → `0x8063374`). W emulacji przejście obserwowane 1–2 tiki po zniesieniu żądania [W]; ścieżka „płomień potwierdzony po 1800 tikach” nieobserwowana (w długim biegu brak płomienia → 18000 tików → alarm 140) [N] | |
+| 5→8 | **`mode` kotła = 1** (temp. kotła ponad próg zadana+histereza górna; `0x08068F44..FB0`) → stan 8 (`0x0806318C`), dmuchawa 20 % [W] | bez stanu 6 [W] |
+| 8→0 | po ~100 tikach reset `0x08063690` (selektor, `mode≠3`) [W, emulacja z pokiem stanu 5 i niekonfigurowaną zadaną] | czas w realnym kotle może być inny [N] |
+| alarmy | 4, 6, 51, 200, 201 → stan 10 [W] | |
+
+Brak: zmierzone czasy i procenty w realnym kotle. Najlepszy sposób domknięcia: rejestracja tylko-do-odczytu parametrów 8199 (stan), 16389 (moc), 8788 (dmuchawa), 8784 (jasność), 8787 (zapalarka), 8785/8786 (podajniki), temperatury kotła i zadanej – co 1 s z czasem, podczas pełnego cyklu.
