@@ -170,3 +170,14 @@ Pomiar (stan 5, uchyb dodatni, odbiornik wirtualny 0x300F = 0 / 30 / 100 – wyn
 - „Moc” (16389, średnia z dozowania) dąży do `BO+0x276` z opóźnieniem (rampa), nie jest wartością zadaną.
 
 **Wniosek końcowy dla sterownika zastępczego:** `zadana_moc = clamp(PID, Min, Max)` (pułap odbiorników = Max power w typowej konfiguracji); PID liczony co 60 s w stanie 5; dmuchawa = interpolacja tabeli po faktycznej mocy (rampa), nie po wyjściu PID.
+
+## Runda 33 – od mocy zadanej do dozowania paliwa (modulacja, `0x0806391C..0x08063B3A`) [W co do przepływu, Ś co do nazw]
+
+Funkcja modulacji (`enter5` / pętla stanu 5; `r8 = BO`, `sb = BO+0x270`, `r4 = BO+0xEE`):
+1. **Zadana moc** `BO+0x276` (z `SetPower`, runda 32).
+2. **Limiter przyrostu** (co 10 tików palnika ≈ 1 s, `0x080639A0..0x080639C0`): niech `m = BO+0xF0` (moc mierzona/wygładzona). Jeśli `m − zadana ≥ 21` → `BO+0xEE = 0` (nagłe zdjęcie mocy – hamowanie po przekroczeniu); w przeciwnym razie jeśli `m + 30 < zadana` → `BO+0xEE = m + 30` (maks. wzrost **+30 punktów na sekundę** ponad moc bieżącą); inaczej `BO+0xEE = zadana`. 
+3. **Czas pracy podajnika** (`0x08063A18`): `t₁ = BO+0xEE · BO+0xFA / 100` (BO+0xFA = kalibracja podajnika – „Feeder rate 0x2272” w przeliczeniu), porównane z długością cyklu `[BO+0x270]`: czas włączenia = `t₁`, czas przerwy = `max(0, cykl − t₁)`; gdy `[BO+0x280] == 1` (blokada) oba zerowane. Wynik trafia do pierwszego wyjścia czasowego (`BO+0x10`: `+2` = czas ON, `+6` = czas OFF, `+0x12` = 1 odświeżenie). 
+4. **Drugie wyjście czasowe** (`BO+0x30`; prawdopodobnie dmuchawa/drugi podajnik): `t₂ = t₁ · BO+0x114 / 100`-podobne skalowanie stałą `0xA3D70A3E` (÷100·…), ON = `t₂`, OFF = `max(0, cykl − t₂)`. 
+5. **Watchdog płomienia w modulacji** (`0x08063AB8`): licznik `BO+0x15C` rośnie, gdy obydwa czujniki/wejścia obecności płomienia (`[BO+0x1AC]`, `[BO+0x1B4]`) zgłaszają brak; po **3001 tikach (≈ 5 min)** → flaga `BO+0x15A` = 1 i alarm **140** (`0x8C`, jeśli `[BO+0x1E4]==0`), reset stanu `BO+0x269 = 0`. Licznik zerowany, gdy płomień wykryty. (To trzecie miejsce alarmu 140 z `ALARMY.md`; próg 5 min w stanie 5 vs 30 min w stanie 2.)
+
+Wniosek dla sterownika zastępczego: dozowanie = cykl stały `[BO+0x270]` (przy domyślnej konfiguracji), czas podawania `= moc% · kalibracja / 100`; zmiany mocy ograniczone do +30 %/s w górę i nagłego zdjęcia (→ 0) przy przekroczeniu o ≥ 21 %.
