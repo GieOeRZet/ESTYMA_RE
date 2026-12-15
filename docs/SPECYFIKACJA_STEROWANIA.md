@@ -6,7 +6,7 @@ Cel: zastąpić oryginalny sterownik. Ten plik to mapa: co jest rozebrane, gdzie
 |---|---|---|---|
 | Parametry (655) | `PARAMETRY.md`, `parametry.csv` | ~95 % [W] | znaczenie części tylko z nazwy |
 | Protokół CAN / moduły | `PROTOKOL_CAN.md` | ~85 % [W] | |
-| Alarmy: miejsca, progi | `ALARMY.md` | ~82 % [W/Ś] | zweryfikowane: 1–6, 36, 40–43, 50/51, 52, 53, 100–110 (moduły), 131, 140, 160/161, 203, 250; brak: 115/123, 150/151 |
+| Alarmy: miejsca, progi | `ALARMY.md` | ~82 % [W/Ś] | zweryfikowane: 1–6, 36, 40–43, 50/51, 52, 53, 100–110 (moduły), 131, 140, 160/161, 203, 250; 150/151, 115/123 opisane |
 | Palnik: stany, rozpalanie, gaszenie | `LOGIKA_PALNIKA.md` | ~65 % [W/Ś] | brak zmierzonej modulacji (moc %, podajniki, dmuchawa) naturalnym cyklem; stany 3/4/6/7/9 nie ustawiane w kodzie |
 | Wybór trybu palnika przez kocioł | `LOGIKA_PALNIKA.md` (runda 6), `boiler_main_tick 0x08068A68` | ~60 % [W] | rola `zadana==7`, źródło zadanej kotła |
 | Moc % palnika | `LOGIKA_PALNIKA.md` (runda 7) | ~50 % [Ś] | powiązanie z cyklem podajnika |
@@ -26,5 +26,5 @@ Cel: zastąpić oryginalny sterownik. Ten plik to mapa: co jest rozebrane, gdzie
 
 ## Najbliższe kroki
 1. Zmierzyć pełny naturalny cykl 0→1→2→5→(8)→0 z realną zadaną kotła i ustaloną skalą NTC (moc %, dmuchawa %, podajniki).
-2. Zweryfikować progi pozostałych alarmów (115, 123, 150/151).
+2. Alarmy: zasadniczo domknięte (wszystkie grupy opisane).
 3. Liczbowe progi histerez CWU/bufora/kaskady z kodu (nie z opisu).

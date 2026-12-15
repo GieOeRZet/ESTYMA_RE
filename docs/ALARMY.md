@@ -102,3 +102,12 @@ Wniosek dla sterownika zastępczego: wszystkie alarmy czujników mają ten sam s
 - Skutek: alarm 51 (`Brak paliwa`) jest w zestawie alarmów zatrzymujących palnik (4, 6, 51, 200, 201) – patrz pętla `0x08062B0C`. [W]
 
 Dla sterownika zastępczego wystarczy: licznik zużycia paliwa narastająco z podajnika (masa/czas pracy × wydajność), progi rezerwy i braku jako parametry, alarm 51 = twarde wyłączenie palnika.
+
+### Alarmy 150, 151 (magazyn paliwa) i 115, 123 (moduły) – runda 22
+
+**Magazyn paliwa (`0x0807427E..0x08074370`):** automatyka zasobnika zewnętrznego z czujnikami wejściowymi (odczyt przez `0x0801ED7E(wejście, flaga)`).
+- **Alarm 150** (0x96, „brak paliwa / czujnik max”): licznik nieudanych napełnień `[stan+2]` rośnie o 1 za każdy cykl, w którym wyjście napełniania (`[+4]→[+6]==1`) było aktywne, a czujnik „pełno” nie zareagował. Gdy licznik ≥ parametr `[konfig+0x13]` (maksymalna liczba prób) → wyłącza napełnianie (vtable +8), zeruje liczniki i zgłasza 150 (`0x080742CE`). Kasowanie: gdy bieżące napełnienie zakończy się powodzeniem (`0x802516C` sprawdza aktywność, `0x8025134` → `0x8025104` kasuje 150). [W]
+- **Alarm 151** (0x97, „rezerwa paliwa”): przy włączonym module (`[konfig]==1`) czujnik rezerwy (`[konfig+0xC]`, bit wejścia `+0x4A`) ze stanem 1: jeżeli `[konfig+0x12]==0` → `raise 151` (`0x08074344`), w przeciwnym razie `clear` (`0x0807434C`) – parametr `+0x12` to polaryzacja czujnika (NO/NC). [W]
+- Odróżnienie od alarmów 50/51: 50/51 to rachunek zużycia paliwa w sterowniku, 150/151 – fizyczne czujniki magazynu. [Ś]
+
+**Alarmy 115 (Lambda, kasowanie `0x08073D4E/0x08073D70`) i 123 (Mini 7, `0x0801DEF4` raise / `0x0801DF5E` clear):** to ten sam mechanizm wykrywania modułu co 100–110 (licznik nieodpowiedzi, decyzja co 10 kroków; patrz sekcja „Weryfikacja dynamiczna”), tylko z innym oknem czasowym i dedykowanym obiektem modułu. Opis wystarczający dla sterownika zastępczego – dedykowana logika niepotrzebna, jeśli moduły Lambda/Mini 7 nie są stosowane. [Ś]
