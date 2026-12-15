@@ -74,3 +74,26 @@ Interpretacja: moc palnika (0–100 %) jest przeliczana tabelą 5-punktową „c
 **Obserwacja w emulacji** (pełny cykl, stan 5 „Modulacja”): `Power regulator` = **53 %** przy domyślnych nastawach i kotle powyżej zadanej (zestaw 2 aktywny), 16 zapisów wyjścia w ciągu symulowanych ~1000 s (≈ co 60 s). [W]
 
 **Znaczenie dla sterownika zastępczego:** sterowanie mocą palnika = PID względem temperatury kotła (nie palnika), krok co 60 s, rampa zadanej 1 °C/min, dwa zestawy nastaw zależne od znaku uchybu, ×5 gdy kocioł ≥ 10 °C pod zadaną, obcięcie do Min/Max power; wynik mocy % trafia do dmuchawy (tabela 5 punktów „blower char.”) i do dawki paliwa (feeder rate). Uwaga: wcześniej opisana „średnia ważona 20 próbek (BO+0xF0)” to *wskaźnik mocy mierzonej z dozowania* (runda 7), a nie wyjście PID.
+
+## Odpowiedź regulatora PID na uchyb (`tools/pid_step.py`, zadana 65 °C, stan 5, domyślne nastawy)
+
+Temperatura kotła w emulatorze (odczyt PV) trzymana na stałych poziomach przez 240 s, wyjście 0x4006 odczytane co 60 s. Skala NTC emulatora jest niedokładna (wejście 80 °C daje odczyt 63,6 °C), więc interesuje nas charakter odpowiedzi. [W]
+
+| Wejście → PV (°C) | Uchyb do 65 °C | Wyjście PID % co 60 s |
+|---|---|---|
+| 55 → 41,9 | +23,1 | 100 → 50 → 53 → 57 |
+| 62 → 48,4 | +16,6 | 61 → 65 → 69 → 73 |
+| 65 → 50,0 | +15,0 | 77 → 81 → 85 → 89 |
+| 68 → 53,7 | +11,3 | 93 → 97 → 100 → 100 |
+| 72 → 57,5 | +7,5 | 89 → 99 → 100 → 100 |
+| 80 → 63,6 | +1,4 | 72 → 96 → 96 → 96 |
+| 60 → 46,8 (po zejściu z góry) | +18,2 | 100 → 50 → 53 → 57 |
+| 50 → 37,3 | +27,7 | 61 → 65 → 69 → 73 |
+
+Wnioski [W co do obserwacji, Ś co do składowych]:
+1. Przy stałym dodatnim uchybie wyjście **narasta liniowo o ≈ +4 % na krok (60 s)** – działa człon całkujący; wyjście jest obcinane do 100 %.
+2. Skok uchybu (zmiana PV) daje **natychmiastowy impuls do 100 %** w pierwszym kroku (człon proporcjonalny ×5 przy uchybie ≥ 10 °C), który po następnym kroku **wraca do 50 % (Min power)** i ponownie narasta od 50 % – po wyjściu z nasycenia integrator jest przywracany do Min power (anty-windup do dolnej granicy).
+3. Przy małym uchybie (+1,4 °C) wyjście stabilizuje się na **96 %** – prawdopodobnie przez to, że w emulacji PV pozostaje poniżej zadanej, a człon całkujący jest ograniczony; w prawdziwym kotle PV rośnie, więc regulator schodzi z mocy (zestaw 2).
+4. Regulator ma stałą pracę w stanie 5; **brak odpowiedzi poniżej Min power**: wyjście nigdy nie spada poniżej 50 % w tym teście (nie badano uchybu ujemnego – PV w emulacji nie przekracza ≈ 79 °C przy zadanej 65 °C wymagałby wejścia ≈ 100 °C [N]).
+
+Do zbadania [N]: odpowiedź przy uchybie ujemnym (zestaw 2), wpływ „Pwr reg. speed”, rzeczywisty dzielnik skali nastaw (literały float w `0x08069308..0x08069334`).
