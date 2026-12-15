@@ -348,3 +348,30 @@ Test (`tools/pump_probe_tmin.py`, zapis SDO 8711 = 0x2207, przemiatanie temperat
 - 0x2207 = 60 → pompa kotła ON przy odczycie ≈ 51 °C (OFF przy 46,8 °C).
 Przesunięcie progu o 15 °C razem z parametrem potwierdza wzór `ON ≥ Tmin − 10` (z dokładnością skali NTC emulatora) [W]. Analogicznie parametr 0x2281 „Buffer minimal pump temperature” (15–60, domyślnie 25) – próg pompy bufora.
 Wniosek: progi pomp, histerezy i limity są parametrami konfiguracyjnymi (PARAMETRY.md), nie stałymi w kodzie; sterownik zastępczy ma je czytać z tabeli parametrów.
+
+## Runda 27 – mapowanie wartości z kodu na parametry (PID) – audyt „nieznanych” [N]
+
+Przeszukanie `docs/PARAMETRY.md` pod kątem wartości z rund 21–25. Pola z kodu, które w dokumentacji oznaczono jako nieznane, to **parametry użytkownika**:
+
+| Pole w kodzie | Parametr (PID) | Zakres / domyślnie | Uwagi |
+|---|---|---|---|
+| `[r4+0xE]` Tmin pompy kotła | **0x2207** Boiler minimal pump temperature | 20–70 / 45 °C | potwierdzone testem (runda 26) [W] |
+| program pompy kotła `[sb]` 0/1/2 | **0x299E** Boiler pump work mode | 0–2 / 0 | 0 = z dobiegiem, 1 = tylko gdy odbiornik wymaga, 2 = wg Tmin [Ś] |
+| dobieg pompy kotła `[sl]` (min) | **0x3708** Boiler pump overrun [min] | 0–120 / 0 | tiki `600·[sl]` [Ś] |
+| Δ źródła CWU (`[r5+0xA]`) | **0x2216** Hot water 1 delta source | do 30 / 5 °C | warunek `źródło ≥ zasobnik + Δ` [Ś] |
+| minimalna Δ CWU | **0x2218** Hot water 1 delta min temperature | do 20 / 5 | [Ś] |
+| komfort CWU | **0x2010** Hot water 1 comfort temperature | do 70 / 45 | próg końca ładowania [W] |
+| „wymuszone ładowanie co ≈5 h/30 min” | prawdopodobnie **0x2297** HW1 anti legionella | 0/1 | do sprawdzenia, czy to nie jest antylegionella [N] |
+| min. temp. pompy CO (obwody 1–4) | **0x22E9..0x22EC** Min CH temp for pump | do 60 / 20 °C | [Ś] |
+| Δ źródła CO | **0x22B1..0x22B4** CH delta source | do 30 / 10 °C | [Ś] |
+| histereza CO (wartość „1 °C” w kodzie) | **0x22BD..0x22C0** Room temp hysteresis [C] | 0–50 / 5 (0,1 °C) | wartość 5 = 0,5 °C – do zweryfikowania z „ref−1” [N] |
+| pompa stała CO | **0x22F1..0x22F4** Permament pump | 0/1 | wymusza pompę ON [Ś] |
+| próg pompy bufora | **0x2281** Buffer minimal pump temperature; **0x3170** Buffer pump delta min temperature | 15–60 / 25; 2–20 / 5 | [Ś] |
+| zadana bufora góra/dół | **0x2114 / 0x2115** | 45 / 65 | automatyczna: **0x2282** [Ś] |
+| solar | **0x3116 / 0x3117** Solar delta on/off | 3 / 2 °C | [Ś] |
+| kaskada | **0x3515 / 0x3516** Cascade min/max energy % | 50 / 80 | [Ś] |
+| zasobnik paliwa: rezerwa | **0x3603/0x3604** Fuel reserve [kg], **0x3529** Ext. fuel storage reserve sensor | 40 kg; 0/1 | alarmy 50/150/151 (polaryzacja czujnika = 0x3529 [Ś]) |
+| cyrkulacja CWU | **0x374B / 0x374C** fork/pause time | 2 / 10 | [Ś] |
+| minimalna temperatura powrotu | **0x216C** Boiler minimal return temperature | 35–75 / 50 | [Ś] |
+
+Zasada na przyszłość: przed oznaczeniem czegokolwiek jako [N] najpierw sprawdzić `PARAMETRY.md` (nazwa + zakres + domyślna) i zmapować pole RAM → PID (odczyt SDO lub literał adresu). Wszystkie progi regulacji pomp/CO/CWU/bufora są konfigurowalne – sterownik zastępczy ma mieć tabelę parametrów, a nie stałe.
