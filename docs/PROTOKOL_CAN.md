@@ -208,3 +208,27 @@ panel muszą się "sparować" (PIN) zanim dane TPDO zaczną być konsumowane; sa
 właściwym COB-ID nie wystarcza w tej emulacji. Wątek pozostaje otwarty — wymaga znalezienia
 funkcji obsługującej parowanie PIN (prawdopodobnie w kodzie ekranu GUI "videROOM", `docs/TEKSTY_UI.tsv`
 wpis 179), nie dalszego zgadywania wartości bajtów.
+
+## 3c. Sprostowanie: węzły 0x48-0x4C i 0x78,0x7F to NIE "CAN IO MINI"/"CAN GATEWAY" — to czujniki radiowe i magazyn paliwa [W]
+
+Pełny sweep TPDO1 (4 słowa, test 300 vs baza 2500) dla węzłów z §3 oznaczonych jako "CAN IO MINI"
+(0x48-0x4C) i "CAN GATEWAY" (0x78, 0x7A-0x7F) ujawnił, że oryginalne przypisanie nazw handlerów
+(z `rx_fuzz.json` — sama reakcja na ID, bez analizy semantycznej) było mylące:
+
+| Węzeł | Rzeczywista funkcja (potwierdzone dynamicznie, w1/w2=napięcie baterii mV, w3=wersja SW) |
+|---|---|
+| 0x48 | **Outside temp. radio sensor** (czujnik radiowy temp. zewnętrznej) – 0x3724/14116 (napięcie baterii), 0x372B/0x372C (wersja SW) |
+| 0x49 | **Room temp. radio sensor CH1** – 0x2309/8969 (napięcie baterii) |
+| 0x4A | **Room temp. radio sensor CH2** – 0x230A/8970 |
+| 0x4B | **Room temp. radio sensor CH3** – 0x230B/8971 |
+| 0x4C | **Room temp. radio sensor CH4** – 0x230C/8972 |
+| 0x78 | **CAN IO Mini 0** (zgodne z pierwotną nazwą sekcji, ale pod złym numerem węzła w starej wersji §3) – 0x3640/13888 (Inside temp), 0x3648/0x3650 (wersja SW) |
+| 0x7F | **External fuel storage level sens. state** (0x3524/13604) – magazyn paliwa zewnętrznego (dodatkowy, `Additional fuel storage` 0x3525/13605), nie "gateway" |
+| 0x7A-0x7E | brak reakcji w teście (puste/nieużywane w tej wersji FW, lub wymagają innej semantyki słów) |
+
+Te węzły radiowe (0x48-0x4C) komunikują się z gatewayem radiowym `0x8074008` (węzeł **0x5B** z §3
+— to on fizycznie odbiera radiowo i re-publikuje na CAN pod tymi wirtualnymi ID czujników), co
+tłumaczy wcześniejszy kod `ch_circuit_control`: typ czujnika pokojowego **3 = radiowy** woła
+`FUN_0801FF24` – teraz wiadomo, że odpowiada to właśnie węzłom 0x49-0x4C (po jednym na obieg CO).
+**Tabela w §3 wymaga korekty nazw** (zachowano tu jako dodatek zamiast nadpisywać, żeby było
+widać poprzedni błąd) — przyszła rewizja powinna scalić tę poprawkę bezpośrednio w §3.
