@@ -275,3 +275,41 @@ wzorcu co sterowniki pomp/mieszaczy (`0x0806967C`/`0x08069428`) i obiekt dmuchaw
 wymuszały wyłączenie wyjścia, które w spoczynku i tak było wyłączone — stąd zerowe różnice.
 Dodatkowo nie monitorowały ramki `0x201`. Negatywy z §7/§7a i z `ANALIZA_FUNKCJI.md` są więc
 **artefaktem metody, nie cechą firmware** — powtórka z wartością 2: `tools/outtest_force_on.py`.
+
+## 7c. MAPA WYJŚĆ FIZYCZNYCH → bity RPDO (test = 2, wymuszone ZAŁ) [W, emulacja]
+
+`tools/outtest_force_on.py`, surowe: `docs/outtest_force_on_raw.json`. Porównanie wszystkich ID TX
+w stanie ustalonym z przebiegiem bazowym. Bazowe `0x256` (CAN IO BIG, węzeł 0x56) = `22 08 20`.
+Uzupełnione o wcześniejsze testy z wartością 1 (wymuszone WYŁ) z §7.
+
+| Wyjście (param testu) | Ramka (węzeł) | Bajt.bit | Uwagi |
+|---|---|---|---|
+| Pompa CO1 (0x229D) | 0x256 (BIG) | B0 0x02 | w bazie ZAŁ; test=1 gasi (§7) |
+| Mieszacz CO1 (0x214A) | 0x256 | B0 0x04 (=2) / 0x08 (=1) | dwa kierunki: otwieraj/zamykaj |
+| Pompa CWU1 (0x2296) | 0x256 | B0 0x10 | |
+| Pompa kotła (0x2286) | 0x256 | B0 0x20 | w bazie ZAŁ; test=1 gasi (§7) |
+| Mieszacz CO2 (0x214B) | 0x256 | B0 0x40 | (drugi kierunek nie testowany) |
+| Pompa CO2 (0x229E) | 0x256 | B1 0x04 | |
+| Ruszt (0x2279) | 0x256 | B1 0x10 | jednocześnie gaśnie B1 0x08 |
+| Zapalarka (0x2284) | 0x256 | B1 0x20 | |
+| Dmuchawa (0x2283) | **0x201** (węzeł 1) + 0x356 B0 0x01 | B2–3 = %·36 | patrz §5d; plus lokalny PWM TIM2 |
+| Wentylator spalin (0x2293) | 0x456 | B2–3 u16 LE | analog: 0x02C0 = 704 przy ZAŁ |
+| Mieszacz CO3 (0x214C) | 0x240 (CAN IO 0) | B0 0x08 | |
+| Mieszacz CO4 (0x214D) | 0x240 | B0 0x20 | |
+| Pompa CO3 (0x229F) | 0x340 (CAN IO 0) | B2 0x01 | |
+| Pompa CO4 (0x22A0) | 0x440 (CAN IO 0) | B0 0x01 | |
+| Mieszacz powrotu (0x216D) | 0x245 i 0x27D | B0 0x02 (=2) / 0x04 (=1) | wysyłane do dwóch węzłów |
+| Czyszczenie wymiennika (0x2285) | 0x27E | B0 0x02 | |
+| Pompa cyrkulacji CWU1 (0x374A) | 0x27E | B0 0x04 | |
+| Silnik magazynu paliwa 1 (0x351E) | 0x27F | B0 0x02 | |
+| Silnik magazynu paliwa 2 (0x351F) | 0x27F | B0 0x04 | |
+| Pompa solarna (0x311F) | 0x445 (CAN IO 5) | B2 0x01 + B6 0x01 | |
+| Podajnik palnika (0x2295) | — | — | brak reakcji ani na 1, ani na 2 – najpewniej blokada (interlock) poza stanem pracy palnika |
+| Podajnik zasobnika (0x2259) | — | — | j.w. |
+
+Wnioski: (1) większość wyjść kotła/palnika siedzi w CAN IO BIG `0x256` (B0/B1); obiegi CO3/4 i
+mieszacze 3/4 – w CAN IO 0 (`0x240/0x340/0x440`); osprzęt dodatkowy (czyszczenie, cyrkulacja,
+magazyn paliwa, mieszacz powrotu) – w ramkach `0x27x` (handler „gateway” = moduły rozszerzeń).
+(2) Podajniki są chronione blokadą – do sprawdzenia testem w wymuszonym stanie pracy palnika.
+(3) Zamyka wątek „fizyczne wyjścia testowe” z `MAPA_SYSTEMU.md` §12 (wcześniejsze negatywy = błąd
+metody, §7b).
