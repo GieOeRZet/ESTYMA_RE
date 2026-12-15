@@ -1,13 +1,13 @@
-"""Pelny, potwierdzony cykl palnika: zimny start -> rozpalanie -> praca -> wygaszanie,
+"""Pelny, potwierdzony cykl palnika: zimny start -> Rozpalanie(1) -> Rozzarzanie(2) -> Modulacja(5),
 sterowany WYLACZNIE zewnetrznym zadaniem (param 10655 "Burning type" przez SDO) + symulacja
 obecnosci modulu CAN IO BIG (heartbeat+TPDO). Zero HLE/poke'owania logiki wewnetrznej poza
 dwoma JEDNORAZOWYMI odblokowaniami (+0x1CB, stan) opisanymi w docs/LOGIKA_PALNIKA.md.
 
 Potwierdzone empirycznie (ta sesja):
 - stan 0->1 (rozpalanie): natychmiast po sdo_write(10655,1) + warunkach +0x1CB/stan odblokowanych
-- stan 1->2 (praca): CZASOWE - licznik w 0x80631c6 >= 0x1771 (6001), ~10 min symulacji,
+- stan 1->2 (Rozzarzanie): CZASOWE - licznik w 0x80631c6 >= 0x1771 (6001), ~10 min symulacji,
   NIEZALEZNE od obecnosci plomienia (sprawdzono z i bez - identyczny wynik)
-- stan 2->5 (wygaszanie): natychmiast po sdo_write(10655,0) (zniesienie zadania) - 1-2 tyki.
+- stan 2->5 (Modulacja): natychmiast po sdo_write(10655,0) (zniesienie zadania) - 1-2 tyki.
   Realnie na sprzecie to zadanie byloby zdejmowane przez logike kotla gdy temperatura
   zadana+histereza zostanie osiagnieta (potwierdzenie uzytkownika, nie z kodu wprost).
 Uwaga: symulacja NIE modeluje narastania temperatury kotla (TPDO trzyma stala wartosc),
