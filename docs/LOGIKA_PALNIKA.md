@@ -242,3 +242,9 @@ Zgodnie z opisem użytkownika (po Wygaszaniu → 0 Wyłączony → Czyszczenie �
 - włączone, gdy **`BO+0xBE` = „Is grate cleaning on” (0x218A) == 1** i spełnione warunki (`[BO+0xBA]`, flagi `[r5]`, `[r7+0x1C]`, wynik `0x80285AC`);
 - wtedy wywołanie **`0x08064232`** (ruch rusztu = wyjście rusztu) i `[r6]++`; poza tym licznik `[r6+2]` do 0x12C (300) i flaga `[r6+6]` (zakończenie fazy).
 Wniosek: **czyszczenie to podfaza stanu 1**, liczba czyszczeń = „Grate cleaning number”; etykieta „Czyszczenie” (7) w tabeli GUI nie jest nigdzie ustawiana. W naszej emulacji ścieżka nie działa (brak wywołania: flagi rusztu niewłączone) – do sprawdzenia po włączeniu „Is grate cleaning on” i konfiguracji rusztu. Okresowe alarmy 160/161 (suma paliwa) to oddzielne przypomnienie serwisowe.
+
+## Test: zadana 50 °C (limity 45–60), spadek temperatury kotła od ~70 °C do ~8 °C (`tools/burner_cold_sweep.py`, runda 15) [W w emulacji]
+Konfiguracja: „Boiler program” 3 (ręczny), zadana ręczna 50 (RAM `0x200210B6`), limity wyniku: dolny 45 (`0x200210B4`), górny 60 (`0x200210B2`) – wynikowa zadana (0x2004) = **50** (limity działają jako obcięcie, nie zmieniają wartości w zakresie). Temperatura (odczyt 0x2001, 0,1 °C) malała o ok. 0,06 °C/s.
+- Odczyt > 40 °C: tryb **2**, stan 0, wszystko 0 % (kocioł „zadowolony”: brak grzania).
+- Przy odczycie ok. **40,0 °C = zadana (50) − „Boiler on histeresis” (10)** tryb → **3**, stan 0→1 (t = 657,66 s), dmuchawa 20 %, moc 30 %; po 600 s → stan 2 (30 %). Palnik się **odpala** i grzeje dalej przy dalszym spadku do ~8 °C (dolny zakres czujnika w emulacji).
+Wniosek: próg załączenia = **zadana − histereza ON (10 °C)**; histereza OFF = 0 (tryb 2 od zadanej w górę). Dolne limity zadanej (45/60) tylko przycinają wynik. Czujnik w emulacji nie schodzi poniżej ≈ 8 °C (kalibracja), alarm czujnika nie wystąpił w tym zakresie [Ś].
