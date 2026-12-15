@@ -181,3 +181,13 @@ Funkcja modulacji (`enter5` / pętla stanu 5; `r8 = BO`, `sb = BO+0x270`, `r4 = 
 5. **Watchdog płomienia w modulacji** (`0x08063AB8`): licznik `BO+0x15C` rośnie, gdy obydwa czujniki/wejścia obecności płomienia (`[BO+0x1AC]`, `[BO+0x1B4]`) zgłaszają brak; po **3001 tikach (≈ 5 min)** → flaga `BO+0x15A` = 1 i alarm **140** (`0x8C`, jeśli `[BO+0x1E4]==0`), reset stanu `BO+0x269 = 0`. Licznik zerowany, gdy płomień wykryty. (To trzecie miejsce alarmu 140 z `ALARMY.md`; próg 5 min w stanie 5 vs 30 min w stanie 2.)
 
 Wniosek dla sterownika zastępczego: dozowanie = cykl stały `[BO+0x270]` (przy domyślnej konfiguracji), czas podawania `= moc% · kalibracja / 100`; zmiany mocy ograniczone do +30 %/s w górę i nagłego zdjęcia (→ 0) przy przekroczeniu o ≥ 21 %.
+
+## Runda 34 – weryfikacja dozowania i watchdoga płomienia w emulacji (`tools/dose_probe.py`) [W]
+
+Stan 5, domyślna konfiguracja: `BO+0x270` (cykl) = **200** tików palnika (20 s), `BO+0xFA` = **30**, `BO+0x114` = **400**.
+- `EE = zadana` (50–54 %); `ON1 = EE·FA/100 = 50·30/100 = 15`, `OFF1 = 200 − 15 = 185`; `ON2 = ON1·BO+0x114/100 = 15·400/100 = 60`, `OFF2 = 140` – **zgodne co do jednostki ze wzorem z rundy 33** (przy EE = 54: ON1 = 16, ON2 = 64 ✓). 
+- Zmiana „Feeder rate” 0x2272 (130 → 300) **nie zmienia** `BO+0xFA` ani czasów – `BO+0xFA` pochodzi z innego źródła (kalibracja wydajności, runda 7: `BO+0x270/0x274/0xFA`), a 0x2272 działa gdzie indziej (np. przeliczenie kg/h) [Ś]. 
+- Moc mierzona `F0` dochodzi do zadanej bardzo wolno (30 → 50 w ≈ 360 s – to wygładzanie 20-próbkowe, nie limiter +30/s; limiter w praktyce nie hamuje, bo różnica `zadana − F0` ≤ 30). 
+- **Watchdog płomienia w stanie 5 – potwierdzony:** po odcięciu płomienia (jasność 4500) licznik `BO+0x15C` rośnie o 10 na sekundę, w 60 s = 198, w 330 s = 2898, po ≈ 300 s od utraty płomienia osiąga **3001** → `BO+0x15A = 1`, **stan palnika = 10 (Alarm)**, wszystkie wyjścia czasowe (`ON1/OFF1/ON2/OFF2`) zerowane. Alarm 140 powstaje tu z ≈ 5 min opóźnieniem (nie 30 min jak w stanie 2). 
+
+Poprawka do wzoru: czas włączenia podajnika w ticach 100 ms = `EE%·FA/100` w cyklu 20 s (np. 50 % → 1,5 s podawania co 20 s przy FA = 30). 
