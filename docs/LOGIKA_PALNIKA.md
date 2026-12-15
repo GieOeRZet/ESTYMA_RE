@@ -18,7 +18,7 @@ Surowe u16 w TPDO2 w0 CAN IO BIG → 0x2001 [dC]: raw<768 → 0 (zwarcie/brak), 
 
 ## Otwarte (kolejne przebiegi)
 - Źródło „żądania pracy” `obj+0x1C4`: nie znaleziono zapisów (tylko odczyty w 0x8062E36/0x8062E76 i ustawianie przez wskaźnik r5 w 0x08062B0C). Hipoteza: ustawiane pośrednio przez metodę wirtualną obiektu z `[obj+0x180]` (wynik 0/1/2 + odczyt temperatury `obj+0x112`, progi 0x2BC=70,0 °C i 0x2A8=68,0 °C przesuwane o 10·`obj+0x284`).
-- Osiem wariantów klas palnika (`mov r0,#0x1C6` w 0x0805FF64…0x080612E0) – inne typy paliw/palników; aktywny wariant zależy od parametrów (0x370A „Boiler image selector” = 3, tryb `obj+0xF2`).
+- [SKORYGOWANE w rundzie 42] Klasy z `mov r0,#0x1C6` (0x0805F1C8…0x080612E0, 11 vtable w 0x0808EEC0…0x0808F5C0) to widoki GUI (TouchGFX), NIE warianty palnika. Palnik ma jedną klasę (vtable 0x80A1BB0).
 - Plan: wstrzyknąć stan obiektu (flaga 0x1C5=1, stan 0) oraz sprawdzić zapisy do RPDO podczas pracy; potem zmapować bity wyjść na zapalarkę/dmuchawę/podajniki.
 
 ## Aktualizacja: naprawa limitu emulatora + zapisy do `obj+0x1C4` (runda 4, cel: logika zastępująca sterownik)
@@ -453,3 +453,12 @@ Test `TMAX=100 TSTEP=0.2 tools/pellet_cycle.py 450 700 2200` (płomień od 450 s
 Test `FOFF=1150 TMAX=100 TSTEP=0.2 tools/pellet_cycle.py 450 700 3000` (płomień gaśnie w 1150 s): stan 6 (wejście 967 s) kończy się w **t=1340 s → stan 0** (≈190 s po zgaśnięciu płomienia; zgodnie z kodem: min. 3 min „Burning off time”, sprawdzenie płomienia po 1200 tikach). W stanie 0 przy `mode=2` palnik stoi (dmuchawa 0, moc 0) – brak ponownego startu dopóki temperatura nie spadnie i `mode` nie wróci do 3.
 **Pełny cykl pellet zamknięty [W]:** 0 →7 (czyszczenie, dmuchawa 100 %, ~380 s) →1 (rozpalanie, do 3 prób, każda ≤600 s, potem alarm 139) →2 (rozżarzanie 60 s, dmuchawa 40 %) →5 (modulacja PID) →[mode=2] 6 (wygaszanie, dmuchawa 50 %, czeka na brak płomienia, ≥3 min) →0 (postój) →[mode=3] 7 ...
 Gałąź „cykl palnika pellet” uznana za domkniętą; otwarte: histerezy mode (zadana±hist w skali rzeczywistej), cykl wood (typ 1/2).
+
+
+## Runda 42 – czy firmware jest „pod różne kotły”? Co wybiera typ kotła [W]
+Pytanie użytkownika: czy ten sam soft obsługuje różne kotły zależnie od wyboru/rejestru. Wynik badania:
+- **Jeden obraz, jedna klasa palnika.** Palnik tworzony bezwarunkowo w budowniczym systemu (`0x080101AC`, wywołanie `0x08010CC4` → konstruktor `0x0801F310`, vtable `0x80A1BB0`, obiekt `+0x360`). Brak fabryki wybierającej wariant palnika. Wcześniejsza teza „8 wariantów palnika” była błędna (to widoki GUI, 11 vtable 0x808EEC0…).
+- **`0x370A Boiler image selector` (0..3)**: jedyny czytelnik to ogólny odczyt tabeli parametrów (`0x08021664`, 28 odczytów przy starcie) i GUI – wybiera **tylko bitmapę kotła** (KATALOG_EKRANOW: 0/3 wysoki czerwony, 1 szafka z podajnikiem, 2 duży z lejem). **Nie wpływa na sterowanie** (brak zapisów, brak odczytów w logice).
+- **Typ/konfiguracja realnie zmieniająca logikę** (wszystko parametry, nie kod): `0x299F` Burning type (0 pellet / 1 drewno / 2 drewno→pellet [Ś]), `0x2105` Heating configuration (liczba obwodów CO 0..4), `0x2106` Hot water configuration, `0x2107` Buffer configuration, `0x2108` Solar configuration, `0x3500` Main module type, `0x3502` CH expansion module type, `0x3505` czujnik zewn., `0x3525` Additional fuel storage, `0x3707` EGT sensor type, `0x3629` Energy meter type, tryby CO ręczny/pogodowy; oraz wykryte moduły CAN (autokonfiguracja `0x3501`, resolver `0x0802837C`).
+- `0x2125 Device type`=1000070001 i `0x3712 Blower type`=3 (RO) – identyfikacja/tylko odczyt, niepodpięte do logiki w testach [Ś].
+**Wniosek dla zamiennika sterownika:** logikę trzeba zbudować jako jedną maszynę z parametrami konfiguracyjnymi powyżej; „wybór kotła” = zestaw nastaw (Burning type, konfiguracje hydrauliczne, zestaw modułów), a nie osobne algorytmy.
