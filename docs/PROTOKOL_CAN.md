@@ -248,3 +248,30 @@ CSV) niezależnie od testowanego słowa — wygląda to na zbiorczy efekt "obecn
 a nie czyste mapowanie danych na pojedynczy parametr. Zgodne z §3 (CAN IO BIG 0x56+0x57 razem),
 ale dokładna semantyka 0x57 pozostaje niejednoznaczna – wymaga ostrożniejszej izolacji (osobno
 heartbeat vs TPDO, dłuższe okno ustabilizowania) niż prosty sweep słów; odłożone, niski priorytet.
+
+## 5d. Ramka `0x201` = moc dmuchawy dla węzła 1 (RPDO) [W]
+
+Rozwiązuje `[N]` z §5b („0x201 co 1 s, zawartość `00 00 10 0e`, znaczenie nieznane”).
+Łańcuch (dynamicznie: hook na `CanSend` → LR → wywołujący):
+- Funkcja rampy dmuchawy `0x080258D8` (znana z `LOGIKA_PALNIKA.md`) wylicza moc dmuchawy w % i
+  rozsyła ją do trzech ujść: `[+0x14+8]` → PWM TIM2 (lokalnie, znane), **`[+0x14+0xC]` → obiekt
+  `0x200111E0`**, `[+0x14+0x10]` → wartość %·100.
+- Obiekt `0x200111E0` ma generyczny setter `0x080280AC` (`+6` = wartość) i wzorzec 3-stanowy
+  `0x08028D68` (`+8`: 1 → 0, 2 → 1, inaczej wartość z `+6`), potem metoda wirtualna `+8` =
+  `0x0801F246(obj, v)`, która zapisuje **`v·36`** jako u16 LE do bajtów 2–3 ramki i wysyła ją przy
+  zmianie; `0x0801F224` dosyła ją co 10 cykli.
+- **Ramka `0x201` (DLC 8): bajty 2–3 = moc dmuchawy [%] × 36** (100 % → `10 0E` = 3600,
+  50 % → `08 07` = 1800), reszta zera. Węzeł 1 to najpewniej zewnętrzny sterownik wentylatora
+  (EC) — panel steruje dmuchawą **równolegle** lokalnym PWM i po CAN.
+- Weryfikacja: `Blower test` (0x2283) = 2 → `0x201` stale `00 00 10 0e`, `Burner blower` = 100 %;
+  = 1 → stale `00 00 00 00`.
+
+## 7b. Przyczyna wcześniejszych negatywów testów wyjść: wartość 1 = „wymuś WYŁ”, nie „ZAŁ” [W]
+
+Wszystkie 22 parametry `… test` (`parametry.csv`) mają zakres 0–2 i działają w tym samym 3-stanowym
+wzorcu co sterowniki pomp/mieszaczy (`0x0806967C`/`0x08069428`) i obiekt dmuchawy powyżej:
+**0 = automatyka, 1 = wymuszone WYŁĄCZENIE, 2 = wymuszone ZAŁĄCZENIE**. Skrypty
+`outtest_working.py`/`outtest_idle.py`/`outtest_gpio.py`/`outtest_withmods` zapisywały **1**, czyli
+wymuszały wyłączenie wyjścia, które w spoczynku i tak było wyłączone — stąd zerowe różnice.
+Dodatkowo nie monitorowały ramki `0x201`. Negatywy z §7/§7a i z `ANALIZA_FUNKCJI.md` są więc
+**artefaktem metody, nie cechą firmware** — powtórka z wartością 2: `tools/outtest_force_on.py`.
