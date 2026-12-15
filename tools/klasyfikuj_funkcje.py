@@ -14,6 +14,23 @@ F=[]
 for m in re.finditer(r'^// ===== (\S+) @ (0x[0-9a-f]+) size=(\d+) =====',open('/home/user/estyma_re/docs/dekompilacja/FW2213TK_ghidra.c').read(),re.M):
     F.append((int(m.group(2),16),int(m.group(3)),m.group(1)))
 F.sort()
+# --- ZNANE DANE w obszarze kodu (RE zasobow GUI, MAPA §19-20): piksele fontow, tablice glifow, tablica bitmap, wskazniki tekstow, teksty
+def _glyph_end(t):
+    p=t
+    while True:
+        off,uni,w,h,top,left,adv,fl,x=struct.unpack_from('<IHBBBbBBH',D,p-B)
+        if fl!=0xff or x!=0: return p
+        p+=14
+DATA=[(0x8037978,0x8039e20,'piksele fontu 1'),(0x8039e20,0x803bdf0,'piksele fontu 5'),(0x8029490,0x802d90c,'piksele fontu 3'),
+      (0x802d90c,0x80319b4,'piksele fontu 6'),(0x80319b4,0x8034c00,'piksele fontu 2'),(0x806d598,0x806dcd0,'piksele fontu 4'),
+      (0x8064450,0x8065300,'tablica BitmapData'),(0x80697b8,0x806d598,'tablica wskaznikow tekstow'),
+      (0x8074a2c,CODE_END,'napisy UI (teksty)')]
+for t in (0x8068218,0x806dcd0,0x806eafc,0x806f030,0x8074730,0x807483c): DATA.append((t,_glyph_end(t),'tablica glifow'))
+def in_data(a):
+    for x,y,n in DATA:
+        if x<=a<y: return n
+    return None
+F=[f for f in F if not in_data(f[0])]
 # --- luki poza granicami Ghidry (Ghidra pokryla ~250 KB z ~600 KB kodu): kandydaci na poczatki funkcji =
 #     cele BL (z dekodowania enkodowania T1 na kazdym polslowie, cel zaczyna sie od PUSH lub jest w katalogu/wykonany),
 #     poczatki ze starego katalogu, wykonane bloki zaczynajace sie od PUSH (docs/pokrycie_dynamiczne.json)
@@ -23,7 +40,18 @@ def _gaps():
         if a-cur>=16: g.append((cur,a))
         cur=max(cur,a+max(sz,2))
     if CODE_END-cur>=16: g.append((cur,CODE_END))
-    return g
+    out=[]
+    for a,b in g:
+        segs=[(a,b)]
+        for x,y,_n in DATA:
+            ns=[]
+            for u,v in segs:
+                if y<=u or x>=v: ns.append((u,v));continue
+                if u<x: ns.append((u,x))
+                if y<v: ns.append((y,v))
+            segs=ns
+        out+= [(u,v) for u,v in segs if v-u>=16]
+    return out
 def _is_push(a):
     h=struct.unpack_from('<H',D,a-B)[0]
     return (h&0xFF00)==0xB500 or (h&0xFF00)==0xB400 or h==0xE92D
@@ -239,6 +267,24 @@ for _ in range(2):
                 top,cnt=collections.Counter(nb).most_common(1)[0]
                 if cnt>=4: cls[a]=(top+'?',cls[a][1]+['sasiedztwo: %s'%top],cls[a][2],cls[a][3],cls[a][4])
 
+# --- pokrycie per ekran GUI (tools/pokrycie_ekranow.py): szkielet TouchGFX = kazdy ekran, widok Estymy = 1-2 ekrany
+_pe='/home/user/estyma_re/docs/pokrycie_ekranow.json'
+SC=collections.defaultdict(set);NS=0
+if os.path.exists(_pe):
+    PE=json.load(open(_pe));NS=len(PE)
+    for k,bl in PE.items():
+        for b in bl:
+            o=b if b in info else owner(b)
+            if o: SC[o].add(k)
+    for a in info:
+        c,why,g,k,nc=cls[a];nS=len(SC.get(a,()))
+        if not nS or c=='DANE' or c in('APP_LOGIKA','HAL_STM32','FREERTOS') or (c in('GUI_ESTYMA','TOUCHGFX') and not why[0].startswith('RAM')): continue
+        if nS>=0.9*NS and c not in('GUI_ESTYMA',):
+            cls[a]=('TOUCHGFX?',why+['wykonywana na %d/%d ekranach (szkielet)'%(nS,NS)],g,k,nc)
+        elif nS<=2 and NS>=8 and c not in('GUI_ESTYMA',):
+            cls[a]=('GUI_ESTYMA?',why+['tylko na %d/%d ekranach (widok)'%(nS,NS)],g,k,nc)
+print('pokrycie per ekran: ekranow',NS,'funkcji z danymi',len(SC))
+
 # --- kierunek wywolan bl (bez wirtualnych): biblioteka nie wola bezposrednio aplikacji.
 #     APP: domkniecie w gore (wolajacy) od pewnej aplikacji; LIB: domkniecie w dol (wolane) od pewnej biblioteki.
 dcall=collections.defaultdict(set);dcaller=collections.defaultdict(set)
@@ -272,6 +318,9 @@ print('seed app',len(APPSEED),'-> w gore',len(APPUP),'| seed lib',len(LIBSEED),'
 for a in info:
     if VTCNT[a]>=3:
         c,why,g,k,nc=cls[a]; cls[a]=(c,why+['metoda bazowa w %d vtable'%VTCNT[a]],g,k,nc)
+for x,y,n in DATA:
+    cls[x]=('DANE',['znany zasob GUI: '+n],set(),collections.Counter(),0);F.append((x,y-x,'DANE_'+n.replace(' ','_')))
+F.sort()
 for a,sz,nm in F:
     c,why,g,k,nc=cls[a]
     if nm.startswith('LUKA_') and sz>4096 and c!='DANE' and not c.endswith('?'):

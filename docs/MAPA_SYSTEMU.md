@@ -286,3 +286,53 @@ Precyzyjny podział wymagałby sygnatur TouchGFX (FLIRT/BSim z biblioteki `touch
 
 - Piksele fontów leżą **w obszarze kodu** (0x08029490–0x0803BDEF, 0x0806D598), wstawione między funkcje. To wyjaśnia bloki „DANE”/źle zdekodowane w klasyfikacji §18 (0x08029490, 0x080319B4, 0x08037978 itd.).
 - Wyjście: arkusze `zasoby/fonty/font_N_hXX.png` (glify ×2) i `zasoby/fonty.tsv` (font, unicode, znak, wymiary, top/left/advance, offset).
+
+## 21. Klasyfikacja funkcji — wersja 2 (krok „doprecyzowanie”)
+
+Zmiany względem §18 (`tools/klasyfikuj_funkcje.py`, wynik `docs/klasyfikacja_funkcji.tsv`):
+1. **Znane dane w obszarze kodu** odjęte od „kodu” (z RE zasobów, §19–20): teksty UI 0x08074A2C–0x080A6000 (≈ 190 KB), piksele 6 fontów (≈ 63 KB), tablice glifów, tablica `BitmapData`, tablica wskaźników tekstów 0x080697B8 (15,8 KB). W §18 były one błędnie liczone jako funkcje (stąd część „LIB-TouchGFX 96%” w 0x08098000+). Luki Ghidry przecięte z tymi zakresami (297 dodatkowych bloków).
+2. **Pokrycie per ekran GUI** (`tools/pokrycie_ekranow.py` → `docs/pokrycie_ekranow.json`, 18 ekranów): funkcja wykonywana na ≥ 90% ekranów bez RAM aplikacji → `TOUCHGFX?` (szkielet); na 1–2 ekranach → `GUI_ESTYMA?` (widok). **Walidacja na kotwicach ze ścieżek źródeł:** kotwice TouchGFX wykonane na ekranach to 7 × „wszystkie”, 0 × „1–2” (reguła szkieletu wsparta); kotwic Estymy wykonanych na ekranach jest tylko 1 (leży w „1–2”) — reguła widoku ma **słabą walidację** [N/Ś].
+3. Kierunek wywołań i vtable bez zmian (§18).
+
+**Wynik (bajty, 612 706 B; w tym 303 KB = 49% to dane):**
+
+| klasa | funkcji | bajty | % kodu bez danych (309 KB) |
+|---|---|---|---|
+| APLIKACJA (logika + GUI Estymy), pewne + `?` | 662 | 180 KB | 58% |
+| BIBLIOTEKI (TouchGFX, FreeRTOS, HAL, runtime), pewne + `?` | 773 | 86 KB | 28% |
+| NIEUSTALONE (`NIEOSIAGALNA`, `INNE?`) | 451 | 43 KB | 14% |
+Pewne (bez `?`): aplikacja 85 KB (27%), biblioteki 18 KB (6%). Nieustalone spadło z 23% (§18) do 14% kodu.
+
+**Ograniczenia:** 14% nadal nieustalone (funkcje bez wykonania w żadnej fazie, bez RAM aplikacji, bez kotwic); `TOUCHGFX?` (55 KB) to głównie „wykonywana tylko w GUI / na każdym ekranie”, bez dowodu ze źródeł; pokrycie obejmuje tylko 18 odtworzonych ekranów, więc kod widoków niewykonanych w emulatorze (alarmy, harmonogramy, ekrany zależne od modułów) wpada do „nieustalone”. Pełny podział nadal wymaga Ghidry z sygnaturami TouchGFX.
+
+**Mapa obszarów (16 KB):**
+
+| obszar (16 KB) | dominujące klasy (% bajtów) |
+|---|---|
+| 0x08010000 | APP-logika 99 |
+| 0x0801c000 | APP-logika 72, ? 17 |
+| 0x08020000 | ? 63, APP-logika 34 |
+| 0x08024000 | APP-logika 52, ? 24, LIB-runtime 15 |
+| 0x08028000 | DANE 77 |
+| 0x0802c000 | DANE 100 |
+| 0x08030000 | DANE 100 |
+| 0x08034000 | LIB-HAL 55, DANE 44 |
+| 0x08038000 | DANE 87, LIB-TouchGFX 12 |
+| 0x0803c000 | LIB-TouchGFX 48, APP-GUI 47 |
+| 0x08040000 | APP-GUI 45, LIB-TouchGFX 42 |
+| 0x08044000 | LIB-TouchGFX 63, APP-GUI 34 |
+| 0x08048000 | ? 38, APP-GUI 32, LIB-TouchGFX 24 |
+| 0x0804c000 | APP-GUI 39, LIB-TouchGFX 32, DANE 18 |
+| 0x08050000 | APP-GUI 50, LIB-TouchGFX 32, ? 11 |
+| 0x08054000 | APP-GUI 43, LIB-TouchGFX 27, ? 27 |
+| 0x08058000 | APP-GUI 41, LIB-TouchGFX 20, DANE 19 |
+| 0x0805c000 | APP-GUI 58, LIB-TouchGFX 20, ? 16 |
+| 0x08060000 | APP-GUI 37, APP-logika 34, ? 18 |
+| 0x08064000 | APP-logika 23, DANE 23, LIB-TouchGFX 22 |
+| 0x08068000 | DANE 82, APP-logika 14 |
+| 0x0806c000 | DANE 52, APP-logika 23, APP-GUI 13 |
+| 0x08070000 | APP-logika 50, LIB-HAL 29, ? 12 |
+| 0x08074000 | DANE 99 |
+## 22. Ekrany GUI ↔ zasoby (krok 3): `docs/EKRANY_ZASOBY.md`
+
+`tools/ekrany_zasoby.py` + `tools/ekrany_doc.py`: dla każdego węzła z 12 drzew menu (`docs/menu_tree_*.json`, każde z własną konfiguracją) ekran odtworzono ze ścieżki dotknięć i zebrano odczyty tablicy tekstów oraz tablicy `BitmapData` w oknie rysowania. **18 unikalnych ekranów**, 3 węzły z jednej konfiguracji odrzucone (klucz tekstów niezgodny przy odtwarzaniu). Wynik: `docs/EKRANY_ZASOBY.md` (zrzut ekranu + bitmapy specyficzne + teksty PL + tabela dotknięć → nawigacja/parametr, plus odwrotna tabela „bitmapa → ekrany”), `docs/ekrany_zasoby.json`, montaże `zasoby/ekrany/ekran_NN.png`. **76 z 188 bitmap** zaobserwowano na odtworzonych ekranach; 112 nie (ekrany zależne od modułów/alarmów/stanu kotła, animacje, stany przycisków).
