@@ -599,3 +599,15 @@ nie wstrzykuje ramek CAN podczas chodzenia po menu). To wymaga nowego narzędzia
 `Gui()` z okresowym wstrzykiwaniem CAN w tle (podobnie jak `sched.Sim.inject`, ale wywoływane
 między krokami `g.run()`) – nie zrobione w tej rundzie, odłożone jako konkretne zadanie na
 kolejną (narzędzie: "gui + wstrzykiwanie CAN w tle" – rozszerzenie `guisim.py` lub nowy skrypt).
+
+## Pass Ghidra #2 – sprostowanie: "ekran VideRoom PIN" to po prostu linia na ekranie INFO (bez detekcji modułu)
+
+Poprzedni wpis (potrzeba narzędzia GUI+CAN do zbadania "ekranu VideRoom PIN") był błędny –
+`videRoom PIN %d` (string `0x0806f860`) to **statyczna linia na zwykłym ekranie INFO**
+(`< MENU / INFO`, widoczna razem z wersją FW i modelem kotła: "igneoTouch v2.213 TE / Bio Compact
+10kW / videRoom PIN 5460 / Controller by Estyma..."), wyświetlana zawsze, niezależnie od obecności
+jakiegokolwiek modułu VideRoom na magistrali – to po prostu odczyt parametru `VideRoom PIN`
+(0x2170/8560, RO) wyświetlany jako informacja identyfikacyjna panelu (PIN **generowany przez
+panel**, służący do sparowania fizycznego modułu VideRoom z zewnątrz, a nie coś co panel odbiera
+od modułu). Nie wymaga żadnego nowego narzędzia – zrzut `/tmp/cr/vr_info.png` (lokalny,
+niewypchnięty do repo) potwierdza. Zamyka ten wątek całkowicie (nie "potrzebuje kolejnej rundy").
