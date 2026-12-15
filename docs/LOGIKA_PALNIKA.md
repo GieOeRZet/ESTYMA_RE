@@ -441,3 +441,10 @@ Uwaga: czasy to sekundy czasu palnika (1 krok = 1000 tików emu).
 | Płomień + temp. rosnąca do 80 °C | stan 5 trwa; PID zbija moc (95 %, PID 97, dmuchawa 53 %) – **wygaszanie nie następuje** przy samej temp. kotła 80 °C przy mode=3; wygaszanie wymaga zmiany `mode` z `boiler_main_tick` (histereza bufora/kaskady – do zbadania) |
 
 Wniosek: ścieżka pellet startuje sama z `mode`; cykl prób = 3 × (czyszczenie → rozpalanie 600 s) → alarm 139. Sekwencja zgodna z opisem użytkownika (Postój → Czyszczenie → Rozpalanie). Otwarte: co przełącza `mode` na wygaszanie (stan 6) w trybie pellet.
+
+### Runda 40 – wygaszanie na ścieżce pellet: normalny wyzwalacz stanu 6 [W emulacja]
+Test `TMAX=100 TSTEP=0.2 tools/pellet_cycle.py 450 700 2200` (płomień od 450 s, temperatura rośnie 0,2 °C/s od 700 s):
+- 5 Modulacja: PID 50→61 %, moc 51→61 %, dmuchawa 37→40 % (tabela blower char), podajnik 1 cyklicznie;
+- po przekroczeniu progu `zadana + histereza górna` kocioł ustawia **`mode=2`** (t=967, T≈≥90 °C emu) → palnik przechodzi **5 → 6 Wygaszanie** (dmuchawa 50 %, podajniki 0, PID 0, moc spada do 0);
+- przy utrzymanym płomieniu (jasność 100) stan 6 trwa bez końca (czeka na zgaśnięcie płomienia, jak w opisie użytkownika: „dmuchawa na wysokich obrotach do zgaśnięcia”). Wcześniejszy test z T=80 °C nie wygasił, bo próg (zadana 65 + histereza) w skali emulatora leży wyżej.
+**Normalny cykl pellet:** 0 → 7 → 1 → 2 → 5 → (mode=2) 6 → 0; poprawia tezę z rundy 6 („5→8→0”) – to była ścieżka z mode=1 / poke’a.
