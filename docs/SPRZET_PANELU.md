@@ -39,7 +39,7 @@ Pamięć trwała: **flash wewnętrzny** (parametry; funkcje `0x0801DB08`, `0x080
 | Peryferium | Piny | Rola |
 |---|---|---|
 | CAN2 | PB12 RX, PB13 TX (AF9) | magistrala modułów (CAN1 nieużywany) |
-| TIM2 CH1 | PA0 (AF1) | PWM dmuchawy (PSC 4, ARR 30000 → 1 kHz) |
+| TIM2 CH1 | PA0 (AF1) | PWM dmuchawy (PSC 4, ARR 30000, zegar timera 90 MHz → ≈ 600 Hz) |
 | TIM3 | PC9 (CH4, AF2), PA7 | PWM/wyjście [N] (ARR 100) |
 | SPI5 | PF7/8/9 (AF5) | skonfigurowane; **użycie nie ustalone** [N] (może pozostałość) |
 | GPIO PD11, PG2 (+PG3, PB14) | wyjścia pull-up | **piny diagnostyczne TouchGFX** (API `GPIO::set/clear/toggle(id)` @ `0x08066BFA/0x08066C12/0x08066C2A`, tablica {port,pin} @ RAM 0x2000108C) — nie funkcjonalne [Ś] |
