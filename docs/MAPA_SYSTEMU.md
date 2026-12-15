@@ -298,7 +298,7 @@ Zmiany względem §18 (`tools/klasyfikuj_funkcje.py`, wynik `docs/klasyfikacja_f
 
 | klasa | funkcji | bajty | % kodu bez danych (309 KB) |
 |---|---|---|---|
-| APLIKACJA (logika + GUI Estymy), pewne + `?` | 662 | 180 KB | 58% |
+| APLIKACJA (logika + GUI Estymy), pewne + `?` | 1043 | 180 KB | 58% |
 | BIBLIOTEKI (TouchGFX, FreeRTOS, HAL, runtime), pewne + `?` | 773 | 86 KB | 28% |
 | NIEUSTALONE (`NIEOSIAGALNA`, `INNE?`) | 451 | 43 KB | 14% |
 Pewne (bez `?`): aplikacja 85 KB (27%), biblioteki 18 KB (6%). Nieustalone spadło z 23% (§18) do 14% kodu.
