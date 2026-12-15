@@ -172,3 +172,13 @@ z wynikiem resolvera `FUN_0802837c` (dla modułów wykrywanych automatycznie) lu
 parametru (dla liczby obwodów CO). To domyka główny cel sesji na poziomie koncepcyjnym; dalsza
 praca to już tylko wyczerpujące zebranie wszystkich kombinacji i głębsze przeszukanie (przewijanie
 list, głębsze menu ustawień) – następne rundy.
+
+## 17. Dodatek – wyjścia fizyczne ROZWIĄZANE (22/22) + ramka 0x201
+
+- Długo otwarty wątek „fizyczny zapis testu wyjścia” zamknięty: parametry `… test` są 3-stanowe
+  (0=auto, 1=wymuś WYŁ, 2=wymuś ZAŁ); wcześniejsze negatywy wynikały z zapisu 1 zamiast 2 i z
+  niemonitorowania ramki `0x201`. Pełna mapa 22 wyjść → bajt/bit RPDO: `PROTOKOL_CAN.md` §7c.
+- `0x201` = moc dmuchawy %·36 dla węzła 1 (zewn. sterownik wentylatora), równolegle z PWM TIM2 (§5d).
+- Testy podajników są impulsowe (autokasowanie ~1 s, `0x08063F88`).
+- Konsekwencja dla zastąpienia panelu: znany jest komplet bitów, którymi panel steruje wyjściami
+  przez CAN IO BIG / CAN IO 0 / moduły 0x27x.

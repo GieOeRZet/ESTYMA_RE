@@ -304,12 +304,12 @@ Uzupełnione o wcześniejsze testy z wartością 1 (wymuszone WYŁ) z §7.
 | Silnik magazynu paliwa 1 (0x351E) | 0x27F | B0 0x02 | |
 | Silnik magazynu paliwa 2 (0x351F) | 0x27F | B0 0x04 | |
 | Pompa solarna (0x311F) | 0x445 (CAN IO 5) | B2 0x01 + B6 0x01 | |
-| Podajnik palnika (0x2295) | — | — | brak reakcji ani na 1, ani na 2 – najpewniej blokada (interlock) poza stanem pracy palnika |
-| Podajnik zasobnika (0x2259) | — | — | j.w. |
+| Podajnik palnika (0x2295) | 0x356 (BIG) | B2 0x01 | [Ś] widoczne tylko przy podtrzymywaniu testu=2 (zapis co 100 ms) |
+| Podajnik zasobnika (0x2259) | 0x456 (BIG) | B0 0x01 | [Ś] test jednorazowy: `0x08063F88` kasuje go do 0 po ~1 s – trzeba ponawiać |
 
 Wnioski: (1) większość wyjść kotła/palnika siedzi w CAN IO BIG `0x256` (B0/B1); obiegi CO3/4 i
 mieszacze 3/4 – w CAN IO 0 (`0x240/0x340/0x440`); osprzęt dodatkowy (czyszczenie, cyrkulacja,
 magazyn paliwa, mieszacz powrotu) – w ramkach `0x27x` (handler „gateway” = moduły rozszerzeń).
-(2) Podajniki są chronione blokadą – do sprawdzenia testem w wymuszonym stanie pracy palnika.
+(2) Testy podajników są impulsowe (autokasowanie ~1 s w `0x08063F88`) – stąd brak efektu w oknie stanu ustalonego; przy ponawianiu zapisu widać bity. Komplet: 22/22 wyjść zmapowane.
 (3) Zamyka wątek „fizyczne wyjścia testowe” z `MAPA_SYSTEMU.md` §12 (wcześniejsze negatywy = błąd
 metody, §7b).
