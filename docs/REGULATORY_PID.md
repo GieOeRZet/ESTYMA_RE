@@ -118,3 +118,16 @@ Wartości efektywne dla ustawień domyślnych (`speed=10`), uchyb `e` w dC (0,1 
 Weryfikacja z pomiarem (`pid_step.py`): dla e obciętego do 100 człon całkujący daje `Ki·e = 0,04·100 = +4 %` na krok – dokładnie obserwowane „+4 % co 60 s”. Skok uchybu daje impuls `Kp·Δe + Kd·Δ²e` (kilkadziesiąt %), który wypycha wyjście do 100 %, a po powrocie `e` do stałej wartości wyjście zsuwa się do dolnej granicy (50 %) i znów narasta. [W]
 
 Wymagania dla implementacji: regulator PID w postaci przyrostowej, okres 60 s, wyjście w % obcinane do [Min power, Max power], wejście = uchyb (10·zadana_po_rampie − PV[dC]) obcięty do ±100.
+
+## Jak wyjście PID trafia do palnika (`boiler_main_tick`, `0x08068BD8..0x08068C3A`) [W co do przepływu, Ś co do nazw]
+
+Obiekt kotła `0x20020ED4`: `+0x11E` = Min power, `+0x11F` = Max power, `+0x130` = Power regulator % (0x20021002 – wyjście PID, s16). Przepływ co tik:
+1. Kolektor odbiorników (`0x08020CD2`) zwraca sumę zapotrzebowania mocy `P_odb` (bajt `sp+5`, suma żądań odbiorników ≤ 100 %). Gdy `P_odb < Max power`, kolektor jest wołany ponownie z listą odbiorników (odświeżenie).
+2. **Pułap mocy** `cap = max(P_odb, Min power)` (nie schodzi poniżej Min power).
+3. Wybór trybu: 
+   - gdy flaga trybu testowego/ręcznego `[r7]==1`: pułap = Max power, moc = wartość ręczna `[r7+4]/10`; 
+   - gdy tryb wyboru źródła zadanej `[sb+8]` jest różny od 0 i 2: pułap = Max power; 
+   - w trybach 0 i 2 (normalna praca) pułap = `max(P_odb, Min power)`.
+4. Wołana jest metoda palnika (vtable `+4`) z argumentami: **moc = wyjście PID (`+0x130`)**, **pułap = cap**. Palnik przycina moc do pułapu.
+
+Wniosek: regulator PID mocy wylicza moc od uchybu temperatury kotła (50–100 % w pracy), ale **faktyczna moc palnika nie przekracza sumy mocy żądanych przez odbiorniki** (z dolnym ograniczeniem Min power); stąd w emulacji bez odbiorników moc zostaje na Min power. Parametr „Virt. consumer maximal power” (0x300F, 100 %) ustala moc odbiornika wirtualnego (podstawowe zapotrzebowanie), które pozwala PID osiągać pełny zakres.
