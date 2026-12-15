@@ -191,3 +191,19 @@ Stan 5, domyślna konfiguracja: `BO+0x270` (cykl) = **200** tików palnika (20 s
 - **Watchdog płomienia w stanie 5 – potwierdzony:** po odcięciu płomienia (jasność 4500) licznik `BO+0x15C` rośnie o 10 na sekundę, w 60 s = 198, w 330 s = 2898, po ≈ 300 s od utraty płomienia osiąga **3001** → `BO+0x15A = 1`, **stan palnika = 10 (Alarm)**, wszystkie wyjścia czasowe (`ON1/OFF1/ON2/OFF2`) zerowane. Alarm 140 powstaje tu z ≈ 5 min opóźnieniem (nie 30 min jak w stanie 2). 
 
 Poprawka do wzoru: czas włączenia podajnika w ticach 100 ms = `EE%·FA/100` w cyklu 20 s (np. 50 % → 1,5 s podawania co 20 s przy FA = 30). 
+
+## Runda 35 – korekta nazw: pola dozowania to parametry użytkownika [W]
+
+Mapowanie `BO+offset → RAM parametru` (BO = `0x20020C4C`, `parametry.csv`):
+| Pole BO | Parametr | Wartość domyślna | Rola w dozowaniu |
+|---|---|---|---|
+| `+0xF0` | **0x4005 Burner power [%]** | 0 | moc palnika mierzona/wygładzona (to „moc” z rund 7/31; PID 16389 = 0x4005) |
+| `+0xFA` | **0x2257 Max Feeding [s]** | 30 | współczynnik czasu podawania: `ON₁ = moc%·MaxFeeding/100` (w jednostkach 0,1 s: 50 % → 15 → 1,5 s) |
+| `+0x114` | **0x370B Burner feeder % of stor. feeder** | 400 | drugie wyjście (podajnik zasobnika/magazynu) = `ON₁ · 400 / 100` = 4× dłużej niż podajnik palnika |
+| `+0x270/0x272/0x274` | **0x3700 Storage feeder period [s]** | 20 | okres cyklu (20 s = 200 tików po 0,1 s) |
+| `+0x118` | 0x2253 Burner igniter | 0 | wyjście zapalarki (stan) |
+| `+0x1C4` | 0x299F Burning type | 0 | żądanie pracy (10655) |
+| `+0x276` | – (zadana moc po `SetPower`) | – | |
+
+Zatem „kalibracja podajnika” z rund 7/33/34 to **parametr użytkownika 0x2257 „Max Feeding”**, a nie `Feeder rate` (0x2272, który służy do przeliczeń zużycia kg/h; zmiana 130 → 300 nie wpłynęła na czasy – test rundy 34). 
+Skutek: **dozowanie jest w pełni parametryczne**: `ON_palnik = P% · 0x2257 / 100`, `ON_magazyn = ON_palnik · 0x370B / 100`, okres = 0x3700. W trybie pelletu przy 100 % mocy: 30 jednostek (3 s) co 20 s – dla stanu 1/2 wartości wynikają z innych parametrów (np. „Pellet predose” 0x2256 = 15 s, „Fireup…”).
