@@ -97,3 +97,24 @@ Wnioski [W co do obserwacji, Ś co do składowych]:
 4. Regulator ma stałą pracę w stanie 5; **brak odpowiedzi poniżej Min power**: wyjście nigdy nie spada poniżej 50 % w tym teście (nie badano uchybu ujemnego – PV w emulacji nie przekracza ≈ 79 °C przy zadanej 65 °C wymagałby wejścia ≈ 100 °C [N]).
 
 Do zbadania [N]: odpowiedź przy uchybie ujemnym (zestaw 2), wpływ „Pwr reg. speed”, rzeczywisty dzielnik skali nastaw (literały float w `0x08069308..0x08069334`).
+
+## Dokładny wzór regulatora (runda 29: biblioteka PID `0x080262B6` / `0x08026310`, stała `0x08069420 = 10000.0f`) [W]
+
+**Postać prędkościowa (przyrostowa) PID:**
+- `0x080262B6` (ustaw nastawy) przyjmuje (s0,s1,s2,s3,s4) = (Kp, Ki, Kd, wyjście_min, wyjście_max) i wylicza współczynniki: `a0 = Kp + Ki + Kd`, `a1 = −Kp − 2·Kd`, `a2 = Kd`; zeruje stan (`e₁`, `e₂`, wyjście) gdy ustawiono flagę resetu.
+- `0x08026310` (krok): `u[k] = u[k−1] + a0·e[k] + a1·e[k−1] + a2·e[k−2]`, następnie **obcięcie `u` do `[min, max]`** (gdy flaga `+0x2C == 1`); obcięta wartość jest zapamiętana jako `u[k−1]` – tym samym anty‑windup: po nasyceniu integrator startuje od granicy (dlatego po skoku obserwowano powrót do Min power = 50 %).
+- Równoważnie: `Δu = Kp·(e−e₁) + Ki·e + Kd·(e − 2e₁ + e₂)`.
+
+**Skalowanie nastaw (funkcja `0x0806926C`):**
+`Kp_eff = Kp_param · speed / 10000`, `Ki_eff = Ki_param · speed / 10000`, `Kd_eff = Kd_param · speed / 10000`, gdzie `speed` = „Pwr reg. speed” (0x225A, domyślnie 10). Dla uchybu ≥ 10 °C (zestaw 1, gałąź `0x08069362`) wszystkie trzy wzmocnienia ×5.
+
+Wartości efektywne dla ustawień domyślnych (`speed=10`), uchyb `e` w dC (0,1 °C), krok co ≈ 60 s:
+| Gałąź | Kp | Ki | Kd |
+|---|---|---|---|
+| e ≥ 100 (≥ 10 °C poniżej zadanej) – zestaw 1 ×5 | 0,30 | 0,040 | 2,0 |
+| 1 ≤ e < 100 – zestaw 1 | 0,06 | 0,008 | 0,4 |
+| e ≤ 0 (na zadanej/powyżej) – zestaw 2 | 0,15 | 0,040 | 1,4 |
+
+Weryfikacja z pomiarem (`pid_step.py`): dla e obciętego do 100 człon całkujący daje `Ki·e = 0,04·100 = +4 %` na krok – dokładnie obserwowane „+4 % co 60 s”. Skok uchybu daje impuls `Kp·Δe + Kd·Δ²e` (kilkadziesiąt %), który wypycha wyjście do 100 %, a po powrocie `e` do stałej wartości wyjście zsuwa się do dolnej granicy (50 %) i znów narasta. [W]
+
+Wymagania dla implementacji: regulator PID w postaci przyrostowej, okres 60 s, wyjście w % obcinane do [Min power, Max power], wejście = uchyb (10·zadana_po_rampie − PV[dC]) obcięty do ±100.
