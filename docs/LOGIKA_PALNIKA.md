@@ -277,3 +277,9 @@ Konfiguracja: „Hot water configuration” 0x2106 = 1, „Hot water 1 program�
 - **Załączenie** przy odczycie zasobnika **< komfort − histereza = 40 °C** (spadek: 43,1 → brak; 38,7 → żądanie); **wyłączenie** przy **≥ komfort = 45 °C** (wzrost: 44,0 → nadal żąda; 48,6 → brak): histereza asymetryczna, ładowanie dopóki zasobnik nie osiągnie komfortu [W].
 - Wynikowa zadana kotła przy samym żądaniu CWU 50 °C = **60 °C**: wynik jest podnoszony do dolnego limitu `[kocioł+0x1E0]` (domyślnie 60); bez żądań 7.
 - Pompa CWU (0x2278) w tym teście 0 (brak gotowości źródła – kocioł zimny) – warunki załączenia pompy do zbadania [N].
+
+## Pompy: CWU i kotła w funkcji temperatury kotła (`tools/pump_probe.py`, runda 20) [W w emulacji, progi przybliżone do kroku 4–5 °C]
+Stałe żądanie CWU (zasobnik 17 °C < 40 °C), temperatura kotła zmieniana co 5 °C wejścia (odczyty poniżej – parametr 0x2001):
+- **Pompa kotła (0x2277)**: załącza się przy odczycie rosnącym między 33,5 i 38,1 °C (≈ 35 °C), wyłącza przy spadku między 36,3 i 31,8 °C (≈ 32–35 °C).
+- **Pompa CWU (0x2278)**: załącza się między 42,8 i 46,8 °C (≈ 45 °C, „Boiler minimal pump temperature” 0x2207 = 45), wyłącza między 45,3 i 40,8 °C (≈ 41–45 °C) – histereza ok. 4 °C; wymaga aktywnego żądania CWU (flaga odbiornika 1) i gorącego źródła; gdy żądania brak → pompa 0.
+Wniosek: pompa odbiornika rusza dopiero, gdy kocioł jest „gorący” (≥ ≈ 45 °C), pompa kotła wcześniej (≈ 35 °C) – ochrona przed wychłodzeniem wymiennika [Ś]. Dokładne progi/histerezy z kodu do potwierdzenia [N].
