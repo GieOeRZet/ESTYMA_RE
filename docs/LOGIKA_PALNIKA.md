@@ -375,3 +375,17 @@ Przeszukanie `docs/PARAMETRY.md` pod kątem wartości z rund 21–25. Pola z kod
 | minimalna temperatura powrotu | **0x216C** Boiler minimal return temperature | 35–75 / 50 | [Ś] |
 
 Zasada na przyszłość: przed oznaczeniem czegokolwiek jako [N] najpierw sprawdzić `PARAMETRY.md` (nazwa + zakres + domyślna) i zmapować pole RAM → PID (odczyt SDO lub literał adresu). Wszystkie progi regulacji pomp/CO/CWU/bufora są konfigurowalne – sterownik zastępczy ma mieć tabelę parametrów, a nie stałe.
+
+## Runda 36 – parametry czasowe palnika: co zmienia czas przejścia 1→2 (`tools/timer_probe.py`) [W]
+
+Pełna mapa pól obiektu palnika na parametry: `docs/MAPA_POL_OBIEKTOW.md`. Test: zmiana parametru przez SDO przed startem, żądanie pracy 10655 = 1 trzymane, płomień obecny:
+| Zmieniony parametr | Wartość | Przejście 0→1 | Przejście 1→2 |
+|---|---|---|---|
+| 0x370C Min fire up time [min] (domyślnie 1) | 3 | t = 0 | **t = 600 s** |
+| 0x2290 Incandescing time [min] (domyślnie 1) | 4 | t = 0 | **t = 600 s** |
+| 0x2153 Burner inertia [min] (domyślnie 5) | 10 | t = 0 | **t = 600 s** |
+**Czas rozpalania 600 s jest stały (próg 6001 tików w kodzie) i nie zależy od tych trzech parametrów.** Stan 2 pozostaje do końca testu (1500 s) przy utrzymanym żądaniu – przejście 2→5 wymaga zdjęcia żądania (potwierdza rundy 12/13).
+
+Czytniki parametrów czasowych w kodzie palnika (adresy instrukcji budujących wskaźnik `BO+offset`) [W]: Pellet predose s (`+0xF4`) `0x08063548` (stan 1), Blower power during fire up (`+0x10A`) `0x080633CC`, Burning off burner feeder work time (`+0x10C`) `0x080636D8` (gaszenie), Grate cleaning number (`+0x12A`) `0x08063488`, Burner pause time/power/blower (`+0x166..0x168`) `0x08063B74` (stan 8 „Podtrzymanie”), Incandescing fuel % (`+0x179`) `0x08063C2C/58` (stan 2). 
+**Stan 8 „Podtrzymanie” (`0x08063B58..0x08063C02`)**: pętla co 600 tików × „Burner pause time [min]” (0x3715, domyślnie 0 min = natychmiastowy powrót do `0x08063CC4`); w pauzie podajnik palnika pracuje `ON = MaxFeeding · PausePower(0x3716, 10 %) / 100`, podajnik magazynu `ON · 0x370B/100`, dmuchawa = „Burner pause blower power” (0x3717, 20 %). 
+**Stan 2** ustawia: dmuchawa „Incandescing blower power” i dawkę „Incandescing fuel [%]” (0x299A, 20 %) na drugim wyjściu (`BO+0x30`, `+0x1E`).
