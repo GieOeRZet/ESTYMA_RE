@@ -42,3 +42,35 @@ Interpretacja: moc palnika (0–100 %) jest przeliczana tabelą 5-punktową „c
 
 ## Dozowanie paliwa
 0x2272 Feeder rate [dkg/h] = 130 (kalibracja wydajności podajnika, zob. `BO+0x270..274`); 0x2256 Pellet predose [s] = 15; 0x2257 Max feeding [s] = 30; 0x299B „Increase source temperature” = 20 °C (podbicie zadanej źródła, zob. odbiorniki).
+
+---
+
+## Regulator PID mocy – odczyt z kodu i emulacji (runda 28, `tools/pid_probe.py`)
+
+**Struktura regulatora** (baza `r4 = 0x20020FEC`, funkcja kroku `0x0806926C..0x0806941C`) [W]:
+| Offset | Znaczenie | PID |
+|---|---|---|
+| +6 / +7 | Min power / Max power | 0x2270 / 0x2271 |
+| +8 / +0xA / +0xC | Kp / Ki / Kd (zestaw 1) | 0x227B / 0x227C / 0x227D |
+| +0xE / +0x10 / +0x12 | Kp2 / Ki2 / Kd2 (zestaw 2) | 0x228A / 0x227E / 0x227F |
+| +0x14 | Pwr reg. speed (mnożnik/okres) | 0x225A |
+| +0x16 | wyjście: Power regulator [%] | 0x4006 |
+| +0x18 | flaga włączenia regulatora | – |
+| +0x1C / +0x20 | wskaźniki: wartość zadana / wartość mierzona (temperatura kotła, dC) | – |
+| +0x24 | zadana po rampie | – |
+| +0x2C | obiekt PID (biblioteka `0x080262B6` – ustaw nastawy, `0x08026310` – oblicz) | – |
+
+**Algorytm** (wykonywany co 600 wywołań licznika globalnego; w emulacji przy tiku 100 ms ≈ co 60 s – `licznik mod 600 == 0`; nie wykonuje się, gdy flaga `+0x18 == 0`) [W/Ś]:
+1. **Rampa zadanej:** `[+0x24]` zbliża się do zadanej `[+0x1C]` o 1 °C na krok (±1) – ogranicznik tempa zmian zadanej. 
+2. **Uchyb** `e = 10·[+0x24] − PV` (dC), obcięty do ±100 (±10 °C). 
+3. **Wybór nastaw:** 
+   - `e ≥ 100` (kocioł ≥ 10 °C poniżej zadanej): zestaw 1 ze **wzmocnieniem ×5** (Kp, Ki, Kd mnożone przez 5,0) – agresywne dogrzewanie; 
+   - `1 ≤ e < 100`: zestaw 1 bez mnożnika; 
+   - `e ≤ 0` (powyżej zadanej, w tym ≤ −100): zestaw 2 (Kp2, Ki2, Kd2) – łagodzenie/zbijanie mocy. 
+   Każde wzmocnienie jest skalowane przez „Pwr reg. speed” i stałe z puli literałów (dzielniki float). 
+4. Wyjście regulatora `[+0x16]` (Power regulator %, PID 0x4006) = wynik `0x08026310(e)`, zapis `0x0806941A`. Kolejny użytkownik wyjścia: `boiler_main_tick` (PC `0x08068BEA/BFE/C24/C32`) – obcina je do `[Min power, Max power]` co tik. 
+5. Poza tym wszystkie parametry regulatora są kopiowane przez ogólną funkcję synchronizacji parametrów (`0x08021664`, odczyt co tik – nie jest logiką sterowania).
+
+**Obserwacja w emulacji** (pełny cykl, stan 5 „Modulacja”): `Power regulator` = **53 %** przy domyślnych nastawach i kotle powyżej zadanej (zestaw 2 aktywny), 16 zapisów wyjścia w ciągu symulowanych ~1000 s (≈ co 60 s). [W]
+
+**Znaczenie dla sterownika zastępczego:** sterowanie mocą palnika = PID względem temperatury kotła (nie palnika), krok co 60 s, rampa zadanej 1 °C/min, dwa zestawy nastaw zależne od znaku uchybu, ×5 gdy kocioł ≥ 10 °C pod zadaną, obcięcie do Min/Max power; wynik mocy % trafia do dmuchawy (tabela 5 punktów „blower char.”) i do dawki paliwa (feeder rate). Uwaga: wcześniej opisana „średnia ważona 20 próbek (BO+0xF0)” to *wskaźnik mocy mierzonej z dozowania* (runda 7), a nie wyjście PID.
