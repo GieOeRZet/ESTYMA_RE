@@ -293,3 +293,18 @@ Wspólny sterownik wszystkich pomp (kotła 0x2277, CWU 0x2278, CO 0x2299–0x229
 - Samo **wyliczenie żądania `+0x15`** (progi temperaturowe) leży poza tą funkcją – w emulacji progi pomp zmierzono (pompa kotła ≈35 °C, pompa CWU ≈45 °C z histerezą ≈4 °C, runda 20); odnalezienie kodu wystawiającego `+0x15` pozostaje [N].
 
 Dla sterownika zastępczego: pompa = {tryb: wył./ręczny/auto; żądanie z automatyki; ćwiczenie co 5 dni 51 s}.
+
+## Runda 22 – pompa kotła: skąd bierze się żądanie (`boiler_main_tick`, `0x08068C8E..0x08068DC0`, `tools/pump_demand.py`)
+
+Metoda: w emulacji zaczepiono zapisy do pól `+0xD` obiektów pomp (`0x080696C6` = setter „stan automatyki”) i zapisano adresy wywołujących. Siedem obiektów pomp ma następujących wywołujących: pompa kotła `0x20020FA4` ← `0x08068FC6` (w `boiler_main_tick`), pompa CWU `0x2002216C` ← `0x08071DC6`, pompy CO `0x2002091C/…9F4/…ACC/…BA4` ← `0x0806E826`, solar `0x20022204` ← `0x0807388A`, cyrkulacja `0x20022184` ← `0x080247EE`. [W]
+
+**Pompa kotła** – żądanie `fp[2]` wyliczane przed `0x08068FC2`. Temperatura kotła `T = [sl+0x16]/10` (°C), próg `Tmin = [r4+0xE]` (parametr „Boiler minimal pump temperature”, domyślnie 45 °C [Ś]), program pompy `[sb]` (0/1/2):
+- **Histereza flagi „kocioł ciepły”** (`[sl+0x15]`): ustawiana gdy `T ≥ Tmin − 10`, kasowana gdy `T < Tmin − 12` (stąd zmierzone w emulacji: włączenie ≈ 35 °C, wyłączenie ≈ 33 °C przy Tmin = 45). [W]
+- **Program 0** (`[sb]==0`): żądanie = flaga ciepłego kotła, ale gdy palnik pracuje (`[obiekt+0x11E]`≠0) pompa wymuszona na 1 natychmiast; w przeciwnym razie opóźnienie wyłączenia `600 · [sl]` tików (parametr w minutach), po czym decyzja z `0x08020E20` (stan odbiorników). [W]
+- **Program 1**: wynik z `0x08069158` (osobna funkcja – zależna od odbiorników; do rozbioru). [N]
+- **Program 2**: pompa 1 gdy `T ≥ Tmin` (z `0x0802683C`), 0 gdy `T < Tmin − 1`, między progami bez zmian. [W]
+- **Zabezpieczenie nadrzędne**: gdy `T ≥ 85,1 °C` (`0x353`) lub flaga `[r7]==1` → pompa wymuszona na 1 (`0x08068DBC`) i dodatkowo sygnał do mieszacza (`0x8020DD2`). [W]
+- Zasięg: `T < Tmin` oraz flaga `[r7]==1` powodują również polecenie zamknięcia/otwarcia obiegu przez `0x8020D74` (zawór/mieszacz kotłowy). [Ś]
+- Poza automatyką pompa może być w trybie ręcznym/testowym/wyłączonym (obiekt pompy, tryby 1/2 – patrz „Runda 21”).
+
+Wniosek dla sterownika zastępczego: pompa kotła = `ON` gdy `T ≥ Tmin−10`, `OFF` gdy `T < Tmin−12`, przy pracującym palniku zawsze ON, po wygaszeniu dobieg `[sl]` minut, awaryjnie ON przy ≥ 85,1 °C.
