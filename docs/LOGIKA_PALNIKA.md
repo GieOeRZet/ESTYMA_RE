@@ -270,3 +270,10 @@ Konfiguracja: „Boiler program” = 2 (AUTO), „Heating configuration” 0x210
 | 2332 | temp. spada do ≈ 50 °C → mode **3**, stan 0→**1** (ponowne rozpalanie) | ≈ 50 °C |
 **Wnioski [W]:** (1) start zawsze przy `zadana − histereza ON`; (2) w 5/8 przełączają progi `zadana` (grzej/podtrzymuj, histereza OFF 0); (3) **do 0 prowadzi wyłącznie zdjęcie żądania przez odbiorniki** (wynikowa zadana 7 → mode 1) – kocioł „dogrzewa” tak długo, jak jakikolwiek odbiornik trzyma flagę (CO, CWU, bufor, wirtualny kaskady); (4) ponowny start wymaga i żądania, i spadku temperatury poniżej `zadana − histereza ON`.
 **Odbiorniki** (`0x08020CD2`, lista 7 wskaźników w `[kocioł+8]`, licznik `[+0x50]`): `+0` flaga (1 = chce ciepła), `+2` żądana temperatura (u16, 7 = brak), `+5` moc (0–100, suma ograniczona do 100). Wynik: flaga = OR, temperatura = **maksimum** żądań, moc = suma. Adresy w emulacji: CWU `0x2002214E`, CO1..CO4 `0x200208F2/9CA/AA2/B7A`, bufor `0x200220F8`, wirtualny kaskady `0x20008CD6`. Zapis temperatury CO: `0x0806E6E6` (`calc + korekta`), flagi: `0x0806E4B6`.
+
+## Odbiornik CWU (`tools/cwu_probe.py`, runda 19) [W w emulacji]
+Konfiguracja: „Hot water configuration” 0x2106 = 1, „Hot water 1 program” 0x2014 = 3 (komfort 45 °C), „Hot water 1 histeresis” 0x2212 = 5, „delta source” 0x2216 = 5. Temperatura zasobnika: **TPDO3 CAN IO BIG (`0x3D6`) słowo 0** → param 0x2110.
+- Odbiornik (`0x2002214E`): żądana temperatura = **komfort + delta źródła = 50 °C** (param 0x2111 „needed temp”), moc 100, flaga 1.
+- **Załączenie** przy odczycie zasobnika **< komfort − histereza = 40 °C** (spadek: 43,1 → brak; 38,7 → żądanie); **wyłączenie** przy **≥ komfort = 45 °C** (wzrost: 44,0 → nadal żąda; 48,6 → brak): histereza asymetryczna, ładowanie dopóki zasobnik nie osiągnie komfortu [W].
+- Wynikowa zadana kotła przy samym żądaniu CWU 50 °C = **60 °C**: wynik jest podnoszony do dolnego limitu `[kocioł+0x1E0]` (domyślnie 60); bez żądań 7.
+- Pompa CWU (0x2278) w tym teście 0 (brak gotowości źródła – kocioł zimny) – warunki załączenia pompy do zbadania [N].
