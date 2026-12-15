@@ -322,3 +322,14 @@ Funkcja co tik wylicza stan pompy ładowania zasobnika `r6[0]` (przekazywany do 
 Zgodność z pomiarem rundy 20: pompa CWU załączała się, gdy odczyt kotła rósł do ≈ 45 °C przy zimnym zasobniku (Tz ≈ 17–30 °C) – to próg „kocioł musi być przynajmniej `Tz + Δ`/limit minimalnej temperatury pompy 0x2207 = 45 °C”, który w kodzie wchodzi do wartości `Tk` jako dolne ograniczenie; dokładnego miejsca nałożenia 45 °C nie zlokalizowano [N].
 
 Dla sterownika zastępczego: ładowanie zasobnika = ON gdy źródło ≥ zasobnik + Δ (i ≥ minimalna temperatura pompy), OFF gdy źródło ≤ zasobnik + Δ − 1 °C lub zasobnik ≥ Tmax; okresowe wymuszone ładowanie 30 min co ~5 h.
+
+## Runda 24 – obwód CO: pompa i żądanie do kotła (`0x0806E6E0..0x0806E826`) [Ś]
+
+Funkcja obwodu CO (jeden z czterech: CO1..CO4) kończy się wywołaniem `0x080696C6(pompa CO = obiekt+0x30, stan [obiekt+0x2C])`. Struktura odbiornika `r5` (flaga `+0`, żądana temperatura `+2`, patrz „Odbiorniki”), stan obwodu `r7`, wejścia zewnętrzne `sb`. [W co do przepływu, Ś co do nazw pól]
+
+- **Histereza żądania** (`0x0806E6F0..0x0806E710`): porównanie bieżącej wielkości regulowanej `[r7+8]` z wartością odniesienia `[r7+0x1F]`: żądanie ciepła ustawiane (`[r5]=0` → nowa decyzja 1 w `[r4]`), gdy `ref − 1 ≥ wartość`; podtrzymanie, gdy `ref ≥ wartość` i poprzednia decyzja była 1 (histereza 1 °C). [Ś]
+- **Pompa CO**: jeśli żądanie `[r5]==1` → pompa `[obiekt+0x2C]=1`, licznik dobiegu `[+0x2D]=0`. Brak żądania → licznik rośnie do 10 tików, po czym pompa = 0; żądana temperatura dla kotła ustawiana na 7 („brak”). [W]
+- **Wymuszenia**: `[r5+9]` (tryb „grzej”) → pompa 1 i zadana = `min([r7+0x13],[r7+0x1A])`; `[r5+7]` (tryb „max”) → pompa 1 i zadana = `[r7+0x1A]` (limit górny obwodu); `[sb+1]` (blokada obwodu, np. tryb lato/wyłączony, `0x0806E790`) → pompa 0, żądanie 0, zawór zamknięty; ochrona przed zamarzaniem obwodu: sprawdzenie warunków przez `0x0802516C` dla alarmów (`[r5+0xE]+0x14` i `+0x50`). [Ś]
+- Po każdym przebiegu inkrementowany licznik cykli `[r4+8]` (`0x0806E82C`).
+
+Wniosek: dla sterownika zastępczego obwód CO = (zadana z krzywej/harmonogramu → histereza 1 °C → flaga żądania → pompa ON/OFF z 10‑tikowym dobiegiem, zadana 7 przy braku żądania).
