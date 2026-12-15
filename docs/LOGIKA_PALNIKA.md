@@ -196,3 +196,13 @@ Notatki użytkownika z innego kotła (adres tam + 0x10000 = adres w naszym obraz
 | alarmy | 4, 6, 51, 200, 201 → stan 10 [W] | |
 
 Brak: zmierzone czasy i procenty w realnym kotle. Najlepszy sposób domknięcia: rejestracja tylko-do-odczytu parametrów 8199 (stan), 16389 (moc), 8788 (dmuchawa), 8784 (jasność), 8787 (zapalarka), 8785/8786 (podajniki), temperatury kotła i zadanej – co 1 s z czasem, podczas pełnego cyklu.
+
+## Zadana kotła: „Boiler program” (0x2002) i wynikowa zadana (0x2004) – potwierdzone w kodzie `0x080690BA` (runda 11) [W]
+
+Dane z kotła użytkownika (0x2003 zadana ręczna 60–80, domyślnie 65; 0x2004 wynik, tylko odczyt, w postoju 7; 0x2002 program; 0x2001 = temperatura rzeczywista w 0,1 °C, np. 627 = 62,7 °C) zgadzają się z kodem funkcji obliczającej zadaną (`0x080690BA`, program = `[kocioł+0x1E4]`):
+- **3** → zawsze zadana ręczna `0x2003` (MAN);
+- **1** → zadana ręczna `0x2003`, ale tylko gdy aktywny harmonogram kotła (`schedule_active`), inaczej 7 (MAN wg harmonogramu);
+- **2** → zadana z zapotrzebowania odbiorców (struktura `[kocioł+8]`: flaga + temperatura), brak zapotrzebowania → 7 (AUTO);
+- **0** → jak 2, ale tylko przy aktywnym harmonogramie (AUTO wg harmonogramu);
+- dodatkowo: gdy „Boiler on/off” (`[kocioł+0x87]`=0) lub „Burner external permission” (`[kocioł+0xAC]`=0) → wynik **7**; wynik wg trybu jest podnoszony do dolnego limitu (`[+0x1E0]`, ok. 60) i ograniczany górnym (`[+0x1DE]`).
+Wynik 7 = „brak grzania”. Potwierdza hipotezę użytkownika: 1 i 3 = MAN, 0 i 2 = AUTO. W emulacji ustawienie 0x2002=3 daje realną zadaną (u nas 65 °C zamiast 7), co umożliwia naturalny cykl 5→8→0.
