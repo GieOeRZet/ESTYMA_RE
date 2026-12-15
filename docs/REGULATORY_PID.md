@@ -131,3 +131,17 @@ Obiekt kotła `0x20020ED4`: `+0x11E` = Min power, `+0x11F` = Max power, `+0x130`
 4. Wołana jest metoda palnika (vtable `+4`) z argumentami: **moc = wyjście PID (`+0x130`)**, **pułap = cap**. Palnik przycina moc do pułapu.
 
 Wniosek: regulator PID mocy wylicza moc od uchybu temperatury kotła (50–100 % w pracy), ale **faktyczna moc palnika nie przekracza sumy mocy żądanych przez odbiorniki** (z dolnym ograniczeniem Min power); stąd w emulacji bez odbiorników moc zostaje na Min power. Parametr „Virt. consumer maximal power” (0x300F, 100 %) ustala moc odbiornika wirtualnego (podstawowe zapotrzebowanie), które pozwala PID osiągać pełny zakres.
+
+## Dmuchawa w fazach palnika (runda 30, `tools/blower_probe.py`) [W]
+
+Zapisy „Blower power [%]” (0x4007, RAM `0x20020C9A`) w pełnym cyklu zimnego startu:
+| Stan | Moc dmuchawy | Miejsce zapisu | Źródło wartości |
+|---|---|---|---|
+| 1 Rozpalanie (≈ 600 s) | **20 %** | `0x0806323A` | 0x3005 „Fireup blower power on wood” (20) – ten sam zapis co dla pelletu; 0x2289 „Blower power during fire up” = 30 nie zadziałał w stanie 1 |
+| 2 Rozżarzanie | **30 %** | `0x0806308A` | 0x3006 „Incandescing blower power on wood” (30) / 0x2289 (30) – wartości domyślne się pokrywają, nie rozróżniono [N] |
+| wygaszanie (przejście 5→8→0, 45 zapisów) | **50 %** | `0x0806373A` | 0x300C „Blower power in burning off” (50) |
+| reset do 0 | 0 % | `0x08063CD0` | zatrzymanie |
+
+- Tabele „blower char. 1–5” (0x2261–0x2265) i „exh. fan char.” **nie są czytane w stanach 1–2** (jedynym czytnikiem poza ogólną synchronizacją parametrów `0x08021664` nie było żadnego kodu sterującego) – charakterystyka mocy→dmuchawa dotyczy wyłącznie modulacji (stan 5). [W]
+- Obroty dmuchawy (0x299C) = 0 w całym cyklu – dmuchawa sterowana jest z modułu CAN, panel nie widzi obrotów (brak tachometru w emulacji). [W]
+- Wyjście PID i moc mierzona: w stanach 1–2 `PID%` = 0 (regulator wyłączony, flaga `+0x18` = 0, włącza się w stanie 5 – `0x08069264`), `moc` (16389) = 30 stała (bufor ustawiony na 30 w stanach 1–2, runda 7). [W]
