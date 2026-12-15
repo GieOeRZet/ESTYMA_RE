@@ -308,3 +308,17 @@ Metoda: w emulacji zaczepiono zapisy do pól `+0xD` obiektów pomp (`0x080696C6`
 - Poza automatyką pompa może być w trybie ręcznym/testowym/wyłączonym (obiekt pompy, tryby 1/2 – patrz „Runda 21”).
 
 Wniosek dla sterownika zastępczego: pompa kotła = `ON` gdy `T ≥ Tmin−10`, `OFF` gdy `T < Tmin−12`, przy pracującym palniku zawsze ON, po wygaszeniu dobieg `[sl]` minut, awaryjnie ON przy ≥ 85,1 °C.
+
+## Runda 23 – pompa CWU: warunki z kodu (`0x08071EEC..0x08072002`)
+
+Funkcja co tik wylicza stan pompy ładowania zasobnika `r6[0]` (przekazywany do pompy przez setter `0x080696C6`, `0x08071DC0`) oraz żądanie do kotła `[odbiornik+1]`. Oznaczenia: `Tz` = temperatura zasobnika CWU `[r6+2]` (dC), `Tk` = temperatura źródła (kocioł) `[odbiornik+0xA]` (dC), `Δ` = „delta źródła” `[r5+0xA]` (°C, ×10 do dC), `Tmax` = górny limit zasobnika `[r5+9]` (°C). [Ś co do znaczenia pól, W co do arytmetyki]
+
+1. **Załączenie** (tryb ładowania aktywny – `[odbiornik+9]≠1` i flaga żądania aktywna): pompa **ON gdy `Tk ≥ Tz + Δ`**, licznik zwłoki `[r5+0x11]` zerowany; **OFF gdy `Tk ≤ Tz + Δ − 1 °C`**; między tymi progami stan bez zmian (histereza 1 °C). W przeciwnym razie licznik zwłoki `[r5+0x11]` rośnie do 10 i gdy dojdzie do 10 – pompa OFF. [W]
+2. **Tryb `[odbiornik+9]==1`** (priorytetowy/„szybkie ładowanie”): progi `Tz + Δ − 1 °C` / `Tz + Δ` odwrócone (pompa 0 gdy `Tk` jest poniżej `Tz+Δ−1`, 1 gdy `Tk` pomiędzy). [Ś]
+3. **Pompa wymuszona** (`0x08071FB2`): przy włączonym ładowaniu bez przeszkód (`[r5]≠0`, brak blokady `[r5+7]`, `[odbiornik+0xD]==0`) i `Tk ≥ Tz + Δ`, gdy `0x0806EAF0(zasobnik)` zgłasza zapotrzebowanie, a licznik `[r6+6]` ≥ 18000 tików (`0x4650`, ≈ 5 h przy tiku 1 s) – wymuszone ładowanie na 1800 tików (`0x708`, 30 min) z kasowaniem licznika (zabezpieczenie przed zbyt rzadkim dogrzewaniem / okresowe przeładowanie). [Ś]
+4. **Ogranicznik górny**: gdy `Tz > 10·Tmax [dC]` (zasobnik cieplejszy niż limit) → pompa 0 i żądanie do kotła `[odbiornik+1]=0` (`0x08071FF2..F8`). W przeciwnym razie żądanie do kotła = stan pompy. [W]
+5. **Anty-żądanie przy braku danych**: gdy `Tz − [r1+0x30..] ≥ 10·limit` (zasobnik już ciepły) funkcja `0x08071E76` zeruje flagę i ustawia żądaną temperaturę 7 („brak”): ładowanie kończy się, gdy `Tz ≥ komfort` (ten sam próg 45 °C co zmierzony); ponowne żądanie, gdy `Tz < komfort − histereza (5 °C)` – zgodnie z pomiarem z rundy 19. [W]
+
+Zgodność z pomiarem rundy 20: pompa CWU załączała się, gdy odczyt kotła rósł do ≈ 45 °C przy zimnym zasobniku (Tz ≈ 17–30 °C) – to próg „kocioł musi być przynajmniej `Tz + Δ`/limit minimalnej temperatury pompy 0x2207 = 45 °C”, który w kodzie wchodzi do wartości `Tk` jako dolne ograniczenie; dokładnego miejsca nałożenia 45 °C nie zlokalizowano [N].
+
+Dla sterownika zastępczego: ładowanie zasobnika = ON gdy źródło ≥ zasobnik + Δ (i ≥ minimalna temperatura pompy), OFF gdy źródło ≤ zasobnik + Δ − 1 °C lub zasobnik ≥ Tmax; okresowe wymuszone ładowanie 30 min co ~5 h.
