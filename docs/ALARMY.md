@@ -93,3 +93,12 @@ kolejność zgłoszeń: 6 (t=860) → 2 (864) → 1 (882, skasowanie 2) → 4 (8
 - **Alarm 250** (`0xFA`) – tryb 2 przy statusie 0: gdy odczyt `[+0x1C]` < 2500 (`0x9C4`) i drugi licznik `[r6+2]` (początkowo 10800 = `0x2A30` tików) dobiegnie zera → `raise 250`; skasowanie po odczycie ≥ 2500 z przeładowaniem licznika na 10800. Interpretacja: brak ważnej temperatury zewnętrznej przez 10800 tików (≈3 h przy tiku 1 s). [Ś]
 
 Wniosek dla sterownika zastępczego: wszystkie alarmy czujników mają ten sam schemat „status → raise/clear”; temperatura zewnętrzna tolerowana jest 10 nieudanych odczytów, a alarm 250 po ≈3 h. 
+
+### Alarmy 50 „Rezerwa paliwa” i 51 „Brak paliwa” (`0x08064162`, `0x08064146`) – runda 21
+
+- `0x08064146(obj, ilość)` – księgowanie zużycia: `[+0x12] = max(0, [+0x12] − ilość)` (pole malejące, zapas), `[+0x14] += ilość` (suma zużycia, 32 bit), `[+0x1C] += ilość` (licznik krótkookresowy). [W]
+- `0x08064162` wylicza dwie flagi na podstawie porównań u16 z polem `[obj+0xC+6]` (próg) wobec pól `+0x12` i `+0x14` (obj+0xC): `flaga16 = próg < [+0x12]`, `flaga17 = próg < [+0x14]`; flaga16 → `raise/clear 50` (`0x08064186/0x0806418E`), flaga17 → `raise/clear 51` (`0x0806419E/0x080641A8`). [W co do struktury, N co do znaczenia pól: kierunek nierówności (unsigned `cmp; sbcs`) wskazuje, że alarm powstaje, gdy porównywany licznik przekracza próg – zatem pola `+0x12/+0x14` prawdopodobnie przechowują „zużycie od ostatniego uzupełnienia” (rezerwa) i „zużycie całkowite do pustego” (brak), a nie pozostałą ilość.]
+- Wywoływane co 10 kroków licznika (`0x08064120`: `cmp r0,#0xa`), po czym przeładowywany jest okres `[+0x10] = 10·[+0xC]`. [W]
+- Skutek: alarm 51 (`Brak paliwa`) jest w zestawie alarmów zatrzymujących palnik (4, 6, 51, 200, 201) – patrz pętla `0x08062B0C`. [W]
+
+Dla sterownika zastępczego wystarczy: licznik zużycia paliwa narastająco z podajnika (masa/czas pracy × wydajność), progi rezerwy i braku jako parametry, alarm 51 = twarde wyłączenie palnika.
