@@ -25,6 +25,7 @@ for i,e in enumerate(E):
         g.restore(root);bm.clear();vh.clear();g.drawn.clear()
         g.u.mem_write(0x20020894,struct.pack('<4I',0x809f848,APP,gt|1,0));g.u.mem_write(0x20020890,struct.pack('<I',0x20020894))
         g.run(8_000_000);g.settle2()
+        for _ in range(int(os.environ.get('EXTRA','0'))): g.run(8_000_000);g.settle2()
         dr=collections.Counter(g.drawn);key=sorted(k for k in dr if not isph(k))
         h=g.fbhash();g.png('/tmp/cr/skok/%s_%02d.png'%(cname,i+1),0xc0000000)
         res.append(dict(idx=i+1,goto=hex(gt),view=hex(e['view_ctor']),views_built=sorted(set(vh)),text_ids=key,bitmaps=sorted(set(bm)),fb=h))
