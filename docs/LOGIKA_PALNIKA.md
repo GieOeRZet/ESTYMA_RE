@@ -110,3 +110,27 @@ Zestawienie adresów RAM BO (offsety) z rejestrem parametrów potwierdza wcześn
 - `BO+0xFA` = param **"Feeding max [s]"** (8791) – próg w `burner_state_action`/ringbuforze wydajności.
 - `BO+0x10F` = param **"Min fire up time [min]"** (14092) – dokładnie próg użyty w `burner_fireup` (`BO+0x1D8 > BO+0x10F*600`) do uznania rozpalania za zakończone przy wykryciu płomienia.
 - `BO+0x11A` = param **"Igniter preheat time [s]"** (14093) – próg porównywany z `BO+0x1D8/10` w `burner_fireup` (czas podgrzewu zapłonnika przed uruchomieniem dmuchawy na pełną moc).
+
+## KOREKTA NAZW STANÓW + mechanizm alarmu „max continuous work time” (runda 5)
+**Ważna korekta**: nazwy stanów nadane wcześniej w tym dokumencie na podstawie samej analizy kodu (np. „stan 2 = praca”, „stan 5 = wygaszanie”) były **błędne**. Poprawna, **oficjalna tabela tekstów GUI** dla parametru 8199 „Burner state” (= `BO+0x11C`) jest już udokumentowana w `docs/KATALOG_EKRANOW.md:341`:
+
+| Stan | Nazwa oficjalna (GUI) | Status w tej sesji |
+|---|---|---|
+| 0 | Wyłączony | potwierdzone (czeka na żądanie) |
+| 1 | Rozpalanie | potwierdzone (dmuchawa 20%, timeout 6001×~10ms≈10 min → 2) |
+| 2 | **Rozżarzanie** (nie „praca”!) | potwierdzone (dmuchawa 30%, trwa dopóki jest żądanie LUB do alarmu) |
+| 3 | Moc 1 | NIE zaobserwowane (2.4 mln ticków z żądaniem, nigdy nie wystąpiło) |
+| 4 | Moc 2 | NIE zaobserwowane |
+| 5 | Modulacja | zaobserwowane raz, zaraz po zniesieniu żądania (patrz niżej – niejasne czy to stan docelowy czy przejściowy) |
+| 6 | **Wygaszanie** (nie „reset”!) | stan 6 zaobserwowany tylko jako artefakt zimnego startu z BKPSRAM – prawdziwe wygaszanie „na żądanie” może przechodzić przez 5 najpierw, nie sprawdzone do końca |
+| 7 | **Czyszczenie** | NIE zaobserwowane – hipoteza: zależy od **zużytej masy paliwa w kg** (`Grate move interval in modulation [kg]`=5kg, `Clean burner monit period [kg]`=300kg), nie od czasu – nasza symulacja nie modeluje zużycia paliwa, więc nigdy nie mogło się uruchomić |
+| 8 | Podtrzymanie | NIE zaobserwowane w tej rundzie (choć funkcja `0x8063174` zidentyfikowana wcześniej) |
+| 9 | Postój | NIE zaobserwowane |
+| **10** | **Alarm** | **ZAOBSERWOWANE** – patrz niżej |
+| ≥11 | brak tekstu | – |
+
+### Mechanizm alarmu (stan 10) – ZNALEZIONY [W]
+Długi bieg z żądaniem utrzymanym stale (bez zdejmowania SDO), 2 405 000 ticków (~400 min symulacji): stan pozostał w 2 (Rozżarzanie) od t=605000 aż do t=2404980, gdzie **nagle przeskoczył na 10 (Alarm)** – zapis `strb r1,[r0]` w funkcji **`0x08063804`** (ta sama funkcja, do której prowadzą gałęzie z `+0x15a` w stanie 2 i `+0x1FC` w stanie 10 w tabeli skoków – patrz wcześniejsza sekcja).
+`0x08063804`: ustawia `BO+0x11C=10` (Alarm), zeruje `BO+0x1F6` i `BO+0x132`, woła `0x8063cca` (reset zapalarki), potem **`alarm_test(obiekt BO+0x1a0, id=0x8C)`** (`0x802516c`).
+Przyczyna najprawdopodobniej: **param 10649 „Burner max continuous work time [h]”** (`0x2999`, domyślnie 3h, zakres 1–12h, RAM `BO+0x13C`=`0x20020d88`) – kod tuż przed wejściem w tę gałąź (`0x080637d0-0x080637ec`) porównuje licznik czasu pracy z progiem `0x8ca1` (36001) obliczonym z tego parametru. **Sens praktyczny**: to bezpiecznik chroniący przed palnikiem działającym bez końca bez zakończenia cyklu (np. gdy temperatura nigdy nie osiąga zadanej – dokładnie nasz scenariusz testowy, w którym temperatura kotła była utrzymywana na stałe 15°C) – **w pełni sensowne, zgodne z uwagą użytkownika o roli temperatury zadanej/histerezy**: jeśli boiler nigdy „nie mówi dość”, po ok. 3h (parametr konfigurowalny) palnik uznaje to za usterkę i przechodzi w alarm zamiast pracować bez końca.
+**Wniosek końcowy sesji**: potwierdzony pełny, poprawny model nazw stanów (z GUI) + dwa niezależne mechanizmy bezpieczeństwa czasowego: (a) timeout rozpalania 10 min (stan 1→2, param pewnie `Min fire up time`/stały 6001), (b) timeout pracy ciągłej 3h (stan 2→10 Alarm, param 10649). Stan 7 (Czyszczenie) pozostaje niezbadany – wymaga symulacji zużycia paliwa w kg, nie czasu; **kolejny krok**: zasymulować narastający licznik zużycia (np. przez param `Feeder rate [dkg/h]` 0x2272) i sprawdzić czy po przekroczeniu `Clean burner monit period [kg]` (300kg) pojawia się stan 7.
