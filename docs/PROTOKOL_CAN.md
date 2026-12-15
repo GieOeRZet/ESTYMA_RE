@@ -175,3 +175,21 @@ realnym efektem. **Wniosek: negatyw z §7 jest potwierdzony również przy obecn
 magistrali** — fizyczne wyjścia testowe igniter/blower/grate/podajniki nie zmieniają żadnego
 RPDO w tej emulacji w żadnym ze sprawdzonych scenariuszy (puste/pełne moduły, stan pracy/bezczynny,
 pełny zakres peryferiów). Wątek pozostaje otwarty wyłącznie jako wymagający Ghidry/sprzętu.
+
+## 3a. Dodatek – potwierdzone numery węzłów SLAVE 1-3 (kaskada) [W]
+
+Dynamicznie potwierdzono (wstrzyknięcie TPDO1 z wartością testową 777 na kolejnych węzłach,
+odczyt pełnego rejestru SDO i porównanie): **węzeł 0x6f → `Remote boiler 1 temp` (0x200A/8202)**,
+**0x70 → `Remote boiler 2 temp` (0x200B/8203)**, **0x71 → `Remote boiler 3 temp` (0x200C/8204)**.
+Zamyka wcześniejszy `[N]` z §3 ("numery węzłów" niepewne) — teraz **[W]**.
+
+## 6a-bis. NMT/SYNC: panel ich nie wysyła [Ś]
+
+W 62 s symulacji (`tx_profile2.md`, z i bez modułów) **najniższy wysłany COB-ID to 0x201** —
+panel nigdy nie wysłał ramki z ID < 0x200, czyli ani NMT (0x000), ani SYNC (0x080). Statyczna
+próba potwierdzenia (skan `bl`/`blx` do `CanSend 0x0807E59C` z literalnym ID w r1) nie dała
+wyniku — prawdopodobnie ID ramki jest budowane w strukturze na stosie dalej niż 8 instrukcji
+wstecz od wywołania, poza zasięgiem prostego skanu. Wniosek empiryczny: **ESP32 jako master
+CAN nie musi wysyłać NMT/SYNC — panel i moduły działają bez nich** (brak odpowiedzi na ich
+nieobecność w całym zaobserwowanym oknie), ale to obserwacja czasowo ograniczona (62 s), nie
+dowód negatywny na zawsze.
