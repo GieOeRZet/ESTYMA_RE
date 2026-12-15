@@ -174,3 +174,11 @@ Jedyny zapis do `BO+0xF0` to `0x08062D10` (`strh r0,[r6]`, co `[BO+0x26C+8]` tic
 - `0x08063D44` (co okres): przyrost licznika `[BO+0x1C]` (aktywność podajnika) od poprzedniej próbki × `[BO+0x270]` × 100 / `[BO+0x274]` / `[BO+0xFA]` → **procent względem nominalnego dozowania**; wpis do 20-elementowego bufora kołowego `u16 BO+0x238..` (indeks `BO+0x260`). W stanach 1 i 2 bufor jest zerowany na stałą **30** (stąd moc 30 % w rozżarzaniu).
 - `0x08063DD8`: **średnia ważona z 20 próbek** (wagi ze stałej tablicy, znormalizowane, zaokrąglenie +0,5) → moc %.
 Wniosek: moc % to **wygładzony wskaźnik faktycznego dozowania paliwa**, nie wprost funkcja temperatury; temperatura wpływa pośrednio przez cykl podajnika w modulacji. W moich testach (stan 5 wymuszony pokiem, zadana kotła niekonfigurowana) podajniki stały (0 %), więc moc = 0 – procentów modulacji nie da się zobaczyć bez realnej zadanej i pełnego dojścia do stanu 5 naturalną drogą. **Do zrobienia**: bieg 0→1→2→5 bez poka stanu + ustawienie zadanej kotła, wtedy odczyt mocy/dmuchawy/podajników.
+
+## KOREKTA (runda 8): alarm po długim biegu to 140, nie „max continuous work time”; źródło zewnętrzne [Ś]
+
+Notatki użytkownika z innego kotła (adres tam + 0x10000 = adres w naszym obrazie; zgodność potwierdzona: `FUN_08052b0c`=`0x08062B0C`, `FUN_08053840`=`0x08063840`, pętla nadzorcza sprawdza alarmy 4, 6, 0x33(51), 0xC8(200), 0xC9(201) → stan 10) pozwoliły poprawić moje wcześniejsze wnioski:
+- Alarm po 1 799 980 ticków emulatora w stanie 2 to **alarm 140 „brak ognia/opału”** (`0x08063830: movs r1,#0x8c`): 1 tik palnika = 100 ticków emulatora → **18000 tików palnika = 30 min** bez płomienia w stanie 2 (flaga `BO+0x15A`). Hipoteza „param 10649 Burner max continuous work time (3 h)” **odrzucona**.
+- Próg `0x8ca1` (36001) przy `0x080637E2` zgłasza **alarm 131 „błąd wygaszania”** (`movs r1,#0x83`), nie alarm pracy ciągłej.
+- Czyszczenie to **alarmy serwisowe 160/161** (suma spalonego paliwa ≥ ostatnie czyszczenie + okres: `0x3128`=1500 kg wymiennik, `0x3127`=300 kg palnik), a nie osobny stan – spójne z brakiem zapisu stanu 7 w kodzie. Stany 3, 4, 6, 7, 9 pozostają etykietami GUI [Ś].
+- Pozostałe warunki alarmów (przegrzanie kotła 90/88 °C, palnika limit+70/+68 °C, STB, ciśnienie, tlen w stanie 5 itd.) z notatek – **do weryfikacji w kodzie** [N] przed uznaniem za potwierdzone.
