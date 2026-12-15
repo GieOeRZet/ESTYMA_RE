@@ -159,3 +159,14 @@ Skoki 100 → 50 → +4/krok przy e ≥ 100 zgadzają się z tym samym wzorem (r
 **3. Przeliczenie mocy na dmuchawę (stan 5) [W – dopasowanie do 7 punktów].** Obserwowane pary (moc %, dmuchawa %): (29, 32), (34, 33), (43, 35), (50, 37), (56, 39), (64, 41). Dopasowuje się **interpolacja liniowa tabeli „blower char. 1–5” (30, 35, 40, 47, 55 %) rozpiętej na poziomach mocy 20 / 40 / 60 / 80 / 100 %**: np. 29 % → 30 + 5·(9/20) = 32,2; 43 % → 35,8; 50 % → 37,5; 64 % → 41,4. Pasuje do wszystkich punktów (±1 %). Poniżej 20 % – wartość pierwszego punktu (30 %) [Ś]. 
 
 **4. KOREKTA wcześniejszego „pułapu mocy z odbiorników”.** Przy odbiorniku wirtualnym 30 % moc rosła do 64 %, więc **pułap = suma żądań odbiorników NIE obowiązuje w tej postaci** – w teście moc nie była ograniczona do 30 %. Argumenty `0x0806C3A` (PID, cap) przekazywane do palnika mają inne znaczenie niż opisano w rundzie 30; dokładna rola `cap` pozostaje [N]. Wcześniejsze zdanie „faktyczna moc palnika nie przekracza sumy mocy żądanych przez odbiorniki” należy uznać za **niepotwierdzone**.
+
+## Runda 32 – funkcja ustawienia mocy palnika (`0x08063E48`, vtable palnika +4; `tools/cap_probe.py`) [W]
+
+`SetPower(BO, r1 = wyjście PID, r2 = Min power, r3 = pułap)`: `p = r1; jeśli p < Min → p = Min; w przeciwnym razie jeśli p > pułap → p = pułap; BO+0x276 = p` (u16). Czyli **zadana moc palnika `BO+0x276` = clamp(PID, Min power, pułap)**.
+
+Pomiar (stan 5, uchyb dodatni, odbiornik wirtualny 0x300F = 0 / 30 / 100 – wyniki identyczne): wywołania (PID, Min, pułap) = (50, 50, **100**) ×1200, (51, 50, 100) ×674, (0, 50, 100) ×526; `BO+0x276 = 51`, „moc” (16389) = 46. 
+- **Pułap = 100 (Max power) niezależnie od odbiornika wirtualnego** – ostatecznie koryguje wcześniejsze podejrzenie: w tej konfiguracji (tryb wyboru źródła różny od 0/2 lub zapotrzebowanie odbiorników ≥ Min) pułap nie ogranicza mocy. Sumowanie mocy odbiorników jako pułapu **nie wystąpiło** [W]. 
+- Gdy regulator PID nie jest aktywny, wywołanie ma `PID = 0` → wynik = Min power (50). 
+- „Moc” (16389, średnia z dozowania) dąży do `BO+0x276` z opóźnieniem (rampa), nie jest wartością zadaną.
+
+**Wniosek końcowy dla sterownika zastępczego:** `zadana_moc = clamp(PID, Min, Max)` (pułap odbiorników = Max power w typowej konfiguracji); PID liczony co 60 s w stanie 5; dmuchawa = interpolacja tabeli po faktycznej mocy (rampa), nie po wyjściu PID.
