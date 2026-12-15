@@ -58,3 +58,24 @@ Tekst + logika progów: patrz notatki użytkownika w `LOGIKA_PALNIKA.md` (runda 
 | 140 | `0x80630C8` (stan 2: 18000 tików bez płomienia), `0x8063ACE` (modulacja: licznik `BO+0x150+0xC` ≥ 0xBB9=3001), `0x801F77E` [W] | |
 | 203 tlen | ostatnio zweryfikowane `0x08062E0A..`: tlen < 0x32 (5,0 %) i w stanie 5, licznik ≥ 0x2329 (9001) → zgłoś `0xCB` (203) [W] | |
 | 53 ciśnienie | licznik 300 przebiegów (`0x12C`), zgłoś `0x35` (53) przy wyjściu poza min·100..max·100; kasowanie z zapasem `2·100` [W] | źródło min/max (0x3129/0x312A) [N] |
+
+---
+
+## Weryfikacja dynamiczna alarmów (`tools/alarm_dyn.py`, runda 21)
+
+Skrypt zaczepia się na funkcjach zgłaszania (`0x08025198`) i kasowania (`0x08025104`) alarmu i loguje każdą zmianę z czasem (s emulacji) oraz adresem powrotu (LR). Trzy fazy: A – CAN i czujniki w normie (150 s), B – brak jakiejkolwiek ramki CAN (700 s), C – CAN wraca, ale czujniki dają 0 (150 s).
+
+**Start (t≈3 s):** przy rozruchu kasowane są po kolei wszystkie alarmy (3, 5, 2, 53, 4, 6, 201, 203, 40–43, 30, 20–27, 80–83, 31, 32, 50, 51) – to inicjalizacja, a nie zdarzenia. [W]
+
+**Faza A (norma):** żaden alarm nie jest zgłaszany. [W]
+
+**Faza B (brak CAN):**
+- **Alarm 110 zgłoszony po ≈32 s** od zaniku ramek (LR `0x0801E9D4`). [W]
+- Sprawdzanie modułów CAN (funkcja okolic `0x0801E8C0..0x0801EA50`): licznik nieodpowiedzi na moduł, próg > 50 (`cmp r0,#0x33`), reakcja co 10 kroków licznika (`licznik mod 10 == 0`), flagi `[r6+4]==1` i `[r6]==1`. Typ modułu `[r6+2]` mapuje się na alarm: **0x40→100, 0x41→101, 0x42→102, 0x43→103, 0x44→104, 0x45→105, 0x46→106, 0x47→107, 0x56→110**. [W]
+- Kasowanie tym samym mechanizmem, gdy moduł znów odpowiada (`[r6+4]==0` i `[r6]==0`, ten sam rytm co 10 kroków) – w teście alarm 110 zniknął po powrocie ramek (t=852 s, ok. 10 s po wznowieniu). [W]
+- W trakcie braku CAN nie pojawiły się alarmy temperaturowe (wartości czujników są po prostu zamrożone). [W]
+
+**Faza C (CAN wraca, czujniki = 0, czyli zwarcie/brak czujnika):**
+kolejność zgłoszeń: 6 (t=860) → 2 (864) → 1 (882, skasowanie 2) → 4 (882, skasowanie 6) → 30 (882, czujnik CWU). Czyli odczyt 0 najpierw daje błędne „przegrzanie/limit” (6, 2), a po ok. 20 s uznanie czujnika za uszkodzony (1 – czujnik kotła, 4 – czujnik palnika, 30 – czujnik CWU). Kasowanie 30 jest w `0x08071D40`. [W]
+
+**Wniosek dla sterownika zastępczego:** (1) wykrywanie modułu = licznik nieodpowiedzi >50 z decyzją co 10; (2) odczyt czujnika 0 NIE może być interpretowany jako temperatura 0 °C – musi dać alarm czujnika (1/4/30) po ≈20 s, a pośrednie alarmy 2/6 są zjawiskiem przejściowym. [Ś]
