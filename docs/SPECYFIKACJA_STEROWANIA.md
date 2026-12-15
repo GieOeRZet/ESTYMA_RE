@@ -40,3 +40,14 @@ Cel: zastąpić oryginalny sterownik. Ten plik to mapa: co jest rozebrane, gdzie
 | Całość pod wymianę sterownika | ~50 % | ~56 % | |
 
 Otwarte [N]: dokładne źródło minimalnej temperatury pompy CWU 45 °C, funkcja `0x08069158` (pompa kotła, program 1), histerezy bufora i kaskady, stan 6 palnika.
+
+## Aktualizacja (rundy 25–38)
+
+| Obszar | Teraz | Uzasadnienie |
+|---|---|---|
+| Regulator mocy PID | ~90 % | struktura, wzór przyrostowy, nastawy, rampa zadanej, weryfikacja liczbowa (REGULATORY_PID.md) |
+| Dozowanie paliwa / dmuchawa | ~75 % | wzory ON/OFF z parametrów 0x2257/0x370B/0x3700, tablica dmuchawy 20/40/60/80/100 % |
+| Maszyna stanów palnika | ~85 % | stany 6 i 7 odnalezione, sekwencja nieudanego rozpalania, tablica selektora |
+| Mapa pól obiektów → PID | nowa | MAPA_POL_OBIEKTOW.md (179 pól) |
+| Całość pod wymianę sterownika | ~65 % | |
+Otwarte [N]: normalny wyzwalacz stanu 6 (poza nieudanym rozpalaniem), źródło żądania 10655, odpowiedź PID przy uchybie ujemnym, histerezy bufora/kaskady.

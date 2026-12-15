@@ -419,3 +419,12 @@ Stan 6 pozostaje do 700 s (test) mimo flagi `BO+0x1DB` – kończy się dopiero 
 
 **Stan 6 „Wygaszanie” – zawartość funkcji `0x080636D2`:** dmuchawa „Blower power in burning off” (0x300C, 50 %), czas podawania „Burning off burner feeder work time” (0x370F, 60 s ×10 = 600 tików) na wyjściu BO+0x30, po 600 tikach dmuchawa na 100 % (zgodnie z opisem użytkownika: „wygaszanie na wysokich obrotach”), po 1200 tikach (2 min) sprawdzenie obecności płomienia (vtable), minimalny czas wygaszania = „Burning off time” 0x226B (3 min × 600 tików) – po nim `BO+0x1F6=1`; zakończenie (→ 0 przez `0x08063690`) po zgaśnięciu płomienia; limit awaryjny 36001 tików → alarm 131. 
 **Konsekwencja:** poprzednie wnioski „8 = Wygaszanie producenta” i „gaszenie idzie 5→8→0 bez 6” dotyczą zachowania w emulacji bez wejścia w stan 6; wyzwalacz stanu 6 w normalnym gaszeniu pozostaje do ustalenia (flaga `BO+0x1DB`/`0x1DA`-podobna ustawiana z zewnątrz [N]).
+
+## Runda 38 – sekwencja nieudanego rozpalania: 1 → 7 → 6 → 0 → ponowna próba [W/Ś]
+
+Spięcie rund 36–37 z procedurą rozpalania `0x08063514` (opis wyżej): 
+1. W stanie 1 licznik wywołań `[r5+0x2C]` liczy tiki; po `BO+0x10F · 600` (Min fire up time) pytany jest detektor płomienia – wynik 1 → `BO+0x1DA = 1` (sukces → stan 2); 
+2. po ≈ 6000 tikach bez płomienia → `BO+0x1DB = 1` (nieudane rozpalanie); 
+3. selektor (stan 1, żądanie 0) przy `BO+0x1DB = 1` i liczniku prób `BO+0x268 < 3` wchodzi w **stan 7 Czyszczenie** (`0x080633C6`, zeruje flagi, włącza czyszczenie rusztu `BO+0xB4`/`0x0806441E`), a z niego w **stan 6 Wygaszanie** (`0x080636D2`: dmuchawa 50 % → 100 %, podajnik wygaszający 60 s, min. 3 min, aż zgaśnie płomień), następnie reset do **stanu 0** (`0x08063690`) i **nowa próba rozpalania** (licznik prób `BO+0x268 ++`, dozowanie 100 % / 50 % / 33 %); 
+4. przy `BO+0x268 ≥ 3` → **alarm 139 (0x8B) „nieudane rozpalanie”** i stan 10 (Alarm). 
+To odtwarza kolejność opisaną przez użytkownika: **Postój (0) → Czyszczenie (7) → Rozpalanie (1) → Modulacja (5) → Wygaszanie (6) → Stop (0)**, przy czym Czyszczenie występuje przed ponowną próbą po nieudanym rozpalaniu (oraz – wg `0x080634FA` – jako podfaza rozpalania), a Wygaszanie 6 jest ścieżką zatrzymania „awaryjnego/nieudanego”, normalne zatrzymanie w modulacji idzie przez 8 (Podtrzymanie) → 0. Poprzednie zdanie „stany 6/7 nie występują” jest nieaktualne (runda 37).
