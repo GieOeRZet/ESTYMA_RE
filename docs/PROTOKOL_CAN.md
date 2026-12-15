@@ -232,3 +232,10 @@ tłumaczy wcześniejszy kod `ch_circuit_control`: typ czujnika pokojowego **3 = 
 `FUN_0801FF24` – teraz wiadomo, że odpowiada to właśnie węzłom 0x49-0x4C (po jednym na obieg CO).
 **Tabela w §3 wymaga korekty nazw** (zachowano tu jako dodatek zamiast nadpisywać, żeby było
 widać poprzedni błąd) — przyszła rewizja powinna scalić tę poprawkę bezpośrednio w §3.
+
+## 3d. Potwierdzenie: węzły 0x54/0x55 to Airflowmeter 1/2 (przepływomierz powietrza spalania) [W]
+
+Sweep TPDO1: `0x54`→ w0 wersja SW (`Airflowmeter 1 sw. ver.` 0x3666/0x3667), w3 = `Airflowmeter 1
+flow` (0x371A/14106); `0x55`→ w3 = `Airflowmeter 2 flow` (0x371E/14110). Potwierdza i precyzuje
+wpis "Przepływomierze" z §3 – to mierniki przepływu **powietrza spalania** (nie przepływu solaru,
+który najwyraźniej idzie inną ścieżką, niezlokalizowaną w tej rundzie).
