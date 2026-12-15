@@ -255,3 +255,18 @@ Wniosek: próg załączenia = **zadana − histereza ON (10 °C)**; histereza OF
 - Wniosek: przy zadanej ręcznej (program 3) zapotrzebowanie nigdy nie znika, więc po przekroczeniu zadanej palnik zostaje w **podtrzymaniu (8)** i wraca do 5 po spadku temp.; **do 0 prowadzi dopiero „brak zapotrzebowania”** (zadana wynikowa = 7: program AUTO bez odbiorców, wyłączony kocioł/brak zezwolenia) → mode 1 → 8 → 0 w ~10 s (wcześniejszy test przy zadanej 7). Alarm przegrzania (>90 °C) nie sprawdzony – czujnik w emulacji nasyca się ≈79 °C. Bieg przerwany przy kroku ~1950 (środowisko), listy zdarzeń nie zapisano [N].
 
 **Doprecyzowanie (uwaga użytkownika, runda 17):** „brak zapotrzebowania → 0” działa na poziomie samego palnika/kotła (wynikowa zadana 7 ⇒ `mode`=1 ⇒ 8 → 0, kod `0x08068F88..F9C`; wyjątek: gdy temp. < 7 °C tryb 3 – ochrona przed zamarzaniem). Zapotrzebowanie pochodzi jednak z odbiorników (struktura `[kocioł+8]`, agregator `0x080267C6`), a **to oni odpowiadają za „dogrzanie” do zadanej** – odbiornik (CO, CWU, bufor) trzyma żądanie, dopóki jego własna zadana + histereza nie zostanie osiągnięta, i dopiero wtedy zdejmuje. Kocioł sam nie „dogrzewa”; w teście w trybie ręcznym (program 3) zapotrzebowanie nie znika, stąd utrzymanie stanu 8. **Do zbadania**: gdzie odbiorniki zdejmują żądanie (histerezy CWU/CO/bufora) – to ustala moment przejścia 8 → 0 w pracy normalnej [N].
+
+## PĘTLA Z ODBIORNIKIEM (AUTO + CO1 60 °C) – pełny cykl potwierdzony w emulacji (`tools/burner_auto_co.py`, runda 18) [W]
+Konfiguracja: „Boiler program” = 2 (AUTO), „Heating configuration” 0x2105 = 1, CO1 program 0x2064 = 3 (komfort) → odbiornik CO1 zgłasza flagę 1 i temperaturę 60 °C, wynikowa zadana kotła (0x2004) = **60** (max z żądań odbiorników; patrz „Odbiorniki” niżej). Histereza ON = 10 °C, OFF = 0. Czas t = sekundy emulacji.
+| t [s] | zdarzenie | odczyt kotła |
+|---|---|---|
+| 474 | mode 2→**3**, stan 0→**1** Rozpalanie (dmuchawa 20 %, moc 30 %) | ≈ 50 °C (= 60 − 10) |
+| 1074 | 1→**2** Rozżarzanie (600 s), dmuchawa 30 % | |
+| 1254 | 2→**5** Modulacja (180 s po wejściu w 2), dmuchawa 70 % | |
+| 1752 | mode 3→**2**, stan 5→**8** Podtrzymanie (dmuchawa 20 %, moc 0) | ≈ 60–66 °C (≥ zadana) |
+| ~1790 | użytkownik/odbiornik zdejmuje żądanie: CO1 program 0 → flaga 0, temp 7 → wynikowa zadana **7** | |
+| 1887 | mode 2→**1**, stan 8→**0** Wyłączony (natychmiast po zdjęciu żądania, dmuchawa 0) | 79 °C (czujnik nasycony) |
+| ~2000 | CO1 program 3 → żądanie wraca (60 °C), mode 1→2 (temp. wysoka, bez grzania) | 76 °C |
+| 2332 | temp. spada do ≈ 50 °C → mode **3**, stan 0→**1** (ponowne rozpalanie) | ≈ 50 °C |
+**Wnioski [W]:** (1) start zawsze przy `zadana − histereza ON`; (2) w 5/8 przełączają progi `zadana` (grzej/podtrzymuj, histereza OFF 0); (3) **do 0 prowadzi wyłącznie zdjęcie żądania przez odbiorniki** (wynikowa zadana 7 → mode 1) – kocioł „dogrzewa” tak długo, jak jakikolwiek odbiornik trzyma flagę (CO, CWU, bufor, wirtualny kaskady); (4) ponowny start wymaga i żądania, i spadku temperatury poniżej `zadana − histereza ON`.
+**Odbiorniki** (`0x08020CD2`, lista 7 wskaźników w `[kocioł+8]`, licznik `[+0x50]`): `+0` flaga (1 = chce ciepła), `+2` żądana temperatura (u16, 7 = brak), `+5` moc (0–100, suma ograniczona do 100). Wynik: flaga = OR, temperatura = **maksimum** żądań, moc = suma. Adresy w emulacji: CWU `0x2002214E`, CO1..CO4 `0x200208F2/9CA/AA2/B7A`, bufor `0x200220F8`, wirtualny kaskady `0x20008CD6`. Zapis temperatury CO: `0x0806E6E6` (`calc + korekta`), flagi: `0x0806E4B6`.
