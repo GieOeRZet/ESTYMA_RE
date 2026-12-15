@@ -313,3 +313,19 @@ magazyn paliwa, mieszacz powrotu) – w ramkach `0x27x` (handler „gateway” =
 (2) Testy podajników są impulsowe (autokasowanie ~1 s w `0x08063F88`) – stąd brak efektu w oknie stanu ustalonego; przy ponawianiu zapisu widać bity. Komplet: 22/22 wyjść zmapowane.
 (3) Zamyka wątek „fizyczne wyjścia testowe” z `MAPA_SYSTEMU.md` §12 (wcześniejsze negatywy = błąd
 metody, §7b).
+
+## 3f. VideRoom (0x64–0x67) i CAN IO Mini (0x78…): układ ramek z kodu [Ś, statycznie]
+
+Dyspozytor przekazuje ramkę jako `{u16 id; u8 dlc; u8 data[8]}`. Dezasemblacja handlerów:
+
+**VideRoom `0x0801FEB4`** — akceptuje ID = `0x180 + węzeł` (TPDO1), czyta bajty do `data[6]` (DLC ≥ 7):
+| bajty | znaczenie |
+|---|---|
+| `data[0..1]` | u16 **big-endian** → wartość główna (najpewniej temperatura pokoju), zapisywana też pod wskaźnik odbiorcy `[obj+0x14]` |
+| `data[2..3]` | u16 **big-endian** → druga wartość (obj+0xA; konsument nie zlokalizowany) |
+| `data[4]` | nieużywany |
+| `data[5]` | wersja: `wartość/100` i `wartość%100` (np. 213 → 2.13) |
+| `data[6]` bit0 | próg timeoutu: 0 → 600, 1 → 36000 jednostek licznika (tryb oszczędzania baterii) |
+Funkcja `0x0801FF24` zwraca „ważny" tylko gdy licznik od ostatniej ramki (obj+0xE) < próg (obj+0x10); każda ramka zeruje licznik. Poprzedni negatyw (§3b: „bajty 0–4 bez reakcji") wynika stąd, że wartość trafia do odbiorcy (obwodu CO) dopiero po powiązaniu obiektu z obiegiem (§9b), a zapisywaliśmy ją **jako little-endian**. VideRoom odpowiada też jako węzeł SDO (`0x600+węzeł`, cmd>>5 = 1/2) [Ś].
+
+**CAN IO Mini `0x0801DFC6`** (węzeł z pola obiektu) — TPDO1 `0x180+n`: `u16 LE(data[0..1]) − 0x111` → temperatura (obj+0x14), `data[6]`,`data[7]` → bajty stanu, `data[5]` bit0 → flaga; TPDO2 `0x280+n`: `w0,w1,w2,w3` z `data[0..7]` → pola obj+0x1E/0x2A/0x36. Ta sama klasa obsługuje węzły 0x7A–0x7E (nie reagowały w sweepie, bo nie ma dla nich skonfigurowanych kanałów) [Ś].
