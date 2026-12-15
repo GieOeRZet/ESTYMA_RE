@@ -1,0 +1,25 @@
+"""Sciezka PELLET (Burning type 0, bez zewnetrznego zadania): mode z kotla steruje maszyna stanow.
+argv: t_plomien_start(s, -1=nigdy) t_temp_up(s, -1=nigdy) liczba_krokow
+Log: zmiany stanu + co 30 s: dmuchawa, zapalarka(8787), podajniki(8785/8786), moc, PID, mode, alarmy."""
+import sys,struct;sys.path.insert(0,'/home/user/estyma_re/tools')
+from burner_full_cycle import *
+sm=Sim();u=sm.e.uc
+u.mem_write(0x20020f5b,bytes([1]));sm.run_estyma(2500)
+tf=int(sys.argv[1]);tu=int(sys.argv[2]);N=int(sys.argv[3])
+sm.sdo_write(8194,3);sm.sdo_write(8453,1);sm.sdo_write(8292,3);sm.sdo_write(8195,65)
+def tk(T,flame):
+    sm.inject(0x756,b'\x05',1)
+    sm.inject(0x2d6,struct.pack('<4H',raw(T*10),0,0,raw(100)))
+    sm.inject(0x3d6,struct.pack('<4H',raw(300),0,raw(250),0))
+    sm.inject(0x4d6,struct.pack('<4H',0,0,0,3000 if flame else 4500))
+    sm.run_estyma(1000,maxins=4_000_000_000)
+for _ in range(5): tk(30,0)
+u.mem_write(BO+0x1cb,bytes([0]));u.mem_write(BO+0x11c,bytes([0]))
+prev=-1;T=30
+for t in range(N):
+    if tu>=0 and t>=tu: T=min(80,T+0.05)
+    fl = tf>=0 and t>=tf
+    tk(T,fl)
+    s=u.mem_read(BO+0x11c,1)[0]
+    if s!=prev: print('t=%d stan %d -> dmuchawa %d'%(t,s,sm.sdo_read(0x4007)),'mode',u.mem_read(BO+0xf2,1)[0],'alarmy',sm.sdo_read(16400),sm.sdo_read(16401),'proby268',u.mem_read(BO+0x268,1)[0],flush=True);prev=s
+    if t%60==0: print(' ',t,'s%d'%s,'T=%.1f'%T,'dm',sm.sdo_read(0x4007),'zap',sm.sdo_read(8787),'p1',sm.sdo_read(8785),'p2',sm.sdo_read(8786),'moc',sm.sdo_read(16389),'PID',sm.sdo_read(0x4006),'mode',u.mem_read(BO+0xf2,1)[0],'jas',sm.sdo_read(8784),flush=True)

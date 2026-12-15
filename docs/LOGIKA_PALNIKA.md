@@ -428,3 +428,16 @@ Spięcie rund 36–37 z procedurą rozpalania `0x08063514` (opis wyżej):
 3. selektor (stan 1, żądanie 0) przy `BO+0x1DB = 1` i liczniku prób `BO+0x268 < 3` wchodzi w **stan 7 Czyszczenie** (`0x080633C6`, zeruje flagi, włącza czyszczenie rusztu `BO+0xB4`/`0x0806441E`), a z niego w **stan 6 Wygaszanie** (`0x080636D2`: dmuchawa 50 % → 100 %, podajnik wygaszający 60 s, min. 3 min, aż zgaśnie płomień), następnie reset do **stanu 0** (`0x08063690`) i **nowa próba rozpalania** (licznik prób `BO+0x268 ++`, dozowanie 100 % / 50 % / 33 %); 
 4. przy `BO+0x268 ≥ 3` → **alarm 139 (0x8B) „nieudane rozpalanie”** i stan 10 (Alarm). 
 To odtwarza kolejność opisaną przez użytkownika: **Postój (0) → Czyszczenie (7) → Rozpalanie (1) → Modulacja (5) → Wygaszanie (6) → Stop (0)**, przy czym Czyszczenie występuje przed ponowną próbą po nieudanym rozpalaniu (oraz – wg `0x080634FA` – jako podfaza rozpalania), a Wygaszanie 6 jest ścieżką zatrzymania „awaryjnego/nieudanego”, normalne zatrzymanie w modulacji idzie przez 8 (Podtrzymanie) → 0. Poprzednie zdanie „stany 6/7 nie występują” jest nieaktualne (runda 37).
+
+## Runda 39 – ścieżka PELLET (Burning type 0) – pełny cykl [W emulacja]
+
+Skrypt `tools/pellet_cycle.py` (argv: t_płomienia, t_wzrostu_temp, kroki). Bez żądania 10655, `mode`=3 z kotła.
+Uwaga: czasy to sekundy czasu palnika (1 krok = 1000 tików emu).
+
+| Scenariusz | Przebieg |
+|---|---|
+| Płomień od 450 s | 0→**7** Czyszczenie (dmuchawa 100 %, 383 s) →**1** Rozpalanie (zapalarka 1, podajniki 1, dmuchawa 30 %, moc 30) → po wykryciu płomienia (+76 s od pojawienia) →**2** Rozżarzanie (dmuchawa 40 %, +60 s) →**5** Modulacja (moc/dmuchawa wg PID i tabeli char; przy 30 °C moc 100 %, dmuchawa 55 %, podajniki cyklują) |
+| Brak płomienia | 7 (383 s) → 1 (600 s) → 7 (40 s, dmuchawa 30 %) → 1 → 7 → 1; licznik prób `BO+0x268` = 1,2,3; po trzeciej nieudanej próbie (t≈2263) **stan 10 Alarm** (139), wszystko wyłączone |
+| Płomień + temp. rosnąca do 80 °C | stan 5 trwa; PID zbija moc (95 %, PID 97, dmuchawa 53 %) – **wygaszanie nie następuje** przy samej temp. kotła 80 °C przy mode=3; wygaszanie wymaga zmiany `mode` z `boiler_main_tick` (histereza bufora/kaskady – do zbadania) |
+
+Wniosek: ścieżka pellet startuje sama z `mode`; cykl prób = 3 × (czyszczenie → rozpalanie 600 s) → alarm 139. Sekwencja zgodna z opisem użytkownika (Postój → Czyszczenie → Rozpalanie). Otwarte: co przełącza `mode` na wygaszanie (stan 6) w trybie pellet.
