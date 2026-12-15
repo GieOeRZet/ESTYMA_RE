@@ -338,3 +338,13 @@ Wniosek: dla sterownika zastępczego obwód CO = (zadana z krzywej/harmonogramu 
 
 - **`0x08069158` (pompa kotła, program 1)** [W]: żądanie = 1 tylko gdy jednocześnie: odbiornik aktywny (`[+0x8C+0x1C]→[+0x15]==1`), palnik pracuje (`[obiekt+0x11E]≠0`), brak blokady (`0x0802516C(...,3)==0` – alarm 3 nieaktywny), temperatura kotła `[+0x82]/10` jest **niższa niż próg `[+0x204] − 1 °C`** (próg = temperatura wymagana przez odbiorniki) oraz `0x08020E20` zgłasza zapotrzebowanie odbiorników. Czyli program 1 = „pompa tylko gdy kocioł jest jeszcze poniżej zadanej i ktoś potrzebuje ciepła”.
 - **Zabezpieczenie nadmiarowe `0x080691AA`** [W]: gdy temperatura kotła `[+0x7C] ≥ 0x3DF` (**98,3 °C**) i flaga `[+0x22B]==0` → uruchomienie procedury awaryjnej `0x080208AC` (zrzut ciepła/wymuszenie pomp i zaworów) i `[+0x22B]=1`; flaga kasowana dopiero przy `< 0x37A` (**89,0 °C**). Histereza 9,3 °C. To zabezpieczenie niezależne od alarmu 2 (>90 / <88 °C).
+
+## Runda 26 – korekta: „45 °C” to parametr 0x2207 (potwierdzone w emulacji)
+
+Wcześniej błędnie zapisano, że źródło minimalnej temperatury pompy jest nieznane. **To parametr użytkownika 0x2207 „Boiler minimal pump temperature” (zakres 20–70, domyślnie 45 °C, RW; `docs/PARAMETRY.md`).** Pełny wykaz identyfikatorów (PID-ów) parametrów: `docs/PARAMETRY.md`.
+
+Test (`tools/pump_probe_tmin.py`, zapis SDO 8711 = 0x2207, przemiatanie temperatury kotła w górę):
+- 0x2207 = 45 → pompa kotła ON przy odczycie ≈ 38 °C (OFF przy 33,5 °C),
+- 0x2207 = 60 → pompa kotła ON przy odczycie ≈ 51 °C (OFF przy 46,8 °C).
+Przesunięcie progu o 15 °C razem z parametrem potwierdza wzór `ON ≥ Tmin − 10` (z dokładnością skali NTC emulatora) [W]. Analogicznie parametr 0x2281 „Buffer minimal pump temperature” (15–60, domyślnie 25) – próg pompy bufora.
+Wniosek: progi pomp, histerezy i limity są parametrami konfiguracyjnymi (PARAMETRY.md), nie stałymi w kodzie; sterownik zastępczy ma je czytać z tabeli parametrów.
