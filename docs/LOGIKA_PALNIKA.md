@@ -448,3 +448,8 @@ Test `TMAX=100 TSTEP=0.2 tools/pellet_cycle.py 450 700 2200` (płomień od 450 s
 - po przekroczeniu progu `zadana + histereza górna` kocioł ustawia **`mode=2`** (t=967, T≈≥90 °C emu) → palnik przechodzi **5 → 6 Wygaszanie** (dmuchawa 50 %, podajniki 0, PID 0, moc spada do 0);
 - przy utrzymanym płomieniu (jasność 100) stan 6 trwa bez końca (czeka na zgaśnięcie płomienia, jak w opisie użytkownika: „dmuchawa na wysokich obrotach do zgaśnięcia”). Wcześniejszy test z T=80 °C nie wygasił, bo próg (zadana 65 + histereza) w skali emulatora leży wyżej.
 **Normalny cykl pellet:** 0 → 7 → 1 → 2 → 5 → (mode=2) 6 → 0; poprawia tezę z rundy 6 („5→8→0”) – to była ścieżka z mode=1 / poke’a.
+
+### Runda 41 – zamknięcie cyklu pellet: 6 → 0 [W emulacja]
+Test `FOFF=1150 TMAX=100 TSTEP=0.2 tools/pellet_cycle.py 450 700 3000` (płomień gaśnie w 1150 s): stan 6 (wejście 967 s) kończy się w **t=1340 s → stan 0** (≈190 s po zgaśnięciu płomienia; zgodnie z kodem: min. 3 min „Burning off time”, sprawdzenie płomienia po 1200 tikach). W stanie 0 przy `mode=2` palnik stoi (dmuchawa 0, moc 0) – brak ponownego startu dopóki temperatura nie spadnie i `mode` nie wróci do 3.
+**Pełny cykl pellet zamknięty [W]:** 0 →7 (czyszczenie, dmuchawa 100 %, ~380 s) →1 (rozpalanie, do 3 prób, każda ≤600 s, potem alarm 139) →2 (rozżarzanie 60 s, dmuchawa 40 %) →5 (modulacja PID) →[mode=2] 6 (wygaszanie, dmuchawa 50 %, czeka na brak płomienia, ≥3 min) →0 (postój) →[mode=3] 7 ...
+Gałąź „cykl palnika pellet” uznana za domkniętą; otwarte: histerezy mode (zadana±hist w skali rzeczywistej), cykl wood (typ 1/2).

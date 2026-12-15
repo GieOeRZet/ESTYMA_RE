@@ -18,7 +18,7 @@ u.mem_write(BO+0x1cb,bytes([0]));u.mem_write(BO+0x11c,bytes([0]))
 prev=-1;T=30
 for t in range(N):
     if tu>=0 and t>=tu: T=min(float(__import__("os").environ.get("TMAX","80")),T+float(__import__("os").environ.get("TSTEP","0.05")))
-    fl = tf>=0 and t>=tf
+    fl = tf>=0 and t>=tf and t<int(__import__("os").environ.get("FOFF","1000000000"))
     tk(T,fl)
     s=u.mem_read(BO+0x11c,1)[0]
     if s!=prev: print('t=%d stan %d -> dmuchawa %d'%(t,s,sm.sdo_read(0x4007)),'mode',u.mem_read(BO+0xf2,1)[0],'alarmy',sm.sdo_read(16400),sm.sdo_read(16401),'proby268',u.mem_read(BO+0x268,1)[0],flush=True);prev=s
