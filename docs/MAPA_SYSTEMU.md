@@ -258,3 +258,12 @@ Precyzyjny podział wymagałby sygnatur TouchGFX (FLIRT/BSim z biblioteki `touch
 | 0x0809c000 | LIB-TouchGFX 50, ? 36, LIB-FreeRTOS 12 |
 | 0x080a0000 | ? 57, LIB-TouchGFX 41 |
 | 0x080a4000 | LIB-TouchGFX 37, APP-logika 37, ? 23 |
+
+## 19. Zasoby GUI: bitmapy TouchGFX (`tools/wyciagnij_bitmapy.py` → `zasoby/`)
+
+- Tablica deskryptorów `BitmapData` @ **0x08064450**, **188 wpisów × 20 B**: `{data*, extraData*, szer|wys<<16, solidRect (pakowane), szer|wys}` [W]. Wykryta jako najdłuższy ciąg wskaźników do obszaru zasobów (0x080A6000+) ze stałym krokiem 20 B.
+- Format: **RGB565 LE, 2 B/px**, plus opcjonalny kanał alfa **A8 (1 B/px)** w `extraData`. Potwierdzone różnicami adresów sąsiednich wskaźników: stosunek 2,00 B/px dla wszystkich 188 wpisów, alfa 1,00 B/px dla 109 [W].
+- Indeks wpisu = ID bitmapy w kodzie TouchGFX (`BITMAP_..._ID`) [Ś]. Nazw symbolicznych binarka nie zawiera.
+- Wyjście: `zasoby/bitmapy/bmp_NNN_WxH.png` (188 plików), `zasoby/bitmapy.tsv` (id, adresy, wymiary, alfa, duplikaty), `zasoby/arkusz_bitmap.png` (przegląd z numerami).
+- Zawartość: schemat podajnik/zasobnik (0), 3 modele kotłów (11–13), palnik (17), ikony obiegów CO/CWU/solar/pompy/wentylatora/WiFi/zegara/trybów (AUTO/MAN/eco/comfort), przyciski OK/+/−, suwaki, paski temperatury, osie czasu 0–24.
+- Teksty UI wyciągnięto wcześniej: `docs/TEKSTY_UI.tsv`, `docs/napisy.tsv`. **Fonty** (glyph tables TouchGFX) jeszcze nie wyciągnięte.
