@@ -26,8 +26,9 @@ u.hook_add(UC_HOOK_MEM_WRITE,lambda uc,a,ad,s,v,ud:W.append((hex(uc.reg_read(UC_
 W2=[]
 for o in (0x1c6,0x1d4,0x1da,0x1db,0x1ee,0x1f6,0x1f7):
     u.hook_add(UC_HOOK_MEM_WRITE,lambda uc,a,ad,s,v,ud:W2.append((hex(ad-BO),hex(uc.reg_read(UC_ARM_REG_PC)),v)),begin=BO+o,end=BO+o)
+if len(sys.argv)>3: sm.sdo_write(10655,0)
 u.mem_write(BO+off,bytes([1]));prev=-1;ev=[]
-for i in range(700):
+for i in range(int(sys.argv[4]) if len(sys.argv)>4 else 700):
     tk()
     s=u.mem_read(BO+0x11c,1)[0]
     if s!=prev: ev.append((i,s));prev=s

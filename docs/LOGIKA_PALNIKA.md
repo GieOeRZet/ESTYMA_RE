@@ -389,3 +389,33 @@ Pełna mapa pól obiektu palnika na parametry: `docs/MAPA_POL_OBIEKTOW.md`. Test
 Czytniki parametrów czasowych w kodzie palnika (adresy instrukcji budujących wskaźnik `BO+offset`) [W]: Pellet predose s (`+0xF4`) `0x08063548` (stan 1), Blower power during fire up (`+0x10A`) `0x080633CC`, Burning off burner feeder work time (`+0x10C`) `0x080636D8` (gaszenie), Grate cleaning number (`+0x12A`) `0x08063488`, Burner pause time/power/blower (`+0x166..0x168`) `0x08063B74` (stan 8 „Podtrzymanie”), Incandescing fuel % (`+0x179`) `0x08063C2C/58` (stan 2). 
 **Stan 8 „Podtrzymanie” (`0x08063B58..0x08063C02`)**: pętla co 600 tików × „Burner pause time [min]” (0x3715, domyślnie 0 min = natychmiastowy powrót do `0x08063CC4`); w pauzie podajnik palnika pracuje `ON = MaxFeeding · PausePower(0x3716, 10 %) / 100`, podajnik magazynu `ON · 0x370B/100`, dmuchawa = „Burner pause blower power” (0x3717, 20 %). 
 **Stan 2** ustawia: dmuchawa „Incandescing blower power” i dawkę „Incandescing fuel [%]” (0x299A, 20 %) na drugim wyjściu (`BO+0x30`, `+0x1E`).
+
+## Runda 37 – KOREKTA: stany 6 i 7 SĄ ustawiane w kodzie (`tools/state67_probe.py`) [W]
+
+**Błąd wcześniejszych rund (zasada „stany 3,4,6,7,9 nigdzie nie są ustawiane”)**: przegląd statyczny szukał zapisów do `BO+0x11C` tylko z literałem tego offsetu. Kod używa różnych baz (`BO+0x10A` z `+0x12`, `BO+0x10C` z `+0x10`, `BO+0x110` z `+0xC` itd.), więc zapisy 6 i 7 przeoczono. Poprawny wynik skanu wzorca „`movs rX,#N` → `strb rX,[baza,#off]`” w obszarze palnika (`0x08062000..0x08064600`): 
+
+| Stan | Miejsce zapisu | Funkcja wejścia |
+|---|---|---|
+| 1 Rozpalanie | `0x080631E8` | `0x080631D6` / `0x08063514` |
+| 2 Rozżarzanie | `0x08063C1A` (`0x08063042`) | `0x08063C04` / `0x08063026` |
+| 5 Modulacja | `0x08063956` (`0x080630F0`) | `0x0806391C` / `0x080630D4` |
+| **6 Wygaszanie** | **`0x080636F0..F2`** | **`0x080636D2`** |
+| **7 Czyszczenie** | **`0x080633EA..EC`** | **`0x080633C6`** |
+| 8 Podtrzymanie | `0x08063B58` (`0x0806318A`) | `0x08063B42` / `0x08063174` |
+| 10 Alarm | alarm10 | `0x08063804/0840` |
+Stany 3, 4 i 9 nadal nie mają zapisu (tabela selektora kieruje je na `0x080633C4` = brak akcji) – to rzeczywiście etykiety GUI/rezerwa.
+
+**Tablica skoków selektora `0x08063240`** (tbb): stan 0 → `0x0806326C`, 1 → `0x080632B4`, 2 → `0x080632F6`, 3/4/9 → `0x080633C4` (nic), 5 → `0x08063314`, 6 → `0x0806339E`, 7 → `0x0806327C`, 8 → `0x08063354`, 10 → `0x0806338E`.
+
+**Pomiary wejść:**
+| Wymuszenie (w stanie 1, żądanie 0) | Efekt |
+|---|---|
+| `BO+0x1DA = 1` („rozpalanie zakończone”, normalnie ustawia je licznik 6001) | natychmiast stan 2 (`0x08063C1C`), potem 5 po zdjęciu żądania – **skrót rozpalania** |
+| `BO+0x1DB = 1` | zapis stanu **7** (`0x080633EC`, Czyszczenie) i w tym samym przebiegu **6** (`0x080636F2`, Wygaszanie) – stan 7 jest przejściowy (zerowanie flag `+0x1D4`, `+0x1F6/F7`) |
+| `BO+0x1DB = 1` przy żądaniu 1 w stanie 1 | stan **6** (wygaszanie) od razu |
+| `BO+0x1C6 = 1` | brak efektu: flaga jest co tik zerowana (`0x08062B9E`) przy żądaniu 0 i ustawiana na 1 przy żądaniu pracy (`0x08062BAC`) – `BO+0x1C6` = „żądanie pracy aktywne” |
+| `BO+0x1C6/0x1DB = 1` w stanie 5 (żądanie 0) | brak efektu (selektor nie ma tej gałęzi dla stanu 5) |
+Stan 6 pozostaje do 700 s (test) mimo flagi `BO+0x1DB` – kończy się dopiero po zgaśnięciu płomienia (w emulacji jasność płomienia jest stała) lub po 36001 tikach (alarm 131). 
+
+**Stan 6 „Wygaszanie” – zawartość funkcji `0x080636D2`:** dmuchawa „Blower power in burning off” (0x300C, 50 %), czas podawania „Burning off burner feeder work time” (0x370F, 60 s ×10 = 600 tików) na wyjściu BO+0x30, po 600 tikach dmuchawa na 100 % (zgodnie z opisem użytkownika: „wygaszanie na wysokich obrotach”), po 1200 tikach (2 min) sprawdzenie obecności płomienia (vtable), minimalny czas wygaszania = „Burning off time” 0x226B (3 min × 600 tików) – po nim `BO+0x1F6=1`; zakończenie (→ 0 przez `0x08063690`) po zgaśnięciu płomienia; limit awaryjny 36001 tików → alarm 131. 
+**Konsekwencja:** poprzednie wnioski „8 = Wygaszanie producenta” i „gaszenie idzie 5→8→0 bez 6” dotyczą zachowania w emulacji bez wejścia w stan 6; wyzwalacz stanu 6 w normalnym gaszeniu pozostaje do ustalenia (flaga `BO+0x1DB`/`0x1DA`-podobna ustawiana z zewnątrz [N]).
