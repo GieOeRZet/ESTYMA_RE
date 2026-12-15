@@ -28,3 +28,15 @@ Cel: zastąpić oryginalny sterownik. Ten plik to mapa: co jest rozebrane, gdzie
 1. Zmierzyć pełny naturalny cykl 0→1→2→5→(8)→0 z realną zadaną kotła i ustaloną skalą NTC (moc %, dmuchawa %, podajniki).
 2. Alarmy: zasadniczo domknięte (wszystkie grupy opisane).
 3. Liczbowe progi histerez CWU/bufora/kaskady z kodu (nie z opisu).
+
+## Aktualizacja (rundy 21–24)
+
+| Obszar | Poprzednio | Teraz | Uzasadnienie |
+|---|---|---|---|
+| Alarmy | ~70 % | ~85 % | wszystkie grupy opisane, dynamiczne testy 110/czujniki |
+| Pompy (kocioł/CWU/CO) | ~30 % | ~75 % | progi i histerezy z kodu (Tmin−10/−12, Tz+Δ, dobieg 10 tików, ćwiczenie co 5 dni) |
+| CWU | ~55 % | ~70 % | warunek ładowania, limit górny, wymuszone ładowanie 30 min/5 h |
+| CO | ~80 % | ~83 % | histereza 1 °C, tryby wymuszeń |
+| Całość pod wymianę sterownika | ~50 % | ~56 % | |
+
+Otwarte [N]: dokładne źródło minimalnej temperatury pompy CWU 45 °C, funkcja `0x08069158` (pompa kotła, program 1), histerezy bufora i kaskady, stan 6 palnika.
