@@ -529,3 +529,8 @@ Wszystko w kotle zależy od konfiguracji i funkcji. Wniosek „0x3010/0x3012/0x2
 
 ### Runda 55 – co włącza ruszt: `[obj+0xA]` = parametr 0x218A [W]
 Obiekt rusztu leży w `BO+0xB4`; `[obj+0xA]` = `BO+0xBE` = **0x218A „Is grate cleaning on”** (z MAPA_POL_OBIEKTOW: `+0xBE`). Zakres parametru w tabeli: **min 1, max 1, domyślnie 1** – w tym wydaniu nie da się go wyłączyć (stale „włączony”). Czyli ruch rusztu w modulacji zależy od 0x3003 (>0), a nie od konfiguracji ON/OFF; „Grate silence mode” 0x2151 i interwały 0x3010/0x3012 nadal nieczytane w testowanych konfiguracjach (sprawdzane w przeglądzie drewna).
+
+### Runda 56 – parametry a konfiguracje; testy wyjść serwisowych [W/N]
+- Pełny wykaz: `docs/PARAMETRY_KONFIGURACJE.md` (7 scenariuszy, 315 z 655 parametrów czytanych przez logikę; narzędzie `tools/param_reads.py` – ~100× szybsze od starego przeglądu, bo hook na 8 zakresach RAM zamiast hooka na każdy parametr).
+- Najwięcej dodaje konfiguracja CO: 4 obwody + tryb pogodowy + harmonogram = +44 parametry (krzywa −20/−10/0 °C, harmonogramy, obwody 3–4); drewno +5 („on wood”); obwód CO 2 +15; kaskada/bufor/solar bez modułów CAN prawie nic.
+- **Testy wyjść** (`tools/test_outputs.py`, `0x2283/84/85/86/59/79/95/96/9D` = 1 lub 2, palnik w stanie 0): jedynie `0x2286` (Boiler pump test) = **1 wyłącza** pompę kotła (zgodnie z setterem pompy 1=OFF, 2=ręczny ON); pozostałe testy nie zmieniły wyjść widocznych w SDO (zapalarka, podajniki, dmuchawa) – prawdopodobnie wymagają trybu/menu serwisowego lub czasu >8 s (nie ustalone, **[N]**). Test dmuchawy ma osobną moc 0x2288, test wentylatora spalin 0x2298.
