@@ -28,7 +28,8 @@ Cel projektu: **pełny reverse engineering** firmware `FW2213TK` (panel/sterowni
 | `KATALOG_FUNKCJI.tsv`, `PERYFERIA.md` | statyczny katalog 1353 funkcji (rozmiar, callees, stringi, peryferia) i mapa peryferiów | wysoka (statyczna) |
 | `ANALIZA_FUNKCJI.md` | pseudokod odtworzony: krzywa grzewcza CO, biblioteka pomocnicza | wysoka/średnia |
 | `FUNKCJE.md`, `func_param_xref.json` | katalog funkcji: które parametry czyta/zapisuje (z emulacji) | wysoka co do dostępu, niepełna |
-| `SPECYFIKACJA_ZAMIENNIKA.md` | **specyfikacja zamiennika – punkt wejścia** | [W]/[Ś]/[N] w tekście |
+| `SPECYFIKACJA_ZAMIENNIKA.md` | **specyfikacja zamiennika – punkt wejścia** |
+| `PSEUDOKOD_STEROWNIKA.md` | pseudokod całego sterownika w kolejności pętli 10 Hz | [W]/[Ś] w tekście | [W]/[Ś]/[N] w tekście |
 | `ALARMY.md` | tabela zbiorcza 72 alarmów (warunek, kasowanie, reakcja) | wysoka |
 | `PARAMETRY_KONFIGURACJE.md`, `param_reads/` | które parametry są czytane w której konfiguracji | wysoka |
 | `dmuchawa_triak_tabele.csv` | tabele triaka dmuchawy (typ 0x3712) | wysoka |

@@ -1,5 +1,6 @@
 # Specyfikacja algorytmów do zamiennika sterownika (FW2213TK, igneoTOUCH) – wersja zbiorcza
 
+**Pseudokod całości w kolejności pętli: `PSEUDOKOD_STEROWNIKA.md` (runda 84).**
 Zebrane z: LOGIKA_PALNIKA.md (rundy 1–57), REGULATORY_PID.md, ALARMY.md, ANALIZA_FUNKCJI.md, PRESETY_MODELI.md, PARAMETRY_KONFIGURACJE.md.
 Znaczniki: [W] potwierdzone kodem/emulacją, [Ś] wnioskowane, [N] niepewne. Czas: „tik palnika” = 0,1 s; regulator mocy co 60 s.
 Kocioł docelowy: zestaw **180 – Draco Bio Compact FBII 18 kW** (wartości z presetu; brak w presecie → wartość domyślna z `parametry.csv`).
@@ -60,7 +61,7 @@ Interpolacja liniowa charakterystyki 0x2261–0x2265 na poziomach mocy 20/40/60/
 ## 7. Pompy [W]
 - Pompa kotła: ON gdy T ≥ Tmin(0x2207=45)−10, OFF < Tmin−12; awaryjnie ON przy 85,1 °C; dobieg 0x3708 (180: 0); tryby 1=OFF, 2=ręczny ON, inne=auto; ćwiczenie co ~5 dni przez 51 s.
 - Zabezpieczenie przegrzania 98,3 °C (kasowanie 89,0 °C).
-- CWU: ON gdy źródło ≥ zasobnik + 0x2216 (5 °C), OFF ≤ zasobnik + Δ − 1; limit górny 0x201C (70); wymuszone ładowanie 1800 tików co 18000.
+- CWU: ON gdy źródło ≥ zasobnik + **0x2218** (5 °C), OFF ≤ zasobnik + 0x2218 − 1; limit górny 0x201C (70); zrzut ciepła przy przegrzaniu kotła maks. 18000 tików (30 min) z dobiegiem 1800 tików (3 min). **Korekta (runda 84):** wcześniej wpisany 0x2216 to delta zapotrzebowania (wynikowa + 5), nie próg pompy – kod `0x08071F04` czyta obj+0x62 = 0x2218 (runda 80).
 - Obwód CO: histereza 1 °C, dobieg 10 tików; pompa ON gdy calc > „Min CH temp for pump” lub „Permanent pump”.
 
 ## 8. Obwody CO [W] (runda 75)

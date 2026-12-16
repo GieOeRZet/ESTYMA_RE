@@ -1,0 +1,326 @@
+# Pseudokod całego sterownika (FW2213TK) – opis spójny (runda 84)
+
+Cel: jeden dokument, z którego da się napisać zamiennik. Zebrane z `SPECYFIKACJA_ZAMIENNIKA.md` (wartości i progi), `LOGIKA_PALNIKA.md` (dowody, rundy 1–83), `ALARMY.md`, `PROTOKOL_CAN.md`. Znaczniki: [W] potwierdzone kodem lub emulacją, [Ś] wnioskowane, [N] niepewne. Parametry oznaczone numerem SDO (np. `0x2003`); wartości domyślne/zestawu 180 w nawiasie.
+Jednostki: temperatury wewnętrznie w **dC** (0,1 °C), parametry temperatur w °C (porównania `10·param`). Tik logiki = **0,1 s**.
+
+---
+
+## 0. Architektura czasowa [W]
+
+```
+main (0x08072D82): init HAL, zegary, CAN2 125 kbit/s, RTC, BKPSRAM, odczyt EEPROM (emulacja ST: strony 0x08008000/0x0800C000)
+  zadania FreeRTOS:
+    EstymaTask  0x08072C94   – logika (ten dokument), vTaskDelayUntil co 1 ms; pętla obiektów co 100 tików
+    GUITask     0x08072C8A   – TouchGFX (ekran dotykowy) – poza zakresem zamiennika
+    CanRxTask / CanTxTask    – kolejki ramek; RX → dekodery PDO/SDO (0x08073B80), TX ← obiekty wyjść
+```
+
+**Planista obiektów** `0x080247C8`: lista ok. 227 obiektów (wszystkie z okresem 1), każdy z metodą `tick()` (vtable slot 0). **Jeden przebieg co 100 ms = 10 Hz** [W: 10 przebiegów na 1000 tików; kaskada „co 10 wywołań ≈ 1 s”]. Wiele obiektów dzieli czas wewnętrznie licznikami („co 10” = 1 s, „co 600” = 1 min).
+
+### 0a. Kolejność jednego przebiegu [W, emulacja: hak na 0x080247EC, konfiguracja CO2+CWU+bufor+solar]
+Kolejność ma znaczenie tylko w tym sensie, że odbiorniki (CO/CWU/bufor) liczone są **po** kotle i palniku: kocioł widzi zapotrzebowanie z poprzedniego przebiegu (opóźnienie 100 ms, bez znaczenia praktycznego).
+
+| # | obiekty (funkcja tick) | rola |
+|---|---|---|
+| 1 | 0x0801D9EE, 0x0801DC6C | test zapalarki 0x2284; wywołanie wirtualne co 10 przebiegów [Ś] |
+| 2 | 0x08075630, 0x080756EE, 0x0807423C, 0x08064010 (×1) | **magazyn paliwa zewnętrzny** (silniki, czujniki, alarmy 150/151) |
+| 3 | 0x0807DE58 | dodatkowy magazyn paliwa 0x3525 |
+| 4 | 0x080281EC (obj 0x20021FA0) | **konfiguracja / autokonfiguracja** modułów (0x3501), resolver obecności podsystemów |
+| 5 | 0x08024E6C (obj 0x20021E90) | **menedżer alarmów** (liczniki, rejestr 0x4010…, dźwięk 0x3506) |
+| 6 | 0x08020FCE | rozsyłanie zmienionych parametrów po CAN (`param_push_changed` 0x0802117C, cmd 0x42 na 0x584) |
+| 7 | 0x0801DE44 ×7, 0x0801E878 ×9 | **nadzór węzłów CAN** (heartbeat, licznik nieodpowiedzi > 50 → alarmy 100–107, 110) |
+| 8 | 0x08073D38, 0x08073ECC ×2, 0x08073FD0 | moduł **lambda** (O2 0x371F, obecność 0x2123), przepływomierze 0x371A/0x371E |
+| 9 | 0x0801EBC4/0x0801ECB8/0x0801ED10/0x0801EDE0/0x0801EE60/0x0801EEC8/0x0801EF4E (ok. 60 obiektów) | **kanały wejść/wyjść modułów**: analogowe (filtr, przeliczenie NTC), cyfrowe, czujnik rezerwy 0x3607 |
+| 10 | 0x0801F06A ×5 | czujniki z licznikiem ważności (temp. pokojowe/radiowe) [Ś] |
+| 11 | 0x0801DABA ×61 | **timery programowe** (0xFFFF = wyłączony; liczą przy aktywnym warunku) |
+| 12 | 0x0801F224 | dosyłanie wartości co 10 cykli |
+| 13 | **0x08068A68 kocioł** (`boiler_main_tick`, obj 0x20020ED4) + pompa kotła 0x0806967C + mieszacz powrotu 0x08069428 + **regulator mocy** 0x0806926C (obj 0x20020FEC) | §2, §4, §7 |
+| 14 | 0x080258D8 | wyjście dmuchawy z rampą |
+| 15 | **0x08062B0C palnik** (BO 0x20020C4C) | §3 |
+| 16 | 0x08064010 ×2, 0x080258D8, 0x0806426C, 0x080280FC (zestaw 1: podajniki, dmuchawa, ruszt, wyjście z trybem testu) | wykonawcze palnika 1 |
+| 17 | 0x0801F3DC | (moduł z obiektem +0xEC aktywny) [N] |
+| 18 | 0x08064010 ×2, 0x080258D8, 0x0806426C, 0x080280FC | wykonawcze zestawu 2 (wentylator spalin, drugi podajnik) [Ś] |
+| 19 | 0x08026384 | wyjście dwustanowe z trybem testu [Ś] |
+| 20 | **0x08073798 solar** + pompa | §10 |
+| 21 | **0x08071D38 CWU** + pompa CWU + pompa cyrkulacji | §9 |
+| 22 | **0x0806E3C4 obieg CO1..CO4** (każdy: obieg, pompa 0x0806967C, mieszacz 0x08069428) | §8 |
+| 23 | 0x0801DBD2 | wirtualny odbiornik energii 0x3004 |
+| 24 | **0x080264F4 bufor** | §11 |
+| 25 | 0x0806EA62 | temperatura zewnętrzna (uśrednianie, lato/zima) §8.1 |
+| 26 | 0x08075D50 | czyszczenie wymiennika §12 |
+| 27 | 0x08064104 | **paliwo** (księgowanie, alarmy 50/51) §13 |
+| 28 | 0x0801FEA4 ×4 | liczniki czasu od ostatniej ramki [Ś] |
+| 29 | 0x080729FC | odtwarzanie ustawień 0x3722/0x3723 |
+| 30 | 0x08073590 ×3 | moduły z okresem 1 s (0x08073738) [N] |
+| 31 | 0x08072638 | zgodność igneo (0x2122, 0x2165), czas RTC |
+| 32 | **0x080204A4 kaskada** | §12 |
+| 33 | 0x08020924, 0x080209BE, 0x08020B10, 0x08020BFC | **detektor płomienia** (jasność, 51 próbek), filtr temp. kotła 0x2001, temp. spalin 0x4009 |
+
+Dla zamiennika wystarczy: (a) warstwa wejść (CAN TPDO → temperatury z filtrem), (b) logika w kolejności: nadzór modułów → kocioł → palnik → odbiorniki → bufor/kaskada → paliwo/alarmy, (c) warstwa wyjść (RPDO).
+
+---
+
+## 1. Wejścia [W]
+
+```
+na ramce CAN RX:
+  0x700+n (heartbeat)  -> modul[n].online_cnt = 0
+  TPDO 0x180/0x280/0x380/0x480 + n -> kanaly modulu n (slowa u16 LE)
+  0x604 SDO -> odczyt/zapis parametru (odpowiedz 0x584)
+co przebieg, dla kazdego kanalu analogowego:
+  status = 1 (zwarcie) / 2 (przerwa) / 0 (brak) / inny (OK)        # raw 0 -> zwarcie; raw >= ~4032 -> przerwa
+  T = krzywa_NTC(raw)  # kociol/podajnik: ntc_cal.json; CWU/bufor/solar/CO: ntc2_cal.json (-30..150 C)
+  T_filtr += (T - T_filtr) * k    # filtr 1. rzedu, stala czasowa ~8 s (ustalenie ~40 s) [W runda 83]
+```
+
+Mapa (PROTOKOL_CAN §9b): **IO BIG 0x56**: 0x2D6 w0 kocioł, w1 zasilanie CO1, w3 temp. zewn.; 0x3D6 w0 CWU, w2 podajnik, w3 zasilanie CO2; 0x4D6 w3 jasność płomienia. **0x57**: ciśnienie 0x3333, obroty dmuchawy, czujnik rezerwy. **Moduł 0x45 (bufor/solar)**: 0x2C5 w0..w2 bufor T1/góra/dół; 0x3C5 w0 bufor T2, w1..w3 solar T1..T3; 0x4C5 w0 solar T4, w1 bufor T3. **Lambda 0x50**: O2·10.
+
+Nadzór modułów:
+```
+co przebieg: modul.cnt++ (zerowany heartbeatem)
+co 10 przebiegow: jesli cnt > 50 -> alarm(100+idx | 110 dla 0x56 | 123 Mini7) ; jesli modul znow nadaje -> kasuj
+  (zmierzone: alarm 110 po 29-32 s, kasowanie ~10 s po powrocie)
+logika podsystemu czyta swoje parametry TYLKO gdy jego modul jest online [W runda 64]
+```
+
+---
+
+## 2. Kocioł – decyzja `mode` dla palnika [W] (`0x08068A68`, co 10 przebiegów)
+
+```
+Z = zadana_kotla()                         # 0x2004, §2.1
+T = T_kotla                                 # 0x2001
+if alarm(5) or alarm(2) or alarm(53) or alarm(1) or not zezwolenie: mode = 0
+elif T < 10*(Z - P[0x2208] (10)) or wymuszenie: mode = 3        # grzej
+elif T >= 10*(Z + P[0x2291] (0)) or T >= 851: mode = 2           # gas
+elif zadana osiagnieta przy flagach odbiornikow: mode = 1
+# pomiedzy progami: mode bez zmian (histereza)
+# zmierzone dla Z=65: wygaszanie przy 65,1 C, ponowny start przy 54,9 C
+```
+
+### 2.1 Zadana kotła
+```
+program 0x2002: 3 (reczny) -> Z = P[0x2003] (65; granice 0x200210B4..0x200210B2 = 60..80)
+                2 (auto)   -> Z = max(zapotrzebowanie CO1..4, CWU, bufor, kaskada) ; obciete do 80 ; brak zapotrzebowan -> 60
+kominiarz 0x3750: Z = 80, wszystkie pompy ON, moc +0,1 %/s, koniec po 2 h
+przegrzanie: T > 90 C -> alarm 2 (kasowanie < 88 C), mode 0, pompy ON (odbior ciepla); T >= 98,3 C zabezpieczenie (kasowanie 89 C)
+```
+
+---
+
+## 3. Palnik – maszyna stanów [W] (`0x08062B0C`, BO = 0x20020C4C)
+
+Stany: 0 Postój, 1 Rozpalanie, 2 Rozżarzanie, 5 Modulacja, 6 Wygaszanie, 7 Czyszczenie, 8 Podtrzymanie, 10 Alarm. Typ 0x299F: 0 pellet, 1 drewno, 2 drewno→pellet.
+
+```
+co przebieg:
+  if alarm in {4, 6, 51, 200, 201}: stan = 10                     # blokada (petla 0x08062C00..0x08062C2A)
+  if modul IO BIG offline (alarm 110): stan = 0 natychmiast        # bez wygaszania; po powrocie -> 6
+  switch stan (pellet):
+   0: wyjscia off;            if mode == 3: stan = 7
+   7: dmuchawa 100 %, ruszt: ruch 0x228B (120 s) w obu kierunkach x 0x2258;  po ~380 s: stan = 1
+   1: zapalarka ON (podgrzew 0x370D = 30 s), dawka wstepna 0x2256 (15 s), dmuchawa 0x2289 (30 %), moc 30 %
+      plomien (jasnosc > 0x226A = 20 przez 51 probek) -> stan = 2
+      brak plomienia po 600 s -> stan = 7 i ponowna proba; 3 nieudane -> alarm 139, stan = 10
+   2: dmuchawa 0x3704 (40 %), moc 30 %;  po 60 s -> stan = 5
+   5: moc = regulator (sec. 4); dozowanie (sec. 5); dmuchawa = charakterystyka (sec. 6); ruch rusztu co 60 s przez 0x3003*0,1 s
+      brak plomienia >= 3001 tikow (5 min) -> alarm 140, stan = 10
+      tlen < 5 % (modul lambda) przez 15 min -> alarm 203 (informacyjny)
+      if mode == 2: stan = 6
+   6: dmuchawa 0x300C (50 %; po 600 tikach 100 %), podajnik 0x370F (60 s) potem stop
+      plomien zgasl i min. 0x226B (3 min) -> stan = 0 ;  licznik >= 36001 tikow (1 h) -> alarm 131, stan 10
+  10: wszystkie wyjscia palnika off; wyjscie po skasowaniu/potwierdzeniu alarmu
+drewno (typ 1): 1 (dmuchawa 0x3005 = 20 %, 600 s) -> 2 (0x3006 = 30 %, 180 s) -> 5 (dmuchawa stala 0x3000 = 70 %, bez PID)
+                mode 2 -> 8 podtrzymanie (0x3007/0x3717 = 20 %, pauza 0x3715/0x3716); brak plomienia 30 min w stanie 2 -> alarm 140
+drewno->pellet (typ 2): jak drewno; po bledzie spalania (alarm 140) zapis 0x299F = 0 i cykl pellet
+```
+
+---
+
+## 4. Regulator mocy [W] (`0x0806926C`, co 60 s w stanie 5)
+
+```
+Zr = rampa(Z, 1 C na krok)
+e  = clamp(10*Zr - T_kotla, -100, 100)
+(Kp,Ki,Kd) = e >= 100 ? 5*(0x227B,0x227C,0x227D) : e >= 1 ? (0x227B=60, 0x227C=8, 0x227D=400) : (0x228A=150, 0x227E=40, 0x227F=1400)
+gain = param * speed(0x225A = 10) / 10000
+u += (Kp+Ki+Kd)*e + (-Kp-2Kd)*e1 + Kd*e2 ;  e2 = e1 ; e1 = e
+u  = clamp(u, 0x2270 (50), 0x2271 (100))           # anty-windup
+co 10 tikow: moc = min(u, moc_poprz + 30) ; jesli moc - u >= 21: moc = 0
+moc_zmierzona 0x4005 = srednia wazona 20 ostatnich cykli dozowania (stany 1/2: 30 %)
+```
+
+## 5. Dozowanie paliwa [W] (stan 5)
+```
+cykl = 0x3700 (200 tikow = 20 s)
+ON1 = moc * 0x2257 (MaxFeeding, 180: 45) / 100      [tiki]  -> podajnik zasobnika 0x456 B0 0x01
+ON2 = ON1 * 0x370B (400) / 100                        [tiki]  -> podajnik palnika   0x356 B2 0x01
+zuzycie [0,1 kg/h] 0x3710 -> ksiegowanie paliwa (sec. 13)
+```
+
+## 6. Dmuchawa [W]
+```
+stan 5: dmuchawa = interpolacja liniowa (moc 20/40/60/80/100 %) -> (0x2261..0x2265) ; 180: 50/55/60/67/75 %
+wyjscia (wszystkie wysylane naraz): 0x201 B2-3 = %*36 ; 0x556 B0-1 = %*1024/100 (PWM) ; 0x356 B0-1 = opoznienie triaka z tabeli typu 0x3712
+rampa wyjscia 0x080258D8 (start "kopniakiem" 100 %)
+wentylator spalin: 0x456 B2-3 = triak, tabela typu 1
+```
+
+---
+
+## 7. Pompy i mieszacze – sterowniki generyczne [W]
+
+```
+pompa (0x0806967C), co przebieg:
+  tryb +0x0C: 1 = wymus OFF, 2 = wymus ON (test), inaczej zadanie automatyki (+0x0D, ustawiane przez 0x080696C6)
+  dobieg / minimalne czasy wg licznikow obiektu; cwiczenie pompy co ~5 dni przez 51 s
+pompa kotla: ON gdy T >= 0x2207 (45) - 10, OFF < 0x2207 - 12 ; ON awaryjnie przy T >= 85,1 C ; dobieg 0x3708 (180: 0)
+mieszacz 3-drogowy (0x08069428): co 31 s impuls = |dT[dC]| * czas_otwarcia / 1000 [s], martwa strefa +-1 C,
+  nadwyzka impulsu > 31 s przechodzi na nastepny cykl; kierunek: cieplej / zimniej (bity wg sec. 15)
+mieszacz powrotu (0x350A = 1): cel 0x216C, czas 0x216E; pompa kotla OFF -> domkniecie
+```
+
+---
+
+## 8. Obieg CO n (n = 0..3) [W] (`0x0806E3C4`, obj 0x200208EC + 0xD8·n)
+
+```
+res = program(0x2064+n) : 0 -> 7,0 | 1 -> eco 0x2048 (18) | 2 -> harmonogram(komfort 0x2032 / eco) | 3 -> komfort (21) ; + korekta 0x2305
+lato (0x3505 >= 1 i 0x2315 = 1, sec. 8.1) -> calc = 7 (wyl.)
+if 0x2142 == 0: calc = 0x2146                                  # reczny
+else:                                                          # pogodowy
+   x = T_zewn (bez czujnika pokojowego)  albo  T_zewn - res + 20 (z czujnikiem)
+   calc = krzywa liniowa przez (-20:55, -10:50, 0:45, +10:30), ekstrapolacja
+   + (res - T_pok) * 0x22D9 / 10      # 6 C na 1 C
+termostat: osiagniety gdy T_pok >= res ; grzanie gdy T_pok <= res - 0x22BD/10 (0,5)
+if eco/poza harmonogramem/termostat osiagniety: calc -= 0x22E5 (5)
+bez czujnika pokojowego: eco = obieg nie grzeje (wyjatek: Permanent pump 0x22F1)
+calc = clamp(calc, 0, 0x22D5 (70))
+zapotrzebowanie 0x22F5 = (obieg grzeje and calc >= 0x22E9 (20), histereza 1) ? calc + 0x22B1 (10) : 7
+pompa = zapotrzebowanie and zezwolenie zrodla (kociol/bufor > prog) ; dobieg 10 wywolan
+przegrzanie zrodla (kociol/bufor > 90 C, flaga 0x08020DD2) -> pompa ON, calc = min(0x2146, 0x22D5)
+kominiarz -> pompa ON, calc = 0x22D5
+mieszacz (tylko 0x22A5+n = 1, czujnik zasilania): regulacja do calc (sec. 7)
+alarmy: 20+n czujnik pokojowy ; 24+n czujnik zasilania (pompa OFF, mieszacz domykany) ;
+        80+n T_zas > maks + 10 C przez 120 s ; 251+n bateria czujnika (< 2000 przez 3 h)
+oszczednosc energii 0x22F9 = 1: co 60 s obnizenie o 1 C (do 20 C) [N: warunek]
+```
+Harmonogram (`0x08069714`): 24-bitowa maska na dzień (bit h = godzina h w komforcie), dzień z RTC (0 = poniedziałek).
+
+### 8.1 Temperatura zewnętrzna i lato (`0x0806EA62`)
+```
+T_zewn_sr = srednia ; lato gdy T_zewn_sr >= 0x372A (18) ; zima gdy <= 0x372A - 2
+alarm 36 po 10 kolejnych blednych odczytach ; alarm 250 (bateria czujnika radiowego) po 3 h
+```
+
+---
+
+## 9. CWU [W] (`0x08071D38`, obj 0x20022148)
+
+```
+if not (CWU skonfigurowane 0x2106 and modul zrodla gotowy): return
+alarm 30 przy statusie czujnika 1/2
+wynikowa 0x201A = { program 0x2014: 0 -> 7 | 1 -> eco 0x2012 | 2 -> harmonogram komfort/eco | 3 -> komfort 0x2010 }
+                  ; "grzej teraz" 0x2210 -> komfort ; antylegionella trwa -> 0x201C (70)
+ladowanie: start gdy CWU < 10*(wynikowa - 0x2212 (5)) ; koniec gdy CWU >= 10*wynikowa
+zapotrzebowanie 0x2111 = ladowanie ? wynikowa + 0x2216 (5) : 7
+pompa CWU: ladowanie and T_kotla >= CWU + 10*0x2218 (5) ; OFF przy <= CWU + 10*0x2218 - 10 ; dobieg 1 s
+           zrzut ciepla: przegrzanie kotla and T_kotla >= CWU + delta -> ON (maks. 30 min, dobieg 3 min)
+           CWU > 10*0x201C -> OFF zawsze
+cyrkulacja: aktywna gdy (program 3 or (program 2 and godzina komfortu)) and CWU >= 40,0 C
+            licznik 0..600*(0x374C + 0x374B): przez 0x374C min (10) OFF, potem 0x374B min (2) ON ; nieaktywna -> licznik 0
+antylegionella (0x2297 = 1, co 1 s): RTC wtorek 01:00:00 -> start ; koniec gdy CWU >= 0x201C albo po 3 h
+```
+
+## 10. Solar [W] (`0x08073798`, wymaga 0x2108 i modułu 0x45)
+```
+(T1 kolektor, T2 zasobnik, T3 powrot)   # reguly po kolei, ostatnia pasujaca wygrywa
+if T1 > T2 + 10*0x3116 (3): pompa 1, status 1
+if T1 < T2 + 10*0x3117 (2): pompa 0, status 0
+if T2 > 10*0x3119 (70):     pompa 0, status 5
+if T2 > 10*(0x3119+10) and T1 < T2: pompa 1, status 7      # schladzanie zasobnika
+elif status not in {0,1,5,7}: status 0
+if T1 < 10*(0x311B + 5) (-29 C): pompa 1, status 3        # mroz
+if T1 > 10*(0x311A - 10) (80 C): pompa 1, status 4        # przegrzanie kolektora
+moc 0x2101 [W] = (pompa and T1 >= T3) ? (T1 - T3)[dC] * 0x2116 * 0x3118 / 60 : 0
+alarmy 40/41/42 przy statusie czujnika 1/2
+```
+
+## 11. Bufor [W] (`0x080264F4`, obj 0x20022090, wymaga modułu 0x45)
+```
+energia 0x3174 = clamp((sr(T1..T5 waznych) - 10*0x2281) * 100 / (10*(0x2115 - 0x2281)), 0, 100)   # >= 2 czujniki
+wynikowa_gora 0x2280 = 0x2282 ? max(zapotrzebowan obiegow z bufora) : 0x2114 (45)
+if gora < 0x2280: ladowanie = 1 ; zapotrzebowanie 0x2211 = 0x2115 (65) + 0x299B (20)
+if dol >= 0x2115: ladowanie = 0 ; zapotrzebowanie = 7
+zadanie mocy = 100 ; jesli 0x3011 = 1 i energia >= 30: 30-49 -> 80, 50-79 -> 60, >= 80 -> 40
+pompa ladowania = ladowanie and T_kotla >= dol + 10*0x3170 (5) ; OFF < dol + 10*0x3170 - 10 ; wyjscie 0x256 B0 0x10
+zezwolenie poboru dla obiegow: gora > 0x2281 -> ON ; < 0x2281 - 1 -> OFF
+gora > 90 C -> przegrzanie (obiegi odbieraja cieplo), pompa bufora OFF
+T zrodla dla obiegow = max(T_kotla, gora)
+agregator odbiornikow (0x08020CD2): aktywny = OR, temperatura = max, moc = suma zadan (max 100)
+```
+
+## 12. Kaskada, czyszczenie, ciśnienie [W]
+```
+kaskada (0x350C = 1, co 1 s): poziom 0 -> 1 przy ladowaniu bufora;
+   w gore: ladowanie and (energia < 0x3515 or gora < 0x2280) przez > 60*0x3517 s -> poziom++ (do maks.)
+   w dol:  energia > 0x3516 and gora > 0x2280 przez > 60*0x3518 s -> poziom-- (min 1)
+   bez ladowania: poziom 0 ; kociol k pracuje (zadana 0x2211) gdy poziom >= 0x3511+k, inaczej komenda 7 (stop)
+czyszczenie wymiennika (0x08075D50): co 0x3122 min pracy palnika (i raz po starcie) przez 0x3121 s (180: 0 = wyl.),
+   poza oknem ciszy 0x3508..0x3509 (22-6) ; wyjscie 0x27E B0 0x02
+cisnienie (0x350D = 1): poza [0x3129, 0x312A] (0,1-2,0 bar) przez licznik 300 -> alarm 53 (mode 0) ;
+   kasowanie w pasmie [min + 0,2 ; maks - 0,2]
+```
+
+## 13. Paliwo [W] (`0x08064104`, obj 0x20022300)
+```
+zuzycie: zapas 0x3601 -= kg (min 0) ; licznik calkowity 0x3507 += kg ; licznik uzytkownika 0x2294 += kg
+co 1 s: zapas < 0x3603 (40) -> alarm 50 (info) ; zapas < 0x3604 (0 = wyl.) -> alarm 51 -> palnik stan 10
+dosypywanie 0x2266 = 1: podajnik zasobnika ciagle 0x2260 s (30), licznik 0x2267, potem 0x2266 = 0
+serwis: suma paliwa >= ostatnie + 0x3128 (1500 kg) -> alarm 160 ; >= ostatnie + 0x3127 (300 kg) -> alarm 161
+magazyn zewnetrzny: czujnik rezerwy -> 151 ; nieudane napelnienia >= limit -> 150
+```
+
+## 14. Alarmy [W] (`0x08025198` zgłoś, `0x08025104` kasuj, `0x0802516C` test)
+```
+tablica 20 wpisow (pierscien): {kod, aktywny, niepotwierdzony, czas RTC} ; zgloszenie tylko gdy brak aktywnego wpisu o tym kodzie
+blokada palnika (stan 10): 4, 6, 51, 131, 139, 140, 201      stop bez blokady (mode 0): 1, 2, 5, 53 ; 110 -> stan 0
+informacyjne: 50, 52, 160, 161, 203, 250-254
+czujnik w zwarciu (raw 0) najpierw daje alarm "przegrzania" (2/6), po 20-30 s alarm czujnika (1/4/30)
+```
+Pełna tabela: `ALARMY.md` „Tabela zbiorcza”.
+
+## 15. Wyjścia [W] (RPDO do modułów; moduł IO BIG to „głupie” I/O)
+| ramka | bajt/bit | wyjście |
+|---|---|---|
+| 0x256 | B0 0x02 / 0x04 / 0x08 / 0x10 / 0x20 / 0x40 | pompa CO1 / mieszacz CO1 cieplej / zimniej / pompa CWU (bez CWU: pompa bufora) / pompa kotła / mieszacz CO2 cieplej |
+| 0x256 | B1 0x02 / 0x04 / 0x08 / 0x10 / 0x20 | mieszacz CO2 zimniej / pompa CO2 / ruszt kier. 2 / ruszt kier. 1 / zapalarka |
+| 0x356 | B0–1, B2 0x01 | triak dmuchawy (opóźnienie), podajnik palnika |
+| 0x456 | B0 0x01, B2–3 | podajnik zasobnika, wentylator spalin (triak) |
+| 0x556 | B0–1 | PWM dmuchawy (%·1024/100) |
+| 0x201 | B2–3 | dmuchawa %·36 (węzeł 1) |
+| 0x240 | B0 0x08 / 0x20 | mieszacz CO3 / CO4 |
+| 0x340 B2 0x01, 0x440 B0 0x01 | | pompa CO3, pompa CO4 |
+| 0x445 | B2 0x01 | pompa solarna |
+| 0x27E | B0 0x02 / 0x04 | czyszczenie wymiennika / cyrkulacja CWU |
+| 0x27F | B0 0x02 | magazyn zewnętrzny, silnik 1 |
+Testy serwisowe (parametry „… test”): 1 = wymuś OFF, 2 = wymuś ON; działają tylko przy obecnym module wykonawczym.
+
+---
+
+## 16. Szkielet zamiennika (kolejność wywołań co 100 ms)
+```
+loop co 100 ms:
+    can_rx_dispatch()                    # sec. 1
+    modules_supervise()                  # alarmy 100-110
+    inputs_update()                      # NTC + filtr, status czujnikow
+    alarms_sensors()                     # 1,3,4,30,31,32,36,40-42,20+n,24+n
+    every 1 s: boiler_mode()             # sec. 2 (kociol liczy co 10 przebiegow)
+    power_regulator()                    # sec. 4 (co 60 s)
+    burner_fsm()                         # sec. 3, 5, 6
+    solar(); dhw(); for n: ch_circuit(n) # sec. 10, 9, 8
+    buffer(); outdoor(); exchanger_clean(); fuel(); cascade()   # sec. 11-13
+    pumps_mixers_update()                # sec. 7
+    outputs_send()                       # sec. 15 (RPDO), param_push
+```
+Otwarte punkty: `SPECYFIKACJA_ZAMIENNIKA.md` §10 (m.in. które z trzech sterowań dmuchawy jest fizycznie użyte w 180).
