@@ -711,3 +711,14 @@ Przegląd parametrów z włączonymi opcjami (`param_reads.py` Q1: 0x350A czujni
 ### Runda 77 – obieg CO2 (czujnik, mieszacz) i harmonogramy [W]
 - **CO2** (0x2105 = 2, 0x22A6 = 1): czujnik zasilania = **CAN IO BIG TPDO3 (0x3D6) w3** (pole 0x200209EE). Mieszacz CO2: cieplej → **0x256 B0 0x40**, zimniej → **0x256 B1 0x02** (uzupełnia mapę z rundy 71, gdzie znany był tylko kierunek 2). Algorytm jak CO1 (runda 76). `ch_mixer` wariant `mx3/mx4`.
 - **Harmonogramy** (`0x08069714`, wspólne dla CO, CWU, kotła): parametr na dzień tygodnia = 24-bitowa maska godzin, **bit n = godzina n w komforcie**; aktywny = (maska[dzień] >> godzina) & 1. Tablice ciągłe: CO1 pon.–nd. = 0x2126, 0x212A, …, 0x213E (adresy 0x200209A8 + 4·dzień). Wartości domyślne: CO 4194240 = bity 6–21 → **komfort 6:00–22:00**; kocioł pon./wt. 507967 = godz. 0–5 i 14–18, pozostałe dni 131071 = godz. 0–16; CWU pon. 4194240. Indeks dnia z zegara RTC (`0x0804925E`); 0 = poniedziałek [Ś: kolejność parametrów].
+
+### Runda 78 – utrata modułu IO BIG i awarie czujników w trakcie modulacji [W emulacja]
+`tools/loss_probe.py` (pellet, stan 5, zdarzenie od t = 600 do 800 s, płomień cały czas obecny):
+
+| Zdarzenie | Alarmy | Palnik | Wyjścia (RPDO) | Po ustąpieniu |
+|---|---|---|---|---|
+| **Brak ramek IO BIG** (heartbeat + TPDO) | **110 po 29 s** | od razu po alarmie **stan 5 → 0** (bez wygaszania), mode 0 | panel dalej nadaje RPDO: dmuchawa/podajniki/zapalarka = 0, **pompy CO1 i kotła pozostają ON** (0x256 B0 0x22) | 110 skasowany natychmiast po powrocie; palnik → **stan 6 wygaszanie** (płomień widoczny), czeka na zgaśnięcie |
+| **Czujnik kotła = 0** (zwarcie/przerwa) | najpierw **2 (przegrzanie) po 9 s**, po 27 s **1 (czujnik kotła)** zastępuje 2 | 5 → 6 → 0 w 9 s, mode 0 | wszystkie pompy ON (0x256 B0 0x32 = CO1 + CWU + kocioł) | 1 skasowany, 2 chwilowo (2 s); palnik zostaje w 0 do czasu decyzji mode |
+| **Czujnik podajnika = 0** | **6 (przegrzanie podajnika) po 8 s**, po 30 s **4 (czujnik)** | **stan 10 (alarm)** od razu przy 6 | dmuchawa, podajniki = 0 | 4 skasowany, 6 chwilowo; **palnik zostaje w stanie 10** (wymaga skasowania/restartu) |
+
+Wnioski dla zamiennika [W]: (1) utrata modułu wykonawczego → natychmiastowe wyłączenie palnika bez wygaszania, pompy pracują; (2) czujnik w stanie 0 (raw 0) czytany jest najpierw jak bardzo wysoka temperatura (alarmy 2/6 – zabezpieczenie „fail-safe”), dopiero po ~20–30 s jako awaria czujnika; (3) alarm 6/4 (podajnik) to stan 10 – blokada, alarm 2/1 (kocioł) to tylko mode 0.
