@@ -675,3 +675,28 @@ Przegląd parametrów z włączonymi opcjami (`param_reads.py` Q1: 0x350A czujni
 - `tools/pressure_probe.py` (0x350D=1, wejście 0x57 TPDO1 w3): skala 0x3333 [mbar] ≈ 2,3·raw − 800 (raw 1000 → 1509, 1500 → 2664), nasycenie 4000; silnie filtrowana [Ś].
 - **Alarm 53 potwierdzony dynamicznie** (domyślnie 0x3129 = 1, 0x312A = 20 → pasmo 0,1–2,0 bar; pasmo kasowania 0,3–1,8 bar): ciśnienie 2,66 bar (> maks.) → licznik rośnie; 0,22 bar (w paśmie, ale poniżej pasma kasowania) → licznik zamrożony; alarm 53 zgłoszony przy kolejnym przekroczeniu maks. → mode 0, palnik do stanu 0; skasowany dopiero przy 1,5 bar (w paśmie kasowania). Czas do alarmu w emulacji krótszy niż 300 s przy założeniu 1 wywołania/s – częstotliwość wywołań tego fragmentu [N].
 - Czujnik rezerwy 0x3607 (0x57 TPDO1 w2): raw ≤ 1000 → 1, raw ≥ 3000 → 0 (wejście cyfrowe przez ADC); bez alarmu w 30 s [N: znaczenie stanów].
+
+### Runda 75 – obieg CO: dokładna krzywa, korekta pokojowa, obniżenie, lato, próg pompy [W emulacja + kod]
+`tools/ch_curve3.py` – temperatura zewnętrzna wymuszana hookiem w `0x0806EAB6` (po odczycie czujnika, przed kalibracją → bez filtra), temperatura pokojowa w `0x0806E3D2` (po funkcji pokojowej). Zamyka [N] z rundy 58 i ANALIZA_FUNKCJI (kierunek korekty).
+
+**Krzywa (A: tryb pogodowy 0x2142=1, program komfort 3, bez czujnika pokojowego)** – 0x22AD [°C] co 2 °C: −26→58, −20→55, −10→50, 0→45, +2→42, +10→30, +16→21, +24→9. Odcinki liniowe przez punkty 0x22C5/0x400C/0x22C9/0x22CD (−20/−10/0/+10), **ekstrapolacja poza zakres** (−26 → 58: nachylenie 0,5 °C/°C; powyżej +10 nachylenie 1,5 °C/°C), górne ograniczenie 0x22D5 (70), dolne 0. Zapotrzebowanie 0x22F5 = calc + 0x22B1 (10).
+- **Próg pompy/obiegu:** calc ≤ 0x22E9 − 1 (Min CH temp for pump = 20) → obieg bez zapotrzebowania (0x22F5 = 7); włącza ponownie przy calc ≥ 0x22E9 (histereza 1 °C). Zmierzono: calc 21 → 31, calc 18 → 7.
+- **Program eco (1) bez czujnika pokojowego:** calc = krzywa − 0x22E5 (5) (zmierzone 0 °C → 40), ale **zapotrzebowanie = 7 (obieg nie grzeje)** – flaga „temperatura osiągnięta” = 1 z definicji; wyjątek: 0x22F1 „Permament pump” = 1. Program 2 (harmonogram) bez czujnika: grzeje tylko w okresie komfortu, poza nim jak eco. Program 0: wyłączony (res = 7,0 °C → calc = 7).
+- **Tryb ręczny (0x2142=0):** calc = 0x2146 (50), niezależnie od T zewn.
+
+**Z czujnikiem pokojowym (B: 0x22A1=1, T zewn. 0, zadana pokojowa res 21,0):**
+- Przesunięcie krzywej: x = T_zewn − res + 20,0 °C (czujnik typu 1/2/3/5; dla typu 0 i 4 x = T_zewn). Przy res 21: krzywa liczona dla −1 °C → 45.
+- **Korekta pokojowa:** calc += (res − T_pok)·0x22D9/10 [dC·współczynnik/10 → °C], czyli **6 °C na 1 °C odchyłki** (współczynnik 6). Zmierzone: pokój 20 → 51, 19 → 57, 17 → 69, 15 → 70 (limit); pokój 22 → 45 − 6 − 5 = 34, 25 → 16.
+- **Termostat (histereza 0x22BD = 5 → 0,5 °C):** T_pok ≥ res → „osiągnięta” (zapotrzebowanie 7, obniżenie 0x22E5 włączone); T_pok ≤ res − 0,5 → grzanie. Zmierzone: 20,6 → nadal osiągnięta, 20,4 → grzanie.
+- Termostat stykowy (typ 4): stan 0x2301 = 1 → grzanie.
+
+**Lato w obiegu:** działa tylko gdy **0x3505 „Outside temperature sensor configuration” ≥ 1** i 0x2315 „Automatic summer recognition” = 1: lato (uśredniona T zewn. ≥ 0x372A = 18) → calc = 7, brak zapotrzebowania, także w trybie ręcznym (E/F: +18 °C → 7). Przy 0x3505 = 0 lato nie wyłącza obiegu (A: krzywa liczy się dalej; D: ręczny 50 przy +24 °C).
+
+**Pozostałe gałęzie (kod `0x0806E6E8..0x0806E7D6`) [W kod]:**
+- Dobieg pompy obiegu: po zaniku zapotrzebowania pompa jeszcze 10 wywołań, potem OFF, 0x22F5 = 7.
+- Brak zezwolenia źródła (obj+0xC = 0, zezwolenie z kotła/bufora `0x08020D74`) → pompa OFF.
+- Przegrzanie źródła (obj+0xF, flaga z `0x08020DD2`: kocioł/bufor > 90 °C) → pompa ON, calc = min(0x2146, 0x22D5) – odbiór ciepła.
+- Wymuszenie (obj+0xD, kominiarz) → pompa ON, calc = 0x22D5.
+- Awaria czujnika obiegu → pompa OFF, mieszacz domykany (tryb 2), alarmy 0x14+n / 0x50+n.
+- Oszczędzanie energii 0x22F9 = 1: co 600 tików (60 s) obniżenie +1 °C (do 20 °C), gdy aktywny warunek obj+0xE [N: źródło], inaczej −1 °C; nie schodzi poniżej 0x22E9.
+- Okno ciszy (dla czyszczenia wymiennika/rusztu) = 0x3508–0x3509 (22–6).

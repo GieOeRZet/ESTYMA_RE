@@ -63,8 +63,12 @@ Interpolacja liniowa charakterystyki 0x2261–0x2265 na poziomach mocy 20/40/60/
 - CWU: ON gdy źródło ≥ zasobnik + 0x2216 (5 °C), OFF ≤ zasobnik + Δ − 1; limit górny 0x201C (70); wymuszone ładowanie 1800 tików co 18000.
 - Obwód CO: histereza 1 °C, dobieg 10 tików; pompa ON gdy calc > „Min CH temp for pump” lub „Permanent pump”.
 
-## 8. Obwody CO [W]
-Tryb ręczny (0x2146.. temp.) lub pogodowy: krzywa −20 °C→55, −10→50, 0→45, +10→30 °C, max 70 (interpolacja liniowa), korekta pokojowa (współczynnik 6), obniżenie eco 5 °C. `CH needed temp` = calc + 0x22B1 (10 °C) → zapotrzebowanie dla kotła. Harmonogramy tygodniowe (programy 0x2065..). Szczegóły: ANALIZA_FUNKCJI.md.
+## 8. Obwody CO [W] (runda 75)
+- Zadana pokojowa res: program 0 → 7,0 (wył.), 1 → eco 0x2048 (18,0), 2 → harmonogram komfort/eco, 3 → komfort 0x2032 (21,0); + korekta 0x2305.
+- calc (0x22AD): tryb ręczny 0x2142=0 → 0x2146; pogodowy → krzywa liniowa przez (−20:55, −10:50, 0:45, +10:30) z ekstrapolacją, argument x = T_zewn (bez czujnika pokojowego) albo T_zewn − res + 20 (z czujnikiem); + korekta pokojowa (res − T_pok)·0x22D9/10 (6 °C/°C); − obniżenie 0x22E5 (5) gdy eco/poza harmonogramem/termostat osiągnięty; ograniczenie 0..0x22D5 (70).
+- Termostat: osiągnięty przy T_pok ≥ res, grzanie przy T_pok ≤ res − 0x22BD/10 (0,5). Bez czujnika: eco = brak grzania, komfort = grzanie ciągłe.
+- Zapotrzebowanie 0x22F5 = calc + 0x22B1 (10), gdy obieg grzeje i calc ≥ 0x22E9 (20; histereza 1); inaczej 7. Pompa obiegu: zapotrzebowanie ∧ zezwolenie źródła; dobieg 10 wywołań; przegrzanie źródła → pompa ON.
+- Lato (tylko przy 0x3505 ≥ 1 i 0x2315 = 1): T_zewn śr. ≥ 0x372A (18) → obieg wył.; powrót przy ≤ 16.
 
 ## 8a. Bufor i zadana kotła [W]
 Ładowanie bufora startuje gdy góra < 0x2114 (45 °C), kończy gdy dół ≥ 0x2115 (65 °C). W czasie ładowania zapotrzebowanie = 0x2115 + 0x299B (20) = 85 °C. Program kotła auto (0x2002=2): zadana 0x2004 = max(zapotrzebowań CO/CWU/bufor), obcięta do 80 °C, bez zapotrzebowania 60 °C; program ręczny (3): 0x2003. Energia bufora 0x3174 liniowo 0–100 % (≈33–72 °C odczytu góry). Czujniki: CAN IO 0x45 (PROTOKOL_CAN §9b).
