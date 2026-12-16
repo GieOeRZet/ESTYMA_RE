@@ -4,7 +4,7 @@ Scenariusze (preset 180, 1300 s): P180 = pellet; W180 = drewno (Burning type 1);
 
 Zakres: hook na 8 zakresach RAM parametrów (bez 0x20023F6A..0x200246CA – pamięć zewn. magazynu/zdalnych kotłów, hook psuje emulację; sprawdzane statycznie). Odczyty w blokach IT (3 parametry) dopisane ręcznie z analizy statycznej.
 
-Scenariusze: B180=260, C180=262, D180=304, E180=247, F180=223, H180=247, K180=248, M1_180=303, M2_180=303, M3_180=304, P180=247, S180=260, W180=229, X180=261; wspólne dla wszystkich: 219; razem czytane: 332 z 655; nieczytane w żadnym: 323 (zapisywalnych 163).
+Scenariusze: B180=260, C180=262, D180=304, E180=247, F180=223, G1_180=20, G2_180=7, G3_180=13, H180=247, K180=248, L0_180=305, L1_180=285, L2_180=285, M1_180=303, M2_180=303, M3_180=304, P180=247, Q1_180=310, Q2_180=302, Q3_180=303, S180=260, W180=229, X180=261; wspólne dla wszystkich: 3; razem czytane: 371 z 655; nieczytane w żadnym: 284 (zapisywalnych 140).
 
 
 ## Czytane tylko w B180 (0)
@@ -47,11 +47,66 @@ Scenariusze: B180=260, C180=262, D180=304, E180=247, F180=223, H180=247, K180=24
 | 0x2003 | Boiler set manual temp[C] | 0x80690f6 |
 | 0x2209 | Boiler schedule monday | 0x8069786 |
 
+## Czytane tylko w G1_180 (17)
+| PID | nazwa | PC |
+|---|---|---|
+| 0x200a | Remote boiler 1 temp[dC] | 0x8073738 |
+| 0x200b | Remote boiler 2 temp[dC] | 0x8073738 |
+| 0x200c | Remote boiler 3 temp[dC] | 0x8073738 |
+| 0x200d | Remote boiler 1 requested temp[C] | 0x8073644, 0x8073744 |
+| 0x200e | Remote boiler 2 requested temp[C] | 0x8073644, 0x8073744 |
+| 0x200f | Remote boiler 3 requested temp[C] | 0x8073644, 0x8073744 |
+| 0x350c | Is this device cascade master | 0x8011a6a, 0x80204a8 |
+| 0x3511 | Cascade master power level | 0x80204d2, 0x8020606 |
+| 0x3512 | Cascade slave 1 power level | 0x80204ea, 0x802060e |
+| 0x3513 | Cascade slave 2 power level | 0x80204fe, 0x8020614 |
+| 0x3514 | Cascade slave 3 power level | 0x8020512, 0x802061a |
+| 0x3515 | Cascade minimal energy [%] | 0x802053e |
+| 0x3516 | Cascade maximal energy [%] | 0x80205a4 |
+| 0x3517 | Cascade time to inc power lvel [min] | 0x8020574 |
+| 0x3519 | Cascade current power lvel | 0x80204d0, 0x80204e8, 0x80204fc |
+| 0x351a | Cascade slaves number | 0x8020632 |
+| 0x351b | Cascade timer to inc power lvel [s] | 0x8020576 |
+
+## Czytane tylko w G2_180 (4)
+| PID | nazwa | PC |
+|---|---|---|
+| 0x2284 | Igniter test | 0x801dac4, 0x801dae8, 0x801daec |
+| 0x351e | External fuel storage motor 1 test | 0x80756f2 |
+| 0x3522 | External fuel storage motor 1 state | 0x8075706 |
+| 0x371f | Lambda oxygen averaged [%] | 0x8073df8 |
+
+## Czytane tylko w G3_180 (10)
+| PID | nazwa | PC |
+|---|---|---|
+| 0x215f | Outside temperature | 0x806eaba |
+| 0x2164 | Weather validity left time [min] | 0x806ea72 |
+| 0x216a | Exchanger cleaning request | 0x8075d50, 0x8075dda |
+| 0x2285 | Exchanger cleaner test | 0x8075d6a |
+| 0x3121 | Exchanger cleaning duration [s] | 0x8075dea |
+| 0x3721 | Outside temperature averaged | 0x806ea8e, 0x806eac0, 0x806eaca |
+| 0x3722 | Start settings recovery | 0x8072a00 |
+| 0x3729 | Is summer time | 0x806eaf0 |
+| 0x372a | Summer time threshold temp. [C] | 0x806eac8 |
+| 0x3747 | Outside calibration [dC] | 0x806eab6 |
+
 ## Czytane tylko w H180 (0)
 | PID | nazwa | PC |
 |---|---|---|
 
 ## Czytane tylko w K180 (0)
+| PID | nazwa | PC |
+|---|---|---|
+
+## Czytane tylko w L0_180 (0)
+| PID | nazwa | PC |
+|---|---|---|
+
+## Czytane tylko w L1_180 (0)
+| PID | nazwa | PC |
+|---|---|---|
+
+## Czytane tylko w L2_180 (0)
 | PID | nazwa | PC |
 |---|---|---|
 
@@ -71,18 +126,32 @@ Scenariusze: B180=260, C180=262, D180=304, E180=247, F180=223, H180=247, K180=24
 | PID | nazwa | PC |
 |---|---|---|
 
+## Czytane tylko w Q1_180 (6)
+| PID | nazwa | PC |
+|---|---|---|
+| 0x216c | Boiler minimal return temperature | 0x8068e2a |
+| 0x216e | Boiler mixer opening time [s] | 0x8069508 |
+| 0x3129 | Boiler min hydraulic pressure [0.1bar] | 0x8068e8c |
+| 0x312a | Boiler max hydraulic pressure [0.1bar] | 0x8068e7c |
+| 0x3333 | Boiler pressure[mbar] | 0x8068e7e |
+| 0x352a | Ext. fuel stor. reserve sens. state | 0x807433e |
+
+## Czytane tylko w Q2_180 (0)
+| PID | nazwa | PC |
+|---|---|---|
+
+## Czytane tylko w Q3_180 (0)
+| PID | nazwa | PC |
+|---|---|---|
+
 ## Czytane tylko w S180 (0)
 | PID | nazwa | PC |
 |---|---|---|
 
-## Czytane tylko w W180 (5)
+## Czytane tylko w W180 (1)
 | PID | nazwa | PC |
 |---|---|---|
-| 0x3000 | Modulation blower power on wood [%] | 0x8063136 |
-| 0x3005 | Fireup blower power on wood [%] | 0x8063220 |
-| 0x3006 | Incandescing blower power on wood [%] | 0x8063072 |
 | 0x3007 | Pause blower power on wood [%] | 0x80631a6 |
-| 0x300b | Stop burning wood | 0x8062f5a, 0x8062f92 |
 
 ## Czytane tylko w X180 (0)
 | PID | nazwa | PC |
@@ -136,9 +205,6 @@ Scenariusze: B180=260, C180=262, D180=304, E180=247, F180=223, H180=247, K180=24
 | 0x2161 | Weather forecast 0 |
 | 0x2162 | Weather forecast 1 |
 | 0x2163 | Weather forecast 2 |
-| 0x2164 | Weather validity left time [min] |
-| 0x216c | Boiler minimal return temperature |
-| 0x216e | Boiler mixer opening time [s] |
 | 0x220a | Boiler schedule tuesday |
 | 0x220b | Boiler schedule wednesday |
 | 0x220c | Boiler schedule thursday |
@@ -146,15 +212,11 @@ Scenariusze: B180=260, C180=262, D180=304, E180=247, F180=223, H180=247, K180=24
 | 0x220e | Boiler schedule saturday |
 | 0x220f | Boiler schedule sunday |
 | 0x2258 | Grate cleaning number |
-| 0x2264 | blower char. 4 |
 | 0x2265 | blower char. 5 |
 | 0x226b | Burning off time [min] |
-| 0x2275 | exh. fan char. 4 |
 | 0x227a | exh. fan char. 5 |
 | 0x227e | Pwr reg. Ki 2 |
 | 0x227f | Pwr reg. Kd 2 |
-| 0x2284 | Igniter test |
-| 0x2285 | Exchanger cleaner test |
 | 0x2288 | Blower test power |
 | 0x228a | Pwr reg. Kp 2 |
 | 0x2294 | User fuel counter[kg] |
@@ -194,20 +256,7 @@ Scenariusze: B180=260, C180=262, D180=304, E180=247, F180=223, H180=247, K180=24
 | 0x3010 | Grate move interval in modulation [kg] |
 | 0x3012 | Grate move interval in modulation [min] |
 | 0x3013 | Burner blower max RPM |
-| 0x3121 | Exchanger cleaning duration [s] |
-| 0x3129 | Boiler min hydraulic pressure [0.1bar] |
-| 0x312a | Boiler max hydraulic pressure [0.1bar] |
-| 0x350c | Is this device cascade master |
-| 0x3511 | Cascade master power level |
-| 0x3512 | Cascade slave 1 power level |
-| 0x3513 | Cascade slave 2 power level |
-| 0x3514 | Cascade slave 3 power level |
-| 0x3515 | Cascade minimal energy [%] |
-| 0x3516 | Cascade maximal energy [%] |
-| 0x3517 | Cascade time to inc power lvel [min] |
 | 0x3518 | Cascade time to dec power lvel [min] |
-| 0x351a | Cascade slaves number |
-| 0x351e | External fuel storage motor 1 test |
 | 0x3520 | Ext. fuel storage motor 1 transport. time [s] |
 | 0x3521 | Ext. fuel storage time [s] to empty transport. hose |
 | 0x3526 | Ext. fuel storage motor 1 overrun time [s] |
@@ -229,10 +278,8 @@ Scenariusze: B180=260, C180=262, D180=304, E180=247, F180=223, H180=247, K180=24
 | 0x3716 | Burner pause power [%] |
 | 0x3717 | Burner pause blower power [%] |
 | 0x371b | Min airflow (blower 100%) [dm/s] |
-| 0x3722 | Start settings recovery |
 | 0x3723 | Settings recovered count |
 | 0x3727 | Burner feeder absolut work time [s] |
-| 0x372a | Summer time threshold temp. [C] |
 | 0x372f | Is automatic time synchronization |
 | 0x3730 | SSID part 1 |
 | 0x3731 | SSID part 2 |
@@ -250,7 +297,6 @@ Scenariusze: B180=260, C180=262, D180=304, E180=247, F180=223, H180=247, K180=24
 | 0x3741 |  |
 | 0x3742 |  |
 | 0x3743 |  |
-| 0x3747 | Outside calibration [dC] |
 | 0x3748 | Storage feeder pause in predose[s] |
 | 0x374b | Hot water 1 circular pump fork time |
 | 0x374c | Hot water 1 circular pump pause time |

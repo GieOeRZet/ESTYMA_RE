@@ -666,3 +666,6 @@ Przegląd parametrów z włączonymi opcjami (`param_reads.py` Q1: 0x350A czujni
 
 ### Runda 72 – CWU i bufor jednocześnie [W emulacja]
 `tools/cwu_buf.py` (0x2106=1, 0x2107=1, moduł 0x45 obecny, kocioł 70 °C). Gdy skonfigurowane są **oba**, bit 0x256 B0 0x10 = **pompa CWU**; flaga pompy bufora (0x20022138) przechodzi 0→1, ale **żadna ramka RPDO się nie zmienia** (sprawdzone wszystkie 0x200–0x5FF). Bez CWU (runda 64) ten sam bit 0x10 = pompa bufora. Wniosek: wyjście 0x10 jest wspólne „CWU albo bufor” – przy obu funkcjach bufor nie ma własnej pompy (ładowany pompą kotła 0x20) [Ś interpretacja hydrauliczna].
+
+### Runda 73 – długie cykle z modułami dla typów spalania 0/1/2 [W emulacja]
+`param_reads.py` L0/L1/L2_180 (MODS, preset 180, 1300 s, rampa T kotła 30→90 °C): 305/285/285 parametrów, **0 nowych** względem wcześniejszych ~25 scenariuszy. Tym samym dla 0x3010/0x3012 (interwały rusztu), 0x2151 (cisza rusztu), 0x226B (Burning off time), 0x3705/0x3716/0x3717 (pauza/podtrzymanie), 0x3008/0x3009 (powietrze wtórne), 0x300E/0x3013 (obroty dmuchawy), 0x370E/0x3748 (predozowanie) – brak odczytu w każdej testowanej konfiguracji, z modułami i bez. Dla zamiennika zestawu 180: **pominąć** [Ś: najpewniej logika innych wariantów palnika, np. z czujnikiem obrotów lub lambda]. Zestawienie: `docs/PARAMETRY_KONFIGURACJE.md` (przegenerowane).
