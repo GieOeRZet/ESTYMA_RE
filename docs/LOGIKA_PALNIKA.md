@@ -482,3 +482,13 @@ Test `tools/bt2_fallback.py` (typ 2 / typ 1, w stanie 1 poke `BO+0x15A=1`):
 - typ 2: natychmiast typ → **0 (i parametr 10655 w tabeli = 0)**, aktywny 0; cykl przechodzi na ścieżkę pellet (…→7 Czyszczenie dmuchawa 100 % → 1 Rozpalanie …);
 - typ 1: flaga 15a zerowana przez logikę, typ pozostaje 1, stan 1→2 normalnie.
 **Sens:** „drewno→pellet” = start jak na drewnie; po błędzie (np. alarm 140 brak płomienia/opału, ustawiający `BO+0x15A`) palnik **trwale przełącza się na pellet** (nadpisując ustawienie użytkownika w 10655). Zamiennik: po błędzie spalania w typie 2 ustaw typ=0 i przejdź w cykl pellet. Hipoteza tekstów UI 367–369 (pellet/drewno/drewno→pellet) = typy 0/1/2 [W co do zachowania].
+
+### Runda 45 – dokładne progi `mode` (histereza kotła) [W kod + emulacja]
+Kod `boiler_main_tick` `0x08068F44..F88` + pomiar (pellet_cycle, zadana 8195=65 → „Boiler set result temp” 0x2004 = 65):
+- `mode=0`: alarm 5, 2 lub 0x35, albo brak zezwolenia;
+- `mode=3` (grzej): `T_kotła[dC] < (Zadana − 0x2208 „Boiler on histeresis”)·10` (domyślnie 10 °C → <55 °C przy zadanej 65), lub wymuszenie `[r7]==1`;
+- `mode=2` (gaś): `T_kotła[dC] ≥ (Zadana + 0x2291 „Boiler off histeresis”)·10` (domyślnie **0** → ≥65 °C) lub `T ≥ 85,1 °C` (0x353);
+- `mode=1`: nadpisanie przy `[fp+1]`, `[kocioł+0xAC]`≠0 i zadana≠7 („zadana osiągnięta”);
+- między 55 a 65 °C `mode` zostaje bez zmian (histereza pętli).
+Potwierdzenie liczbowe: stan 5→6 nastąpił przy odczycie 0x2001 = **651 dC** (65,1 °C; 0,1 °C po przekroczeniu zadanej 65). Wcześniejsze „progi w skali emulatora” były złudzeniem – wstrzykiwana temperatura 83 °C odpowiada odczytowi 65 °C (kalibracja NTC ~0,78).
+Stąd praca: palnik grzeje poniżej Zadana−10 °C i gasi po osiągnięciu Zadanej (przy domyślnej histerezie wył. 0).

@@ -23,5 +23,5 @@ for t in range(N):
     fl = tf>=0 and t>=tf and t<int(__import__("os").environ.get("FOFF","1000000000"))
     tk(T,fl)
     s=u.mem_read(BO+0x11c,1)[0]
-    if s!=prev: print('t=%d stan %d -> dmuchawa %d'%(t,s,sm.sdo_read(0x4007)),'mode',u.mem_read(BO+0xf2,1)[0],'alarmy',sm.sdo_read(16400),sm.sdo_read(16401),'proby268',u.mem_read(BO+0x268,1)[0],flush=True);prev=s
+    if s!=prev: print('t=%d stan %d -> dmuchawa %d'%(t,s,sm.sdo_read(0x4007)),'mode',u.mem_read(BO+0xf2,1)[0],'T8193',sm.sdo_read(8193),'zad8196',sm.sdo_read(8196),'hOn',sm.sdo_read(8712),'hOff',sm.sdo_read(8849),'alarmy',sm.sdo_read(16400),sm.sdo_read(16401),'proby268',u.mem_read(BO+0x268,1)[0],flush=True);prev=s
     if t%60==0: print(' ',t,'s%d'%s,'T=%.1f'%T,'dm',sm.sdo_read(0x4007),'zap',sm.sdo_read(8787),'p1',sm.sdo_read(8785),'p2',sm.sdo_read(8786),'moc',sm.sdo_read(16389),'PID',sm.sdo_read(0x4006),'mode',u.mem_read(BO+0xf2,1)[0],'jas',sm.sdo_read(8784),flush=True)
