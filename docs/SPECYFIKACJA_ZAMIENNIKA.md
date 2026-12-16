@@ -69,6 +69,8 @@ Interpolacja liniowa charakterystyki 0x2261–0x2265 na poziomach mocy 20/40/60/
 - Termostat: osiągnięty przy T_pok ≥ res, grzanie przy T_pok ≤ res − 0x22BD/10 (0,5). Bez czujnika: eco = brak grzania, komfort = grzanie ciągłe.
 - Zapotrzebowanie 0x22F5 = calc + 0x22B1 (10), gdy obieg grzeje i calc ≥ 0x22E9 (20; histereza 1); inaczej 7. Pompa obiegu: zapotrzebowanie ∧ zezwolenie źródła; dobieg 10 wywołań; przegrzanie źródła → pompa ON.
 - Mieszacz CO (tylko przy 0x22A5 = 1): czujnik zasilania CO1 = IO BIG TPDO2 w1; co 31 s impuls |T_zas − calc|[dC]·0x22B5/1000 s, martwa strefa ±1 °C; za zimno → 0x256 B0 0x04, za ciepło → 0x08 (runda 76).
+- CO2: czujnik zasilania IO BIG TPDO3 w3; mieszacz cieplej 0x256 B0 0x40, zimniej B1 0x02 (runda 77).
+- Harmonogram: na każdy dzień 24-bitowa maska godzin (bit n = godzina n komfort); domyślnie CO 6–22.
 - Lato (tylko przy 0x3505 ≥ 1 i 0x2315 = 1): T_zewn śr. ≥ 0x372A (18) → obieg wył.; powrót przy ≤ 16.
 
 ## 8a. Bufor i zadana kotła [W]
