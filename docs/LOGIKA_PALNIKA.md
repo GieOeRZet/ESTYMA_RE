@@ -722,3 +722,10 @@ Przegląd parametrów z włączonymi opcjami (`param_reads.py` Q1: 0x350A czujni
 | **Czujnik podajnika = 0** | **6 (przegrzanie podajnika) po 8 s**, po 30 s **4 (czujnik)** | **stan 10 (alarm)** od razu przy 6 | dmuchawa, podajniki = 0 | 4 skasowany, 6 chwilowo; **palnik zostaje w stanie 10** (wymaga skasowania/restartu) |
 
 Wnioski dla zamiennika [W]: (1) utrata modułu wykonawczego → natychmiastowe wyłączenie palnika bez wygaszania, pompy pracują; (2) czujnik w stanie 0 (raw 0) czytany jest najpierw jak bardzo wysoka temperatura (alarmy 2/6 – zabezpieczenie „fail-safe”), dopiero po ~20–30 s jako awaria czujnika; (3) alarm 6/4 (podajnik) to stan 10 – blokada, alarm 2/1 (kocioł) to tylko mode 0.
+
+### Runda 79 – paliwo: zapas, rezerwa, brak, dosypywanie [W emulacja + kod]
+`tools/fuel_probe.py` (pellet, preset 180, modulacja od ok. 520 s). Obiekt paliwa 0x20022300: +0x10 = 0x3600 pojemność zasobnika (135 kg), +0x12 = **0x3601 zapas [kg]** (180), +0x14 = 0x3507 licznik całkowity [kg], +0x1C = 0x2294 licznik użytkownika [kg], +0x1E = **0x3603 próg rezerwy** (40 kg), +0x20 = **0x3604 próg braku** (0 = wyłączony), +0x22 = 0x3602 „jest rezerwa”.
+- **Księgowanie** (`0x08064146(obj, kg)`): zapas −= kg (min. 0), licznik całkowity += kg, licznik użytkownika += kg. W 480 s modulacji (zużycie 0x3710 = 9–13 [0,1 kg/h] ≈ 1,1–1,3 kg/h) zapas się nie zmienił – odejmowanie w pełnych kg [Ś].
+- **Alarm 50 „Rezerwa paliwa”:** zapas < 0x3603 → zgłoś, inaczej skasuj (co 10 wywołań) [W kod; test: zapas 120 > próg 100 → brak alarmu].
+- **Alarm 51 „Brak paliwa”:** zapas < 0x3604 → zgłoś **natychmiast**, palnik **stan 5 → 10** (blokada), moc 0 [W: 0x3604 = 100, zapas 90 → alarm 51 w tym samym kroku]. Przy domyślnym 0x3604 = 0 alarm 51 nigdy nie wystąpi.
+- **Dosypywanie (0x2266 „Refueling need request” = 1):** podajnik zasobnika (0x456 B0 0x01) pracuje **ciągle przez 0x2260 s (30)**, licznik pozostałego czasu 0x2267 odlicza 30 → 0, potem 0x2266 → 0. Palnik pracuje dalej w stanie 5 [W]. (Napełnienie rury podajnika po dosypaniu paliwa.)

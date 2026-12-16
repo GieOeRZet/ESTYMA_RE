@@ -90,6 +90,11 @@ Temperatura wynikowa 0x201A wg programu CWU (komfort 0x2010=45 / eco 0x2012=30 /
 - **Przegrzanie:** > 90 °C alarm 2, kasowanie < 88 °C.
 - **Kominiarz (0x3750):** zadana 80 °C, wszystkie pompy ON, rampa mocy +0,1 %/s, koniec po 2 h.
 
+## 8d. Paliwo i utrata modułów [W] (rundy 78–79)
+- Zapas 0x3601 [kg] pomniejszany o zużycie; alarm 50 gdy zapas < 0x3603 (40); alarm 51 gdy zapas < 0x3604 (0 = wył.) → palnik stan 10. Dosypywanie 0x2266 = 1 → podajnik zasobnika ciągle 0x2260 s (30).
+- Utrata IO BIG (alarm 110 po ok. 30 s) → palnik natychmiast stan 0 (bez wygaszania), pompy CO/kotła ON; po powrocie → wygaszanie (stan 6).
+- Czujnik = 0 (raw 0) traktować jak przegrzanie (alarm 2/6) od razu, po ok. 20–30 s jako awaria czujnika (1/4). Awaria czujnika podajnika → stan 10 (blokada); awaria czujnika kotła → mode 0 i wszystkie pompy ON.
+
 ## 9. Alarmy kluczowe [W]
 139 nieudane rozpalanie (3 próby); 140 brak płomienia/opału (stan 5: 300 s; drewno stan 2: 30 min); 131 błąd wygaszania; 203 niski tlen (moduł lambda, stan 5, 15 min); 110 brak modułu CAN po ~32 s; 100–107 moduły; czujniki: kaskada alarmów 6, 2, 1, 4, 30; przegrzanie i STB; 160/161 serwisowe czyszczenie wymiennika/palnika (kg paliwa). Pełna lista: ALARMY.md.
 
