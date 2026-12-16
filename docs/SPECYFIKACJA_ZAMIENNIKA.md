@@ -69,6 +69,8 @@ Tryb ręczny (0x2146.. temp.) lub pogodowy: krzywa −20 °C→55, −10→50, 0
 ## 8a. Bufor i zadana kotła [W]
 Ładowanie bufora startuje gdy góra < 0x2114 (45 °C), kończy gdy dół ≥ 0x2115 (65 °C). W czasie ładowania zapotrzebowanie = 0x2115 + 0x299B (20) = 85 °C. Program kotła auto (0x2002=2): zadana 0x2004 = max(zapotrzebowań CO/CWU/bufor), obcięta do 80 °C, bez zapotrzebowania 60 °C; program ręczny (3): 0x2003. Energia bufora 0x3174 liniowo 0–100 % (≈33–72 °C odczytu góry). Czujniki: CAN IO 0x45 (PROTOKOL_CAN §9b).
 
+Uzupełnienie (runda 64): pompa ładowania bufora = ładowanie ∧ T kotła ≥ dół + 0x3170 (5; histereza 1 °C), wyjście 0x256 B0 0x10; energia = (średnia T − 0x2281)/(0x2115 − 0x2281); przy 0x3011=1 żądanie mocy od bufora 100/80/60/40 % dla energii <30/30–49/50–79/≥80 %; obiegi mogą brać z bufora, gdy góra > 0x2281; góra > 90 °C = przegrzanie. Logika działa tylko przy obecnym module 0x45.
+
 ## 8b. CWU – progi [W]
 Temperatura wynikowa 0x201A wg programu CWU (komfort 0x2010=45 / eco 0x2012=30 / harmonogram). Ładowanie startuje gdy CWU < wynikowa − 0x2212 (5), kończy przy CWU ≥ wynikowa. W czasie ładowania zapotrzebowanie dla kotła = wynikowa + 0x2216 (5), pompa CWU wg §7.
 

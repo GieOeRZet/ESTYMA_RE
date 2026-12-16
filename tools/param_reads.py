@@ -59,6 +59,11 @@ def tk(T=30,fl=1):
     sm.inject(0x2d6,struct.pack('<4H',raw(int(T*10)),0,0,raw(100)))
     sm.inject(0x3d6,struct.pack('<4H',raw(300),0,raw(250),0))
     sm.inject(0x4d6,struct.pack('<4H',0,0,0,3000 if fl else 4500))
+    if os.environ.get('MOD45'):  # modul bufor/solar: gora 40, dol 30 -> ladowanie
+        sm.inject(0x745,b'\x05',1)
+        sm.inject(0x2c5,struct.pack('<4H',raw(400),raw(400),raw(300),2500))
+        sm.inject(0x3c5,struct.pack('<4H',raw(350),raw(600),2500,2500))
+        sm.inject(0x4c5,struct.pack('<4H',2500,raw(300),2500,2500))
     sm.run_estyma(1000,maxins=4_000_000_000)
 for _ in range(5): tk(30,0)
 u.mem_write(BO+0x1cb,bytes([0]));u.mem_write(BO+0x11c,bytes([0]))

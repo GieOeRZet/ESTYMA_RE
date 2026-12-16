@@ -563,3 +563,19 @@ Wcześniejszy wpis „pomiar się nie udał” był błędny: krzywa została ju
 - **Koniec:** CWU ≥ wynikowa (30 °C) – zmierzono przy 30,2 °C.
 - W czasie ładowania: pompa CWU 0x2278 = 1, zapotrzebowanie 0x2111 = **wynikowa + 0x2216 (5) = 35 °C**; poza: 7 (brak).
 - Wcześniejsza reguła pompy CWU (ON gdy źródło ≥ zasobnik + Δ) dotyczy dodatkowego warunku na kotle – oba warunki razem.
+
+### Runda 64 – bufor: pełna logika, pompa ładowania, moc od energii (0x3011) [W/Ś]
+Funkcja `buffer_tick` **0x080264F4**, obiekt bufora **0x20022090** (pola: +0x68 ładowanie, +0x6A = 0x2211 zapotrzebowanie, +0x6D żądanie mocy %, +0x72 T źródła [dC], +0x76 histereza pompy, +0xA1..+0xA4 = 0x299B/0x3170/0x2281/0x2282, +0xA5 = 0x3011, +0xA6/+0xA7 zezwolenia, +0xA8 pompa bufora, +0xAA = 0x2280 wynikowa góra, +0xAC/+0xAE = 0x2112/0x2113, +0xB6 = 0x3174 energia). `tools/buffer_pump.py`.
+
+**Ważne metodycznie:** cała ta logika (i parametry 0x2114, 0x2280, 0x2282, 0x299B, 0x3011, 0x3170, 0x3171–3) jest czytana **tylko gdy moduł bufora (CAN 0x45) nadaje heartbeat** – sama konfiguracja 0x2107 nie wystarcza. Przegląd parametrów powtórzony z modułem (`param_reads.py`, env MOD45=1, scenariusze B180/S180/X180): +14 parametrów względem poprzednich 7 konfiguracji.
+
+Algorytm (co tik, gdy bufor skonfigurowany i zezwolenia +0xA6/+0xA7 = 1):
+1. **Energia 0x3174** (`0x080267C6`) = (średnia z ważnych czujników T1..T5 − 10·0x2281) · 100 / (10·(0x2115 − 0x2281)), obcięte 0..100; wymaga ≥ 2 ważnych czujników, inaczej 0. Czyli 0 % przy 0x2281 (25 °C), 100 % przy 0x2115 (65 °C). **Korekta:** 0x2281 „Buffer minimal pump temperature” to nie próg pompy kotła – patrz pkt 6.
+2. **Wynikowa góra 0x2280** = 0x2114 (ręcznie) albo, gdy 0x2282 „automatic top” = 1, najwyższe zapotrzebowanie obiegów zasilanych z bufora (brak → 7).
+3. **Start ładowania:** góra < 0x2280 → ładowanie = 1, zapotrzebowanie 0x2211 = 0x2115 + 0x299B.
+4. **Koniec:** dół ≥ 0x2115 → ładowanie = 0, zapotrzebowanie = 7 (brak). Pomiędzy – bez zmian.
+5. **Żądanie mocy palnika od bufora** (+0x6D): 100 %; gdy 0x3011 = 1 i energia ≥ 30 %: 30–49 % → 80, 50–79 % → 60, ≥ 80 % → 40 [W: zmierzone 40 %→80, 57 %→60]. Agregator odbiorników `0x08020CD2`: aktywny = OR, temperatura = max, moc = suma żądań obcięta do 100 [W kod].
+6. **Pompa ładowania bufora** = ładowanie ∧ T źródła (kocioł) ≥ dół + 0x3170 (5 °C); wyłącza przy T źródła < dół + 0x3170 − 1 (histereza 1 °C) [W: ON przy 45,9, OFF przy 42,9 °C odczytu przy dole ok. 40,5]. **Wyjście: 0x256 B0 bit 0x10** (ten sam bit co pompa CWU w konfiguracji z CWU) [W].
+7. **Zezwolenie poboru z bufora dla obiegów:** góra > 0x2281 → ON, < 0x2281 − 1 → OFF (`0x08020D74`).
+8. **Przegrzanie:** góra > 90,0 °C → flaga przegrzania dla obiegów (`0x08020DD2`, odbiór ciepła) i pompa bufora OFF.
+9. Temperatura źródła przekazywana obiegom = max(T kotła, góra bufora) (`0x08020E06`).
