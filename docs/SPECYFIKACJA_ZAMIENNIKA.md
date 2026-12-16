@@ -103,6 +103,9 @@ Czujniki: T1 kolektor, T2 zasobnik, T3 powrót (moduł 0x45). Pompa 0x445 B2 0x0
 - Utrata IO BIG (alarm 110 po ok. 30 s) → palnik natychmiast stan 0 (bez wygaszania), pompy CO/kotła ON; po powrocie → wygaszanie (stan 6).
 - Czujnik = 0 (raw 0) traktować jak przegrzanie (alarm 2/6) od razu, po ok. 20–30 s jako awaria czujnika (1/4). Awaria czujnika podajnika → stan 10 (blokada); awaria czujnika kotła → mode 0 i wszystkie pompy ON.
 
+## 8f. Dodatkowy magazyn paliwa (0x3525) [W] (runda 86)
+Start napełniania: poziom zasobnika (0x3601/0x3600) < 50 %, albo < 80 % w chwili wejścia w godziny ciszy 0x3508–0x3509 (doładowanie przed nocą); nie w trakcie ciszy, nie przy aktywnym czujniku pełnego (węzeł 0x7F TPDO1 w0). Cykl 55 s: rozbieg 5 s silnik 1 → transport 0x3520 (30 s) silnik 1 + silnik 2 pulsujący 0x3527/0x3528 (10/10 s) → wybieg 0x3526 (5 s) silnik 1 → opróżnianie węża 0x3521 (15 s) oba OFF; powtarzany. Pełny przez 10 s → stop; przez 60 s → zapas = pojemność. 0x352B (15) cykli bez pełności → alarm 150 i blokada. Wyjścia 0x27F B0 0x02 (silnik 1), 0x04 (silnik 2).
+
 ## 9. Alarmy kluczowe [W]
 139 nieudane rozpalanie (3 próby); 140 brak płomienia/opału (stan 5: 300 s; drewno stan 2: 30 min); 131 błąd wygaszania; 203 niski tlen (moduł lambda, stan 5, 15 min); 110 brak modułu CAN po ~32 s; 100–107 moduły; czujniki: kaskada alarmów 6, 2, 1, 4, 30; przegrzanie i STB; 160/161 serwisowe czyszczenie wymiennika/palnika (kg paliwa). Pełna lista: ALARMY.md.
 

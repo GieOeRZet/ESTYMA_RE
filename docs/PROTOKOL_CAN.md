@@ -373,3 +373,7 @@ Testy 0x2284/0x2283/0x2259/0x2295/0x2279 zmieniają RPDO, gdy węzeł 0x56 nadaj
 
 ## 7f. Mapa wyjść z obecnymi wszystkimi modułami (runda 71) [W]
 CO3: pompa 0x340 B2 0x01, mieszacz 0x240 B0 0x08; CO4: pompa 0x440 B0 0x01, mieszacz 0x240 B0 0x20; solar 0x445 B2 0x01; cyrkulacja CWU 0x27E B0 0x04; czyszczenie wymiennika 0x27E B0 0x02; magazyn zewn. silnik 1 0x27F B0 0x02; wentylator spalin 0x456 B2–3 = opóźnienie triaka (tabela typ 1). Bit 0x256 B0 0x10 = pompa CWU, a bez CWU = pompa bufora (runda 72). Pełna tabela: LOGIKA_PALNIKA.md runda 71.
+
+
+## 9c. Dodatkowy magazyn paliwa (runda 86) [W]
+Wejście: **węzeł 0x7F TPDO1 (0x1FF) w0 ≠ 0 = czujnik pełnego zasobnika** (stan 0x3524). Wyjścia: **0x27F B0 0x02 = silnik 1 (transporter), B0 0x04 = silnik 2 (podajnik magazynu)**. Logika: LOGIKA_PALNIKA.md runda 86.

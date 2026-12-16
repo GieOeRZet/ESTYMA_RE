@@ -153,7 +153,7 @@ Tik logiki = 10 Hz (0,1 s); „co 10” = co 1 s. Reakcje: **blokada** = palnik 
 | 131 | Błąd wygaszania | licznik wygaszania ≥ 36001 tików (1 h) | – | blokada | W |
 | 139 | Nieudane rozpalanie | wyczerpane próby rozpalania | potwierdzenie | blokada | W |
 | 140 | Brak ognia/opału | stan 2: 18000 tików (30 min) bez płomienia; modulacja: brak płomienia ≥ 3001 tików (5 min) | potwierdzenie | blokada; kategoria krytyczna; drewno→pellet przełącza typ na pellet | W |
-| 150 | Magazyn paliwa: brak paliwa / czujnik maks. | liczba nieudanych napełnień ≥ limit | udane napełnienie | magazyn zewn. stop | W kod |
+| 150 | Magazyn paliwa: brak paliwa / czujnik maks. | 0x352B (15) cykli transportu (po 55 s) bez sygnału pełnego (0x7F TPDO1 w0) | potwierdzenie (`0x08025134`) [Ś] | magazyn stop i blokada startów | W (runda 86: 5 cykli → 260 s) |
 | 151 | Rezerwa paliwa (magazyn) | czujnik rezerwy aktywny (polaryzacja +0x12) | czujnik nieaktywny | info | W kod |
 | 160 | Wyczyść wymiennik | suma spalonego paliwa ≥ ostatnie czyszczenie + 0x3128 (1500 kg) | potwierdzenie | info | W kod |
 | 161 | Wyczyść palnik | suma ≥ ostatnie + 0x3127 (300 kg) | potwierdzenie | info | W kod |

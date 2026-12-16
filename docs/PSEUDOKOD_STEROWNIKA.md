@@ -284,6 +284,21 @@ serwis: suma paliwa >= ostatnie + 0x3128 (1500 kg) -> alarm 160 ; >= ostatnie + 
 magazyn zewnetrzny: czujnik rezerwy -> 151 ; nieudane napelnienia >= limit -> 150
 ```
 
+### 13.1 Dodatkowy magazyn paliwa (0x3525 = 1) [W, runda 86]
+```
+poziom = 0x3601*100/0x3600
+cisza = godzina_RTC in [0x3508, 0x3509)          # przez polnoc; od == do -> nigdy
+if not pelny and not alarm(150):
+    if cisza and not cisza_poprz and poziom < 80: start_napelniania()
+    elif not cisza and poziom < 50:              start_napelniania()
+cisza_poprz = cisza
+while napelnianie:                                  # cykl 55 s, powtarzany
+    silnik1 ON 5 s (rozbieg) ; silnik1 ON + silnik2 (0x3527 ON / 0x3528 OFF) przez 0x3520 ; silnik1 ON 0x3526 ; oba OFF 0x3521
+    cykle += 1 ; if cykle >= 0x352B: stop ; alarm 150
+pelny (wezel 0x7F TPDO1 w0 != 0): po 10 s stop napelniania ; po 60 s 0x3601 = 0x3600
+wyjscia: 0x27F B0 0x02 silnik 1 (transporter), B0 0x04 silnik 2 (podajnik magazynu)
+```
+
 ## 14. Alarmy [W] (`0x08025198` zgłoś, `0x08025104` kasuj, `0x0802516C` test)
 ```
 tablica 20 wpisow (pierscien): {kod, aktywny, niepotwierdzony, czas RTC} ; zgloszenie tylko gdy brak aktywnego wpisu o tym kodzie
