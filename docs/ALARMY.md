@@ -158,7 +158,7 @@ Tik logiki = 10 Hz (0,1 s); „co 10” = co 1 s. Reakcje: **blokada** = palnik 
 | 160 | Wyczyść wymiennik | suma spalonego paliwa ≥ ostatnie czyszczenie + 0x3128 (1500 kg) | potwierdzenie | info | W kod |
 | 161 | Wyczyść palnik | suma ≥ ostatnie + 0x3127 (300 kg) | potwierdzenie | info | W kod |
 | 200 | Błąd czyszczenia rusztu | **brak zgłoszenia w FW2213TK**; jest tylko w zbiorze blokujących (test `0x08062C22`) | – | (blokada, gdyby wystąpił) | W kod |
-| 201 | Uszkodzenie dmuchawy palnika | tylko przy 0x299D „HALL Activated” = 1: przez 600 tików (60 s) dmuchawa ON i obroty 0x299C < 0x300E·100 albo dmuchawa OFF i obroty ≥ 0x300E·100 → flaga BO+0x60 (`0x08025A0A`) → zgłoszenie (`0x08062B56`) | flaga = 0; po potwierdzeniu flaga i licznik zerowane (`0x08025A46`) | **blokada** (stan 10, flaga trzymania BO+0x1FC = 1) | W (runda 87: HALL=1, 0 obr./min → alarm po 63 s; w harnessie stan 10 → 0 → 1 co 1 s [N]) |
+| 201 | Uszkodzenie dmuchawy palnika | tylko przy 0x299D „HALL Activated” = 1: przez 600 tików (60 s) dmuchawa ON i obroty 0x299C ≤ 0x300E·100 albo dmuchawa OFF i obroty > 0x300E·100 → flaga BO+0x60 (`0x08025A0A`) → zgłoszenie (`0x08062B56`) | flaga = 0; po potwierdzeniu flaga i licznik zerowane (`0x08025A46`) | **blokada** (stan 10, flaga trzymania BO+0x1FC = 1) | W (runda 87, pellet: HALL=1, 0 obr./min w stanie 7 → alarm po 63 s, stan 10 trwale; na drewnie palnik wraca 10 → 0 → 1 co 1 s [N]) |
 | 202 | Otwarte drzwi kotła | brak zgłoszenia | – | – | W kod |
 | 203 | Poziom tlenu bardzo niski | stan 5, tlen < 5,0 % przez ≥ 9001 tików (15 min) | tlen ≥ 5 % | info (brak w zbiorze blokujących) | W kod |
 | 204–206 | Przepływ powietrza za niski / przepływomierz nieskalibrowany / uszkodzony | brak zgłoszenia | – | – | W kod |

@@ -498,3 +498,255 @@ Przebadano 639 z 639; czytane: 244; nieczytane: 395 (zapisywalnych 241).
 | 0x4037 | Alarm date timestamp | 0 | 0x8024ed8 |
 | 0x404d | Number of alarms | 0 | 0x8024fc4 |
 | 0x404e | Request reset alarm memory | 0 | 0x8024f08 |
+
+## Runda 87 – klasyfikacja listy „zapisywalne nieczytane” po analizie statycznej (`tools/static_this.py`)
+Z 241 pozycji: **140 ma odczyt w kodzie** (gałąź nieodwiedzona w testach albo inna instancja obiektu), **101 bez odczytu** ani dynamicznego, ani statycznego (kandydaci na martwe; pokrycie statyczne: 211 funkcji z ustalonym this, więc [Ś]).
+
+### Czytane statycznie (funkcja @ instrukcja)
+| PID | nazwa | odczyt |
+|---|---|---|
+| 0x0004 | Parameters set Number | `0x0802446C`@`0x08024476`, `0x08024494`@`0x0802449E` |
+| 0x2010 | Hot water 1 comfort temperature | `0x08071E30`@`0x08071E60`, `0x08071E30`@`0x08071E68` |
+| 0x2033 | CH comf temp set [dC] | `0x0806E3C4`@`0x0806E40E` |
+| 0x2034 | CH comf temp set [dC] | `0x0806E3C4`@`0x0806E40E` |
+| 0x2035 | CH comf temp set [dC] | `0x0806E3C4`@`0x0806E40E` |
+| 0x2048 | CH eco temp set [dC] | `0x0806E3C4`@`0x0806E408` |
+| 0x2049 | CH eco temp set [dC] | `0x0806E3C4`@`0x0806E408` |
+| 0x204A | CH eco temp set [dC] | `0x0806E3C4`@`0x0806E408` |
+| 0x204B | CH eco temp set [dC] | `0x0806E3C4`@`0x0806E408` |
+| 0x2065 | CH program | `0x0806E3C4`@`0x0806E3E8`, `0x0806E3C4`@`0x0806E464` |
+| 0x2066 | CH program | `0x0806E3C4`@`0x0806E3E8`, `0x0806E3C4`@`0x0806E464` |
+| 0x2067 | CH program | `0x0806E3C4`@`0x0806E3E8`, `0x0806E3C4`@`0x0806E464` |
+| 0x2114 | Buffer top set temperature | `0x080264F4`@`0x0802654E` |
+| 0x2116 | Solar flow [l/min] | `0x08073798`@`0x0807385C` |
+| 0x2143 | CH mode | `0x0806E3C4`@`0x0806E4E4` |
+| 0x2144 | CH mode | `0x0806E3C4`@`0x0806E4E4` |
+| 0x2145 | CH mode | `0x0806E3C4`@`0x0806E4E4` |
+| 0x2147 | Tch set manual [C] | `0x0806E3C4`@`0x0806E4E8`, `0x0806E3C4`@`0x0806E75A` |
+| 0x2148 | Tch set manual [C] | `0x0806E3C4`@`0x0806E4E8`, `0x0806E3C4`@`0x0806E75A` |
+| 0x2149 | Tch set manual [C] | `0x0806E3C4`@`0x0806E4E8`, `0x0806E3C4`@`0x0806E75A` |
+| 0x2167 | CH res [dC] | `0x0806E3C4`@`0x0806E418`, `0x0806E3C4`@`0x0806E438` |
+| 0x2168 | CH res [dC] | `0x0806E3C4`@`0x0806E418`, `0x0806E3C4`@`0x0806E438` |
+| 0x2169 | CH res [dC] | `0x0806E3C4`@`0x0806E418`, `0x0806E3C4`@`0x0806E438` |
+| 0x216C | Boiler minimal return temperature | `0x08068A68`@`0x08068E2A`, `0x08069158`@`0x08069188` |
+| 0x216D | Boiler return mixer test | `0x08069460`@`0x08069538` |
+| 0x216E | Boiler mixer opening time [s] | `0x08069460`@`0x0806949C`, `0x08069460`@`0x080694BE` |
+| 0x2207 | Boiler minimal pump temperature | `0x08068A68`@`0x08068CA4`, `0x08068A68`@`0x08068D50` |
+| 0x225A | Pwr reg. speed | `0x0806926C`@`0x080692DC`, `0x0806926C`@`0x08069362` |
+| 0x2268 | exh. fan char. 1 | `0x080691DE`@`0x080691EC`, `0x080691DE`@`0x08069202` |
+| 0x226E | exh. fan char. 2 | `0x080691DE`@`0x080691FE` |
+| 0x226F | exh. fan char. 3 | `0x08068A68`@`0x08068E0E` |
+| 0x2273 | Burner blower corretion | `0x08063F24`@`0x08063F42` |
+| 0x227B | Pwr reg. Kp | `0x0806926C`@`0x080693B4`, `0x0806926C`@`0x08069412` |
+| 0x227C | Pwr reg. Ki | `0x0806926C`@`0x0806939A`, `0x0806926C`@`0x080693FC` |
+| 0x227D | Pwr reg. Kd | `0x0806926C`@`0x08069378`, `0x0806926C`@`0x080693E2` |
+| 0x227E | Pwr reg. Ki 2 | `0x0806926C`@`0x0806930C` |
+| 0x227F | Pwr reg. Kd 2 | `0x0806926C`@`0x080692F2` |
+| 0x2282 | Buffer is automatic top temperature | `0x080264F4`@`0x0802652C` |
+| 0x2286 | Boiler pump test | `0x0806967C`@`0x08069684` |
+| 0x2288 | Blower test power | `0x080258D8`@`0x0802595C` |
+| 0x228A | Pwr reg. Kp 2 | `0x0806926C`@`0x08069322` |
+| 0x2291 | Boiler off histeresis | `0x08068A68`@`0x08068F6C` |
+| 0x2298 | Exhaust fan test power | `0x080258D8`@`0x0802595C` |
+| 0x22B2 | CH delta source [C] | `0x0806E3C4`@`0x0806E6E2` |
+| 0x22B3 | CH delta source [C] | `0x0806E3C4`@`0x0806E6E2` |
+| 0x22B4 | CH delta source [C] | `0x0806E3C4`@`0x0806E6E2` |
+| 0x22B5 | CH mixer opening time [s] | `0x08069460`@`0x0806949C`, `0x08069460`@`0x080694BE` |
+| 0x22B6 | CH mixer opening time [s] | `0x08069460`@`0x0806949C`, `0x08069460`@`0x080694BE` |
+| 0x22B7 | CH mixer opening time [s] | `0x08069460`@`0x0806949C`, `0x08069460`@`0x080694BE` |
+| 0x22B8 | CH mixer opening time [s] | `0x08069460`@`0x0806949C`, `0x08069460`@`0x080694BE` |
+| 0x22BE | Room temp hysteresis [C] | `0x0806E3C4`@`0x0806E444` |
+| 0x22BF | Room temp hysteresis [C] | `0x0806E3C4`@`0x0806E444` |
+| 0x22C0 | Room temp hysteresis [C] | `0x0806E3C4`@`0x0806E444` |
+| 0x22C5 | CH temp for -20C [C] | `0x0806E3C4`@`0x0806E57A` |
+| 0x22C6 | CH temp for -20C [C] | `0x0806E3C4`@`0x0806E57A` |
+| 0x22C7 | CH temp for -20C [C] | `0x0806E3C4`@`0x0806E57A` |
+| 0x22C8 | CH temp for -20C [C] | `0x0806E3C4`@`0x0806E57A` |
+| 0x22C9 | CH temp for 0C [C] | `0x0806E3C4`@`0x0806E516`, `0x0806E3C4`@`0x0806E554` |
+| 0x22CA | CH temp for 0C [C] | `0x0806E3C4`@`0x0806E516`, `0x0806E3C4`@`0x0806E554` |
+| 0x22CB | CH temp for 0C [C] | `0x0806E3C4`@`0x0806E516`, `0x0806E3C4`@`0x0806E554` |
+| 0x22CC | CH temp for 0C [C] | `0x0806E3C4`@`0x0806E516`, `0x0806E3C4`@`0x0806E554` |
+| 0x22CD | CH temp for -20C [C] | `0x0806E3C4`@`0x0806E50C` |
+| 0x22CE | CH temp for -20C [C] | `0x0806E3C4`@`0x0806E50C` |
+| 0x22CF | CH temp for -20C [C] | `0x0806E3C4`@`0x0806E50C` |
+| 0x22D0 | CH temp for -20C [C] | `0x0806E3C4`@`0x0806E50C` |
+| 0x22D6 | CH max temp [C] | `0x0806E3C4`@`0x0806E6C0`, `0x0806E3C4`@`0x0806E75C` |
+| 0x22D7 | CH max temp [C] | `0x0806E3C4`@`0x0806E6C0`, `0x0806E3C4`@`0x0806E75C` |
+| 0x22D8 | CH max temp [C] | `0x0806E3C4`@`0x0806E6C0`, `0x0806E3C4`@`0x0806E75C` |
+| 0x22D9 | CH correction factor [C] | `0x0806E3C4`@`0x0806E5B6`, `0x0806E3C4`@`0x0806E5D4` |
+| 0x22DA | CH correction factor [C] | `0x0806E3C4`@`0x0806E5B6`, `0x0806E3C4`@`0x0806E5D4` |
+| 0x22DB | CH correction factor [C] | `0x0806E3C4`@`0x0806E5B6`, `0x0806E3C4`@`0x0806E5D4` |
+| 0x22DC | CH correction factor [C] | `0x0806E3C4`@`0x0806E5B6`, `0x0806E3C4`@`0x0806E5D4` |
+| 0x22E5 | CH temp lowering [C] | `0x0806E3C4`@`0x0806E62C` |
+| 0x22E6 | CH temp lowering [C] | `0x0806E3C4`@`0x0806E62C` |
+| 0x22E7 | CH temp lowering [C] | `0x0806E3C4`@`0x0806E62C` |
+| 0x22E8 | CH temp lowering [C] | `0x0806E3C4`@`0x0806E62C` |
+| 0x22EA | Min CH temp for pump [C] | `0x0806E3C4`@`0x0806E6A4`, `0x0806E3C4`@`0x0806E6F0` |
+| 0x22EB | Min CH temp for pump [C] | `0x0806E3C4`@`0x0806E6A4`, `0x0806E3C4`@`0x0806E6F0` |
+| 0x22EC | Min CH temp for pump [C] | `0x0806E3C4`@`0x0806E6A4`, `0x0806E3C4`@`0x0806E6F0` |
+| 0x22F2 | Permament pump | `0x0806E3C4`@`0x0806E47A`, `0x0806E3C4`@`0x0806E4A0` |
+| 0x22F3 | Permament pump | `0x0806E3C4`@`0x0806E47A`, `0x0806E3C4`@`0x0806E4A0` |
+| 0x22F4 | Permament pump | `0x0806E3C4`@`0x0806E47A`, `0x0806E3C4`@`0x0806E4A0` |
+| 0x22FA | Tch lowering for energ. consumption reduction | `0x0806E3C4`@`0x0806E666` |
+| 0x22FB | Tch lowering for energ. consumption reduction | `0x0806E3C4`@`0x0806E666` |
+| 0x22FC | Tch lowering for energ. consumption reduction | `0x0806E3C4`@`0x0806E666` |
+| 0x2306 | CH room set temp. adjustment [dC] | `0x0806E3C4`@`0x0806E414` |
+| 0x2307 | CH room set temp. adjustment [dC] | `0x0806E3C4`@`0x0806E414` |
+| 0x2308 | CH room set temp. adjustment [dC] | `0x0806E3C4`@`0x0806E414` |
+| 0x2315 | Automatic summer recognition | `0x0806E3C4`@`0x0806E4C2`, `0x0806E3C4`@`0x0806E648` |
+| 0x2316 | Automatic summer recognition | `0x0806E3C4`@`0x0806E4C2`, `0x0806E3C4`@`0x0806E648` |
+| 0x2317 | Automatic summer recognition | `0x0806E3C4`@`0x0806E4C2`, `0x0806E3C4`@`0x0806E648` |
+| 0x2318 | Automatic summer recognition | `0x0806E3C4`@`0x0806E4C2`, `0x0806E3C4`@`0x0806E648` |
+| 0x299A | Incandenscing fuel [%] | `0x08063C04`@`0x08063C6A` |
+| 0x299B | Increase source temperature [°C] | `0x080264F4`@`0x08026568` |
+| 0x299F | Burning type | `0x08062B0C`@`0x08062B7E`, `0x08062B0C`@`0x08062C5A` |
+| 0x3000 | Modulation blower power on wood [%] | `0x080630D4`@`0x08063136` |
+| 0x3003 | Grate move in modulation [0.1s] | `0x08062B0C`@`0x08062C4C`, `0x0806391C`@`0x08063A00` |
+| 0x3005 | Fireup blower power on wood [%] | `0x080631C6`@`0x08063220` |
+| 0x3006 | Incandescing blower power on wood [%] | `0x08063026`@`0x08063072` |
+| 0x3007 | Pause blower power on wood [%] | `0x08063174`@`0x080631A6` |
+| 0x300B | Stop burning wood | `0x08062F20`@`0x08062F5A`, `0x08062F20`@`0x08062F92` |
+| 0x300E | Burner blower minimal RPM [*100] | `0x080258D8`@`0x08025994`, `0x08025A0A`@`0x08025A14` |
+| 0x3011 | Burner pwr. depend of buf. energy level | `0x080264F4`@`0x080265AC` |
+| 0x3013 | Burner blower max RPM | `0x080258D8`@`0x08025990` |
+| 0x3118 | Solar liquid specific heat [kJ/(kg * C)] | `0x08073798`@`0x08073866` |
+| 0x3122 | Exchanger cleaning interval [min] | `0x08068A68`@`0x08068B8A` |
+| 0x3123 |  | `0x08068A68`@`0x08068B4A` |
+| 0x3124 |  | `0x08068A68`@`0x08068B1A` |
+| 0x3129 | Boiler min hydraulic pressure [0.1bar] | `0x08068A68`@`0x08068E8C` |
+| 0x312A | Boiler max hydraulic pressure [0.1bar] | `0x08068A68`@`0x08068E7C` |
+| 0x3170 | Buffer pump delta min temperature | `0x080264F4`@`0x0802658A` |
+| 0x3511 | Cascade master power level | `0x080204A4`@`0x080204D2`, `0x08020604`@`0x08020606` |
+| 0x3512 | Cascade slave 1 power level | `0x080204A4`@`0x080204EA`, `0x08020604`@`0x0802060E` |
+| 0x3513 | Cascade slave 2 power level | `0x080204A4`@`0x080204FE`, `0x08020604`@`0x08020614` |
+| 0x3514 | Cascade slave 3 power level | `0x080204A4`@`0x08020512`, `0x08020604`@`0x0802061A` |
+| 0x3515 | Cascade minimal energy [%] | `0x08020530`@`0x0802053E` |
+| 0x3516 | Cascade maximal energy [%] | `0x08020530`@`0x080205A4` |
+| 0x3517 | Cascade time to inc power lvel [min] | `0x08020530`@`0x08020574` |
+| 0x3518 | Cascade time to dec power lvel [min] | `0x08020530`@`0x080205C8` |
+| 0x351A | Cascade slaves number | `0x08020604`@`0x08020632` |
+| 0x3520 | Ext. fuel storage motor 1 transport. time [s] | `0x08075630`@`0x0807565E` |
+| 0x3521 | Ext. fuel storage time [s] to empty transport. hose | `0x08075630`@`0x08075696` |
+| 0x3526 | Ext. fuel storage motor 1 overrun time [s] | `0x08075630`@`0x0807567A` |
+| 0x3527 | Ext. fuel storage feeder work time [s] | `0x0807439C`@`0x080743AC` |
+| 0x3528 | Ext. fuel storage feeder pause time [s] | `0x0807439C`@`0x080743A6` |
+| 0x3605 | Lambda oxygen control | `0x0806391C`@`0x080639DE` |
+| 0x3629 | Energy meter type | `0x08010DE8`@`0x08010F76`, `0x08010DE8`@`0x08010FAC` |
+| 0x3700 | Storage feeder period [s] | `0x08062B0C`@`0x08062B36` |
+| 0x3704 | Blower power in incandescing [%] | `0x08063C04`@`0x08063C30`, `0x08063C04`@`0x08063C60` |
+| 0x3708 | Boiler pump overrun [min] | `0x08020EAA`@`0x08020EF8`, `0x08068A68`@`0x08068CEA` |
+| 0x3715 | Burner pause time [min] | `0x08063B42`@`0x08063B7E` |
+| 0x3716 | Burner pause power [%] | `0x08063B42`@`0x08063B8C` |
+| 0x3717 | Burner pause blower power [%] | `0x08063B42`@`0x08063BC4` |
+| 0x374B | Hot water 1 circular pump fork time | `0x08072004`@`0x08072032` |
+| 0x374C | Hot water 1 circular pump pause time | `0x08072004`@`0x08072030` |
+| 0x374D | Burner plug disc. possible | `0x08062E36`@`0x08062E60`, `0x08062E76`@`0x08062E7A` |
+| 0x400C | CH temp for -10C [C] | `0x0806E3C4`@`0x0806E542` |
+| 0x400D | CH temp for -10C [C] | `0x0806E3C4`@`0x0806E542` |
+| 0x400E | CH temp for -10C [C] | `0x0806E3C4`@`0x0806E542` |
+| 0x400F | CH temp for -10C [C] | `0x0806E3C4`@`0x0806E542` |
+
+### Bez odczytu (dynamicznie i statycznie)
+| PID | nazwa |
+|---|---|
+| 0x0003 | Language |
+| 0x2124 | Total fuel counter[hg] |
+| 0x2126 | CH schedule monday |
+| 0x2127 | CH schedule monday |
+| 0x2128 | CH schedule monday |
+| 0x2129 | CH schedule monday |
+| 0x212A | CH schedule tuesday |
+| 0x212B | CH schedule tuesday |
+| 0x212C | CH schedule tuesday |
+| 0x212D | CH schedule tuesday |
+| 0x212E | CH schedule wednesday |
+| 0x212F | CH schedule wednesday |
+| 0x2130 | CH schedule wednesday |
+| 0x2131 | CH schedule wednesday |
+| 0x2132 | CH schedule thursday |
+| 0x2133 | CH schedule thursday |
+| 0x2134 | CH schedule thursday |
+| 0x2135 | CH schedule thursday |
+| 0x2136 | CH schedule friday |
+| 0x2137 | CH schedule friday |
+| 0x2138 | CH schedule friday |
+| 0x2139 | CH schedule friday |
+| 0x213A | CH schedule saturday |
+| 0x213B | CH schedule saturday |
+| 0x213C | CH schedule saturday |
+| 0x213D | CH schedule saturday |
+| 0x213E | CH schedule sunday |
+| 0x213F | CH schedule sunday |
+| 0x2140 | CH schedule sunday |
+| 0x2141 | CH schedule sunday |
+| 0x2154 | Hot water 1 schedule monday |
+| 0x2155 | Hot water 1 schedule tuesday |
+| 0x2156 | Hot water 1 schedule wednesday |
+| 0x2157 | Hot water 1 schedule thursday |
+| 0x2158 | Hot water 1 schedule friday |
+| 0x2159 | Hot water 1 schedule saturday |
+| 0x215A | Airflow speed for 30% of power [m/s] |
+| 0x215B | Airflow speed for 100% of power [m/s] |
+| 0x2160 | Hot water 1 schedule sunday |
+| 0x2161 | Weather forecast 0 |
+| 0x2162 | Weather forecast 1 |
+| 0x2163 | Weather forecast 2 |
+| 0x2209 | Boiler schedule monday |
+| 0x220A | Boiler schedule tuesday |
+| 0x220B | Boiler schedule wednesday |
+| 0x220C | Boiler schedule thursday |
+| 0x220D | Boiler schedule friday |
+| 0x220E | Boiler schedule saturday |
+| 0x220F | Boiler schedule sunday |
+| 0x2265 | blower char. 5 |
+| 0x2275 | exh. fan char. 4 |
+| 0x227A | exh. fan char. 5 |
+| 0x2294 | User fuel counter[kg] |
+| 0x2321 | CH circuit name part1 |
+| 0x2322 | CH circuit name part1 |
+| 0x2323 | CH circuit name part1 |
+| 0x2324 | CH circuit name part1 |
+| 0x2325 | CH circuit name part2 |
+| 0x2326 | CH circuit name part2 |
+| 0x2327 | CH circuit name part2 |
+| 0x2328 | CH circuit name part2 |
+| 0x2329 | CH circuit name part3 |
+| 0x232A | CH circuit name part3 |
+| 0x232B | CH circuit name part3 |
+| 0x232C | CH circuit name part3 |
+| 0x3008 | Sec. air modulation MIN [%] |
+| 0x3009 | Sec. air modulation MAX [%] |
+| 0x3010 | Grate move interval in modulation [kg] |
+| 0x3012 | Grate move interval in modulation [min] |
+| 0x3600 | Tank capacity [kg] |
+| 0x3701 | Min EGT required [C] |
+| 0x3702 | Nominal exhaust gas temp. [C] |
+| 0x3703 | Max exhaust gas temp. [C] |
+| 0x3705 | Blower power in hold/pause [%] |
+| 0x3707 | EGT sensor type |
+| 0x3709 | Nominal power [kW] |
+| 0x370A | Boiler image selector |
+| 0x370E | Pellet predose [g] |
+| 0x3713 |  |
+| 0x3714 |  |
+| 0x371B | Min airflow (blower 100%) [dm/s] |
+| 0x3723 | Settings recovered count |
+| 0x3727 | Burner feeder absolut work time [s] |
+| 0x372F | Is automatic time synchronization |
+| 0x3730 | SSID part 1 |
+| 0x3731 | SSID part 2 |
+| 0x3732 | SSID part 3 |
+| 0x3733 | SSID part 4 |
+| 0x3734 | SSID part 5 |
+| 0x3735 | SSID part 6 |
+| 0x3736 | KEY part 1 |
+| 0x3737 | KEY part 2 |
+| 0x3738 | KEY part 3 |
+| 0x3739 | KEY part 4 |
+| 0x373A | KEY part 5 |
+| 0x373B | KEY part 6 |
+| 0x373E |  |
+| 0x3741 |  |
+| 0x3742 |  |
+| 0x3743 |  |
+| 0x3748 | Storage feeder pause in predose[s] |

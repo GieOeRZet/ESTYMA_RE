@@ -46,6 +46,7 @@ Interpretacja: moc palnika (0–100 %) jest przeliczana tabelą 5-punktową „c
 ---
 
 ## Regulator PID mocy – odczyt z kodu i emulacji (runda 28, `tools/pid_probe.py`)
+Struktura z kodu [W] niezależna od paliwa; liczby z emulacji tej rundy: **[Korekta rundy 87: harness pisał 10655 = 0x299F Burning type = 1 → pomiar na ścieżce DREWNA; pellet: runda 39–41 / 87.]** Pomiary pelletu: rundy 31+ (`pid_neg`, `pid_cap`, `pid_step` zapisują 10655 = 0 przed pomiarem).
 
 **Struktura regulatora** (baza `r4 = 0x20020FEC`, funkcja kroku `0x0806926C..0x0806941C`) [W]:
 | Offset | Znaczenie | PID |
@@ -132,7 +133,8 @@ Obiekt kotła `0x20020ED4`: `+0x11E` = Min power, `+0x11F` = Max power, `+0x130`
 
 Wniosek: regulator PID mocy wylicza moc od uchybu temperatury kotła (50–100 % w pracy), ale **faktyczna moc palnika nie przekracza sumy mocy żądanych przez odbiorniki** (z dolnym ograniczeniem Min power); stąd w emulacji bez odbiorników moc zostaje na Min power. Parametr „Virt. consumer maximal power” (0x300F, 100 %) ustala moc odbiornika wirtualnego (podstawowe zapotrzebowanie), które pozwala PID osiągać pełny zakres.
 
-## Dmuchawa w fazach palnika (runda 30, `tools/blower_probe.py`) [W]
+## Dmuchawa w fazach palnika (runda 30, `tools/blower_probe.py`) [W – drewno]
+ **[Korekta rundy 87: harness pisał 10655 = 0x299F Burning type = 1 → pomiar na ścieżce DREWNA; pellet: runda 39–41 / 87.]** Pellet: stan 1 = 0x2289 (30 %), stan 2 = 0x3704 (40 %), stan 6 = 0x300C (50 %).
 
 Zapisy „Blower power [%]” (0x4007, RAM `0x20020C9A`) w pełnym cyklu zimnego startu:
 | Stan | Moc dmuchawy | Miejsce zapisu | Źródło wartości |

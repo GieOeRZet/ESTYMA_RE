@@ -29,12 +29,12 @@ Typ spalania 0x299F „Burning type” (nie w presecie; ustawiany osobno): 0 pel
 | stan | wyjścia | wyjście ze stanu |
 |---|---|---|
 | 0 Postój | wszystko off | mode=3 → 7 |
-| 7 Czyszczenie | dmuchawa 100 %, ruszt: ruch 0x228B (120 s) × 0x2258; w oknie ciszy 0x3508–0x3509 przy 0x2151 = 1 ruch rusztu pominięty | ~380 s → 1 |
+| 7 Czyszczenie | dmuchawa 100 %, ruszt: ruch 0x228B (120 s) × 0x2258; 0x2151 = 1 w oknie ciszy blokuje jedną ścieżkę startu ruchu (`0x080634B6`), w emulacji ruchy nadal są [N] | ~380 s → 1 |
 | 1 Rozpalanie | zapalarka on (podgrzew 0x370D=30 s), podajnik: wstępna dawka 0x2256 (15 s), dmuchawa 0x2289 (30 %), moc 30 % | płomień (jasność > 0x226A=20) potwierdzony → 2; brak po 600 s → 7 i ponowna próba; **3 nieudane próby → alarm 139, stan 10** |
 | 2 Rozżarzanie | dmuchawa 0x3704 (40 %), moc 30 % | 60 s → 5 |
-| 5 Modulacja | moc z PID (§4), dozowanie (§5), dmuchawa z charakterystyki (§6), ruch rusztu co 60 s przez 0x3003×0,1 s (180: 5 s) | mode=2 → 6 |
+| 5 Modulacja | moc z PID (§4), dozowanie (§5), dmuchawa z charakterystyki (§6), ruch rusztu co 60 s przez 0x3003×0,1 s (180: 5 s) | mode=1 → 6; mode=2 → 8 (przy 0x3715 = 0 od razu dalej do 6) |
 | 6 Wygaszanie | dmuchawa 0x300C (50 %), podajnik 0x370F (60 s), potem stop; po 120 s liczony czas bez płomienia: 60 s bez płomienia → dmuchawa 100 %, raz ruch rusztu | 0x226B min (3) bez płomienia → 0 (przy żądaniu → 7 → 1); limit 36001 tików → alarm 131 [W runda 87: 182 s / 362 s po zgaśnięciu dla 3 / 6 min] |
-| 8 Podtrzymanie | czas 0x3715 min (0 = przejście od razu do 0); podajnik zasobnika ON = 2·0x2257·0x3716/100 w cyklu BO+0x270, palnika ON·0x370B/100; dmuchawa 0x3717 | koniec czasu → 0 |
+| 8 Podtrzymanie (pauza) | czas 0x3715 min (180: 0 = przejście od razu); podajnik zasobnika ON = 2·0x2257·0x3716/100 w cyklu BO+0x270, palnika ON·0x370B/100; dmuchawa 0x3717 | mode=3 → 5 (bez rozpalania); mode=1 → 6; mode=2 po czasie → 6 [W: 0x3715=2 → 120 s] |
 | 10 Alarm | wszystko off | kasowanie alarmu |
 Watchdog płomienia w modulacji: 3001 tików bez płomienia → alarm 140, stan 10.
 
@@ -115,7 +115,7 @@ Pełna tabela 72 kodów (warunek, czas, kasowanie, reakcja): **ALARMY.md, „Tab
 ## 9a. Wyjścia fizyczne (CAN IO BIG, węzeł 0x56) [W]
 Panel wysyła stany wyjść ramkami RPDO (moduł CAN IO BIG to „głupie” I/O): 0x256 B0: pompa CO1 0x02, mieszacz CO1 0x04/0x08, pompa CWU 0x10, pompa kotła 0x20, mieszacz CO2 cieplej 0x40; B1: mieszacz CO2 zimniej 0x02, pompa CO2 0x04, ruszt kierunek 2 0x08, ruszt kierunek 1 0x10, zapalarka 0x20; 0x356 B2 0x01 podajnik palnika; 0x456 B0 0x01 podajnik zasobnika, B2–3 wentylator spalin (u16); dmuchawa: 0x201 B2–3 = %·36, 0x556 B0–1 = %·1024/100 (PWM), 0x356 B0–1 = opóźnienie triaka z tabeli typu 0x3712 (`docs/dmuchawa_triak_tabele.csv`, typ 3: 30 %→744, 50 %→719, 100 %→1). Obiegi CO3/4: pompa CO3 0x340 B2 0x01, pompa CO4 0x440 B0 0x01, mieszacze CO3/CO4 0x240 B0 0x08/0x20; solar 0x445 B2 0x01; cyrkulacja 0x27E B0 0x04; czyszczenie wymiennika 0x27E B0 0x02; wentylator spalin 0x456 B2–3 = triak (tabela typ 1); bit 0x256 B0 0x10 = pompa CWU, a bez CWU pompa bufora (runda 71–72). Wejścia: TPDO2 0x2D6 w0 temp. kotła, w3 temp. zewn.; TPDO3 0x3D6 w0 CWU, w2 temp. podajnika; TPDO4 0x4D6 w3 jasność płomienia. Szczegóły: PROTOKOL_CAN.md §7c–§9. Zweryfikowane w normalnym cyklu pellet (§7d).
 - Dozowanie: ON1 → podajnik zasobnika (0x456), ON2 = 4×ON1 → podajnik palnika (0x356).
-- Dmuchawa z czujnikiem obrotów (0x299D „HALL Activated” = 1; domyślnie 0): regulacja PID do obrotów zadanych = mapa mocy na 0x300E·100…0x3013 obr./min; alarm 201 po 60 s niezgodności (włączona i obroty < 0x300E·100 albo wyłączona i obroty ≥ 0x300E·100) [W runda 87].
+- Dmuchawa z czujnikiem obrotów (0x299D „HALL Activated” = 1; domyślnie 0): regulacja PID do obrotów zadanych = mapa mocy na 0x300E·100…0x3013 obr./min; alarm 201 po 60 s niezgodności (włączona i obroty ≤ 0x300E·100 albo wyłączona i obroty > 0x300E·100) → blokada (stan 10) [W runda 87].
 
 ## 10. Otwarte [N]
 - ~~Warunek testów wyjść~~ – zamknięte (runda 69: działają przy obecnym module IO BIG, 1 = OFF, 2 = ON).
@@ -126,4 +126,5 @@ Panel wysyła stany wyjść ramkami RPDO (moduł CAN IO BIG to „głupie” I/O
 - Które z trzech sterowań dmuchawy jest fizycznie użyte w kotle 180: 0x201 B2–3 (węzeł 1), 0x556 PWM, 0x356 triak (typ 0x3712 = 3) – wszystkie są wysyłane jednocześnie; do sprawdzenia na sprzęcie.
 
 ## 11. Wartości zestawu 180 dla funkcji dodatkowych
+0x226B czas wygaszania = 3 min (wszystkie 23 presety); 0x3715 pauza = 0 min (stan 8 przejściowy), 0x2151 = 0, **0x299D HALL Activated = 0** (nie ma w żadnym presecie, czyli ustawienie użytkownika; bez czujnika obrotów nie ma regulacji obrotów ani alarmu 201) – runda 87.
 0x3121 czas czyszczenia wymiennika = **0 s** (czyszczenie nieaktywne w 180), 0x3129/0x312A ciśnienie = 0,1/2,0 bar, 0x2003 zadana = 65 (granice 60–80; 80 = też zadana w trybie kominiarza i limit programu auto). Pozostałe (0x3122=180 min, 0x216B=0, 0x3011=0, 0x3515/3516=50/80, 0x372A, 0x2281=25, 0x3170=5, 0x2114=45, 0x2115=65, 0x299B=20, 0x2212=5, 0x2216=5) – wartości domyślne, nie ma ich w presecie.

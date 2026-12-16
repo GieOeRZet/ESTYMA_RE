@@ -122,7 +122,8 @@ co przebieg:
   switch stan (pellet):
    0: wyjscia off;            if mode == 3: stan = 7
    7: dmuchawa 100 %, ruszt: ruch 0x228B (120 s) w obu kierunkach x 0x2258;  po ~380 s: stan = 1
-      ruch rusztu pomijany w oknie ciszy 0x3508..0x3509, gdy 0x2151 "Grate silence mode" = 1   [W kod 0x080634AE..B6]
+      0x2151 "Grate silence mode" = 1 w oknie ciszy 0x3508..0x3509 blokuje jedna sciezke startu ruchu (0x080634B6) [W kod];
+      w emulacji ruchy przy 0/112/232 s nadal wystepuja (tylko 2 s przerwy) - efekt praktyczny [N]
    1: zapalarka ON (podgrzew 0x370D = 30 s), dawka wstepna 0x2256 (15 s), dmuchawa 0x2289 (30 %), moc 30 %
       plomien (jasnosc > 0x226A = 20 przez 51 probek) -> stan = 2
       brak plomienia po 600 s -> stan = 7 i ponowna proba; 3 nieudane -> alarm 139, stan = 10
@@ -130,7 +131,10 @@ co przebieg:
    5: moc = regulator (sec. 4); dozowanie (sec. 5); dmuchawa = charakterystyka (sec. 6); ruch rusztu co 60 s przez 0x3003*0,1 s
       brak plomienia >= 3001 tikow (5 min) -> alarm 140, stan = 10
       tlen < 5 % (modul lambda) przez 15 min -> alarm 203 (informacyjny)
-      if mode == 2: stan = 6
+      if mode == 1: stan = 6 ;  if mode == 2: stan = 8      # selektor 0x08063314 [W kod]; mode 2 -> 8 [W runda 87]
+   8 (pellet): pauza 0x3715 min (szczegoly ponizej, przy drewnie); mode 3 -> stan 5 (wznowienie bez rozpalania);
+      mode 1 -> 6 ; mode 2 i czas minal (BO+0x1F2 = 1) -> 6     [W: 0x3715 = 2 -> 5->8 w 967 s, 8->6 w 1087 s]
+      0x3715 = 0 (zestaw 180): 5 -> 8 -> 6 w jednym przebiegu (obserwowane jako 5 -> 6, runda 40)
    6: wejscie: dmuchawa 0x300C (50 %), podajnik 0x370F (60 s) raz, potem stop        [W runda 87]
       pierwsze 120 s (1200 tikow): tylko licznik ;  potem co tik: plomien -> licznik_bez_plomienia = 0
       bez plomienia: (raz) ruch rusztu ; licznik_bez_plomienia++ ;
@@ -178,8 +182,8 @@ rampa wyjscia 0x080258D8 (start "kopniakiem" 100 %)
 czujnik obrotow (0x299D "HALL Activated" = 1, ustawienie; domyslnie 0) [W kod, runda 87]:
    0 < moc < 100: zadane obr. = mapa liniowa moc 0..100 -> 0x300E*100 .. 0x3013 obr/min ; PID (0x08026310) od uchybu
                   wzgledem zmierzonych 0x299C -> wysterowanie ; moc 0 / 100 lub HALL = 0 -> tabela triaka bez sprzezenia
-   alarm 201 (0x08025A0A): dmuchawa ON i obroty < 0x300E*100, albo dmuchawa OFF i obroty >= 0x300E*100,
-                  przez 600 tikow (60 s) -> flaga BO+0x60 -> alarm 201 -> stan 10   [W: HALL=1, 0 obr/min -> alarm po 63 s]
+   alarm 201 (0x08025A0A): dmuchawa ON i obroty <= 0x300E*100, albo dmuchawa OFF i obroty > 0x300E*100,
+                  przez 600 tikow (60 s) -> flaga BO+0x60 -> alarm 201 -> stan 10   [W pellet: HALL=1, 0 obr/min -> alarm po 63 s, stan 10 trwale]
 wentylator spalin: 0x456 B2-3 = triak, tabela typu 1
 ```
 
