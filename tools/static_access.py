@@ -39,6 +39,8 @@ def seed_state():
 def transfer(st, a, mn, ops, rec):
     """Zwraca nowy stan; rec(kind, data) zapisuje dostep/wywolanie."""
     st = dict(st); base_mn = mn.split('.')[0]
+    for bb in ('movs', 'movw', 'mov', 'adds', 'addw', 'add', 'subs', 'subw', 'sub'):
+        if base_mn.startswith(bb) and base_mn[len(bb):] in COND: base_mn = bb; break   # moveq/addne w bloku IT
     o = [R(x) for x in re.split(r',\s*', ops)] if ops else []
     if base_mn.startswith(('ldr', 'str')) and '[' in ops and not base_mn.startswith(('ldrd', 'strd', 'ldm', 'stm')):
         mm = mem_re.match(ops.replace('sb', 'r9').replace('sl', 'r10').replace('fp', 'r11'))
@@ -126,13 +128,27 @@ def jump_table(ins, i):
 def analyse(ins):
     """ins: lista (addr, mnem, ops) jednego zakresu. Zwraca (acc, calls)."""
     idx = {a: i for i, (a, _, _) in enumerate(ins)}
-    succ = []; itmask = [0] * len(ins)
-    k = 0
+    succ = []; itmask = [0] * len(ins); itcond = [None] * len(ins); itstart = [None] * len(ins)
+    INV = {'eq': 'ne', 'ne': 'eq', 'cs': 'cc', 'hs': 'lo', 'cc': 'cs', 'lo': 'hs', 'mi': 'pl', 'pl': 'mi',
+           'vs': 'vc', 'vc': 'vs', 'hi': 'ls', 'ls': 'hi', 'ge': 'lt', 'lt': 'ge', 'gt': 'le', 'le': 'gt'}
     for i, (a, mn, ops) in enumerate(ins):
         b = mn.split('.')[0]
-        if b.startswith('it') and b != 'it' or b == 'it':
-            n = len(b) - 1 if b != 'it' else 1
-            for j in range(i + 1, min(i + 1 + n, len(ins))): itmask[j] = 1
+        if re.fullmatch(r'it[te]{0,3}', b) and ops.strip() in INV:
+            c = ops.strip(); pat = 't' + b[2:]
+            for q, j in enumerate(range(i + 1, min(i + 1 + len(pat), len(ins)))):
+                itmask[j] = 1; itcond[j] = c if pat[q] == 't' else INV[c]; itstart[j] = i + 1
+    def taken_state(i):
+        """b<cc> tuz po bloku IT z instrukcjami warunku cc: na krawedzi skoku te instrukcje na pewno wykonane."""
+        b = ins[i][1].split('.')[0]
+        if not (i > 0 and itmask[i - 1] and cond_branch(ins[i][1])): return None
+        cc = b[1:]; k = itstart[i - 1]
+        if st_in[k] is None or not any(itcond[j] == cc for j in range(k, i)): return None
+        st = st_in[k]
+        for j in range(k, i):
+            nst = transfer(st, ins[j][0], ins[j][1], ins[j][2], lambda *_: None)
+            flags_later = any(re.match(r'(cmp|cmn|tst|teq)', ins[q][1]) for q in range(j + 1, i))
+            st = nst if (itcond[j] == cc and not flags_later) else merge(nst, st)
+        return st
     for i, (a, mn, ops) in enumerate(ins):
         b = mn.split('.')[0]; nxt = [i + 1] if i + 1 < len(ins) else []
         s = nxt
@@ -148,6 +164,7 @@ def analyse(ins):
     st_in = [None] * len(ins); entry_of = [None] * len(ins)
     acc, calls = set(), set()
     pending = [0]; st_in[0] = seed_state(); entry_of[0] = ins[0][0]
+    done = set()   # osiagniete z wczesniejszych wejsc: kod z kolejnych wejsc (np. bajty tablic tbb) ich nie zmienia
     while True:
         work = collections.deque(pending); inq = set(pending); pending = []
         while work:
@@ -155,12 +172,16 @@ def analyse(ins):
             a, mn, ops = ins[i]
             out = transfer(st_in[i], a, mn, ops, lambda *_: None)
             if itmask[i]: out = merge(out, st_in[i])
+            tk = taken_state(i)
             for j in succ[i]:
-                new = merge(st_in[j], out)
+                if j in done: continue
+                o2 = transfer(tk, a, mn, ops, lambda *_: None) if (tk is not None and j != i + 1) else out
+                new = merge(st_in[j], o2)
                 if st_in[j] is None or new != st_in[j] or entry_of[j] is None:
                     st_in[j] = new
                     if entry_of[j] is None: entry_of[j] = entry_of[i]
                     if j not in inq: work.append(j); inq.add(j)
+        done |= {i for i in range(len(ins)) if st_in[i] is not None}
         nv = [i for i in range(len(ins)) if st_in[i] is None]
         if not nv: break
         i = nv[0]; st_in[i] = seed_state(); entry_of[i] = ins[i][0]; pending = [i]
