@@ -13,6 +13,16 @@ def tk(T,flame):
     sm.inject(0x3d6,struct.pack('<4H',raw(300),0,raw(250),0))
     sm.inject(0x4d6,struct.pack('<4H',0,0,0,3000 if flame else 4500))
     sm.run_estyma(1000,maxins=4_000_000_000)
+import os,csv
+PS=os.environ.get('PRESET')
+if PS:
+    rows=list(csv.reader(open('/home/user/estyma_re/docs/presety_modeli.csv'),delimiter=';'))
+    col=rows[0].index(PS)
+    for r in rows[1:]:
+        if r[col]!='':
+            try: sm.sdo_write(int(r[0],16),int(r[col]))
+            except Exception as e: print('preset err',r[0],e)
+    print('preset',PS,'zastosowany',flush=True)
 for _ in range(5): tk(30,0)
 BT=int(__import__("os").environ.get("BT","0"))
 if BT: sm.sdo_write(10655,BT)
