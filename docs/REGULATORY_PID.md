@@ -207,3 +207,10 @@ Mapowanie `BO+offset → RAM parametru` (BO = `0x20020C4C`, `parametry.csv`):
 
 Zatem „kalibracja podajnika” z rund 7/33/34 to **parametr użytkownika 0x2257 „Max Feeding”**, a nie `Feeder rate` (0x2272, który służy do przeliczeń zużycia kg/h; zmiana 130 → 300 nie wpłynęła na czasy – test rundy 34). 
 Skutek: **dozowanie jest w pełni parametryczne**: `ON_palnik = P% · 0x2257 / 100`, `ON_magazyn = ON_palnik · 0x370B / 100`, okres = 0x3700. W trybie pelletu przy 100 % mocy: 30 jednostek (3 s) co 20 s – dla stanu 1/2 wartości wynikają z innych parametrów (np. „Pellet predose” 0x2256 = 15 s, „Fireup…”).
+
+## Odpowiedź PID przy uchybie ujemnym (runda 50) [W emulacja]
+Test `HOFF=20 TMAX=90 TSTEP=100 tools/pellet_cycle.py 450 900 2000` (zestaw 10; histereza wył. 0x2291=20, żeby palnik nie gasił; w t=900 skok PV do ≈70 °C, zadana 65 → e<0, gałąź zestawu 2):
+- skok PV wywołuje przejściowy „kopniak” pochodnej: wyjście 0x4006 69 → 50 → **100** (w ciągu 2 kroków), po czym
+- wyjście **maleje liniowo ≈ −3…−4 %/min** (98, 94, 91, 88 … 61 w 11 min), a moc zmierzona (wygładzona, limiter przyrostu +30/10 tików) idzie za nim z opóźnieniem (92 % → 69 %), dmuchawa 51 → 43 % wg tabeli charakterystyki.
+- Brak gwałtownego zejścia do Min power – regulator jest wolny (krok 60 s); w zamienniku nie wolno dodawać szybszej reakcji bez zmiany zachowania.
+Zamknięcie otwartego punktu „uchyb ujemny”.
