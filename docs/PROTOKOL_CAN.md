@@ -363,3 +363,5 @@ Funkcja `0x0801FF24` zwraca „ważny" tylko gdy licznik od ostatniej ramki (obj
 | 0x57 | 1 | w3 | **0x3333 Boiler pressure [mbar]** (surowo) |
 | 0x57 | 2 | w0 | **0x299C Burner blower RPM** |
 Energia bufora 0x3174 liczona z T1–T3/top/bottom. Zimny bufor (top) podnosi „Buffer needed temp” do 85 °C i zadaną kotła 0x2004 do 80 °C.
+
+- Uzupełnienie §7c (runda 61): **0x256 B1 0x08 = ruszt w drugim kierunku** (B1 0x10 = kierunek 1); w Czyszczeniu ruch 0x10 → 0x08 po 0x228B (120 s) każdy, zgodnie z 0x2276 Grate move indicator = 1/2.

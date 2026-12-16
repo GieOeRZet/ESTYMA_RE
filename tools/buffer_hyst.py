@@ -22,5 +22,6 @@ for _ in range(5): tk(40,30)
 prev=None
 for top in seq:
     for k in range(10): tk(top,top-15)
+    st=u.mem_read(BO+0x11c,1)[0]
     r=(sm.sdo_read(0x2112),sm.sdo_read(0x2113),sm.sdo_read(0x3174),sm.sdo_read(0x2211),sm.sdo_read(0x2004),L.get(0x256),L.get(0x445))
-    print('top',top,'odczyt top/bot',r[0],r[1],'energia%',r[2],'needed',r[3],'zad_kotla',r[4],'0x256',r[5],'0x445',r[6],flush=True)
+    print('top',top,'stanPal',st,'mode',u.mem_read(BO+0xf2,1)[0],'odczyt top/bot',r[0],r[1],'energia%',r[2],'needed',r[3],'zad_kotla',r[4],'0x256',r[5],'0x445',r[6],flush=True)
