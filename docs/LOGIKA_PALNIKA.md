@@ -700,3 +700,10 @@ Przegląd parametrów z włączonymi opcjami (`param_reads.py` Q1: 0x350A czujni
 - Awaria czujnika obiegu → pompa OFF, mieszacz domykany (tryb 2), alarmy 0x14+n / 0x50+n.
 - Oszczędzanie energii 0x22F9 = 1: co 600 tików (60 s) obniżenie +1 °C (do 20 °C), gdy aktywny warunek obj+0xE [N: źródło], inaczej −1 °C; nie schodzi poniżej 0x22E9.
 - Okno ciszy (dla czyszczenia wymiennika/rusztu) = 0x3508–0x3509 (22–6).
+
+### Runda 76 – mieszacz obiegu CO: czujnik zasilania i regulacja [W emulacja]
+`tools/ch_mixer.py`, `ch_mixer`-wariant (CO1, tryb ręczny calc = 40 °C).
+- **Mieszacz pracuje tylko przy 0x22A5 „CH sensor use” = 1** (czujnik zasilania obiegu). Przy 0 mieszacz stoi, a 0x22B5 nie jest czytany (dlatego był „nieczytany” we wszystkich przeglądach).
+- **Czujnik zasilania CO1 = CAN IO BIG TPDO2 (0x2D6) słowo w1** → pole 0x20020916 (obok temp. pokojowej 0x2016). Skala inna niż NTC kotła (jak czujniki bufora): raw dla „25 °C” → 11,7 °C, „70 °C” → 55,5 °C, 2500 → 28,1 °C [W]. (Zamyka [N] z PROTOKOL §9/§9a: w1 TPDO2 to czujnik CO1; poprzedni sweep nie reagował, bo 0x22A5 = 0.)
+- **Regulacja = ten sam algorytm co mieszacz powrotu (runda 67), cel = calc 0x22AD:** co 31 s impuls (|T_zas − 10·calc| [dC])·0x22B5/1000 s, martwa strefa ±1 °C, impuls dłuższy niż 31 s przechodzi na następny cykl. Zmierzone przy 0x22B5 = 180 s: T_zas 28,1 → impuls 20 s (wzór 21,4), 11,7 → 49 s (wzór 50,9), 55,5 → 26 s (wzór 27,9).
+- **Kierunki:** T_zas < calc → kierunek 2 („cieplej”) = **0x256 B0 0x04**, 0x22B9 = 2; T_zas > calc → kierunek 1 („zimniej”) = **0x256 B0 0x08**, 0x22B9 = 1. Zgodne z testem 0x214A (2 → 0x04, 1 → 0x08).

@@ -68,6 +68,7 @@ Interpolacja liniowa charakterystyki 0x2261–0x2265 na poziomach mocy 20/40/60/
 - calc (0x22AD): tryb ręczny 0x2142=0 → 0x2146; pogodowy → krzywa liniowa przez (−20:55, −10:50, 0:45, +10:30) z ekstrapolacją, argument x = T_zewn (bez czujnika pokojowego) albo T_zewn − res + 20 (z czujnikiem); + korekta pokojowa (res − T_pok)·0x22D9/10 (6 °C/°C); − obniżenie 0x22E5 (5) gdy eco/poza harmonogramem/termostat osiągnięty; ograniczenie 0..0x22D5 (70).
 - Termostat: osiągnięty przy T_pok ≥ res, grzanie przy T_pok ≤ res − 0x22BD/10 (0,5). Bez czujnika: eco = brak grzania, komfort = grzanie ciągłe.
 - Zapotrzebowanie 0x22F5 = calc + 0x22B1 (10), gdy obieg grzeje i calc ≥ 0x22E9 (20; histereza 1); inaczej 7. Pompa obiegu: zapotrzebowanie ∧ zezwolenie źródła; dobieg 10 wywołań; przegrzanie źródła → pompa ON.
+- Mieszacz CO (tylko przy 0x22A5 = 1): czujnik zasilania CO1 = IO BIG TPDO2 w1; co 31 s impuls |T_zas − calc|[dC]·0x22B5/1000 s, martwa strefa ±1 °C; za zimno → 0x256 B0 0x04, za ciepło → 0x08 (runda 76).
 - Lato (tylko przy 0x3505 ≥ 1 i 0x2315 = 1): T_zewn śr. ≥ 0x372A (18) → obieg wył.; powrót przy ≤ 16.
 
 ## 8a. Bufor i zadana kotła [W]
