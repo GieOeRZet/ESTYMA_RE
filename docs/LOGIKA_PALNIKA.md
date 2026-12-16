@@ -475,3 +475,10 @@ Pytanie użytkownika: czy ten sam soft obsługuje różne kotły zależnie od wy
 | nieudane rozpalanie | 3 próby 7→1, alarm 139 | nie testowano |
 Typ 2 w tej konfiguracji nie różni się od 1 (różnica „→pellet” wymaga dodatkowego warunku, np. płomień/temperatura spalin; do zbadania, czytniki `BO+0x1C4`: `0x8062E68/E82`).
 Wniosek: **dwa niezależne algorytmy spalania w jednym obrazie** – pellet (sterowany mocą, z czyszczeniem i wygaszaniem) oraz drewno (ręczne zasypywanie, dmuchawa stała, podtrzymanie). Zamiennik musi zaimplementować oba, przełączane parametrem 10655.
+
+### Runda 44 – Burning type 2 „drewno→pellet”: mechanizm przełączenia [W kod + emulacja]
+Kod `0x08062B88..B9A` (tik palnika `0x08062B0C`): gdy `BO+0x1C4`(typ)==2 **i** flaga błędu `BO+0x15A`==1 → typ zerowany (`strb 0,[BO+0x1C4]`), „aktywny” `BO+0x1C5`=0 i `BO+0x1C6`=0. Typ 1 tego nie robi. Odczyt `0x1C4` poza tym: tylko `0x08062E68/E82` (z `BO+0x17D` „plug disc possible”).
+Test `tools/bt2_fallback.py` (typ 2 / typ 1, w stanie 1 poke `BO+0x15A=1`):
+- typ 2: natychmiast typ → **0 (i parametr 10655 w tabeli = 0)**, aktywny 0; cykl przechodzi na ścieżkę pellet (…→7 Czyszczenie dmuchawa 100 % → 1 Rozpalanie …);
+- typ 1: flaga 15a zerowana przez logikę, typ pozostaje 1, stan 1→2 normalnie.
+**Sens:** „drewno→pellet” = start jak na drewnie; po błędzie (np. alarm 140 brak płomienia/opału, ustawiający `BO+0x15A`) palnik **trwale przełącza się na pellet** (nadpisując ustawienie użytkownika w 10655). Zamiennik: po błędzie spalania w typie 2 ustaw typ=0 i przejdź w cykl pellet. Hipoteza tekstów UI 367–369 (pellet/drewno/drewno→pellet) = typy 0/1/2 [W co do zachowania].
