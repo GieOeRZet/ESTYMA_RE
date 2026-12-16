@@ -19,7 +19,8 @@ if BT: sm.sdo_write(10655,BT)
 u.mem_write(BO+0x1cb,bytes([0]));u.mem_write(BO+0x11c,bytes([0]))
 prev=-1;T=30
 for t in range(N):
-    if tu>=0 and t>=tu: T=min(float(__import__("os").environ.get("TMAX","80")),T+float(__import__("os").environ.get("TSTEP","0.05")))
+    if tu>=0 and t>=tu and not (int(__import__('os').environ.get('TDN','-1'))>=0 and t>=int(__import__('os').environ['TDN'])): T=min(float(__import__("os").environ.get("TMAX","80")),T+float(__import__("os").environ.get("TSTEP","0.05")))
+    if int(__import__('os').environ.get('TDN','-1'))>=0 and t>=int(__import__('os').environ['TDN']): T=max(30,T-0.2)
     fl = tf>=0 and t>=tf and t<int(__import__("os").environ.get("FOFF","1000000000"))
     tk(T,fl)
     s=u.mem_read(BO+0x11c,1)[0]
