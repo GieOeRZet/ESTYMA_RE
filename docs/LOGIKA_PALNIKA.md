@@ -541,3 +541,10 @@ Wcześniejszy wpis „pomiar się nie udał” był błędny: krzywa została ju
 ### Runda 58 – korekty: testy wyjść i krzywa CO [W/N]
 - **Testy wyjść są już zmapowane** w PROTOKOL_CAN.md §7 (`tools/io_map_par.py`): testy pomp/mieszaczy zmieniają bity RPDO 0x256 (pompa kotła bit 0x20, CO bit 0x02, mieszacz 0x08) i 0x245/0x27D; testy zapalarki/dmuchawy/podajników/rusztu nie zmieniają RPDO w emulacji bez modułów i czujników. Wynik rundy 56 (tylko test pompy działa) jest z tym zgodny – nie był nowym odkryciem. Fizyczne wyjścia idą ramkami RPDO do CAN IO BIG, nie przez parametry stanu (8785–8787), więc sprawdzanie testów przez SDO było złą metodą.
 - **Krzywa CO:** próba pełnego przemiatania temp. zewn. (`tools/ch_curve_full.py`, TPDO2 w3 CAN IO BIG) dała niemonotoniczny odczyt (filtr uśredniający + inna charakterystyka czujnika zewn. niż NTC kotła) i calc=0 dla ciepłej temperatury (letnie wyłączenie). Ważna pozostaje weryfikacja 3-punktowa z ANALIZA_FUNKCJI.md. Dokładny pomiar wymaga dłuższego ustalania (filtr) i kalibracji czujnika zewn. – odłożone [N].
+
+### Runda 61 – bufor: energia i wyjścia przy rampie temperatur [W pomiar / N interpretacja]
+`tools/buffer_hyst.py` (bufor 0x2107=1, czujniki z CAN IO 0x45 wg PROTOKOL_CAN §9b; góra rośnie 30→90 i spada, dół = góra−15; kocioł stałe 60 °C):
+- Czujnik bufora ma inną charakterystykę niż NTC kotła (wstrzyknięte 30/60/90 → odczyt 19,8/46,2/72,4 °C).
+- **Energia bufora 0x3174 ≈ liniowa**: 0 % przy odczycie góry ≲33 °C, 100 % przy ≈72 °C (np. 36,7 °C → 11 %, 51,2 °C → 49 %); zgodne z obu kierunkami (bez histerezy na samej energii).
+- `Buffer needed temp` 0x2211 = 85 °C stale; zadana kotła 0x2004 nie zmieniła się (65) – przy kotle 60 °C bufor nie podbił zadanej w tym teście (inaczej niż w przeglądzie kanałów, gdzie 0x2004 → 80; zależy od warunku ładowania [N]).
+- RPDO 0x256 bajt1: bit 0x08 aktywny przy energii ≤11 % (rosnąco) i od 56 % w dół (malejąco) – **histereza**; bit 0x10 przy 100 % rosnąco, trzymany do 60 % malejąco; bit 0x20 przy 0 % na końcu. Znaczenie bitów B1 0x08/0x10 w kontekście bufora (pompa/zawór ładowania bufora?) – **[N]**, wymaga potwierdzenia (w teście rusztu B1 0x10 = ruszt).
