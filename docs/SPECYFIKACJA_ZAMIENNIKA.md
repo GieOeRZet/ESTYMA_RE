@@ -87,12 +87,16 @@ Temperatura wynikowa 0x201A wg programu CWU (komfort 0x2010=45 / eco 0x2012=30 /
 139 nieudane rozpalanie (3 próby); 140 brak płomienia/opału (stan 5: 300 s; drewno stan 2: 30 min); 131 błąd wygaszania; 203 niski tlen (moduł lambda, stan 5, 15 min); 110 brak modułu CAN po ~32 s; 100–107 moduły; czujniki: kaskada alarmów 6, 2, 1, 4, 30; przegrzanie i STB; 160/161 serwisowe czyszczenie wymiennika/palnika (kg paliwa). Pełna lista: ALARMY.md.
 
 ## 9a. Wyjścia fizyczne (CAN IO BIG, węzeł 0x56) [W]
-Panel wysyła stany wyjść ramkami RPDO (moduł CAN IO BIG to „głupie” I/O): 0x256 B0: pompa CO1 0x02, mieszacz CO1 0x04/0x08, pompa CWU 0x10, pompa kotła 0x20, mieszacz CO2 0x40; B1: pompa CO2 0x04, ruszt 0x10, zapalarka 0x20; 0x356 B2 0x01 podajnik palnika; 0x456 B0 0x01 podajnik zasobnika, B2–3 wentylator spalin (u16); dmuchawa: 0x201 B2–3 = %·36 (+ lokalny PWM). Obiegi CO3/4: CAN IO 0 (0x240/0x340/0x440); osprzęt dodatkowy 0x27x. Wejścia: TPDO2 0x2D6 w0 temp. kotła, w3 temp. zewn.; TPDO3 0x3D6 w0 CWU, w2 temp. podajnika; TPDO4 0x4D6 w3 jasność płomienia. Szczegóły: PROTOKOL_CAN.md §7c–§9. Zweryfikowane w normalnym cyklu pellet (§7d).
+Panel wysyła stany wyjść ramkami RPDO (moduł CAN IO BIG to „głupie” I/O): 0x256 B0: pompa CO1 0x02, mieszacz CO1 0x04/0x08, pompa CWU 0x10, pompa kotła 0x20, mieszacz CO2 0x40; B1: pompa CO2 0x04, ruszt 0x10, zapalarka 0x20; 0x356 B2 0x01 podajnik palnika; 0x456 B0 0x01 podajnik zasobnika, B2–3 wentylator spalin (u16); dmuchawa: 0x201 B2–3 = %·36, 0x556 B0–1 = %·1024/100 (PWM), 0x356 B0–1 = opóźnienie triaka z tabeli typu 0x3712 (`docs/dmuchawa_triak_tabele.csv`, typ 3: 30 %→744, 50 %→719, 100 %→1). Obiegi CO3/4: CAN IO 0 (0x240/0x340/0x440); osprzęt dodatkowy 0x27x. Wejścia: TPDO2 0x2D6 w0 temp. kotła, w3 temp. zewn.; TPDO3 0x3D6 w0 CWU, w2 temp. podajnika; TPDO4 0x4D6 w3 jasność płomienia. Szczegóły: PROTOKOL_CAN.md §7c–§9. Zweryfikowane w normalnym cyklu pellet (§7d).
 - Dozowanie: ON1 → podajnik zasobnika (0x456), ON2 = 4×ON1 → podajnik palnika (0x356).
 
 ## 10. Otwarte [N]
-- Warunek uruchomienia testów wyjść serwisowych (tylko test pompy kotła działa w emulacji).
-- Histerezy bufora i kaskady (wymagają danych z modułów CAN).
-- Interwały rusztu 0x3010/0x3012 i „Grate silence mode” 0x2151 – nieczytane w 7 testowanych konfiguracjach.
+- ~~Warunek testów wyjść~~ – zamknięte (runda 69: działają przy obecnym module IO BIG, 1 = OFF, 2 = ON).
+- ~~Histerezy bufora i kaskady~~ – zamknięte (rundy 62, 64, 65).
+- Interwały rusztu 0x3010/0x3012 i „Grate silence mode” 0x2151 – nieczytane w żadnej z ok. 20 konfiguracji (też z modułami).
 - Miejsce w menu wyboru pellet/drewno (prawdopodobnie poziom serwisowy).
-- Fizyczne mapowanie wyjść (moduł IO BIG po CAN) – z PROTOKOL_CAN.md.
+- Parametry nieczytane w żadnej konfiguracji: tryb pauzy (0x3705, 0x3716, 0x3717), 0x226B „Burning off time”, powietrze wtórne 0x3008/0x3009, obroty 0x300E/0x3013 – prawdopodobnie inne warianty palnika [Ś].
+- Które z trzech sterowań dmuchawy jest fizycznie użyte w kotle 180: 0x201 B2–3 (węzeł 1), 0x556 PWM, 0x356 triak (typ 0x3712 = 3) – wszystkie są wysyłane jednocześnie; do sprawdzenia na sprzęcie.
+
+## 11. Wartości zestawu 180 dla funkcji dodatkowych
+0x3121 czas czyszczenia wymiennika = **0 s** (czyszczenie nieaktywne w 180), 0x3129/0x312A ciśnienie = 0,1/2,0 bar, 0x2003 zadana = 65 (granice 60–80; 80 = też zadana w trybie kominiarza i limit programu auto). Pozostałe (0x3122=180 min, 0x216B=0, 0x3011=0, 0x3515/3516=50/80, 0x372A, 0x2281=25, 0x3170=5, 0x2114=45, 0x2115=65, 0x299B=20, 0x2212=5, 0x2216=5) – wartości domyślne, nie ma ich w presecie.

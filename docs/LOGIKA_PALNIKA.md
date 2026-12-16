@@ -346,7 +346,7 @@ Wcześniej błędnie zapisano, że źródło minimalnej temperatury pompy jest n
 Test (`tools/pump_probe_tmin.py`, zapis SDO 8711 = 0x2207, przemiatanie temperatury kotła w górę):
 - 0x2207 = 45 → pompa kotła ON przy odczycie ≈ 38 °C (OFF przy 33,5 °C),
 - 0x2207 = 60 → pompa kotła ON przy odczycie ≈ 51 °C (OFF przy 46,8 °C).
-Przesunięcie progu o 15 °C razem z parametrem potwierdza wzór `ON ≥ Tmin − 10` (z dokładnością skali NTC emulatora) [W]. Analogicznie parametr 0x2281 „Buffer minimal pump temperature” (15–60, domyślnie 25) – próg pompy bufora.
+Przesunięcie progu o 15 °C razem z parametrem potwierdza wzór `ON ≥ Tmin − 10` (z dokładnością skali NTC emulatora) [W]. ~~Analogicznie parametr 0x2281 – próg pompy bufora.~~ **[Nieaktualne – runda 64: 0x2281 to dolna granica energii bufora (0 %) i próg zezwolenia poboru z bufora dla obiegów; pompę bufora steruje 0x3170.]**
 Wniosek: progi pomp, histerezy i limity są parametrami konfiguracyjnymi (PARAMETRY.md), nie stałymi w kodzie; sterownik zastępczy ma je czytać z tabeli parametrów.
 
 ## Runda 27 – mapowanie wartości z kodu na parametry (PID) – audyt „nieznanych” [N]
@@ -366,7 +366,7 @@ Przeszukanie `docs/PARAMETRY.md` pod kątem wartości z rund 21–25. Pola z kod
 | Δ źródła CO | **0x22B1..0x22B4** CH delta source | do 30 / 10 °C | [Ś] |
 | histereza CO (wartość „1 °C” w kodzie) | **0x22BD..0x22C0** Room temp hysteresis [C] | 0–50 / 5 (0,1 °C) | wartość 5 = 0,5 °C – do zweryfikowania z „ref−1” [N] |
 | pompa stała CO | **0x22F1..0x22F4** Permament pump | 0/1 | wymusza pompę ON [Ś] |
-| próg pompy bufora | **0x2281** Buffer minimal pump temperature; **0x3170** Buffer pump delta min temperature | 15–60 / 25; 2–20 / 5 | [Ś] |
+| pompa bufora (runda 64) | **0x3170** Δ źródło–dół bufora (ON ≥ Δ, OFF < Δ−1); **0x2281** = 0 % energii i próg poboru z bufora (nie próg pompy) | 2–20 / 5; 15–60 / 25 | [W] |
 | zadana bufora góra/dół | **0x2114 / 0x2115** | 45 / 65 | automatyczna: **0x2282** [Ś] |
 | solar | **0x3116 / 0x3117** Solar delta on/off | 3 / 2 °C | [Ś] |
 | kaskada | **0x3515 / 0x3516** Cascade min/max energy % | 50 / 80 | [Ś] |
@@ -539,7 +539,7 @@ Obiekt rusztu leży w `BO+0xB4`; `[obj+0xA]` = `BO+0xBE` = **0x218A „Is grate 
 Wcześniejszy wpis „pomiar się nie udał” był błędny: krzywa została już zmierzona numerycznie (ANALIZA_FUNKCJI.md, `tools/ch_curve.py`, `docs/ch_curve_raw.json`): T(−20)=55, T(−10)=50, T(0)=45, T(+10)=30 °C, max 70; dla x<−10 °C `T(-10)·10 + (x+100)·(T(-20)−T(-10))·10/(−100)` – przy −15,1 °C calc=52, −20,6 → 55; `CH needed temp` (0x22F5) = calc + 0x22B1 (10). Moja próba z `ch_curve_probe2.py` (zapis 0x215F przez SDO, parametr RO) nic nie wnosi. Lekcja: najpierw przeszukać docs/ i tools/ (git log) zanim uruchomię nowy pomiar.
 
 ### Runda 58 – korekty: testy wyjść i krzywa CO [W/N]
-- **Testy wyjść są już zmapowane** w PROTOKOL_CAN.md §7 (`tools/io_map_par.py`): testy pomp/mieszaczy zmieniają bity RPDO 0x256 (pompa kotła bit 0x20, CO bit 0x02, mieszacz 0x08) i 0x245/0x27D; testy zapalarki/dmuchawy/podajników/rusztu nie zmieniają RPDO w emulacji bez modułów i czujników. Wynik rundy 56 (tylko test pompy działa) jest z tym zgodny – nie był nowym odkryciem. Fizyczne wyjścia idą ramkami RPDO do CAN IO BIG, nie przez parametry stanu (8785–8787), więc sprawdzanie testów przez SDO było złą metodą.
+- **[Częściowo nieaktualne – runda 69: testy zapalarki/dmuchawy/podajników/rusztu DZIAŁAJĄ, gdy moduł IO BIG nadaje heartbeat; „brak efektu” poniżej to artefakt emulacji bez modułu.]** Testy wyjść są już zmapowane w PROTOKOL_CAN.md §7 (`tools/io_map_par.py`): testy pomp/mieszaczy zmieniają bity RPDO 0x256 (pompa kotła bit 0x20, CO bit 0x02, mieszacz 0x08) i 0x245/0x27D; testy zapalarki/dmuchawy/podajników/rusztu nie zmieniają RPDO w emulacji bez modułów i czujników. Wynik rundy 56 (tylko test pompy działa) jest z tym zgodny – nie był nowym odkryciem. Fizyczne wyjścia idą ramkami RPDO do CAN IO BIG, nie przez parametry stanu (8785–8787), więc sprawdzanie testów przez SDO było złą metodą.
 - **Krzywa CO:** próba pełnego przemiatania temp. zewn. (`tools/ch_curve_full.py`, TPDO2 w3 CAN IO BIG) dała niemonotoniczny odczyt (filtr uśredniający + inna charakterystyka czujnika zewn. niż NTC kotła) i calc=0 dla ciepłej temperatury (letnie wyłączenie). Ważna pozostaje weryfikacja 3-punktowa z ANALIZA_FUNKCJI.md. Dokładny pomiar wymaga dłuższego ustalania (filtr) i kalibracji czujnika zewn. – odłożone [N].
 
 ### Runda 61 – bufor: energia i wyjścia przy rampie temperatur [W pomiar / N interpretacja]
@@ -635,3 +635,9 @@ Przegląd parametrów z włączonymi opcjami (`param_reads.py` Q1: 0x350A czujni
 | 0x2259 podajnik zasobnika | 0x456 B0 | |= 0x01 |
 | 0x2295 podajnik palnika | 0x356 B2 | |= 0x01; test 1 gasi bit także w stanie 7 (w stanie 7 bit był 1) |
 | 0x2279 ruszt | 0x256 B1 | 0x08 (kier. 2) → 0x10 (kier. 1) |
+
+### Runda 70 – typ dmuchawy 0x3712 = tabela triaka; granice zadanej; korekty [W]
+- **0x3712 „Blower type” (RO, = 3)** wybiera w `0x08025874` jedną z 9 tabel (typy 0,1,2=5=6,3,4,7,8,9,10) po 101 wartości u16: moc % → **opóźnienie zapłonu triaka** wysyłane w 0x356 B0–1. Typ 3: 1 %→790, 30 %→744, 50 %→719, 99 %→250, 100 %→1 – zgodne z pomiarem z rundy 69 (50 % → 719). Tabele: `docs/dmuchawa_triak_tabele.csv`. Dmuchawa AC sterowana fazowo przez moduł IO BIG [W].
+- **Q2/Q3 z rundy 67:** 0x3712 jest RO – zapis SDO odrzucony, więc znaleziska Q2 (0x2264, 0x2275) należą do trybu kominiarza 0x3750, a Q3 testował tylko 0x3707=0 i 0x3500=1 (0 nowych). `param_reads.py` sprawdza teraz odczyt po zapisie i dla parametrów RO pisze bezpośrednio do RAM.
+- **80 °C** (limit programu auto z rundy 62 i zadana kominiarza z rundy 68) = pole 0x200210B2 = **górna granica zadanej kotła 0x2003**; dolna granica 0x200210B4 = 60. To nie parametr, tylko zakres 0x2003 (60–80) [W RAM]. Obiekt kotła `boiler_main_tick`: r8 = 0x20020ED4.
+- Korekty w miejscu: 0x2281 (sekcja pomp kotła/tabela), testy wyjść (runda 56/§7c), SPECYFIKACJA §9a (trzy kanały dmuchawy), §10 Otwarte, nowa §11 (wartości zestawu 180: **0x3121 = 0 s → czyszczenie wymiennika nieaktywne w 180**; ciśnienie 0,1–2,0 bar).

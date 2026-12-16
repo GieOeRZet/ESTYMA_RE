@@ -55,6 +55,9 @@ if os.environ.get('PRESET'):
             except Exception: pass
 for kv in filter(None,os.environ.get('CFG','').split(',')):
     k,v=kv.split('=');sm.sdo_write(int(k,0),int(v))
+    if sm.sdo_read(int(k,0))!=int(v):  # parametr RO -> zapis bezposrednio do RAM (adres z parametry.csv)
+        ad=[int(l.split(',')[9],16) for l in open('/home/user/estyma_re/docs/parametry.csv') if l.split(',')[0]==k.lower()][0]
+        u.mem_write(ad,bytes([int(v)]));print('RAM-zapis',k,v,flush=True)
 def tk(T=30,fl=1):
     sm.inject(0x756,b'\x05',1)
     sm.inject(0x2d6,struct.pack('<4H',raw(int(T*10)),0,0,raw(100)))
