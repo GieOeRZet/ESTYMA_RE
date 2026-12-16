@@ -214,3 +214,6 @@ Test `HOFF=20 TMAX=90 TSTEP=100 tools/pellet_cycle.py 450 900 2000` (zestaw 10; 
 - wyjście **maleje liniowo ≈ −3…−4 %/min** (98, 94, 91, 88 … 61 w 11 min), a moc zmierzona (wygładzona, limiter przyrostu +30/10 tików) idzie za nim z opóźnieniem (92 % → 69 %), dmuchawa 51 → 43 % wg tabeli charakterystyki.
 - Brak gwałtownego zejścia do Min power – regulator jest wolny (krok 60 s); w zamienniku nie wolno dodawać szybszej reakcji bez zmiany zachowania.
 Zamknięcie otwartego punktu „uchyb ujemny”.
+
+## Wpływ „Pwr reg. speed” (0x225A) (runda 51) [W emulacja]
+`SETP=0x225A=N tools/pellet_cycle.py 450 -1 1300`, stały uchyb (T=30, zadana 65), nachylenie wyjścia PID po wejściu w modulację: speed **10** → +4 %/min (50→93 % w ≈11 min), speed **5** → ≈+2 %/min (53→71 w 9 min) – **proporcjonalne do speed** (zgodnie ze wzorem `gain = param·speed/10000`). Wartość 1 dała zachowanie jak 10 (zapis zapewne odrzucony/clamp – dolny zakres 0x225A nie ustalony, [N]). Speed działa jak globalny mnożnik wszystkich wzmocnień Kp/Ki/Kd, więc skaluje prędkość regulacji, nie jej kształt.

@@ -25,6 +25,8 @@ if PS:
     print('preset',PS,'zastosowany',flush=True)
 for _ in range(5): tk(30,0)
 if __import__("os").environ.get("HOFF"): sm.sdo_write(8849,int(__import__("os").environ["HOFF"]))
+for kv in filter(None,__import__("os").environ.get("SETP","").split(",")):
+    k,v=kv.split("=");print("SETP",k,v,sm.sdo_write(int(k,0),int(v)),flush=True)
 BT=int(__import__("os").environ.get("BT","0"))
 if BT: sm.sdo_write(10655,BT)
 u.mem_write(BO+0x1cb,bytes([0]));u.mem_write(BO+0x11c,bytes([0]))
