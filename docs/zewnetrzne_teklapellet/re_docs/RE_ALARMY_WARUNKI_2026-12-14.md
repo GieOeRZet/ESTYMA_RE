@@ -1,0 +1,58 @@
+# RE: warunki wyzwalania alarmów (z kodu binarki FW2213TK)
+
+Źródło: `analiza/firmware/FW2213TK-ghidra/decompiled.c` (dekompilacja Ghidry) i `analiza/FW2213TK_kopia.bin`. Zamyka część punktu „predykaty alarmów OPEN” z `AUTONOMOUS-PASS-100-ALARM-CATALOG-SITES-2026-11-23.md`. Etykiety: HARD = odczytane wprost z kodu, MEASURED = potwierdzone w emulatorze lub na kotle, INFERENCE = wniosek z kodu, OPEN = nierozstrzygnięte.
+
+## Klucz do adresów (ważne, bo to myli)
+- Adresy `site_runtime` w `analiza_archiwum/FW2213TK-2026-11-22/data/alarm_raise_clear_sites.csv` są adresami runtime = adres w `decompiled.c` + `0x10000`. Przykład: miejsce alarmu 50 `0x8064186` leży w funkcji `FUN_08054162`.
+- `FUN_08015198(obiekt, kod)` = zgłoś alarm (raise), `FUN_08015104(obiekt, kod)` = skasuj (clear), `FUN_08015134` = czy aktywny, `FUN_0801516c` = czy niepotwierdzony.
+- Narzędzia (bez Ghidry, sam capstone): `analiza/tools/bin_alarm_sites.py` (wszystkie wywołania raise/clear z kodem alarmu, 67 wywołań, 30 kodów; zgodne z CSV po poprawce `+0x10000`) i `analiza/tools/bin_arm_dump.py` (dezasembler z rozwiązywaniem literałów).
+- `functions.txt` z Ghidry ma błędne rozmiary funkcji (np. `FUN_08065dd6` = 32 B, a miejsca alarmów rozciągają się na kilka KB) i pomija ok. 520 KB między funkcjami; nie używać go do oceny pokrycia kodu. Kod bez funkcji można dezasemblować przez `capstone` (Thumb-2, `CS_MODE_THUMB|CS_MODE_MCLASS`, offset pliku = adres − `0x8000000`).
+
+## Alarmy paliwa (wcześniej OPEN: „progi alarmów paliwa 0x32/0x33”) — HARD
+Funkcja `FUN_08054162`, wywoływana okresowo:
+```
+flaga22 = (paliwo[+0x12] <  prog1[+0x1e])   // młodszy bajt rejestru 0x3602
+flaga23 = (paliwo[+0x12] <  prog2[+0x20])   // starszy bajt rejestru 0x3602
+flaga22 == 0 ? skasuj alarm 0x32 (50)  : zgłoś alarm 0x32 (50)   // „Rezerwa paliwa”
+flaga23 == 0 ? skasuj alarm 0x33 (51)  : zgłoś alarm 0x33 (51)   // „Brak paliwa”
+```
+- Porównania są ścisłe i bez znaku (16 bit): `<`, nie `<=`. Przy progu 0 alarm nigdy się nie włącza.
+- Pola odpowiadają PID-om: paliwo `0x3601` (+0x12), próg rezerwy `0x3603` (+0x1e), próg „brak paliwa” `0x3604` (+0x20); flagi `0x3602` (+0x22/+0x23). Mapowanie pól na PID: zgodne z pomiarem w emulatorze (flaga `0x3602` = `0x3601 < 0x3603`, bajt wysoki `< 0x3604`) i potwierdzone przez właściciela na kotle: ikona „E” i alarm włączają się, gdy poziom spada poniżej ustawionej wartości.
+- Alarm jest poziomowy (zależy od aktualnych flag, bez histerezy): skasowany od razu, gdy paliwo ≥ próg.
+
+## Alarmy czujników palnika/podajnika — `FUN_08052e76` (HARD, pola struktury INFERENCE)
+- Alarm 4 (uszkodzenie czujnika palnika/podajnika): zgłaszany, gdy odczyt czujnika zwraca status 1 lub 2; kasowany, gdy status 0 albo brak czujnika.
+- Alarm 6 (przegrzanie palnika/podajnika): zgłaszany, gdy temperatura (w dziesiątych °C, `short` w +0x112) `> limit*10 + 700`, czyli limit + 70 °C; kasowany, gdy `< limit*10 + 0x2a8` (= limit + 68 °C). Histereza 2 °C. `limit` to bajt konfiguracji (+0x284).
+- Gdy ustawiona jest flaga obejścia (+0x17d = 1 i +0x1c4 ≠ 0): kasowane alarmy 6, 4 i 7 (przerwanie obwodu bezpieczeństwa).
+
+## Alarm 52 „Zalecany coroczny przegląd” — `FUN_08018768` (HARD, znaczenie pól INFERENCE)
+- Zgłaszany, gdy zapisany termin serwisu (+0x24, ≠ 0) jest mniejszy od bieżącego licznika czasu i bieżący czas przekroczył punkt odniesienia (+0x28) o `0x127500` s (= 14 dni). Termin 0 kasuje alarm. Odniesienie jest ograniczane do bieżącego czasu. Które PID-y to pola +0x24/+0x28: OPEN (kandydat: „Następny serwis”, tekst 84).
+
+## Alarm 36 „Uszkodzenie czujnika temp. zewnętrznej” i 250 „Słaba bateria w czujniku zewnętrznym” — `FUN_080186ae` (HARD, szczegóły INFERENCE)
+- Zgłaszany po odliczeniu licznika zwłoki (ok. 10 prób, potem długa zwłoka `0x2a30` = 10 800 tików), zależnie od trybu czujnika (+0xd: 0/1/2) i statusu odczytu; alarm 250 kasowany razem ze zgłoszeniem 36. Dokładne mapowanie trybów na typ czujnika (przewodowy/radiowy): OPEN.
+
+## Alarmy magazynu paliwa 150/151 — `FUN_0806423c` (HARD)
+- 151 „Rezerwa paliwa” (magazyn zewnętrzny): przy włączonym wejściu (+0x38 = 1) wejście cyfrowe (+0x4a) = 0 zgłasza alarm 0x97 (151), = 1 kasuje.
+- 150 „Brak paliwa/czujnik max”: zgłaszany po wykonaniu zadanej liczby cykli silnika magazynu (licznik +0x20 ≥ +0x4b) bez zadziałania czujnika max.
+
+## Pozostałe stałe kody w kodzie (niezanalizowane)
+31/32 (czujniki bufora góra/dół) w `FUN_080166b8`; 131, 139, 140 (błąd wygaszania, nieudane rozpalanie, brak ognia) w `FUN_08053240` (20 KB, największa funkcja), `FUN_08053690` i `FUN_08053026`; 201 (dmuchawa) w `FUN_08052b0c`; 203 (poziom tlenu) w `FUN_08052db2`. Kody 0–3, 5, 7, 30, 40–43, 53, 110, 115, 123, 160, 161 są zgłaszane przez kod z tabelą (kod nie jest stałą w wywołaniu) — do wyśledzenia przez dezasemblację.
+
+## Dezasemblacja (bez Ghidry): kolejne alarmy — HARD z kodu, nazwy pól i PID INFERENCE
+- **Alarm 2 „Przegrzanie kotła”** (`0x8058e4a`..): temperatura kotła (dziesiąte °C, `short`) `> 0x384` = 90,0 °C zgłasza, `< 0x370` = 88,0 °C kasuje (histereza 2 °C). Progi są stałymi w kodzie, nie ustawieniem.
+- **Alarmy 1, 3 „Uszkodzenie czujnika kotła/powrotu”** (`0x8058fe0`..): odczyt obiektu czujnika zwraca status; 0 = kasuj alarm, 1 lub 2 = zgłoś. Alarm 3 działa tylko, gdy czujnik powrotu jest włączony w konfiguracji (bajt +0x15 ≠ 0), inaczej jest kasowany.
+- **Alarm 5 „STB”**: zgłaszany, gdy wejście STB (bajt +6 obiektu wejścia) ≠ 0 i obejście (+7) = 0; w przeciwnym razie kasowany.
+- **Alarm 53 „Ciśnienie kotła”** (`0x8058e6e`..): działa, gdy czujnik ciśnienia jest włączony. Ciśnienie (mbar) poza zakresem `min*100`..`max*100` (min/max = bajty konfiguracji, w 0,1 bar: kandydaci `0x3129`/`0x312A`) zwiększa licznik; po **300** kolejnych przebiegach alarm zostaje zgłoszony. Powrót do zakresu zawężonego o 2 (`min+2`..`max-2`, tj. 0,2 bar histerezy) zeruje licznik i kasuje alarm. Okres jednego przebiegu: OPEN.
+- **Alarmy 160 „Wyczyść wymiennik” i 161 „Wyczyść palnik”** (`0x8058ac0`..): liczone po masie spalonego paliwa: gdy włączone i `suma_paliwa >= ostatnie_czyszczenie + okres`, zapamiętuje bieżącą sumę i zgłasza alarm. Okresy to wartości z ustawień „Clean exchanger/burner monit period [kg]” (`0x3128` = 1500 kg dla wymiennika, `0x3127` = 300 kg dla palnika na kotle właściciela; zgodność wartości i nazw: INFERENCE).
+
+## Alarmy rozpalania i wygaszania (maszyna stanów palnika, `0x8053240`..`0x8054160`) — HARD z kodu, jednostki i PID INFERENCE/OPEN
+Dezasemblacja (`analiza/tools/bin_arm_dump.py 0x8053240 0x8054160`). Stan palnika jest bajtem `+0x11c` obiektu sterownika (np. `0xa` = jeden ze stanów rozpalania/wygaszania); funkcje wejścia do stanów zerują liczniki (np. `0x80536a8` zeruje licznik nieudanych prób `+0x268`).
+- **Alarm 139 „Nieudane rozpalanie”** (`0x80532e0`): zgłaszany, gdy opcja jest włączona (bajt konfiguracji `+0x1db` = 1) i licznik nieudanych prób rozpalenia `+0x268` ≥ **3**. Gdzie licznik jest zwiększany: OPEN (nie znaleziono zapisu w tym zakresie).
+- **Alarm 131 „Błąd wygaszania”** (`0x80537ee`): w stanie wygaszania zgłaszany, gdy licznik czasu `u16` osiągnie `0x8ca1` = **36001** tików. Okres tiku (jeśli 100 ms, to 1 h): OPEN.
+- **Alarm 140 „Brak ognia/opału”** (`0x8053acc`, drugie miejsce `0x800f77e`): w stanie z licznikiem `u16` (`+0xc`) zwiększanym co przebieg, po osiągnięciu `0xbb9` = **3001** tików i przy zerowym bajcie `+8` jest zgłaszany. Okres tiku: OPEN.
+- Maszyna stanów ma jeszcze dalsze przejścia (np. temperatura `0x384` = 90,0 °C w tej samej funkcji); pełna tablica stanów i warunków przejść: do rozpisania.
+
+## Stan palnika w kodzie i alarmy dmuchawy/tlenu (dezasemblacja, HARD; mapowanie pól INFERENCE)
+- Bajt `+0x11c` obiektu sterownika palnika to stan z `0x2007` (tabela: 0 Wyłączony, 1 Rozpalanie, 2 Rozżarzanie, 3 Moc 1, 4 Moc 2, 5 Modulacja, 6 Wygaszanie, 7 Czyszczenie, 8 Podtrzymanie, 9 Postój, 10 Alarm; `real_panel_screens.json`). Funkcje wejścia do stanu ustawiają go `movs r1,#N; strb r1,[r0]` (np. `0x8053804` i `0x8053840` ustawiają **10 = Alarm**, zerując liczniki).
+- **Alarm 201 „Uszkodzenie dmuchawy palnika”** (`FUN_08052b0c`, `0x8052b54`): co przebieg odzwierciedla flagę błędu sterownika dmuchawy (bajt `+0x60` obiektu): flaga ≠ 0 zgłasza alarm, 0 kasuje. Brak własnych progów w tej funkcji.
+- **Alarm 203 „Poziom tlenu bardzo niski”** (`0x8052db2`): działa tylko przy aktywnym module lambda i tylko w stanie **5 (Modulacja)**. Warunek zgłoszenia: tlen `< 5,0 %` (`0x32` w 0,1 %), jednocześnie flaga „tlen poniżej celu − 2,0 %” (cel `0x371D` „Oxygen target [0.1%]”, próg `cel − 0x14`) i licznik ≥ `0x2329` = **9001** tików. Flaga jest podtrzymywana 10 przebiegów. Gdy którykolwiek warunek przestaje być spełniony, alarm jest kasowany, a licznik zerowany. Jednostka tiku: OPEN; mapowanie pól tlenu na PID: INFERENCE.
