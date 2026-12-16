@@ -64,6 +64,7 @@ Dla każdego obiegu: typ czujnika `Room temp sensor type` (0x22A1..): 1,2,5 = cz
 
 ## Pass Ghidra #2 – obieg solarny `0x08073798` (pewność: S)
 Reguluje pompę solarną na podstawie: temp. kolektora (`+0x3E`), temp. zasobnika/bufora (`+0x3C`), progi delta załącz/wyłącz (`+0x4C`/`+0x4D`, w °C×10 – par. `Delta switch on/off [°C]`), próg przegrzania zasobnika (`+0x50` – `Max water temp.[°C]`), próg przegrzania kolektora (`+0x52` – `Max solar temp.(alarm)[°C]`), próg zamarzania (`+0x54` – `Min solar temp.(alarm)[°C]`). Koduje stan w bajcie (`0`=wył,`1`=zał normalnie,`3`=zamarzanie,`4`=przegrzanie zasobnika,`5`=przegrzanie kolektora,`7`=hister. pomiędzy). Gdy pompa aktywna i temp. kolektora ≥ próg przepływu (`+0x40`), liczy moc cieplną: `moc ∝ przepływ(+0x4E) × ciepło_właściwe(+0x4A) × (T_kolektor−T_próg) × 6` (parametry: `Flow [l/min]`, `Liquid specific heat [kJ/(kg*K)]`) i zapisuje do `+0x48` (energia/moc wyświetlana w INFO). Steruje pompą generycznym sterownikiem `0x080696C6(param_1+0x24,…)` – **ta sama rodzina sterowników pomp co CO/CWU**.
+**Korekta (runda 81/83):** kolejność i znaczenie są inne: `+0x3C` = T1 kolektor (0x2109), `+0x3E` = T2 zasobnik (0x2102), `+0x40` = T3 powrót; statusy 0 wył., 1 ładowanie, 3 mróz, **4 przegrzanie kolektora**, **5 zasobnik nagrzany**, 7 schładzanie zasobnika; moc = (T1 − T3)·przepływ·c/60 [W]. Szczegóły: LOGIKA_PALNIKA.md runda 81.
 
 ## Korekta: mechanizm alarmów (pewność: S)
 Weryfikacja kodu pokazała, że wcześniejsze nazwy `alarm_set`/`alarm_clear` były zamienione:

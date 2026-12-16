@@ -7,6 +7,7 @@ Ten dokument to skrócony, uporządkowany przewodnik po logice całego firmware'
 - Centralny agregator zapotrzebowania na moc: **`FUN_080267C6`** (0–100%, uśrednia zadane temp. do 5 odbiorców vs temp. źródła) – wspólny dla modulacji pojedynczego kotła i regulatora kaskady.
 
 ## 2. Palnik (`docs/LOGIKA_PALNIKA.md`)
+**Korekta (runda 83):** poniższy opis stanów jest z wczesnej rundy i jest nieaktualny. Obowiązuje: 0 Postój, 1 Rozpalanie, 2 Rozżarzanie, 5 Modulacja, 6 Wygaszanie, 7 Czyszczenie, 8 Podtrzymanie, 10 Alarm – `SPECYFIKACJA_ZAMIENNIKA.md` §3.
 Obiekt `BO=0x20020C4C`. Maszyna stanów: 0 wył. → 1 rozpalanie (`burner_fireup`, detekcja płomienia po ≥ `Burner inertia`×60 ticków, timeout 10 min) → 2 praca (detekcja utraty płomienia po 3 min / timeout 30 min) → 5 wygaszanie → 8 dogaszanie. Detektor płomienia: jasność > próg przez 51 próbek. Zapłon: `BO+0x118=1` w 5. ticku rozpalania. Statystyki wydajności podajnika: bufor pierścieniowy 20 próbek, średnia ważona (`FUN_08063D44/DD8`).
 
 ## 3. Kocioł (pojedynczy) – `boiler_main_tick 0x08068A68`

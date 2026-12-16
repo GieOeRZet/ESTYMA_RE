@@ -3,9 +3,12 @@
 Cel projektu: **pełny reverse engineering** firmware `FW2213TK` (panel/sterownik Estyma igneoTOUCH) tak, aby na jego podstawie dało się zbudować własny sterownik (z danych: sprzęt, protokół, logika, wzory, parametry). **Na razie NIE budujemy softu** – tylko analiza i dokumentacja. Nie dodawać niczego, o co użytkownik nie prosił.
 
 ## Szybki start dla nowej sesji
+0. **Najpierw przeczytaj `SPECYFIKACJA_ZAMIENNIKA.md`** – skondensowana specyfikacja całej logiki (palnik, PID, dozowanie, pompy, CO, bufor, CWU, solar, paliwo, alarmy, wyjścia). Szczegóły i dowody: `LOGIKA_PALNIKA.md` (dziennik rund 1–83), alarmy: `ALARMY.md` (tabela zbiorcza 72 kodów), CAN: `PROTOKOL_CAN.md`, parametry wg konfiguracji: `PARAMETRY_KONFIGURACJE.md`.
 1. Plik: `docs/FW2213TK.bin` (sha256 `1d679d68…c5071`), surowy obraz Cortex-M4/Thumb-2, **baza 0x08010000** (offset pliku + 0x08010000). Bootloader (0x08000000–0xFFFF) poza plikiem.
-2. Narzędzia w `tools/` (Python 3, `pip install capstone unicorn`). Wspólne: `fwlib.py` (BASE, u32, dis, func_start), `cg.py` (zcache'owany dezasembler 0x08010000–0x080A6000), `emu.py`/`boot.py`/`sched.py` (emulator Unicorn: `Sim().run_estyma(ticków)`, `inject(id,data)`, `sdo_read/sdo_write`, ramki TX w `sm.frames`). **Uwaga:** przed `inject` zawsze `run_estyma(2000)`; hooków pamięci Unicorn (`HOOK_MEM_*` na zakresach) nie używać – psują emulację; używać hooka kodu.
-3. Eksperymenty uruchamiać na 4 procesach (`multiprocessing.Pool(4)`).
+2. Narzędzia: **`tools/README.md`** (indeks 146 skryptów). Rdzeń: `fwlib.py` (BASE, dis, func_start), `emu.py`/`boot.py`/`sched.py` (emulator Unicorn: `Sim().run_estyma(ticków)`, `inject`, `sdo_read/sdo_write`, ramki TX w `sm.frames`). **Nowe skrypty pisać na `tools/probe_base.py`** (klasa `Probe`: konfiguracja, temperatury w °C z właściwą krzywą NTC, heartbeat modułów, alarmy, wyjścia).
+3. Emulacja: 1000 tików ≈ 1 s, logika 10 Hz, krok ≈ 0,14 s czasu rzeczywistego (runda 83). Przed `inject` zawsze `run_estyma(2000+)`. Haki pamięci Unicorn: **tylko wąskie zakresy** (szeroki zakres 0x20023F6A–0x200246CA i bloki IT psują emulację – runda 65); domyślnie hak kodu. Moduły CAN muszą nadawać heartbeat, inaczej logika nie czyta swoich parametrów.
+4. Czujniki: kocioł/podajnik – `ntc_cal.json`; CWU/bufor/solar/CO – `ntc2_cal.json`; filtr czujnika ok. 40 s do ustalenia.
+5. Eksperymenty na maks. 3–4 procesach (`multiprocessing.Pool`), zawsze sprawdzać, czy proces naprawdę liczy.
 
 ## Opis obrazu i zasady od użytkownika (punkt odniesienia)
 - Plik: surowy obraz, bez ELF/HEX, bez symboli; ARM Cortex-M, Thumb-2, little-endian; tablica wektorów od offsetu 0 (słowo 0 = SP, słowo 1 = Reset); adres w pamięci = offset + 0x08010000; wskaźniki w pliku są adresami w pamięci.
@@ -25,13 +28,17 @@ Cel projektu: **pełny reverse engineering** firmware `FW2213TK` (panel/sterowni
 | `KATALOG_FUNKCJI.tsv`, `PERYFERIA.md` | statyczny katalog 1353 funkcji (rozmiar, callees, stringi, peryferia) i mapa peryferiów | wysoka (statyczna) |
 | `ANALIZA_FUNKCJI.md` | pseudokod odtworzony: krzywa grzewcza CO, biblioteka pomocnicza | wysoka/średnia |
 | `FUNKCJE.md`, `func_param_xref.json` | katalog funkcji: które parametry czyta/zapisuje (z emulacji) | wysoka co do dostępu, niepełna |
-| `*_raw.json`, `sdo_scan.csv`, `rx_fuzz.json`, `ntc_cal.json` | surowe wyniki eksperymentów (patrz skrypty o tej samej nazwie w `tools/`) | dane |
+| `SPECYFIKACJA_ZAMIENNIKA.md` | **specyfikacja zamiennika – punkt wejścia** | [W]/[Ś]/[N] w tekście |
+| `ALARMY.md` | tabela zbiorcza 72 alarmów (warunek, kasowanie, reakcja) | wysoka |
+| `PARAMETRY_KONFIGURACJE.md`, `param_reads/` | które parametry są czytane w której konfiguracji | wysoka |
+| `dmuchawa_triak_tabele.csv` | tabele triaka dmuchawy (typ 0x3712) | wysoka |
+| `*_raw.json`, `sdo_scan.csv`, `rx_fuzz.json`, `ntc_cal.json`, `ntc2_cal.json` | surowe wyniki eksperymentów (patrz skrypty o tej samej nazwie w `tools/`) | dane |
 
 ## Wyniki w skrócie [wszystko z analizy statycznej + emulacji, NIE ze sprzętu]
 - Obraz: STM32F4 (LTDC/DMA2D), TouchGFX + FreeRTOS, taski GUI/Estyma/CanRx/CanTx.
 - Komunikacja wyłącznie CAN2, 125 kbit/s (potwierdzone przez użytkownika z dokumentacji producenta). Panel = serwer SDO węzła 4; moduły (CAN IO/MINI/BIG, lambda, gateway…) przez PDO.
 - Panel zawiera **pełną logikę kotła** (palnik, podajniki, PID, obiegi CO/CWU, kaskada…) – 655 parametrów.
-- Wejścia TPDO (temperatury) i część wyjść RPDO zmapowane; logika palnika (stany 0–10, `0x08062B0C`/`0x08062F20`) częściowo rozpracowana.
+- Wejścia TPDO i wyjścia RPDO zmapowane (PROTOKOL_CAN §7–§9b); logika palnika, kotła, obiegów CO, bufora, CWU, solara, paliwa, kaskady i alarmów rozpracowana i potwierdzona w emulacji – stan i luki: `SPECYFIKACJA_ZAMIENNIKA.md` §10.
 
 ## Jak odtwarzać kluczowe wyniki
 - parametry: `tools/params_live.py`; skan SDO: `tools/sdo_scan.py`; profil TX: `tools/tx_profile.py`; wejścia: `tools/chan_sweep.py`; wyjścia: `tools/io_map_par.py`, `tools/tpdo_inject.py`; palnik: `tools/burn_*.py`; kalibracja NTC: `tools/ntc_cal.py`; mapa funkcja→parametr: `tools/func_xref.py`.
