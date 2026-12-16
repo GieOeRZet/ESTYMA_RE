@@ -492,3 +492,6 @@ Kod `boiler_main_tick` `0x08068F44..F88` + pomiar (pellet_cycle, zadana 8195=65 
 - między 55 a 65 °C `mode` zostaje bez zmian (histereza pętli).
 Potwierdzenie liczbowe: stan 5→6 nastąpił przy odczycie 0x2001 = **651 dC** (65,1 °C; 0,1 °C po przekroczeniu zadanej 65). Wcześniejsze „progi w skali emulatora” były złudzeniem – wstrzykiwana temperatura 83 °C odpowiada odczytowi 65 °C (kalibracja NTC ~0,78).
 Stąd praca: palnik grzeje poniżej Zadana−10 °C i gasi po osiągnięciu Zadanej (przy domyślnej histerezie wył. 0).
+
+### Runda 46 – drewno bez płomienia: alarm po 30 min [W emulacja]
+`BT=1 tools/pellet_cycle.py -1 -1 2700`: 1 Rozpalanie (600 s) → 2 Rozżarzanie (dmuchawa 30 %) → po **1800 s bez płomienia (t=2399) stan 10 Alarm** (rejestr alarmów 196748 = 0x3010C, inny niż 196747 w pellecie, gdzie to alarm 139; tu to alarm 140 „brak ognia/opału”, zgodnie z rundą 8). Na drewnie brak ponawiania prób (w pellecie: 3 próby po 600 s → alarm 139).
