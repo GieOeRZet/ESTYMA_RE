@@ -51,3 +51,10 @@ Otwarte [N]: dokładne źródło minimalnej temperatury pompy CWU 45 °C, funkcj
 | Mapa pól obiektów → PID | nowa | MAPA_POL_OBIEKTOW.md (179 pól) |
 | Całość pod wymianę sterownika | ~65 % | |
 Otwarte [N]: normalny wyzwalacz stanu 6 (poza nieudanym rozpalaniem), źródło żądania 10655, odpowiedź PID przy uchybie ujemnym, histerezy bufora/kaskady.
+
+## Aktualizacja (rundy 39–44): model spalania pellet vs drewno [W emulacja]
+Jeden obraz, jedna klasa palnika; algorytm wybiera parametr **Burning type 10655** (0 pellet, 1 drewno, 2 drewno→pellet). Zadanie pracy daje kocioł przez `mode` (3 grzej / 2 gaś / 1 gaś-zadana osiągnięta; histereza między progami), wyliczane co 10 tików z T kotła względem zadanej ± histerezy.
+- **Pellet (0):** 0→7 Czyszczenie (dmuchawa 100 %, ~380 s) → 1 Rozpalanie (zapalarka, podajniki, dmuchawa 30 %; do 3 prób po ≤600 s, potem alarm 139 → stan 10) → 2 Rozżarzanie (dmuchawa 40 %, 60 s po płomieniu) → 5 Modulacja (PID mocy, tabela blower char, cykliczny podajnik) → `mode=2` → 6 Wygaszanie (dmuchawa 50 %, do zgaśnięcia płomienia, ≥3 min) → 0.
+- **Drewno (1):** 1 Rozpalanie (dmuchawa 20 %, 600 s) → 2 (dmuchawa 30 %, 180 s) → 5 (dmuchawa stała 70 %, bez PID mocy) → `mode=2` → 8 Podtrzymanie (dmuchawa 20 %).
+- **Drewno→pellet (2):** jak drewno, ale przy fladze błędu `BO+0x15A` typ zerowany trwale do 0 i palnik przechodzi na cykl pellet.
+Postęp: maszyna stanów ≈95 % (brak: alarm 139 w drewnie, histerezy w skali rzeczywistej), całość ≈72 %.
