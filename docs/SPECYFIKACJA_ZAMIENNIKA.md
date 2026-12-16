@@ -94,6 +94,9 @@ Temperatura wynikowa 0x201A wg programu CWU (komfort 0x2010=45 / eco 0x2012=30 /
 - **Przegrzanie:** > 90 °C alarm 2, kasowanie < 88 °C.
 - **Kominiarz (0x3750):** zadana 80 °C, wszystkie pompy ON, rampa mocy +0,1 %/s, koniec po 2 h.
 
+## 8e. Solar [W] (runda 81)
+Czujniki: T1 kolektor, T2 zasobnik, T3 powrót (moduł 0x45). Pompa 0x445 B2 0x01. Reguły po kolei (ostatnia wygrywa): T1 > T2 + 3 °C → ON (status 1); T1 < T2 + 2 → OFF (0); T2 > 70 → OFF (5); T2 > 80 ∧ T1 < T2 → ON, schładzanie (7); T1 < −29 → ON, mróz (3); T1 > 80 → ON, przegrzanie kolektora (4). Moc [W] = ΔT(T1−T3)[dC]·przepływ[0,1 l/min]·c[0,1 kJ/kgK]/60. Alarmy czujników 40/41/42.
+
 ## 8d. Paliwo i utrata modułów [W] (rundy 78–79)
 - Zapas 0x3601 [kg] pomniejszany o zużycie; alarm 50 gdy zapas < 0x3603 (40); alarm 51 gdy zapas < 0x3604 (0 = wył.) → palnik stan 10. Dosypywanie 0x2266 = 1 → podajnik zasobnika ciągle 0x2260 s (30).
 - Utrata IO BIG (alarm 110 po ok. 30 s) → palnik natychmiast stan 0 (bez wygaszania), pompy CO/kotła ON; po powrocie → wygaszanie (stan 6).

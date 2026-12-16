@@ -739,3 +739,16 @@ Tik CWU `0x08071D38` (10 Hz, jak cała pętla obiegów), obiekt **0x20022148**: 
 4. **Cyrkulacja** (`0x08072004`) [W]: aktywna, gdy (program 2 i godzina komfortu z harmonogramu) lub program 3, **oraz CWU ≥ 40,0 °C** (stała 0x190). Cykl: licznik 0…600·(0x374C + 0x374B); **pierwsze 0x374C min przerwa, potem 0x374B min praca**. Zmierzone (program 3, CWU 51,6 °C, domyślne 10/2 min): wyjście **0x27E B0 0x04** i 0x3749 = 1 od 600 s do 720 s, potem nowy cykl. Przy CWU 38 °C licznik stoi na 0, cyrkulacja wyłączona [W]. Nieaktywna → licznik = 0, wyjście 0.
 5. **Antylegionella** (`0x08072066`, co 10 tików gdy 0x2297 = 1; przy 0x2297 = 0 flaga zerowana): czas z RTC (`HAL_RTC_GetTime` 0x08028F18, `GetDate` 0x08028FF8). **Start: dzień tygodnia RTC mod 7 = 2 (wtorek, RTC 1 = pon.) o 01:00:00** → flaga = 1. **Koniec:** CWU ≥ 0x201C (pkt 2) albo **po 10800 s (3 h)** (licznik 0x2A31 wywołań co 1 s) [W start: hak na RTC wtorek 01:00 → flaga 1, wynikowa 70; środa → brak]. Uwaga: warunek sekundy = 0 sprawdzany co 1 s, więc start nie jest gubiony.
 6. **Skala czujnika CWU** jest inna niż czujnika kotła (inna krzywa NTC): raw 2000 → 39,9 °C, 1800 → 42,7, 1600 → 46,7, 1400 → 51,6, 1200 → 57,1, 1000 → 63,3 °C [W]. (Wartości „°C” z rundy 63 to odczyty 0x2110 – są poprawne.)
+
+### Runda 81 – solar: pompa, statusy, moc, czujniki [W kod + W emulacja]
+Tik solara `0x08073798` (obiekt 0x200221E0; wymaga 0x2108 = 1 i heartbeatu modułu 0x45), `tools/solar_probe.py`. Pola (baza 0x20022200): +0 = **0x3120 status**, +1 = 0x311C pompa, +0x1C..+0x22 = T1..T4 (**0x2109 kolektor, 0x2102 zasobnik, 0x2103 powrót, 0x2104**), +0x28 = **0x2101 moc [W]**, +0x2A = 0x2116 przepływ; parametry +0x2C.. = 0x3116 Δon (3), 0x3117 Δoff (2), 0x3118 ciepło właściwe (25), 0x3119 maks. zasobnika (70), 0x311A alarm maks. (90), 0x311B alarm min. (−34). Czujniki: moduł 0x45 TPDO3 w1/w2/w3, TPDO4 w0 (PROTOKOL §9b); skala NTC taka jak bufora/CWU (np. raw(400) kotła → 28,2 °C). Wyjście pompy: **0x445 B2 0x01**.
+
+Kolejne reguły w każdym tiku (ostatnia pasująca wygrywa; temperatury w dC):
+1. T1 > T2 + 10·0x3116 → pompa 1, **status 1** (ładowanie) [W: ON przy T1 31,3 / T2 28,2].
+2. T1 < T2 + 10·0x3117 → pompa 0, **status 0** [W: OFF przy 29,5 / 28,2].
+3. T2 > 10·0x3119 → pompa 0, **status 5** (zasobnik nagrzany) [W: przy T2 71,0 °C; 69,3 → status 0].
+4. T2 > 10·(0x3119 + 10) ∧ T1 < T2 → pompa 1, **status 7** (schładzanie zasobnika przez kolektor) [W: T2 108 °C, T1 51 °C]. Gdy status ∉ {0,1,5,7} i żadna z reguł 1–4 nie zachodzi → status 0.
+5. T1 < 10·(0x311B + 5) (−29 °C) → pompa 1, **status 3** (ochrona przed mrozem) [W kod; emulacja nie schodzi poniżej −2 °C].
+6. T1 > 10·(0x311A − 10) (80 °C) → pompa 1, **status 4** (przegrzanie kolektora – odbiór ciepła) [W: T1 92,2 °C].
+7. **Moc 0x2101** (gdy pompa = 1 i T1 ≥ T3): P [W] = (T1 − T3)[dC] · 0x2116 · 0x3118 / 60 (stała 0xB60B60B6 · 6 >> 40) – czyli przepływ w 0,1 l/min, ciepło właściwe w 0,1 kJ/(kg·K) [W: ΔT 68,0 K, 40, 25 → 11333 W; ΔT 39,0 → 6500]. Inaczej 0.
+8. Czujniki (`0x08073898`): status 1/2 czujnika T1/T2/T3 → **alarmy 40/41/42**, 0 → kasowanie; bez modułu kasuje 40–43 [W: alarm 40 przy raw 4094 na T1]. Czujnik w zwarciu (raw 0) czytany jest jako bardzo gorący (T1 → status 4, T2 → status 7) – jak w rundzie 78.
