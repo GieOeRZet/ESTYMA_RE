@@ -160,7 +160,7 @@ Tik logiki = 10 Hz (0,1 s); „co 10” = co 1 s. Reakcje: **blokada** = palnik 
 | 200 | Błąd czyszczenia rusztu | **brak zgłoszenia w FW2213TK**; jest tylko w zbiorze blokujących (test `0x08062C22`) | – | (blokada, gdyby wystąpił) | W kod |
 | 201 | Uszkodzenie dmuchawy palnika | tylko przy 0x299D „HALL Activated” = 1: przez 600 tików (60 s) dmuchawa ON i obroty 0x299C ≤ 0x300E·100 albo dmuchawa OFF i obroty > 0x300E·100 → flaga BO+0x60 (`0x08025A0A`) → zgłoszenie (`0x08062B56`) | flaga = 0; po potwierdzeniu flaga i licznik zerowane (`0x08025A46`) | **blokada** (stan 10, flaga trzymania BO+0x1FC = 1) | W (runda 87, pellet: HALL=1, 0 obr./min w stanie 7 → alarm po 63 s, stan 10 trwale; na drewnie palnik wraca 10 → 0 → 1 co 1 s [N]) |
 | 202 | Otwarte drzwi kotła | brak zgłoszenia | – | – | W kod |
-| 203 | Poziom tlenu bardzo niski | stan 5, tlen < 5,0 % przez ≥ 9001 tików (15 min) | tlen ≥ 5 % | info (brak w zbiorze blokujących) | W kod |
+| 203 | Poziom tlenu bardzo niski | moduł lambda aktywny, stan 5, tlen < 5,0 % przez ≥ 9001 tików (15 min) (`0x08062DB2`; licznik u16 BO+0x27C). Osobno ta sama funkcja ustawia flagę BO+0x280 = „tlen < cel 0x371D − 2,0 %” (podtrzymanie 10 przebiegów, BO+0x27E); **nie** jest ona warunkiem alarmu [W kod] | tlen ≥ 5 % | info (brak w zbiorze blokujących) | W kod |
 | 204–206 | Przepływ powietrza za niski / przepływomierz nieskalibrowany / uszkodzony | brak zgłoszenia | – | – | W kod |
 | 250 | Słaba bateria w czujniku zewnętrznym | czujnik radiowy: odczyt baterii < 2500 przez 10800 s (3 h) | odczyt ≥ 2500 | info | W kod |
 | 251–254 | Słaba bateria w czujniku pokojowym 1–4 | czujnik obiegu typu 5: bateria < 2000 przez 10800 s (co 1 s, `0x0806E9A6`) | bateria ≥ 2000 albo status 3 | info | W kod |
