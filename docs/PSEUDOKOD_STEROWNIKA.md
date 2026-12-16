@@ -121,7 +121,14 @@ co przebieg:
   if modul IO BIG offline (alarm 110): stan = 0 natychmiast        # bez wygaszania; po powrocie -> 6
   switch stan (pellet):
    0: wyjscia off;            if mode == 3: stan = 7
-   7: dmuchawa 100 %, ruszt: ruch 0x228B (120 s) w obu kierunkach x 0x2258;  po ~380 s: stan = 1
+   7: (0x080633C6, runda 88 [W kod]) wejscie: zeruj liczniki BO+0x1CE (ruchy), 0x1D0 (bezczynnosc), 0x1D2 (tiki), flagi 0x1D4..0x1D6
+      dmuchawa = 100 % gdy proby BO+0x268 == 0 i BO+0x269 == 0, inaczej 0x2289 (ponowna proba: lagodny nadmuch)
+      plomien (detektor slot1) przy probach == 0 -> flaga 0x1D6 -> selektor: stan = 6  [W emulacja: plomien w 200 s czyszczenia -> 6]
+      od tiku 101 (BO+0x285 == 0): ruch rusztu (0x08064232) gdy ruchy < 0x2258, ruszt nie pracuje (0x218A/BO+0xBA),
+         proby == 0 i nie okno ciszy 0x2151; inaczej, gdy ruszt stoi: bezczynnosc++
+      koniec (flaga 0x1D4 -> stan 1): bezczynnosc > 300 tikow (30 s postoju rusztu lacznie)  [BO+0x285 != 0: po 101 tikach]
+      => czas ~ 10 s + ruchy rusztu + 30 s; przy ponownej probie (proby > 0) brak ruchow rusztu: ~40 s  [Ś: czas z kodu]
+      (wczesniejszy opis: ruch 0x228B (120 s) x 0x2258, ~380 s w emulacji - zgodny z powyzszym dla 0x2258 = 3)
       0x2151 "Grate silence mode" = 1 w oknie ciszy 0x3508..0x3509 blokuje jedna sciezke startu ruchu (0x080634B6) [W kod];
       w emulacji ruchy przy 0/112/232 s nadal wystepuja (tylko 2 s przerwy) - efekt praktyczny [N]
    1: zapalarka ON (podgrzew 0x370D = 30 s), dawka wstepna 0x2256 (15 s), dmuchawa 0x2289 (30 %), moc 30 %

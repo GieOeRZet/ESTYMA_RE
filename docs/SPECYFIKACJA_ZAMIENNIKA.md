@@ -29,7 +29,7 @@ Typ spalania 0x299F „Burning type” (nie w presecie; ustawiany osobno): 0 pel
 | stan | wyjścia | wyjście ze stanu |
 |---|---|---|
 | 0 Postój | wszystko off | mode=3 → 7 |
-| 7 Czyszczenie | dmuchawa 100 %, ruszt: ruch 0x228B (120 s) × 0x2258; 0x2151 = 1 w oknie ciszy blokuje jedną ścieżkę startu ruchu (`0x080634B6`), w emulacji ruchy nadal są [N] | ~380 s → 1 |
+| 7 Czyszczenie | dmuchawa 100 %, ruszt: ruch 0x228B (120 s) × 0x2258; 0x2151 = 1 w oknie ciszy blokuje jedną ścieżkę startu ruchu (`0x080634B6`), w emulacji ruchy nadal są [N] | koniec: 30 s łącznego postoju rusztu po wykonaniu 0x2258 ruchów (od 10 s) → 1 (~380 s dla 3 ruchów; ponowna próba: bez ruchów, dmuchawa 0x2289, ~40 s); **płomień przy 0 próbach → 6** [W kod `0x080633C6`, runda 88] |
 | 1 Rozpalanie | zapalarka on (podgrzew 0x370D=30 s), podajnik: wstępna dawka 0x2256 (15 s), dmuchawa 0x2289 (30 %), moc 30 % | płomień (jasność > 0x226A=20) potwierdzony → 2; brak po 600 s → 7 i ponowna próba; **3 nieudane próby → alarm 139, stan 10** |
 | 2 Rozżarzanie | dmuchawa 0x3704 (40 %), moc 30 % | 60 s → 5 |
 | 5 Modulacja | moc z PID (§4), dozowanie (§5), dmuchawa z charakterystyki (§6), ruch rusztu co 60 s przez 0x3003×0,1 s (180: 5 s) | mode=1 → 6; mode=2 → 8 (przy 0x3715 = 0 od razu dalej do 6) |
