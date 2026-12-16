@@ -600,3 +600,17 @@ Obiekt **0x20024650** (`0x08075D50` tik, `0x08075DD6` start): +6 = 0x2285 test, 
 - **Wyzwolenie** z `boiler_main_tick` (`0x08068C3C`): flaga kotła 0x200210FE (+0x1A) = 1 ∧ (brak okna ciszy `0x080285AC` ∨ 0x216B „Exchanger silence mode” = 0) → start, flaga = 0. Flaga ma wartość 1 po starcie systemu (czyszczenie po włączeniu zasilania) [W emulacja]; w pełnym cyklu pellet (700 s) nie zaobserwowano kolejnego wyzwolenia – inne źródła flagi [N].
 - **Test 0x2285:** 1 = wymuszone OFF, 2 = wymuszone ON, przez 300 tików obiektu; po przyjęciu wartość parametru → 0x6F (111, znacznik „przyjęto”).
 - **Wyjście fizyczne: RPDO 0x27E B0 = 0x02** (bramka/osprzęt dodatkowy, węzeł 0x7E) [W: test 2].
+
+### Runda 67 – czujniki opcjonalne: mieszacz powrotu, ciśnienie, przegrzanie, interwał czyszczenia [W kod]
+Przegląd parametrów z włączonymi opcjami (`param_reads.py` Q1: 0x350A czujnik powrotu, 0x350D czujnik ciśnienia, 0x3529, 0x3629; Q2: 0x3712=1, 0x3750=1; Q3: 0x3712=0, 0x3707=0, 0x3500=1) odblokował: 0x216C, 0x216E, 0x3129, 0x312A, 0x3333, 0x352A (Q1) oraz 0x2264, 0x2275 (Q2, patrz runda 68).
+
+**Mieszacz powrotu kotła** (`0x08069428`, wywoływany co 10 tików = 1 s; aktywny gdy czujnik powrotu 0x350A = 1):
+- Tryb: pompa kotła ON → 1 (regulacja), pompa OFF → 3 (jeden pełny skok w kierunku 2). Tryby 2/3 = pełny skok kierunek 1/2 przez czas otwarcia; test 0x216D: 1/2 = wymuszenie.
+- Regulacja co 31 s: T_pow [dC], Tmin = 0x216C [°C]. T_pow > 10·(Tmin+1) → kierunek 1, impuls = (T_pow − 10·Tmin)·0x216E/1000 s; T_pow < 10·(Tmin−1) → kierunek 2, impuls = (10·Tmin − T_pow)·0x216E/1000 s; pomiędzy → stop (martwa strefa ±1 °C). Impuls ≤ 0x216E (czas pełnego otwarcia). Czyli **1 % skoku na każdy 1 °C odchyłki, co 31 s**.
+- Wyjście: RPDO 0x245 / 0x27D B0: kierunek 1 = 0x04, kierunek 2 = 0x02 (PROTOKOL_CAN §7c).
+
+**Ciśnienie** (gdy 0x350D = 1; P = 0x3333 [mbar] z węzła 0x57 TPDO1 w3): P > 100·0x312A ∨ P < 100·0x3129 → licznik++ (1/s); licznik ≥ 300 (5 min) → **alarm 53**. P w paśmie [100·(0x3129+2), 100·(0x312A−2)] → licznik = 0, alarm 53 skasowany (histereza 0,2 bar). Alarm 53 → mode 0 (palnik wyłączony).
+
+**Przegrzanie kotła** (`0x08068E4A`): T > 90,0 °C → alarm 2; T < 88,0 °C → kasowanie [W kod] (zamyka [N] z sekcji alarmów).
+
+**Interwał czyszczenia wymiennika** (`0x08068B78`): przy pracującym palniku (BO+0x11E = 1) licznik++ co 1 s; > 60·0x3122 (domyślnie 180 min) → flaga czyszczenia (runda 66), licznik = 0.
