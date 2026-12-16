@@ -69,6 +69,10 @@ Tryb ręczny (0x2146.. temp.) lub pogodowy: krzywa −20 °C→55, −10→50, 0
 ## 9. Alarmy kluczowe [W]
 139 nieudane rozpalanie (3 próby); 140 brak płomienia/opału (stan 5: 300 s; drewno stan 2: 30 min); 131 błąd wygaszania; 203 niski tlen (moduł lambda, stan 5, 15 min); 110 brak modułu CAN po ~32 s; 100–107 moduły; czujniki: kaskada alarmów 6, 2, 1, 4, 30; przegrzanie i STB; 160/161 serwisowe czyszczenie wymiennika/palnika (kg paliwa). Pełna lista: ALARMY.md.
 
+## 9a. Wyjścia fizyczne (CAN IO BIG, węzeł 0x56) [W]
+Panel wysyła stany wyjść ramkami RPDO (moduł CAN IO BIG to „głupie” I/O): 0x256 B0: pompa CO1 0x02, mieszacz CO1 0x04/0x08, pompa CWU 0x10, pompa kotła 0x20, mieszacz CO2 0x40; B1: pompa CO2 0x04, ruszt 0x10, zapalarka 0x20; 0x356 B2 0x01 podajnik palnika; 0x456 B0 0x01 podajnik zasobnika, B2–3 wentylator spalin (u16); dmuchawa: 0x201 B2–3 = %·36 (+ lokalny PWM). Obiegi CO3/4: CAN IO 0 (0x240/0x340/0x440); osprzęt dodatkowy 0x27x. Wejścia: TPDO2 0x2D6 w0 temp. kotła, w3 temp. zewn.; TPDO3 0x3D6 w0 CWU, w2 temp. podajnika; TPDO4 0x4D6 w3 jasność płomienia. Szczegóły: PROTOKOL_CAN.md §7c–§9. Zweryfikowane w normalnym cyklu pellet (§7d).
+- Dozowanie: ON1 → podajnik zasobnika (0x456), ON2 = 4×ON1 → podajnik palnika (0x356).
+
 ## 10. Otwarte [N]
 - Warunek uruchomienia testów wyjść serwisowych (tylko test pompy kotła działa w emulacji).
 - Histerezy bufora i kaskady (wymagają danych z modułów CAN).

@@ -329,3 +329,15 @@ Dyspozytor przekazuje ramkę jako `{u16 id; u8 dlc; u8 data[8]}`. Dezasemblacja 
 Funkcja `0x0801FF24` zwraca „ważny" tylko gdy licznik od ostatniej ramki (obj+0xE) < próg (obj+0x10); każda ramka zeruje licznik. Poprzedni negatyw (§3b: „bajty 0–4 bez reakcji") wynika stąd, że wartość trafia do odbiorcy (obwodu CO) dopiero po powiązaniu obiektu z obiegiem (§9b), a zapisywaliśmy ją **jako little-endian**. VideRoom odpowiada też jako węzeł SDO (`0x600+węzeł`, cmd>>5 = 1/2) [Ś].
 
 **CAN IO Mini `0x0801DFC6`** (węzeł z pola obiektu) — TPDO1 `0x180+n`: `u16 LE(data[0..1]) − 0x111` → temperatura (obj+0x14), `data[6]`,`data[7]` → bajty stanu, `data[5]` bit0 → flaga; TPDO2 `0x280+n`: `w0,w1,w2,w3` z `data[0..7]` → pola obj+0x1E/0x2A/0x36. Ta sama klasa obsługuje węzły 0x7A–0x7E (nie reagowały w sweepie, bo nie ma dla nich skonfigurowanych kanałów) [Ś].
+
+## 7d. Weryfikacja mapy wyjść w NORMALNYM cyklu pellet (runda 59) [W emulacja]
+`tools/out_cycle.py 700` – dekodowanie ostatnich RPDO 0x201/0x256/0x356/0x456 co 1 s w cyklu 7→1→2→5 i porównanie ze stanem logiki:
+| wyjście | bit RPDO | zgodny z | obserwacja |
+|---|---|---|---|
+| Zapalarka | 0x256 B1 0x20 | 8787 (1:1) | ON w stanie 1 (383–459 s), OFF w 2 |
+| **Podajnik palnika** | 0x356 B2 0x01 | **8786** (1:1) | w modulacji ~6–7 s na cykl 20 s (ON2) |
+| **Podajnik zasobnika** | 0x456 B0 0x01 | **8785** (1:1) | w modulacji ~1,5–2 s na cykl 20 s (ON1) |
+| Ruszt | 0x256 B1 0x10 | – | ON 112–232 s w stanie 7 (Czyszczenie, 0x228B=120 s) |
+| Dmuchawa | 0x201 B2–3 = %·36 | 0x4007 (1:1) | 100 % w 7, 30 % w 1, 40 % w 2, 32–34 % w 5 |
+| Pompa kotła | 0x256 B0 0x20 | – | OFF przy T=30 °C (poniżej Tmin−10) |
+**Korekta nazw:** 8785 = podajnik **zasobnika** (ON1 = moc·MaxFeeding/100), 8786 = podajnik **palnika** (ON2 = ON1·0x370B/100 = 4× dłużej). Cykl modulacji: oba startują razem, zasobnik pracuje krócej, palnik 4× dłużej (podajnik palnika przepycha więcej niż dostaje – brak zapchania).
