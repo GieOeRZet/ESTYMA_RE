@@ -669,3 +669,9 @@ Przegląd parametrów z włączonymi opcjami (`param_reads.py` Q1: 0x350A czujni
 
 ### Runda 73 – długie cykle z modułami dla typów spalania 0/1/2 [W emulacja]
 `param_reads.py` L0/L1/L2_180 (MODS, preset 180, 1300 s, rampa T kotła 30→90 °C): 305/285/285 parametrów, **0 nowych** względem wcześniejszych ~25 scenariuszy. Tym samym dla 0x3010/0x3012 (interwały rusztu), 0x2151 (cisza rusztu), 0x226B (Burning off time), 0x3705/0x3716/0x3717 (pauza/podtrzymanie), 0x3008/0x3009 (powietrze wtórne), 0x300E/0x3013 (obroty dmuchawy), 0x370E/0x3748 (predozowanie) – brak odczytu w każdej testowanej konfiguracji, z modułami i bez. Dla zamiennika zestawu 180: **pominąć** [Ś: najpewniej logika innych wariantów palnika, np. z czujnikiem obrotów lub lambda]. Zestawienie: `docs/PARAMETRY_KONFIGURACJE.md` (przegenerowane).
+
+### Runda 74 – czujnik ciśnienia i węzeł 0x57 w praktyce; moduł lambda [W emulacja]
+- `param_reads.py` N1 (moduł lambda 0x50, tlen 8 %), N2 (węzeł 0x57 + 0x350D=1), N3 (oba, drewno): **0 nowych parametrów** (poza 0x3708 dobieg pompy, czytany po wygaszeniu). Powietrze wtórne 0x3008/0x3009 i obroty 0x300E/0x3013 nie zależą od obecności lambdy/0x57 w tej wersji.
+- `tools/pressure_probe.py` (0x350D=1, wejście 0x57 TPDO1 w3): skala 0x3333 [mbar] ≈ 2,3·raw − 800 (raw 1000 → 1509, 1500 → 2664), nasycenie 4000; silnie filtrowana [Ś].
+- **Alarm 53 potwierdzony dynamicznie:** ciśnienie poza [0x3129, 0x312A] (domyślnie 0,5–2,0 bar? – patrz parametry) przez ok. 300 s → alarm 53 → mode 0, palnik do stanu 0; kasowanie dopiero po powrocie do pasma z histerezą (1509 mbar → skasowany). Powrót z niskiego ciśnienia do 2,6 bar (> maks.) nie kasuje – licznik biegnie dalej.
+- Czujnik rezerwy 0x3607 (0x57 TPDO1 w2): raw ≤ 1000 → 1, raw ≥ 3000 → 0 (wejście cyfrowe przez ADC); bez alarmu w 30 s [N: znaczenie stanów].

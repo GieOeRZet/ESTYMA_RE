@@ -67,6 +67,13 @@ def tk(T=30,fl=1):
         for n in [0x40,0x41,0x42,0x43,0x44,0x46,0x47,0x48,0x49,0x4a,0x4b,0x4c,0x54,0x55,0x5b,0x64,0x65,0x66,0x67,0x6f,0x70,0x71,0x78,0x7f]:
             sm.inject(0x700+n,b'\x05',1)
             for c in (0x180,0x280,0x380,0x480): sm.inject(c+n,struct.pack('<4H',2500,2500,2500,2500))
+    if os.environ.get('MOD50'):  # modul lambda 0x50: tlen 8 %
+        sm.inject(0x750,b'\x05',1)
+        for c in (0x180,0x280,0x380,0x480): sm.inject(c+0x50,struct.pack('<4H',800,800,800,800))
+    if os.environ.get('MOD57'):  # wezel 0x57: rezerwa 1, cisnienie 1500 mbar, obroty 2000
+        sm.inject(0x757,b'\x05',1)
+        sm.inject(0x1d7,struct.pack('<4H',0,0,1,1500))
+        sm.inject(0x2d7,struct.pack('<4H',2000,0,0,0))
     if os.environ.get('MOD45') or os.environ.get('MODS'):  # modul bufor/solar: gora 40, dol 30 -> ladowanie
         sm.inject(0x745,b'\x05',1)
         sm.inject(0x2c5,struct.pack('<4H',raw(400),raw(400),raw(300),2500))
