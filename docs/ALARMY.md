@@ -123,7 +123,7 @@ Tik logiki = 10 Hz (0,1 s); „co 10” = co 1 s. Reakcje: **blokada** = palnik 
 
 | kod | tekst (UI) | warunek zgłoszenia | kasowanie | reakcja | pewność |
 |---|---|---|---|---|---|
-| 1 | Uszkodzenie czujnika kotła | status czujnika kotła 1/2 (zwarcie/przerwa); raw 0 → po ok. 27 s | status OK | stop (mode 0), wszystkie pompy ON | W (runda 78) |
+| 1 | Uszkodzenie czujnika kotła | status czujnika kotła 1/2 (zwarcie/przerwa); raw 0 → po ok. 27 s | status OK | mode 0 i wszystkie pompy ON obserwowane (runda 78); kocioł nie testuje alarmu 1 – mechanizm przez odczyt czujnika [Ś] | W zgłoszenie / Ś reakcja |
 | 2 | Przegrzanie kotła | T kotła > 90,0 °C | < 88,0 °C | stop, pompy ON (odbiór ciepła) | W |
 | 3 | Uszkodzenie czujnika powrotu | status 1/2, tylko gdy czujnik powrotu włączony | status OK / czujnik wyłączony | brak żądania mocy z kotła (`0x08069158` wymaga braku alarmu 3) | W kod / Ś reakcja |
 | 4 | Uszkodzenie czujnika palnika/podajnika | status 1/2 (raw 0 → po ok. 30 s) | status OK | **blokada** | W |
@@ -142,7 +142,7 @@ Tik logiki = 10 Hz (0,1 s); „co 10” = co 1 s. Reakcje: **blokada** = palnik 
 | 51 | Brak paliwa | zapas < 0x3604 (0 = wyłączony) | zapas ≥ próg | **blokada** natychmiast; kategoria krytyczna | W |
 | 52 | Zalecany coroczny przegląd | termin minął i > 14 dni od ostatniego potwierdzenia | termin = 0 | info | W kod |
 | 53 | Ciśnienie kotła | ciśnienie poza 0x3129..0x312A (0,1–2,0 bar) przez licznik 300 | w paśmie [min + 0,2; maks − 0,2] | stop | W (runda 74) |
-| 80–83 | Przekroczenie temp. maksymalnej CO1–4 | czujnik obiegu używany i sprawny, T zasilania > (maks. obiegu + 10 °C) **ponad 1200 tików (120 s)** (`0x0806E9F4`) | T ≤ próg (licznik = 0) | obieg n: jak awaria czujnika (pompa OFF, mieszacz zamykany) [Ś] | W kod; Ś: maks. = 0x22D5+n |
+| 80–83 | Przekroczenie temp. maksymalnej CO1–4 | czujnik obiegu używany i sprawny, T zasilania > (maks. obiegu + 10 °C) **przez 1200 s (20 min)** – licznik w bloku wykonywanym co 10 wywołań (`0x0806E96E`, `0x0806E9F4`) [W: T zasilania 95 °C → alarm 80 po 1201 s, runda 85] | T ≤ próg (licznik = 0) | obieg n: jak awaria czujnika (pompa OFF, mieszacz zamykany) [Ś] | W (czas) ; Ś: maks. = 0x22D5+n |
 | 100–107 | Komunikacja z modułem 0–7 (CAN IO 0x40–0x47) | licznik nieodpowiedzi > 50, decyzja co 10 | moduł odpowiada | funkcje modułu nieaktywne | W kod |
 | 110 | Komunikacja z modułem BIG (0x56) | jw.; zmierzone 29–32 s | ok. 10 s po powrocie | palnik **stan 0** od razu (bez wygaszania), pompy ON; po powrocie stan 6 | W (runda 78) |
 | 115 | Komunikacja z modułem Lambda | mechanizm modułów [Ś] (w obrazie tylko kasowanie `0x08073D4E/0x08073D70`) | moduł odpowiada | brak korekty tlenu [Ś] | Ś |
@@ -167,6 +167,6 @@ Tik logiki = 10 Hz (0,1 s); „co 10” = co 1 s. Reakcje: **blokada** = palnik 
 
 **Wnioski dla zamiennika:**
 1. Alarmy obiegów i modułów mają kod = baza + indeks (20+n, 24+n, 80+n, 251+n, 100+n).
-2. Blokada (stan 10, wymaga potwierdzenia) tylko dla: 4, 6, 51, 131, 139, 140, 201 (oraz 200, którego ten firmware nie zgłasza). Stop bez blokady: 1, 2, 5, 53, 110 (110 = natychmiastowy stan 0).
+2. Blokada (stan 10, wymaga potwierdzenia) tylko dla: 4, 6, 51, 131, 139, 140, 201 (oraz 200, którego ten firmware nie zgłasza). Stop bez blokady: 2, 5, 53 (test w `boiler_main_tick` 0x08068EEA/0x08068EFA/0x08068F38) [W], 1 [Ś], 110 (natychmiastowy stan 0).
 3. Dwanaście kodów (7, 8, 43, 116–120, 124, 130, 200, 202, 204–206) ma tekst, ale **ten firmware ich nie zgłasza** – są dla innych wersji osprzętu (przepływomierz, drzwi, spaliny). Zamiennik może je pominąć albo zaimplementować według własnego osprzętu.
 4. Czujnik w zwarciu (raw 0) najpierw daje alarm „przegrzania” (2/6), po 20–30 s alarm czujnika (1/4/30) – patrz runda 78.

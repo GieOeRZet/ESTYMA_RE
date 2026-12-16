@@ -15,7 +15,7 @@ main (0x08072D82): init HAL, zegary, CAN2 125 kbit/s, RTC, BKPSRAM, odczyt EEPRO
     CanRxTask / CanTxTask    – kolejki ramek; RX → dekodery PDO/SDO (0x08073B80), TX ← obiekty wyjść
 ```
 
-**Planista obiektów** `0x080247C8`: lista ok. 227 obiektów (wszystkie z okresem 1), każdy z metodą `tick()` (vtable slot 0). **Jeden przebieg co 100 ms = 10 Hz** [W: 10 przebiegów na 1000 tików; kaskada „co 10 wywołań ≈ 1 s”]. Wiele obiektów dzieli czas wewnętrznie licznikami („co 10” = 1 s, „co 600” = 1 min).
+**Planista obiektów** `0x080247C8`: lista ok. 227 obiektów (wszystkie z okresem 1; pole +4 = okres, +5 = licznik do wywołania), każdy z metodą `tick()` (vtable slot 0). **Jeden przebieg co 100 ms = 10 Hz** [W: 10 przebiegów na 1000 tików; kaskada „co 10 wywołań ≈ 1 s”]. Wiele obiektów dzieli czas wewnętrznie licznikami („co 10” = 1 s, „co 600” = 1 min).
 
 ### 0a. Kolejność jednego przebiegu [W, emulacja: hak na 0x080247EC, konfiguracja CO2+CWU+bufor+solar]
 Kolejność ma znaczenie tylko w tym sensie, że odbiorniki (CO/CWU/bufor) liczone są **po** kotle i palniku: kocioł widzi zapotrzebowanie z poprzedniego przebiegu (opóźnienie 100 ms, bez znaczenia praktycznego).
@@ -56,6 +56,8 @@ Kolejność ma znaczenie tylko w tym sensie, że odbiorniki (CO/CWU/bufor) liczo
 | 32 | **0x080204A4 kaskada** | §12 |
 | 33 | 0x08020924, 0x080209BE, 0x08020B10, 0x08020BFC | **detektor płomienia** (jasność, 51 próbek), filtr temp. kotła 0x2001, temp. spalin 0x4009 |
 
+**Start [W, runda 85]:** obiekty wejść/wyjść i komunikacji mają licznik początkowy +5 = 1 (działają od pierwszego przebiegu), a obiekty logiki (kocioł, palnik, obiegi, CWU, solar, bufor, paliwo, kaskada) = 30, czyli **ruszają dopiero po 3 s**, gdy wejścia już się ustaliły. Zamiennik powinien zrobić tak samo: najpierw wejścia, logika po ok. 3 s.
+
 Dla zamiennika wystarczy: (a) warstwa wejść (CAN TPDO → temperatury z filtrem), (b) logika w kolejności: nadzór modułów → kocioł → palnik → odbiorniki → bufor/kaskada → paliwo/alarmy, (c) warstwa wyjść (RPDO).
 
 ---
@@ -90,7 +92,8 @@ logika podsystemu czyta swoje parametry TYLKO gdy jego modul jest online [W rund
 ```
 Z = zadana_kotla()                         # 0x2004, §2.1
 T = T_kotla                                 # 0x2001
-if alarm(5) or alarm(2) or alarm(53) or alarm(1) or not zezwolenie: mode = 0
+if alarm(5) or alarm(2) or alarm(53) or not zezwolenie: mode = 0   # testy alarm_test w 0x08068EEA/EFA/F38 [W]
+# awaria czujnika kotla (alarm 1): kociol NIE testuje alarmu 1; mode 0 obserwowane w rundzie 78 wynika z odczytu czujnika [S]
 elif T < 10*(Z - P[0x2208] (10)) or wymuszenie: mode = 3        # grzej
 elif T >= 10*(Z + P[0x2291] (0)) or T >= 851: mode = 2           # gas
 elif zadana osiagnieta przy flagach odbiornikow: mode = 1
@@ -202,7 +205,7 @@ przegrzanie zrodla (kociol/bufor > 90 C, flaga 0x08020DD2) -> pompa ON, calc = m
 kominiarz -> pompa ON, calc = 0x22D5
 mieszacz (tylko 0x22A5+n = 1, czujnik zasilania): regulacja do calc (sec. 7)
 alarmy: 20+n czujnik pokojowy ; 24+n czujnik zasilania (pompa OFF, mieszacz domykany) ;
-        80+n T_zas > maks + 10 C przez 120 s ; 251+n bateria czujnika (< 2000 przez 3 h)
+        80+n T_zas > maks + 10 C przez 20 min (1200 s; zmierzone 1201 s) ; 251+n bateria czujnika (< 2000 przez 3 h)
 oszczednosc energii 0x22F9 = 1: co 60 s obnizenie o 1 C (do 20 C) [N: warunek]
 ```
 Harmonogram (`0x08069714`): 24-bitowa maska na dzień (bit h = godzina h w komforcie), dzień z RTC (0 = poniedziałek).
@@ -284,7 +287,7 @@ magazyn zewnetrzny: czujnik rezerwy -> 151 ; nieudane napelnienia >= limit -> 15
 ## 14. Alarmy [W] (`0x08025198` zgłoś, `0x08025104` kasuj, `0x0802516C` test)
 ```
 tablica 20 wpisow (pierscien): {kod, aktywny, niepotwierdzony, czas RTC} ; zgloszenie tylko gdy brak aktywnego wpisu o tym kodzie
-blokada palnika (stan 10): 4, 6, 51, 131, 139, 140, 201      stop bez blokady (mode 0): 1, 2, 5, 53 ; 110 -> stan 0
+blokada palnika (stan 10): 4, 6, 51, 131, 139, 140, 201      stop bez blokady (mode 0): 2, 5, 53 [W kod] ; 1 -> mode 0 obserwowane, mechanizm przez odczyt czujnika [S] ; 110 -> stan 0
 informacyjne: 50, 52, 160, 161, 203, 250-254
 czujnik w zwarciu (raw 0) najpierw daje alarm "przegrzania" (2/6), po 20-30 s alarm czujnika (1/4/30)
 ```
