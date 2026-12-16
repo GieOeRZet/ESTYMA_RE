@@ -3,8 +3,8 @@ read={};allp={}
 for f in glob.glob('/tmp/dead_*_*.json'):
     d=json.load(open(f))
     for k,v in d['read'].items():
-        if k in read: read[k]['pcs']=sorted(set(read[k]['pcs'])|set(v['pcs'])); read[k]['sc']+=[f.split('/')[-1][5:6]]
-        else: read[k]=dict(v);read[k]['sc']=[f.split('/')[-1][5:6]]
+        if k in read: read[k]['pcs']=sorted(set(read[k]['pcs'])|set(v['pcs'])); read[k]['sc']+=[f.split('/')[-1].split('_')[1]]
+        else: read[k]=dict(v);read[k]['sc']=[f.split('/')[-1].split('_')[1]]
     allp.update(d['all'])
 rows={r['id_hex']:r for r in csv.DictReader(open('/home/user/estyma_re/docs/parametry.csv'))}
 dead=[(k,allp[k],rows[k]['writable']) for k in sorted(allp) if k not in read]

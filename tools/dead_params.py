@@ -22,6 +22,10 @@ for a,(i,n,t) in items:
 u.mem_write(0x20020f5b,bytes([1]));sm.run_estyma(2500)
 sm.sdo_write(8194,3);sm.sdo_write(8453,1);sm.sdo_write(8292,3);sm.sdo_write(8195,65)
 bt=int(sys.argv[1]);N=int(sys.argv[2])
+import os
+for kv in filter(None,os.environ.get('CFG','').split(',')):
+    k,v=kv.split('=');sm.sdo_write(int(k,0),int(v))
+SC=os.environ.get('SC',str(bt))
 def tk(T=30,fl=1):
     sm.inject(0x756,b'\x05',1)
     sm.inject(0x2d6,struct.pack('<4H',raw(T*10),0,0,raw(100)))
@@ -33,5 +37,5 @@ u.mem_write(BO+0x1cb,bytes([0]));u.mem_write(BO+0x11c,bytes([0]))
 if bt: sm.sdo_write(10655,bt)
 for t in range(N): tk(30+min(60,max(0,t-700)*0.2),t>=450 and t<1150)
 out={P[a][0]:{'name':P[a][1],'pcs':sorted(R[a])} for a in R}
-json.dump({'read':out,'all':{v[0]:v[1] for a,v in items}},open('/tmp/dead_%d_%d.json'%(bt,B),'w'))
+json.dump({'read':out,'all':{v[0]:v[1] for a,v in items}},open('/tmp/dead_%s_%d.json'%(SC,B),'w'))
 print('czytane',len(out),'z',len(P))
