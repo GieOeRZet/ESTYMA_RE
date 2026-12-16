@@ -641,3 +641,28 @@ Przegląd parametrów z włączonymi opcjami (`param_reads.py` Q1: 0x350A czujni
 - **Q2/Q3 z rundy 67:** 0x3712 jest RO – zapis SDO odrzucony, więc znaleziska Q2 (0x2264, 0x2275) należą do trybu kominiarza 0x3750, a Q3 testował tylko 0x3707=0 i 0x3500=1 (0 nowych). `param_reads.py` sprawdza teraz odczyt po zapisie i dla parametrów RO pisze bezpośrednio do RAM.
 - **80 °C** (limit programu auto z rundy 62 i zadana kominiarza z rundy 68) = pole 0x200210B2 = **górna granica zadanej kotła 0x2003**; dolna granica 0x200210B4 = 60. To nie parametr, tylko zakres 0x2003 (60–80) [W RAM]. Obiekt kotła `boiler_main_tick`: r8 = 0x20020ED4.
 - Korekty w miejscu: 0x2281 (sekcja pomp kotła/tabela), testy wyjść (runda 56/§7c), SPECYFIKACJA §9a (trzy kanały dmuchawy), §10 Otwarte, nowa §11 (wartości zestawu 180: **0x3121 = 0 s → czyszczenie wymiennika nieaktywne w 180**; ciśnienie 0,1–2,0 bar).
+
+### Runda 71 – pełna mapa wyjść z obecnymi wszystkimi modułami [W emulacja]
+`tools/service_tests.py` (env MODS: heartbeat 0x40–0x47, 0x56, 0x01, 0x6F–0x71, 0x78, 0x7D–0x7F; CFG 4 obiegi + CWU + solar + czujnik powrotu; test = 2, stan palnika 0):
+
+| Wyjście (test) | Ramka | Bit |
+|---|---|---|
+| pompa CO1 (0x229D) | 0x256 | B0 0x02 |
+| pompa CO2 (0x229E) | 0x256 | B1 0x04 |
+| **pompa CO3 (0x229F)** | **0x340** (CAN IO 0, węzeł 0x40) | B2 0x01 |
+| **pompa CO4 (0x22A0)** | **0x440** | B0 0x01 |
+| mieszacz CO1 (0x214A) | 0x256 | B0 0x04 (2 = otwieranie), 0x08 (1 = zamykanie) |
+| mieszacz CO2 (0x214B) | 0x256 | B0 0x40 (2) |
+| **mieszacz CO3 (0x214C)** | **0x240** | B0 0x08 (2) |
+| **mieszacz CO4 (0x214D)** | **0x240** | B0 0x20 (2) |
+| pompa CWU (0x2296) | 0x256 | B0 0x10 |
+| pompa kotła (0x2286) | 0x256 | B0 0x20 |
+| **pompa solarna (0x311F)** | **0x445** (moduł 0x45) | B2 0x01 |
+| **pompa cyrkulacji CWU (0x374A)** | **0x27E** | B0 0x04 |
+| czyszczenie wymiennika (0x2285) | 0x27E | B0 0x02 (runda 66) |
+| **magazyn zewn. silnik 1 (0x351E)** | **0x27F** | B0 0x02 |
+| mieszacz powrotu (0x216D) | 0x245 i 0x27D | B0 0x02 / 0x04 (w spoczynku 0x02 = domykanie przy wył. pompie kotła, runda 67) |
+| **wentylator spalin (0x2293, moc 0x2298)** | 0x456 | B2–3 = opóźnienie triaka wg tabeli **typ 1** (`dmuchawa_triak_tabele.csv`: 40 % → 729, 50 % → 704) [W] |
+
+### Runda 72 – CWU i bufor jednocześnie [W emulacja]
+`tools/cwu_buf.py` (0x2106=1, 0x2107=1, moduł 0x45 obecny, kocioł 70 °C). Gdy skonfigurowane są **oba**, bit 0x256 B0 0x10 = **pompa CWU**; flaga pompy bufora (0x20022138) przechodzi 0→1, ale **żadna ramka RPDO się nie zmienia** (sprawdzone wszystkie 0x200–0x5FF). Bez CWU (runda 64) ten sam bit 0x10 = pompa bufora. Wniosek: wyjście 0x10 jest wspólne „CWU albo bufor” – przy obu funkcjach bufor nie ma własnej pompy (ładowany pompą kotła 0x20) [Ś interpretacja hydrauliczna].

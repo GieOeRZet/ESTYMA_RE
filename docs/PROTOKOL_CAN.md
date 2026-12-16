@@ -369,3 +369,7 @@ Energia bufora 0x3174 liczona z T1–T3/top/bottom. Zimny bufor (top) podnosi �
 
 ## 7e. Uzupełnienie (runda 69): testy palnika z obecnym modułem IO BIG [W]
 Testy 0x2284/0x2283/0x2259/0x2295/0x2279 zmieniają RPDO, gdy węzeł 0x56 nadaje heartbeat (wcześniej testowano bez niego). Dodatkowo: **0x556 B0–1 = moc dmuchawy ·1024/100 (PWM)**, **0x356 B0–1 = opóźnienie zapłonu triaka dmuchawy AC** (100 % → 1, 50 % → 719, ok. 35 % → 740) [Ś]. Szczegóły: LOGIKA_PALNIKA.md runda 69.
+
+
+## 7f. Mapa wyjść z obecnymi wszystkimi modułami (runda 71) [W]
+CO3: pompa 0x340 B2 0x01, mieszacz 0x240 B0 0x08; CO4: pompa 0x440 B0 0x01, mieszacz 0x240 B0 0x20; solar 0x445 B2 0x01; cyrkulacja CWU 0x27E B0 0x04; czyszczenie wymiennika 0x27E B0 0x02; magazyn zewn. silnik 1 0x27F B0 0x02; wentylator spalin 0x456 B2–3 = opóźnienie triaka (tabela typ 1). Bit 0x256 B0 0x10 = pompa CWU, a bez CWU = pompa bufora (runda 72). Pełna tabela: LOGIKA_PALNIKA.md runda 71.

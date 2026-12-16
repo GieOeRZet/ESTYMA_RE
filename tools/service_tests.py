@@ -9,8 +9,12 @@ def run(a):
     u.mem_write(0x20020f5b,bytes([1]));sm.run_estyma(2500)
     sm.sdo_write(8194,3);sm.sdo_write(8453,1);sm.sdo_write(8292,3);sm.sdo_write(8195,65)
     sm.sdo_write(0x2005,on)
+    for kv in filter(None,os.environ.get('CFG','').split(',')):
+        k,v=kv.split('=');sm.sdo_write(int(k,0),int(v))
     def tk():
         sm.inject(0x756,b'\x05',1);sm.inject(0x701,b'\x05',1)
+        if os.environ.get('MODS'):
+            for n in [0x40,0x41,0x42,0x43,0x44,0x45,0x46,0x47,0x78,0x7d,0x7e,0x7f,0x6f,0x70,0x71]: sm.inject(0x700+n,b'\x05',1)
         sm.inject(0x2d6,struct.pack('<4H',raw(300),0,0,raw(100)))
         sm.inject(0x3d6,struct.pack('<4H',raw(300),0,raw(250),0))
         sm.inject(0x4d6,struct.pack('<4H',0,0,0,4500))
@@ -25,7 +29,7 @@ def run(a):
         tk()
         fr={}
         for _,i,d,dat in sm.frames[n0:]:
-            if 0x200<=i<0x600 and (i&0x7f) in (0x56,0x01,0x7d,0x7e,0x45,0x40): fr[hex(i)]=bytes(dat[:4]).hex()
+            if 0x200<=i<0x600 and (i&0x7f) in (0x56,0x01,0x7d,0x7e,0x7f,0x78,0x45,0x40,0x41,0x42,0x43): fr[hex(i)]=bytes(dat[:4]).hex()
         n0=len(sm.frames);ch={k:v for k,v in fr.items() if last.get(k)!=v};last.update(fr)
         if ch and (t>=3 or os.environ.get('BASE')): out.append((t,u.mem_read(BO+0x11c,1)[0],sm.sdo_read(par),ch))
     return (hex(par),val,on,out)
