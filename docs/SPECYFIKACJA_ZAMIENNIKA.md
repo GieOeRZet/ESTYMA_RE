@@ -74,6 +74,15 @@ Uzupełnienie (runda 64): pompa ładowania bufora = ładowanie ∧ T kotła ≥ 
 ## 8b. CWU – progi [W]
 Temperatura wynikowa 0x201A wg programu CWU (komfort 0x2010=45 / eco 0x2012=30 / harmonogram). Ładowanie startuje gdy CWU < wynikowa − 0x2212 (5), kończy przy CWU ≥ wynikowa. W czasie ładowania zapotrzebowanie dla kotła = wynikowa + 0x2216 (5), pompa CWU wg §7.
 
+## 8c. Funkcje dodatkowe (rundy 65–68) [W]
+- **Kaskada (master 0x350C=1):** sterowana buforem. Poziom 0→1 przy ładowaniu bufora; w górę co 0x3517 min, gdy energia < 0x3515 lub góra < 0x2280; w dół co 0x3518 min, gdy energia > 0x3516 i góra > 0x2280 (min. 1); bez ładowania poziom 0. Kocioł n pracuje (zadana = 0x2211), gdy poziom ≥ jego 0x3511..0x3514, inaczej zadana 7 (wył.).
+- **Lato:** uśredniona T zewn. ≥ 0x372A → lato; ≤ 0x372A − 2 → zima.
+- **Czyszczenie wymiennika:** co 0x3122 min pracy palnika (i raz po starcie) przez 0x3121 s, poza oknem ciszy (0x216B); wyjście 0x27E B0 0x02.
+- **Mieszacz powrotu (0x350A=1):** co 31 s impuls (ΔT[°C]·0x216E/100) s, martwa strefa ±1 °C wokół 0x216C; pompa kotła OFF → domknięcie.
+- **Ciśnienie (0x350D=1):** poza [0x3129, 0x312A] przez 5 min → alarm 53 (histereza 0,2 bar).
+- **Przegrzanie:** > 90 °C alarm 2, kasowanie < 88 °C.
+- **Kominiarz (0x3750):** zadana 80 °C, wszystkie pompy ON, rampa mocy +0,1 %/s, koniec po 2 h.
+
 ## 9. Alarmy kluczowe [W]
 139 nieudane rozpalanie (3 próby); 140 brak płomienia/opału (stan 5: 300 s; drewno stan 2: 30 min); 131 błąd wygaszania; 203 niski tlen (moduł lambda, stan 5, 15 min); 110 brak modułu CAN po ~32 s; 100–107 moduły; czujniki: kaskada alarmów 6, 2, 1, 4, 30; przegrzanie i STB; 160/161 serwisowe czyszczenie wymiennika/palnika (kg paliwa). Pełna lista: ALARMY.md.
 

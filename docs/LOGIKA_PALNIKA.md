@@ -614,3 +614,11 @@ Przegląd parametrów z włączonymi opcjami (`param_reads.py` Q1: 0x350A czujni
 **Przegrzanie kotła** (`0x08068E4A`): T > 90,0 °C → alarm 2; T < 88,0 °C → kasowanie [W kod] (zamyka [N] z sekcji alarmów).
 
 **Interwał czyszczenia wymiennika** (`0x08068B78`): przy pracującym palniku (BO+0x11E = 1) licznik++ co 1 s; > 60·0x3122 (domyślnie 180 min) → flaga czyszczenia (runda 66), licznik = 0.
+
+### Runda 68 – tryb kominiarza (Sweep mode 0x3750) [W emulacja + kod]
+`tools/sweep_probe.py` (pellet, preset 180, wejście w tryb w stanie 5 przy T kotła 55 °C). Pola: 0x20021104 = 0x3750, +2 licznik czasu [s], +4 rampa mocy [0,1 %].
+- **Zadana kotła 0x2004 → 80 °C** (pole boiler+0x1DC+2 = maks. zadana kotła, [Ś] górna granica 0x2003) zamiast normalnego wyliczenia (`0x080690BA`).
+- **Wszystkie pompy ON:** 0x256 B0 = 0x32 (pompa CO1 0x02 + pompa CWU 0x10 + pompa kotła 0x20) – odbiór ciepła; obiegi dostają zezwolenie (`0x08020D74(…,1)`) niezależnie od progu temperatury.
+- **Moc:** rampa startuje od 10·(bieżąca moc), +1 (0,1 %) na sekundę, przekazywana do regulatora razem z mocą maks. (BO+0x11F); zmierzono wzrost mocy 29 → 56 % w ok. 190 s.
+- **Koniec automatyczny:** licznik > 7200 s (**2 h**) albo brak zezwolenia (fp+1 = 0, kocioł wyłączony) → 0x3750 = 0. Po wyjściu rampa = 0.
+- Q2 (0x3750 = 1): dodatkowo czytane 0x2264 „blower char. 4” i 0x2275 „exh. fan char. 4” – wyższe punkty charakterystyki dmuchawy/wentylatora spalin używane przy mocy > ok. 60 % [Ś].
