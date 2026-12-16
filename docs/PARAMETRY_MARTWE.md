@@ -2,6 +2,8 @@
 
 Metoda: `tools/dead_params.py` + `tools/gen_martwe.py`; pominięte odczyty przez tabelę `0x08021664`. Scenariusze: 0 = pellet, 1 = drewno (Burning type) – każdy 1300 s, zestaw 10. **Uwaga (użytkownik): zachowanie kotła zależy od konfiguracji i funkcji – parametr „nieczytany” w danym scenariuszu może działać w innej konfiguracji (CO/CWU/solar/kaskada/bufor/moduły), więc to lista kandydatów, nie dowód martwoty.**
 
+**Runda 87:** lista z hooków dynamicznych jest nadmiarowa – analiza statyczna (`tools/static_this.py`, `docs/static_param_access.json`) znajduje odczyt dla 140 z 241 pozycji poniżej (głównie inne instancje obiektów: CO2–CO4, kaskada; oraz gałęzie nieodwiedzone: 0x226B, 0x2151, 0x3715–0x3717, 0x300E/0x3013, 0x299D). Przed uznaniem parametru za martwy sprawdź `static_param_access.json`.
+
 Przebadano 639 z 639; czytane: 244; nieczytane: 395 (zapisywalnych 241).
 
 ## Zapisywalne, nieczytane w testowanych scenariuszach

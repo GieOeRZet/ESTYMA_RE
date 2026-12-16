@@ -168,3 +168,15 @@ Zysk łącznie: krok 1000 tików 0,25 s → 0,14 s (1,8×), wyniki identyczne.
 | `wyciagnij_bitmapy.py` | 2026-12-15 | Eksport bitmap TouchGFX z FW2213TK: tablica BitmapData @0x08064450 (188 wpisow x 20 B): |
 | `wyciagnij_fonty.py` | 2026-12-15 | Eksport fontow TouchGFX (ConstFont) z FW2213TK. |
 | `xref_find.py` | 2026-12-14 | Generyczny skan: wszystkie bl/blx do podanych adresow docelowych, z adresem wywolania |
+
+## Dodane po indeksie (rundy 86–87)
+| skrypt | runda | opis |
+|---|---|---|
+| `fuelstore_probe.py` | 86 | Dodatkowy magazyn paliwa: cykl silników, czujnik pełnego 0x7F, alarm 150 |
+| `doc_consistency.py` | 87 | Wartości `0xNNNN = V` w dokumentach vs parametry.csv / presety 10 i 180 |
+| `static_access.py` | 87 | Statyczne śledzenie rejestrów (arg+offset, literał, tail call) → dostępy ldr/str; moduł dla static_this |
+| `static_this.py` | 87 | Mapa funkcja → obiekt this (ziarno: planista + vtable, propagacja przez bl/b) → `docs/static_param_access.json` |
+| `burnoff_probe.py` | 87 | Stan 6 Wygaszanie z gaśnięciem płomienia, weryfikacja 0x226B |
+| `hall_probe.py` | 87 | 0x299D HALL Activated: regulacja obrotów dmuchawy i alarm 201 |
+
+**Zasada (runda 87):** zanim uznasz parametr za nieczytany, sprawdź `docs/static_param_access.json` – hooki dynamiczne nie widzą nieodwiedzonych gałęzi.

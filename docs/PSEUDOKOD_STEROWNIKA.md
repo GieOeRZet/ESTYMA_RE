@@ -122,6 +122,7 @@ co przebieg:
   switch stan (pellet):
    0: wyjscia off;            if mode == 3: stan = 7
    7: dmuchawa 100 %, ruszt: ruch 0x228B (120 s) w obu kierunkach x 0x2258;  po ~380 s: stan = 1
+      ruch rusztu pomijany w oknie ciszy 0x3508..0x3509, gdy 0x2151 "Grate silence mode" = 1   [W kod 0x080634AE..B6]
    1: zapalarka ON (podgrzew 0x370D = 30 s), dawka wstepna 0x2256 (15 s), dmuchawa 0x2289 (30 %), moc 30 %
       plomien (jasnosc > 0x226A = 20 przez 51 probek) -> stan = 2
       brak plomienia po 600 s -> stan = 7 i ponowna proba; 3 nieudane -> alarm 139, stan = 10
@@ -130,11 +131,19 @@ co przebieg:
       brak plomienia >= 3001 tikow (5 min) -> alarm 140, stan = 10
       tlen < 5 % (modul lambda) przez 15 min -> alarm 203 (informacyjny)
       if mode == 2: stan = 6
-   6: dmuchawa 0x300C (50 %; po 600 tikach 100 %), podajnik 0x370F (60 s) potem stop
-      plomien zgasl i min. 0x226B (3 min) -> stan = 0 ;  licznik >= 36001 tikow (1 h) -> alarm 131, stan 10
+   6: wejscie: dmuchawa 0x300C (50 %), podajnik 0x370F (60 s) raz, potem stop        [W runda 87]
+      pierwsze 120 s (1200 tikow): tylko licznik ;  potem co tik: plomien -> licznik_bez_plomienia = 0
+      bez plomienia: (raz) ruch rusztu ; licznik_bez_plomienia++ ;
+         > 600 tikow (60 s bez plomienia) -> dmuchawa 100 %
+         > 0x226B*600 (3 min bez plomienia) i ruszt nie pracuje -> koniec (flaga BO+0x1F6 = 1) -> stan 0
+           (przy aktywnym zadaniu: 6 -> 7 czyszczenie -> 1)
+      licznik >= 36001 tikow (1 h) -> alarm 131, stan 10
   10: wszystkie wyjscia palnika off; wyjscie po skasowaniu/potwierdzeniu alarmu
 drewno (typ 1): 1 (dmuchawa 0x3005 = 20 %, 600 s) -> 2 (0x3006 = 30 %, 180 s) -> 5 (dmuchawa stala 0x3000 = 70 %, bez PID)
                 mode 2 -> 8 podtrzymanie (0x3007/0x3717 = 20 %, pauza 0x3715/0x3716); brak plomienia 30 min w stanie 2 -> alarm 140
+   8 (podtrzymanie/pauza, 0x08063B42) [W kod, runda 87]: trwa 0x3715 min (600 tikow/min; 0 = stan przejsciowy, zgodnie z 5 -> 8 -> 0
+      po ~100 tikach); podajnik zasobnika ON = 2*(0x2257*0x3716/100), OFF = 2*cykl[BO+0x270] - ON (0 gdy ON >= cykl);
+      podajnik palnika ON2 = ON*0x370B/100 ; dmuchawa = 0x3717 (<= 100 %)
 drewno->pellet (typ 2): jak drewno; po bledzie spalania (alarm 140) zapis 0x299F = 0 i cykl pellet
 ```
 
@@ -166,6 +175,11 @@ zuzycie [0,1 kg/h] 0x3710 -> ksiegowanie paliwa (sec. 13)
 stan 5: dmuchawa = interpolacja liniowa (moc 20/40/60/80/100 %) -> (0x2261..0x2265) ; 180: 50/55/60/67/75 %
 wyjscia (wszystkie wysylane naraz): 0x201 B2-3 = %*36 ; 0x556 B0-1 = %*1024/100 (PWM) ; 0x356 B0-1 = opoznienie triaka z tabeli typu 0x3712
 rampa wyjscia 0x080258D8 (start "kopniakiem" 100 %)
+czujnik obrotow (0x299D "HALL Activated" = 1, ustawienie; domyslnie 0) [W kod, runda 87]:
+   0 < moc < 100: zadane obr. = mapa liniowa moc 0..100 -> 0x300E*100 .. 0x3013 obr/min ; PID (0x08026310) od uchybu
+                  wzgledem zmierzonych 0x299C -> wysterowanie ; moc 0 / 100 lub HALL = 0 -> tabela triaka bez sprzezenia
+   alarm 201 (0x08025A0A): dmuchawa ON i obroty < 0x300E*100, albo dmuchawa OFF i obroty >= 0x300E*100,
+                  przez 600 tikow (60 s) -> flaga BO+0x60 -> alarm 201 -> stan 10   [W: HALL=1, 0 obr/min -> alarm po 63 s]
 wentylator spalin: 0x456 B2-3 = triak, tabela typu 1
 ```
 
@@ -270,7 +284,7 @@ kaskada (0x350C = 1, co 1 s): poziom 0 -> 1 przy ladowaniu bufora;
    w dol:  energia > 0x3516 and gora > 0x2280 przez > 60*0x3518 s -> poziom-- (min 1)
    bez ladowania: poziom 0 ; kociol k pracuje (zadana 0x2211) gdy poziom >= 0x3511+k, inaczej komenda 7 (stop)
 czyszczenie wymiennika (0x08075D50): co 0x3122 min pracy palnika (i raz po starcie) przez 0x3121 s (180: 0 = wyl.),
-   poza oknem ciszy 0x3508..0x3509 (22-6) ; wyjscie 0x27E B0 0x02
+   start gdy flaga (1 po starcie systemu) i (0x216B == 0 lub poza oknem ciszy 0x3508..0x3509 (22-6)) ; wyjscie 0x27E B0 0x02
 cisnienie (0x350D = 1): poza [0x3129, 0x312A] (0,1-2,0 bar) przez licznik 300 -> alarm 53 (mode 0) ;
    kasowanie w pasmie [min + 0,2 ; maks - 0,2]
 ```

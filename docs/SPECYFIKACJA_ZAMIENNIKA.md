@@ -29,11 +29,12 @@ Typ spalania 0x299F „Burning type” (nie w presecie; ustawiany osobno): 0 pel
 | stan | wyjścia | wyjście ze stanu |
 |---|---|---|
 | 0 Postój | wszystko off | mode=3 → 7 |
-| 7 Czyszczenie | dmuchawa 100 %, ruszt: ruch 0x228B (120 s) × 0x2258 | ~380 s → 1 |
+| 7 Czyszczenie | dmuchawa 100 %, ruszt: ruch 0x228B (120 s) × 0x2258; w oknie ciszy 0x3508–0x3509 przy 0x2151 = 1 ruch rusztu pominięty | ~380 s → 1 |
 | 1 Rozpalanie | zapalarka on (podgrzew 0x370D=30 s), podajnik: wstępna dawka 0x2256 (15 s), dmuchawa 0x2289 (30 %), moc 30 % | płomień (jasność > 0x226A=20) potwierdzony → 2; brak po 600 s → 7 i ponowna próba; **3 nieudane próby → alarm 139, stan 10** |
 | 2 Rozżarzanie | dmuchawa 0x3704 (40 %), moc 30 % | 60 s → 5 |
 | 5 Modulacja | moc z PID (§4), dozowanie (§5), dmuchawa z charakterystyki (§6), ruch rusztu co 60 s przez 0x3003×0,1 s (180: 5 s) | mode=2 → 6 |
-| 6 Wygaszanie | dmuchawa 0x300C (50 %; po 600 tikach 100 %), podajnik 0x370F (60 s), potem stop | płomień zgasł i min. 0x226B (3 min) → 0; limit 36001 tików → alarm 131 |
+| 6 Wygaszanie | dmuchawa 0x300C (50 %), podajnik 0x370F (60 s), potem stop; po 120 s liczony czas bez płomienia: 60 s bez płomienia → dmuchawa 100 %, raz ruch rusztu | 0x226B min (3) bez płomienia → 0 (przy żądaniu → 7 → 1); limit 36001 tików → alarm 131 [W runda 87: 182 s / 362 s po zgaśnięciu dla 3 / 6 min] |
+| 8 Podtrzymanie | czas 0x3715 min (0 = przejście od razu do 0); podajnik zasobnika ON = 2·0x2257·0x3716/100 w cyklu BO+0x270, palnika ON·0x370B/100; dmuchawa 0x3717 | koniec czasu → 0 |
 | 10 Alarm | wszystko off | kasowanie alarmu |
 Watchdog płomienia w modulacji: 3001 tików bez płomienia → alarm 140, stan 10.
 
@@ -89,7 +90,7 @@ Temperatura wynikowa 0x201A wg programu CWU (komfort 0x2010=45 / eco 0x2012=30 /
 ## 8c. Funkcje dodatkowe (rundy 65–68) [W]
 - **Kaskada (master 0x350C=1):** sterowana buforem. Poziom 0→1 przy ładowaniu bufora; w górę co 0x3517 min, gdy energia < 0x3515 lub góra < 0x2280; w dół co 0x3518 min, gdy energia > 0x3516 i góra > 0x2280 (min. 1); bez ładowania poziom 0. Kocioł n pracuje (zadana = 0x2211), gdy poziom ≥ jego 0x3511..0x3514, inaczej zadana 7 (wył.).
 - **Lato:** uśredniona T zewn. ≥ 0x372A → lato; ≤ 0x372A − 2 → zima.
-- **Czyszczenie wymiennika:** co 0x3122 min pracy palnika (i raz po starcie) przez 0x3121 s, poza oknem ciszy (0x216B); wyjście 0x27E B0 0x02.
+- **Czyszczenie wymiennika:** co 0x3122 min pracy palnika (i raz po starcie) przez 0x3121 s, poza oknem ciszy 0x3508–0x3509, gdy 0x216B „Exchanger silence mode” = 1 (przy 0x216B = 0 okno ciszy nie blokuje); wyjście 0x27E B0 0x02.
 - **Mieszacz powrotu (0x350A=1):** co 31 s impuls (ΔT[°C]·0x216E/100) s, martwa strefa ±1 °C wokół 0x216C; pompa kotła OFF → domknięcie.
 - **Ciśnienie (0x350D=1):** poza [0x3129, 0x312A] (180: 0,1–2,0 bar) → licznik, po przekroczeniu progu licznika (300 wywołań, czas [N]) alarm 53 → palnik stop; kasowanie tylko w paśmie [min+0,2; maks−0,2] bar.
 - **Przegrzanie:** > 90 °C alarm 2, kasowanie < 88 °C.
@@ -112,15 +113,16 @@ Start napełniania: poziom zasobnika (0x3601/0x3600) < 50 %, albo < 80 % w chwil
 Pełna tabela 72 kodów (warunek, czas, kasowanie, reakcja): **ALARMY.md, „Tabela zbiorcza” (runda 82)**. Blokada (stan 10): 4, 6, 51, 131, 139, 140, 201. Stop bez blokady: 1, 2, 5, 53, 110. Obiegi: 20+n czujnik pokojowy, 24+n czujnik zasilania, 80+n T zasilania > maks. + 10 °C przez **20 min** (runda 85), 251+n bateria. 12 kodów z tabeli tekstów nie jest zgłaszanych przez ten firmware.
 
 ## 9a. Wyjścia fizyczne (CAN IO BIG, węzeł 0x56) [W]
-Panel wysyła stany wyjść ramkami RPDO (moduł CAN IO BIG to „głupie” I/O): 0x256 B0: pompa CO1 0x02, mieszacz CO1 0x04/0x08, pompa CWU 0x10, pompa kotła 0x20, mieszacz CO2 0x40; B1: pompa CO2 0x04, ruszt 0x10, zapalarka 0x20; 0x356 B2 0x01 podajnik palnika; 0x456 B0 0x01 podajnik zasobnika, B2–3 wentylator spalin (u16); dmuchawa: 0x201 B2–3 = %·36, 0x556 B0–1 = %·1024/100 (PWM), 0x356 B0–1 = opóźnienie triaka z tabeli typu 0x3712 (`docs/dmuchawa_triak_tabele.csv`, typ 3: 30 %→744, 50 %→719, 100 %→1). Obiegi CO3/4: pompa CO3 0x340 B2 0x01, pompa CO4 0x440 B0 0x01, mieszacze CO3/CO4 0x240 B0 0x08/0x20; solar 0x445 B2 0x01; cyrkulacja 0x27E B0 0x04; czyszczenie wymiennika 0x27E B0 0x02; wentylator spalin 0x456 B2–3 = triak (tabela typ 1); bit 0x256 B0 0x10 = pompa CWU, a bez CWU pompa bufora (runda 71–72). Wejścia: TPDO2 0x2D6 w0 temp. kotła, w3 temp. zewn.; TPDO3 0x3D6 w0 CWU, w2 temp. podajnika; TPDO4 0x4D6 w3 jasność płomienia. Szczegóły: PROTOKOL_CAN.md §7c–§9. Zweryfikowane w normalnym cyklu pellet (§7d).
+Panel wysyła stany wyjść ramkami RPDO (moduł CAN IO BIG to „głupie” I/O): 0x256 B0: pompa CO1 0x02, mieszacz CO1 0x04/0x08, pompa CWU 0x10, pompa kotła 0x20, mieszacz CO2 cieplej 0x40; B1: mieszacz CO2 zimniej 0x02, pompa CO2 0x04, ruszt kierunek 2 0x08, ruszt kierunek 1 0x10, zapalarka 0x20; 0x356 B2 0x01 podajnik palnika; 0x456 B0 0x01 podajnik zasobnika, B2–3 wentylator spalin (u16); dmuchawa: 0x201 B2–3 = %·36, 0x556 B0–1 = %·1024/100 (PWM), 0x356 B0–1 = opóźnienie triaka z tabeli typu 0x3712 (`docs/dmuchawa_triak_tabele.csv`, typ 3: 30 %→744, 50 %→719, 100 %→1). Obiegi CO3/4: pompa CO3 0x340 B2 0x01, pompa CO4 0x440 B0 0x01, mieszacze CO3/CO4 0x240 B0 0x08/0x20; solar 0x445 B2 0x01; cyrkulacja 0x27E B0 0x04; czyszczenie wymiennika 0x27E B0 0x02; wentylator spalin 0x456 B2–3 = triak (tabela typ 1); bit 0x256 B0 0x10 = pompa CWU, a bez CWU pompa bufora (runda 71–72). Wejścia: TPDO2 0x2D6 w0 temp. kotła, w3 temp. zewn.; TPDO3 0x3D6 w0 CWU, w2 temp. podajnika; TPDO4 0x4D6 w3 jasność płomienia. Szczegóły: PROTOKOL_CAN.md §7c–§9. Zweryfikowane w normalnym cyklu pellet (§7d).
 - Dozowanie: ON1 → podajnik zasobnika (0x456), ON2 = 4×ON1 → podajnik palnika (0x356).
+- Dmuchawa z czujnikiem obrotów (0x299D „HALL Activated” = 1; domyślnie 0): regulacja PID do obrotów zadanych = mapa mocy na 0x300E·100…0x3013 obr./min; alarm 201 po 60 s niezgodności (włączona i obroty < 0x300E·100 albo wyłączona i obroty ≥ 0x300E·100) [W runda 87].
 
 ## 10. Otwarte [N]
 - ~~Warunek testów wyjść~~ – zamknięte (runda 69: działają przy obecnym module IO BIG, 1 = OFF, 2 = ON).
 - ~~Histerezy bufora i kaskady~~ – zamknięte (rundy 62, 64, 65).
-- Interwały rusztu 0x3010/0x3012 i „Grate silence mode” 0x2151 – nieczytane w żadnej z ok. 20 konfiguracji (też z modułami).
+- ~~Interwały rusztu i Grate silence mode~~ – 0x2151 czytany w stanie 7 (runda 87); 0x3010/0x3012 bez odczytu w kodzie.
 - Miejsce w menu wyboru pellet/drewno (prawdopodobnie poziom serwisowy).
-- Parametry nieczytane w żadnej konfiguracji: tryb pauzy (0x3705, 0x3716, 0x3717), 0x226B „Burning off time”, powietrze wtórne 0x3008/0x3009, obroty 0x300E/0x3013 – prawdopodobnie inne warianty palnika [Ś].
+- ~~Parametry nieczytane~~ – runda 87 (analiza statyczna `tools/static_this.py`): **czytane** są 0x226B (stan 6), 0x2151 (stan 7), 0x3715/0x3716/0x3717 (stan 8), 0x300E/0x3013 (dmuchawa z czujnikiem HALL, 0x299D). Bez odczytu w kodzie (ani dynamicznie, ani statycznie): 0x3010/0x3012 (interwały rusztu), 0x3705, 0x3008/0x3009 (powietrze wtórne), 0x370E, 0x3748 – martwe w FW2213TK [Ś: analiza statyczna pokrywa 211 funkcji z ustalonym this].
 - Które z trzech sterowań dmuchawy jest fizycznie użyte w kotle 180: 0x201 B2–3 (węzeł 1), 0x556 PWM, 0x356 triak (typ 0x3712 = 3) – wszystkie są wysyłane jednocześnie; do sprawdzenia na sprzęcie.
 
 ## 11. Wartości zestawu 180 dla funkcji dodatkowych
