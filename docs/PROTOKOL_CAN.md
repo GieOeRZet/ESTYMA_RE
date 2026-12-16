@@ -341,3 +341,25 @@ Funkcja `0x0801FF24` zwraca „ważny" tylko gdy licznik od ostatniej ramki (obj
 | Dmuchawa | 0x201 B2–3 = %·36 | 0x4007 (1:1) | 100 % w 7, 30 % w 1, 40 % w 2, 32–34 % w 5 |
 | Pompa kotła | 0x256 B0 0x20 | – | OFF przy T=30 °C (poniżej Tmin−10) |
 **Korekta nazw:** 8785 = podajnik **zasobnika** (ON1 = moc·MaxFeeding/100), 8786 = podajnik **palnika** (ON2 = ON1·0x370B/100 = 4× dłużej). Cykl modulacji: oba startują razem, zasobnik pracuje krócej, palnik 4× dłużej (podajnik palnika przepycha więcej niż dostaje – brak zapchania).
+
+## 9b. Mapa wejść z włączonym buforem/CWU/solarem, węzły 0x40–0x47, 0x56, 0x57 (runda 60) [W emulacja]
+`tools/chan_sweep_buf.py` (konfiguracja 0x2105=1, 0x2106=1, 0x2107=1, 0x2108=1; baza 2500, jedno słowo 300; surowe: `docs/chan_sweep_buf_raw.json`):
+| węzeł | TPDO | słowo | parametr |
+|---|---|---|---|
+| 0x40–0x47 (CAN IO 0–7) | 1 | w0 | temp. wewnętrzna modułu (0x3627..0x3620, odwrotna numeracja) |
+| 0x40–0x47 | 1 | w3 | wersja SW modułu (0x3630../0x3638..) |
+| **0x45 (CAN IO 5 = moduł bufor/solar)** | 2 | w0 | **0x3171 Buffer T1** |
+| 0x45 | 2 | w1 | **0x2112 Buffer top** (→ 0x2211 Buffer needed temp, 0x2004 zadana kotła!) |
+| 0x45 | 2 | w2 | **0x2113 Buffer bottom** |
+| 0x45 | 3 | w0 | **0x3172 Buffer T2** |
+| 0x45 | 3 | w1 | **0x2109 Solar temperature 1** (kolektor; uruchamia pompę solarną, RPDO 0x445) |
+| 0x45 | 3 | w2 | 0x2102 Solar temperature 2 (też pompa solarna) |
+| 0x45 | 3 | w3 | 0x2103 Solar temperature 3 |
+| 0x45 | 4 | w0 | 0x2104 Solar temperature 4 |
+| 0x45 | 4 | w1 | **0x3173 Buffer T3** |
+| 0x56 (IO BIG) | 2 | w0 / w3 | temp. kotła 0x2001 / temp. zewn. 0x215F |
+| 0x56 | 3 | w0 / w2 | CWU 0x2110 / temp. podajnika 0x226C (alarm, wygaszenie) |
+| **0x57 (IO BIG 2. węzeł)** | 1 | w2 | 0x3607 Reserve sensor state (czujnik rezerwy paliwa) |
+| 0x57 | 1 | w3 | **0x3333 Boiler pressure [mbar]** (surowo) |
+| 0x57 | 2 | w0 | **0x299C Burner blower RPM** |
+Energia bufora 0x3174 liczona z T1–T3/top/bottom. Zimny bufor (top) podnosi „Buffer needed temp” do 85 °C i zadaną kotła 0x2004 do 80 °C.
