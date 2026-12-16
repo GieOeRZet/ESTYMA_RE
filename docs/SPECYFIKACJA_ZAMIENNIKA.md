@@ -1,0 +1,77 @@
+# Specyfikacja algorytmów do zamiennika sterownika (FW2213TK, igneoTOUCH) – wersja zbiorcza
+
+Zebrane z: LOGIKA_PALNIKA.md (rundy 1–57), REGULATORY_PID.md, ALARMY.md, ANALIZA_FUNKCJI.md, PRESETY_MODELI.md, PARAMETRY_KONFIGURACJE.md.
+Znaczniki: [W] potwierdzone kodem/emulacją, [Ś] wnioskowane, [N] niepewne. Czas: „tik palnika” = 0,1 s; regulator mocy co 60 s.
+Kocioł docelowy: zestaw **180 – Draco Bio Compact FBII 18 kW** (wartości z presetu; brak w presecie → wartość domyślna z `parametry.csv`).
+
+## 1. Architektura
+- Jeden algorytm, sterowany parametrami (nie ma wariantów kodu per model) [W]. Model = zestaw nastaw (0x0004 numer zestawu; 23 presety, `presety_modeli.csv`).
+- Pętla kotła co 10 tików liczy **`mode`** dla palnika; palnik ma własną maszynę stanów; regulator mocy PID co 60 s; dozowanie w cyklu 20 s.
+- Konfiguracja hydrauliczna: 0x2105 liczba obwodów CO (0–4), 0x2106 CWU, 0x2107 bufor, 0x2108 solar, kaskada 0x350C/0x351A, moduły CAN (autokonfiguracja). Parametry obwodów/bufora/solara działają tylko przy włączonej funkcji i obecnych modułach [W] (PARAMETRY_KONFIGURACJE.md).
+
+## 2. Decyzja kotła: `mode` [W]
+Zadana kotła Z = „Boiler set result temp” 0x2004 (z programu kotła 0x2002; ręcznie 0x2003, preset 180: 65 °C; podbijana przez odbiorniki CO/CWU – patrz §8).
+| warunek | mode |
+|---|---|
+| alarm 5, 2, 53 lub brak zezwolenia | 0 (palnik wyłączony) |
+| T_kotła < Z − 0x2208 (10 °C) lub wymuszenie | 3 (grzej) |
+| T_kotła ≥ Z + 0x2291 (0 °C) lub T ≥ 85,1 °C | 2 (gaś) |
+| zadana osiągnięta przy flagach odbiorników | 1 |
+| pomiędzy progami | bez zmian (histereza) |
+Pomiar: przejście 5→6 przy 65,1 °C dla Z=65; ponowny start przy 54,9 °C.
+
+## 3. Maszyna stanów palnika [W]
+Stany: 0 Postój, 1 Rozpalanie, 2 Rozżarzanie, 5 Modulacja, 6 Wygaszanie, 7 Czyszczenie, 8 Podtrzymanie, 10 Alarm (3, 4, 9 nieużywane).
+Typ spalania 0x299F „Burning type” (nie w presecie; ustawiany osobno): 0 pellet, 1 drewno, 2 drewno→pellet.
+
+### 3a. Pellet (typ 0)
+| stan | wyjścia | wyjście ze stanu |
+|---|---|---|
+| 0 Postój | wszystko off | mode=3 → 7 |
+| 7 Czyszczenie | dmuchawa 100 %, ruszt: ruch 0x228B (120 s) × 0x2258 | ~380 s → 1 |
+| 1 Rozpalanie | zapalarka on (podgrzew 0x370D=30 s), podajnik: wstępna dawka 0x2256 (15 s), dmuchawa 0x2289 (30 %), moc 30 % | płomień (jasność > 0x226A=20) potwierdzony → 2; brak po 600 s → 7 i ponowna próba; **3 nieudane próby → alarm 139, stan 10** |
+| 2 Rozżarzanie | dmuchawa 0x3704 (40 %), moc 30 % | 60 s → 5 |
+| 5 Modulacja | moc z PID (§4), dozowanie (§5), dmuchawa z charakterystyki (§6), ruch rusztu co 60 s przez 0x3003×0,1 s (180: 5 s) | mode=2 → 6 |
+| 6 Wygaszanie | dmuchawa 0x300C (50 %; po 600 tikach 100 %), podajnik 0x370F (60 s), potem stop | płomień zgasł i min. 0x226B (3 min) → 0; limit 36001 tików → alarm 131 |
+| 10 Alarm | wszystko off | kasowanie alarmu |
+Watchdog płomienia w modulacji: 3001 tików bez płomienia → alarm 140, stan 10.
+
+### 3b. Drewno (typ 1)
+1 Rozpalanie (dmuchawa 0x3005 = 20 %, 600 s) → 2 (dmuchawa 0x3006 = 30 %, 180 s) → 5 (dmuchawa stała 0x3000 = 70 %, bez PID mocy) → mode=2 → 8 Podtrzymanie (dmuchawa 0x3007/0x3717 = 20 %; pauza 0x3715/0x3716). Brak płomienia 30 min w stanie 2 → alarm 140. Brak czyszczenia i ponawiania prób. Blokada 0x300B „Stop burning wood”.
+
+### 3c. Drewno→pellet (typ 2)
+Jak drewno; przy fladze błędu spalania (np. alarm 140) typ jest trwale zmieniany na 0 (zapis do 0x299F) i palnik przechodzi w cykl pellet.
+
+## 4. Regulator mocy PID (pellet, stan 5) [W]
+- Co 60 s. Rampa zadanej 1 °C/krok. Uchyb `e = 10·Z_rampa − T_kotła[dC]`, obcięty do ±100.
+- Nastawy: e ≥ 100 → zestaw 1 ×5; 1 ≤ e < 100 → zestaw 1 (Kp 0x227B=60, Ki 0x227C=8, Kd 0x227D=400); e ≤ 0 → zestaw 2 (Kp2 0x228A=150, Ki2 0x227E=40, Kd2 0x227F=1400). Skalowanie `gain = param · speed / 10000` (speed 0x225A=10; nachylenie proporcjonalne do speed).
+- Forma przyrostowa: `u += a0·e + a1·e₁ + a2·e₂`, a0=Kp+Ki+Kd, a1=−Kp−2Kd, a2=Kd; obcięcie do [Min 0x2270 (50), Max 0x2271 (100)] = anty-windup.
+- Zachowanie: przy dużym uchybie +4 %/min; przy uchybie ujemnym −3…−4 %/min (z przejściowym skokiem pochodnej).
+- Zadana mocy `= clamp(PID, Min, Max)`; limiter przyrostu co 10 tików: moc ≤ poprzednia+30; gdy moc−zadana ≥ 21 → 0.
+- Moc „zmierzona” 0x4005 = średnia ważona 20 próbek dozowania (w stanach 1/2 = 30 %).
+
+## 5. Dozowanie paliwa (stan 5) [W]
+Cykl 0x3700 = 20 s (200 tików). `ON1 = moc·MaxFeeding(0x2257)/100`, `ON2 = ON1 · 0x370B(400)/100` [tiki 0,1 s].
+Zestaw 180 (MaxFeeding 45): przy mocy 57 % podajnik 10 s z 20 s; przy 100 % 18 s z 20 s. (Zestaw 10: 6,8 s / 12 s.)
+
+## 6. Dmuchawa w modulacji [W]
+Interpolacja liniowa charakterystyki 0x2261–0x2265 na poziomach mocy 20/40/60/80/100 %. Zestaw 180: **50/55/60/67/75 %** (zestaw 10: 30/35/40/47/55). Pomiar 180: moc 30→93 % ⇒ dmuchawa 52→72 %.
+
+## 7. Pompy [W]
+- Pompa kotła: ON gdy T ≥ Tmin(0x2207=45)−10, OFF < Tmin−12; awaryjnie ON przy 85,1 °C; dobieg 0x3708 (180: 0); tryby 1=OFF, 2=ręczny ON, inne=auto; ćwiczenie co ~5 dni przez 51 s.
+- Zabezpieczenie przegrzania 98,3 °C (kasowanie 89,0 °C).
+- CWU: ON gdy źródło ≥ zasobnik + 0x2216 (5 °C), OFF ≤ zasobnik + Δ − 1; limit górny 0x201C (70); wymuszone ładowanie 1800 tików co 18000.
+- Obwód CO: histereza 1 °C, dobieg 10 tików; pompa ON gdy calc > „Min CH temp for pump” lub „Permanent pump”.
+
+## 8. Obwody CO [W]
+Tryb ręczny (0x2146.. temp.) lub pogodowy: krzywa −20 °C→55, −10→50, 0→45, +10→30 °C, max 70 (interpolacja liniowa), korekta pokojowa (współczynnik 6), obniżenie eco 5 °C. `CH needed temp` = calc + 0x22B1 (10 °C) → zapotrzebowanie dla kotła. Harmonogramy tygodniowe (programy 0x2065..). Szczegóły: ANALIZA_FUNKCJI.md.
+
+## 9. Alarmy kluczowe [W]
+139 nieudane rozpalanie (3 próby); 140 brak płomienia/opału (stan 5: 300 s; drewno stan 2: 30 min); 131 błąd wygaszania; 203 niski tlen (moduł lambda, stan 5, 15 min); 110 brak modułu CAN po ~32 s; 100–107 moduły; czujniki: kaskada alarmów 6, 2, 1, 4, 30; przegrzanie i STB; 160/161 serwisowe czyszczenie wymiennika/palnika (kg paliwa). Pełna lista: ALARMY.md.
+
+## 10. Otwarte [N]
+- Warunek uruchomienia testów wyjść serwisowych (tylko test pompy kotła działa w emulacji).
+- Histerezy bufora i kaskady (wymagają danych z modułów CAN).
+- Interwały rusztu 0x3010/0x3012 i „Grate silence mode” 0x2151 – nieczytane w 7 testowanych konfiguracjach.
+- Miejsce w menu wyboru pellet/drewno (prawdopodobnie poziom serwisowy).
+- Fizyczne mapowanie wyjść (moduł IO BIG po CAN) – z PROTOKOL_CAN.md.
