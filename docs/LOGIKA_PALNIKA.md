@@ -622,3 +622,16 @@ Przegląd parametrów z włączonymi opcjami (`param_reads.py` Q1: 0x350A czujni
 - **Moc:** rampa startuje od 10·(bieżąca moc), +1 (0,1 %) na sekundę, przekazywana do regulatora razem z mocą maks. (BO+0x11F); zmierzono wzrost mocy 29 → 56 % w ok. 190 s.
 - **Koniec automatyczny:** licznik > 7200 s (**2 h**) albo brak zezwolenia (fp+1 = 0, kocioł wyłączony) → 0x3750 = 0. Po wyjściu rampa = 0.
 - Q2 (0x3750 = 1): dodatkowo czytane 0x2264 „blower char. 4” i 0x2275 „exh. fan char. 4” – wyższe punkty charakterystyki dmuchawy/wentylatora spalin używane przy mocy > ok. 60 % [Ś].
+
+### Runda 69 – testy serwisowe wyjść palnika (z modułem IO BIG obecnym) [W emulacja]
+`tools/service_tests.py` (heartbeat 0x756 i 0x701 + TPDO; kocioł wył./wł.; stan palnika 0, 6 lub 7). **Korekta rundy 56 i PROTOKOL §7c:** testy zapalarki/dmuchawy/podajników/rusztu **działają** – wcześniejszy „brak efektu” wynikał z braku heartbeatu modułu IO BIG w emulacji. Działają w każdym stanie palnika (0, 6, 7) i niezależnie od 0x2005. Wartość testu: 1 = wymuszone OFF, 2 = wymuszone ON.
+
+| Test (wartość 2) | Ramka | Efekt |
+|---|---|---|
+| 0x2284 zapalarka | 0x256 B1 | |= 0x20 |
+| 0x2283 dmuchawa (moc 0x2288) | 0x201 B2–3 | = 0x2288·36 (50 % → 1800, 100 % → 3600) |
+| | 0x556 B0–1 | = 0x2288·1024/100 (50 % → 0x200, 100 % → 0x400) – **PWM dmuchawy w module BIG** [Ś: w modulacji 0x151–0x166 ≈ 33–35 %] |
+| | 0x356 B0–1 | 50 % → 719, 100 % → 1; w modulacji 731–741 – **opóźnienie zapłonu triaka (sterowanie fazowe dmuchawy AC)**, maleje z mocą [Ś] |
+| 0x2259 podajnik zasobnika | 0x456 B0 | |= 0x01 |
+| 0x2295 podajnik palnika | 0x356 B2 | |= 0x01; test 1 gasi bit także w stanie 7 (w stanie 7 bit był 1) |
+| 0x2279 ruszt | 0x256 B1 | 0x08 (kier. 2) → 0x10 (kier. 1) |

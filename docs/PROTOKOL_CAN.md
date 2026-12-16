@@ -365,3 +365,7 @@ Funkcja `0x0801FF24` zwraca „ważny" tylko gdy licznik od ostatniej ramki (obj
 Energia bufora 0x3174 liczona z T1–T3/top/bottom. Zimny bufor (top) podnosi „Buffer needed temp” do 85 °C i zadaną kotła 0x2004 do 80 °C.
 
 - Uzupełnienie §7c (runda 61): **0x256 B1 0x08 = ruszt w drugim kierunku** (B1 0x10 = kierunek 1); w Czyszczeniu ruch 0x10 → 0x08 po 0x228B (120 s) każdy, zgodnie z 0x2276 Grate move indicator = 1/2.
+
+
+## 7e. Uzupełnienie (runda 69): testy palnika z obecnym modułem IO BIG [W]
+Testy 0x2284/0x2283/0x2259/0x2295/0x2279 zmieniają RPDO, gdy węzeł 0x56 nadaje heartbeat (wcześniej testowano bez niego). Dodatkowo: **0x556 B0–1 = moc dmuchawy ·1024/100 (PWM)**, **0x356 B0–1 = opóźnienie zapłonu triaka dmuchawy AC** (100 % → 1, 50 % → 719, ok. 35 % → 740) [Ś]. Szczegóły: LOGIKA_PALNIKA.md runda 69.
