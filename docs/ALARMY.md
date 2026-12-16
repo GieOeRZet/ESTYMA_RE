@@ -97,6 +97,7 @@ Wniosek dla sterownika zastępczego: wszystkie alarmy czujników mają ten sam s
 ### Alarmy 50 „Rezerwa paliwa” i 51 „Brak paliwa” (`0x08064162`, `0x08064146`) – runda 21
 
 - `0x08064146(obj, ilość)` – księgowanie zużycia: `[+0x12] = max(0, [+0x12] − ilość)` (pole malejące, zapas), `[+0x14] += ilość` (suma zużycia, 32 bit), `[+0x1C] += ilość` (licznik krótkookresowy). [W]
+- **Korekta (runda 79):** kierunek rozstrzygnięty dynamicznie – pole +0x12 to **zapas [kg]** (0x3601), alarm 50 gdy zapas < 0x3603, alarm 51 gdy zapas < 0x3604 (patrz LOGIKA_PALNIKA.md runda 79). Poniższy opis struktury zostaje dla porządku.
 - `0x08064162` wylicza dwie flagi na podstawie porównań u16 z polem `[obj+0xC+6]` (próg) wobec pól `+0x12` i `+0x14` (obj+0xC): `flaga16 = próg < [+0x12]`, `flaga17 = próg < [+0x14]`; flaga16 → `raise/clear 50` (`0x08064186/0x0806418E`), flaga17 → `raise/clear 51` (`0x0806419E/0x080641A8`). [W co do struktury, N co do znaczenia pól: kierunek nierówności (unsigned `cmp; sbcs`) wskazuje, że alarm powstaje, gdy porównywany licznik przekracza próg – zatem pola `+0x12/+0x14` prawdopodobnie przechowują „zużycie od ostatniego uzupełnienia” (rezerwa) i „zużycie całkowite do pustego” (brak), a nie pozostałą ilość.]
 - Wywoływane co 10 kroków licznika (`0x08064120`: `cmp r0,#0xa`), po czym przeładowywany jest okres `[+0x10] = 10·[+0xC]`. [W]
 - Skutek: alarm 51 (`Brak paliwa`) jest w zestawie alarmów zatrzymujących palnik (4, 6, 51, 200, 201) – patrz pętla `0x08062B0C`. [W]
@@ -111,3 +112,61 @@ Dla sterownika zastępczego wystarczy: licznik zużycia paliwa narastająco z po
 - Odróżnienie od alarmów 50/51: 50/51 to rachunek zużycia paliwa w sterowniku, 150/151 – fizyczne czujniki magazynu. [Ś]
 
 **Alarmy 115 (Lambda, kasowanie `0x08073D4E/0x08073D70`) i 123 (Mini 7, `0x0801DEF4` raise / `0x0801DF5E` clear):** to ten sam mechanizm wykrywania modułu co 100–110 (licznik nieodpowiedzi, decyzja co 10 kroków; patrz sekcja „Weryfikacja dynamiczna”), tylko z innym oknem czasowym i dedykowanym obiektem modułu. Opis wystarczający dla sterownika zastępczego – dedykowana logika niepotrzebna, jeśli moduły Lambda/Mini 7 nie są stosowane. [Ś]
+
+
+---
+
+## Tabela zbiorcza wszystkich alarmów (runda 82)
+
+**Źródło listy:** tabela w firmware **0x0805098C–0x08050A9B** = pary u16 (kod alarmu, id tekstu UI), 72 pozycje; teksty z `TEKSTY_UI.tsv` [W]. **Miejsca zgłoszenia:** przeszukane wszystkie wywołania `alarm_raise` 0x08025198 / `alarm_deactivate` 0x08025104 / `alarm_test` 0x0802516C w całym obrazie (`bl` i `b.w`, kod w r1 jako stała albo indeks + stała) [W kod].
+Tik logiki = 10 Hz (0,1 s); „co 10” = co 1 s. Reakcje: **blokada** = palnik → stan 10 (pętla `0x08062B0C`, kasowanie i restart przez użytkownika); **stop** = mode 0 (palnik wyłączony bez blokady, wraca sam po ustąpieniu); **info** = tylko wpis/ikona (kategoria przypomnień w `0x0802503C`: 50, 52, 160, 161, 250–254).
+
+| kod | tekst (UI) | warunek zgłoszenia | kasowanie | reakcja | pewność |
+|---|---|---|---|---|---|
+| 1 | Uszkodzenie czujnika kotła | status czujnika kotła 1/2 (zwarcie/przerwa); raw 0 → po ok. 27 s | status OK | stop (mode 0), wszystkie pompy ON | W (runda 78) |
+| 2 | Przegrzanie kotła | T kotła > 90,0 °C | < 88,0 °C | stop, pompy ON (odbiór ciepła) | W |
+| 3 | Uszkodzenie czujnika powrotu | status 1/2, tylko gdy czujnik powrotu włączony | status OK / czujnik wyłączony | brak żądania mocy z kotła (`0x08069158` wymaga braku alarmu 3) | W kod / Ś reakcja |
+| 4 | Uszkodzenie czujnika palnika/podajnika | status 1/2 (raw 0 → po ok. 30 s) | status OK | **blokada** | W |
+| 5 | STB | wejście STB aktywne i brak obejścia | wejście nieaktywne | stop | W kod |
+| 6 | Przegrzanie palnika/podajnika | T podajnika > limit + 70 °C (limit = BO+0x284) | < limit + 68 °C | **blokada** | W |
+| 7 | Przerwanie obwodu bezpieczeństwa palnika | **brak zgłoszenia w FW2213TK** (tylko kasowanie `0x08062F18`) | – | – | W kod |
+| 8 | Uszkodzenie czujnika temperatury spalin | brak zgłoszenia w FW2213TK (tylko w tabeli tekstów) | – | – | W kod |
+| 20–23 | Uszkodzenie czujnika pokojowego 1–4 | czujnik pokojowy obiegu n: status 1/2, albo typ 5 ze statusem 3, albo typ 3 (radiowy) bez komunikacji (`0x0806E928`, kod 20+n) | odczyt OK | obieg n: tryb awaryjny (calc = min(ręczna, maks.)) | W kod |
+| 24–27 | Uszkodzenie czujnika temperatury CO1–4 | 0x22A5+n „CH sensor use” = 1 i status czujnika zasilania 1/2 (`0x0806E8EE`, kod 24+n) | status OK | obieg n: pompa OFF, mieszacz domykany | W kod |
+| 30 | Uszkodzenie czujnika CWU | status 1/2 (raw 0 → po ok. 20 s) | status OK | CWU bez ładowania | W |
+| 31 / 32 | Uszkodzenie czujnika bufora góra / dół | status 1/2 | status OK | bufor bez ładowania [Ś] | W kod |
+| 36 | Uszkodzenie czujnika temp. zewnętrznej | 10 kolejnych błędnych odczytów (przewodowy: status 1/2; radiowy: status ≠ 4) | poprawny odczyt | obiegi pogodowe bez czujnika [Ś] | W kod |
+| 40–42 | Uszkodzenie czujnika kolektora / zbiornika / powrotu solarów | status 1/2 (moduł 0x45 obecny) | status OK; bez modułu kasowane 40–43 | brak (logika solara liczy dalej) | W (runda 81) |
+| 43 | Uszkodzenie czujnika solar T4 | brak zgłoszenia (tylko kasowanie) | – | – | W kod |
+| 50 | Rezerwa paliwa | zapas 0x3601 < 0x3603 (co 1 s) | zapas ≥ próg | info | W (runda 79) |
+| 51 | Brak paliwa | zapas < 0x3604 (0 = wyłączony) | zapas ≥ próg | **blokada** natychmiast; kategoria krytyczna | W |
+| 52 | Zalecany coroczny przegląd | termin minął i > 14 dni od ostatniego potwierdzenia | termin = 0 | info | W kod |
+| 53 | Ciśnienie kotła | ciśnienie poza 0x3129..0x312A (0,1–2,0 bar) przez licznik 300 | w paśmie [min + 0,2; maks − 0,2] | stop | W (runda 74) |
+| 80–83 | Przekroczenie temp. maksymalnej CO1–4 | czujnik obiegu używany i sprawny, T zasilania > (maks. obiegu + 10 °C) **ponad 1200 tików (120 s)** (`0x0806E9F4`) | T ≤ próg (licznik = 0) | obieg n: jak awaria czujnika (pompa OFF, mieszacz zamykany) [Ś] | W kod; Ś: maks. = 0x22D5+n |
+| 100–107 | Komunikacja z modułem 0–7 (CAN IO 0x40–0x47) | licznik nieodpowiedzi > 50, decyzja co 10 | moduł odpowiada | funkcje modułu nieaktywne | W kod |
+| 110 | Komunikacja z modułem BIG (0x56) | jw.; zmierzone 29–32 s | ok. 10 s po powrocie | palnik **stan 0** od razu (bez wygaszania), pompy ON; po powrocie stan 6 | W (runda 78) |
+| 115 | Komunikacja z modułem Lambda | mechanizm modułów [Ś] (w obrazie tylko kasowanie `0x08073D4E/0x08073D70`) | moduł odpowiada | brak korekty tlenu [Ś] | Ś |
+| 116, 118–120 | Komunikacja z modułem Mini 0/2/3/4 | brak zgłoszenia w FW2213TK | – | – | W kod |
+| 123 | Komunikacja z modułem Mini 7 | `0x0801DEF4` | `0x0801DF5E` | – | W kod |
+| 124 | Komunikacja z przepływomierzem 1 | brak zgłoszenia | – | – | W kod |
+| 130 | Błąd czyszczenia | brak zgłoszenia (tylko test `0x080638A0`) | – | – | W kod |
+| 131 | Błąd wygaszania | licznik wygaszania ≥ 36001 tików (1 h) | – | blokada | W |
+| 139 | Nieudane rozpalanie | wyczerpane próby rozpalania | potwierdzenie | blokada | W |
+| 140 | Brak ognia/opału | stan 2: 18000 tików (30 min) bez płomienia; modulacja: brak płomienia ≥ 3001 tików (5 min) | potwierdzenie | blokada; kategoria krytyczna; drewno→pellet przełącza typ na pellet | W |
+| 150 | Magazyn paliwa: brak paliwa / czujnik maks. | liczba nieudanych napełnień ≥ limit | udane napełnienie | magazyn zewn. stop | W kod |
+| 151 | Rezerwa paliwa (magazyn) | czujnik rezerwy aktywny (polaryzacja +0x12) | czujnik nieaktywny | info | W kod |
+| 160 | Wyczyść wymiennik | suma spalonego paliwa ≥ ostatnie czyszczenie + 0x3128 (1500 kg) | potwierdzenie | info | W kod |
+| 161 | Wyczyść palnik | suma ≥ ostatnie + 0x3127 (300 kg) | potwierdzenie | info | W kod |
+| 200 | Błąd czyszczenia rusztu | **brak zgłoszenia w FW2213TK**; jest tylko w zbiorze blokujących (test `0x08062C22`) | – | (blokada, gdyby wystąpił) | W kod |
+| 201 | Uszkodzenie dmuchawy palnika | flaga BO+0x60 (`0x08062B56`; znaczenie: brak obrotów/sygnału HALL [Ś]) | flaga = 0 | **blokada** | W kod / Ś przyczyna |
+| 202 | Otwarte drzwi kotła | brak zgłoszenia | – | – | W kod |
+| 203 | Poziom tlenu bardzo niski | stan 5, tlen < 5,0 % przez ≥ 9001 tików (15 min) | tlen ≥ 5 % | info (brak w zbiorze blokujących) | W kod |
+| 204–206 | Przepływ powietrza za niski / przepływomierz nieskalibrowany / uszkodzony | brak zgłoszenia | – | – | W kod |
+| 250 | Słaba bateria w czujniku zewnętrznym | czujnik radiowy: odczyt baterii < 2500 przez 10800 s (3 h) | odczyt ≥ 2500 | info | W kod |
+| 251–254 | Słaba bateria w czujniku pokojowym 1–4 | czujnik obiegu typu 5: bateria < 2000 przez 10800 s (co 1 s, `0x0806E9A6`) | bateria ≥ 2000 albo status 3 | info | W kod |
+
+**Wnioski dla zamiennika:**
+1. Alarmy obiegów i modułów mają kod = baza + indeks (20+n, 24+n, 80+n, 251+n, 100+n).
+2. Blokada (stan 10, wymaga potwierdzenia) tylko dla: 4, 6, 51, 131, 139, 140, 201 (oraz 200, którego ten firmware nie zgłasza). Stop bez blokady: 1, 2, 5, 53, 110 (110 = natychmiastowy stan 0).
+3. Dwanaście kodów (7, 8, 43, 116–120, 124, 130, 200, 202, 204–206) ma tekst, ale **ten firmware ich nie zgłasza** – są dla innych wersji osprzętu (przepływomierz, drzwi, spaliny). Zamiennik może je pominąć albo zaimplementować według własnego osprzętu.
+4. Czujnik w zwarciu (raw 0) najpierw daje alarm „przegrzania” (2/6), po 20–30 s alarm czujnika (1/4/30) – patrz runda 78.

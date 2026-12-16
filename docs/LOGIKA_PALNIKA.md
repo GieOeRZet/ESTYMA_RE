@@ -752,3 +752,6 @@ Kolejne reguły w każdym tiku (ostatnia pasująca wygrywa; temperatury w dC):
 6. T1 > 10·(0x311A − 10) (80 °C) → pompa 1, **status 4** (przegrzanie kolektora – odbiór ciepła) [W: T1 92,2 °C].
 7. **Moc 0x2101** (gdy pompa = 1 i T1 ≥ T3): P [W] = (T1 − T3)[dC] · 0x2116 · 0x3118 / 60 (stała 0xB60B60B6 · 6 >> 40) – czyli przepływ w 0,1 l/min, ciepło właściwe w 0,1 kJ/(kg·K) [W: ΔT 68,0 K, 40, 25 → 11333 W; ΔT 39,0 → 6500]. Inaczej 0.
 8. Czujniki (`0x08073898`): status 1/2 czujnika T1/T2/T3 → **alarmy 40/41/42**, 0 → kasowanie; bez modułu kasuje 40–43 [W: alarm 40 przy raw 4094 na T1]. Czujnik w zwarciu (raw 0) czytany jest jako bardzo gorący (T1 → status 4, T2 → status 7) – jak w rundzie 78.
+
+### Runda 82 – katalog wszystkich alarmów [W kod]
+Znaleziona tabela firmware **0x0805098C** (72 pary: kod alarmu → id tekstu UI). Uzupełnione kody, których nie było w dokumentacji: 8 (czujnik spalin), 20–23 (czujnik pokojowy obiegu), 24–27 (czujnik zasilania CO), 80–83 (przekroczenie maks. CO: T > maks. + 10 °C przez 120 s), 100–107/116–124 (moduły), 130, 200, 202 (drzwi), 204–206 (przepływomierz), 251–254 (bateria czujnika pokojowego: < 2000 przez 3 h). Przegląd wszystkich wywołań raise/clear/test: kody 7, 8, 43, 116–120, 124, 130, 200, 202, 204–206 **nie są zgłaszane** przez FW2213TK. Pełna tabela z warunkami i reakcjami: `ALARMY.md`, sekcja „Tabela zbiorcza”.
