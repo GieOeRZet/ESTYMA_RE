@@ -5,6 +5,13 @@ sm=Sim();u=sm.e.uc
 u.mem_write(0x20020f5b,bytes([1]));sm.run_estyma(2500)
 fr=int(sys.argv[1]);fl=int(sys.argv[2]);T=int(sys.argv[3])
 sm.sdo_write(8194,3);sm.sdo_write(8453,1);sm.sdo_write(8292,3);sm.sdo_write(8195,65);sm.sdo_write(0x2272,fr)
+import os,csv
+if os.environ.get('PRESET'):
+    rows=list(csv.reader(open('/home/user/estyma_re/docs/presety_modeli.csv'),delimiter=';'));col=rows[0].index(os.environ['PRESET'])
+    for r in rows[1:]:
+        if r[col]!='':
+            try: sm.sdo_write(int(r[0],16),int(r[col]))
+            except Exception as e: pass
 def tk(T,flame=1):
     sm.inject(0x756,b'\x05',1)
     sm.inject(0x2d6,struct.pack('<4H',raw(T*10),0,0,raw(100)))

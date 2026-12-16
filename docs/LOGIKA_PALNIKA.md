@@ -504,3 +504,11 @@ Stąd praca: palnik grzeje poniżej Zadana−10 °C i gasi po osiągnięciu Zada
 - **Ponowny start (pellet):** `TDN=1400 FOFF=1150 …` – po 6→0 (t=1340, odczyt 79,1 °C) temperatura spada 0,2 °C/s; gdy T < zadana−10 (odczyt **54,9 °C** < 55) `mode` wraca do 3 i po ≈200 s (t=1557) palnik startuje: **0→7 Czyszczenie → 1 Rozpalanie** (przy braku płomienia 3 próby i alarm 139, jak w rundzie 39). Pętla pracy zamknięta: grzanie ↔ postój wg histerezy 0x2208/0x2291.
 - **Preset 180** (`PRESET=180 tools/pellet_cycle.py`, wartości z `docs/presety_modeli.csv`; zadana ręczna → 60 °C wg presetu): w modulacji PID rośnie +4 %/min (50→100 % po ≈14 min przy T=30 °C), moc wygładzona 30→93 %, **dmuchawa 52→72 %** zgodnie z charakterystyką 50/55/60/67/75 (interpolacja; przy mocy 93 % ≈72 %). Dla zestawu 10 było 32→40 % – różnica ok. +20 pkt, więc presety MUSZĄ być częścią zamiennika.
 - Skrypt `pellet_cycle.py` ma teraz opcje: `PRESET=<numer zestawu>`, `BT=<typ>`, `FOFF`, `TMAX`, `TSTEP`, `TDN`.
+
+### Runda 49 – dozowanie: zestaw 10 vs 180 [W emulacja]
+`PRESET=10|180 tools/dose_probe.py 130 1 30` (stan 5, ten sam uchyb, cykl `BO+0x270`=200 tików = 20 s): przy zadanej mocy 57 % (EE=57)
+| zestaw | Max Feeding (FA) | ON1 | ON2 = ON1·400/100 | wypełnienie cyklu 200 |
+|---|---|---|---|---|
+| 10 | 30 | 17 | 68 | **34 %** |
+| 180 | 45 | 25 | 100 | **50 %** |
+Wzór potwierdzony: ON1=⌊EE·FA/100⌋, ON2=ON1·0x370B/100; jednostka = tik palnika (0,1 s), więc ON2=100 = 10 s pracy podajnika na 20 s cyklu. Dla kotła 180 podajnik pracuje ~1,47× dłużej niż w zestawie 10 przy tej samej mocy – zgodnie z Max Feeding 45/30. Przy 100 % mocy: ON2 = 45·4 = 180 z 200 tików (90 % wypełnienia) w zestawie 180, 120 (60 %) w zestawie 10.
