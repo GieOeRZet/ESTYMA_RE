@@ -738,7 +738,7 @@ Tik CWU `0x08071D38` (10 Hz, jak cała pętla obiegów), obiekt **0x20022148**: 
 3. **Pompa CWU** (`0x08071EEC`) [W kod]: przy ładowaniu ON, gdy T źródła ≥ CWU + 0x2218 (5 °C), OFF przy T źródła ≤ CWU + 0x2218 − 1 °C (histereza 1 °C). Po zakończeniu ładowania pompa dobiega do 10 wywołań (1 s). **Zrzut ciepła:** gdy 0x2214 = 0 i T źródła ≥ CWU + 0x2218 oraz kocioł zgłasza przegrzanie (flaga +0x1C obiektu źródła, `0x0806EAF0`), pompa ON maks. 18000 tików (30 min) z dobiegiem do 1800 tików (3 min). **Twarde wyłączenie:** CWU > 10·0x201C → pompa OFF zawsze.
 4. **Cyrkulacja** (`0x08072004`) [W]: aktywna, gdy (program 2 i godzina komfortu z harmonogramu) lub program 3, **oraz CWU ≥ 40,0 °C** (stała 0x190). Cykl: licznik 0…600·(0x374C + 0x374B); **pierwsze 0x374C min przerwa, potem 0x374B min praca**. Zmierzone (program 3, CWU 51,6 °C, domyślne 10/2 min): wyjście **0x27E B0 0x04** i 0x3749 = 1 od 600 s do 720 s, potem nowy cykl. Przy CWU 38 °C licznik stoi na 0, cyrkulacja wyłączona [W]. Nieaktywna → licznik = 0, wyjście 0.
 5. **Antylegionella** (`0x08072066`, co 10 tików gdy 0x2297 = 1; przy 0x2297 = 0 flaga zerowana): czas z RTC (`HAL_RTC_GetTime` 0x08028F18, `GetDate` 0x08028FF8). **Start: dzień tygodnia RTC mod 7 = 2 (wtorek, RTC 1 = pon.) o 01:00:00** → flaga = 1. **Koniec:** CWU ≥ 0x201C (pkt 2) albo **po 10800 s (3 h)** (licznik 0x2A31 wywołań co 1 s) [W start: hak na RTC wtorek 01:00 → flaga 1, wynikowa 70; środa → brak]. Uwaga: warunek sekundy = 0 sprawdzany co 1 s, więc start nie jest gubiony.
-6. **Skala czujnika CWU** jest inna niż czujnika kotła (inna krzywa NTC): raw 2000 → 39,9 °C, 1800 → 42,7, 1600 → 46,7, 1400 → 51,6, 1200 → 57,1, 1000 → 63,3 °C [W]. (Wartości „°C” z rundy 63 to odczyty 0x2110 – są poprawne.)
+6. **Skala czujnika CWU** jest inna niż czujnika kotła (inna krzywa NTC). **Korekta (runda 83):** wartości podane tu pierwotnie (raw 1400 → 51,6 °C itd.) były mierzone przed ustaleniem filtra (6 s, stała czasowa ok. 8 s). Wartości ustalone: `docs/ntc2_cal.json` (raw 1408 → 55,5 °C, 1600 → 50,0, 2000 → 40,3). Wnioski rundy 80 bez zmian (cyrkulacja: przy raw 1400 CWU było ponad 40 °C, przy 2100 poniżej). (Wartości „°C” z rundy 63 to odczyty 0x2110 – są poprawne.)
 
 ### Runda 81 – solar: pompa, statusy, moc, czujniki [W kod + W emulacja]
 Tik solara `0x08073798` (obiekt 0x200221E0; wymaga 0x2108 = 1 i heartbeatu modułu 0x45), `tools/solar_probe.py`. Pola (baza 0x20022200): +0 = **0x3120 status**, +1 = 0x311C pompa, +0x1C..+0x22 = T1..T4 (**0x2109 kolektor, 0x2102 zasobnik, 0x2103 powrót, 0x2104**), +0x28 = **0x2101 moc [W]**, +0x2A = 0x2116 przepływ; parametry +0x2C.. = 0x3116 Δon (3), 0x3117 Δoff (2), 0x3118 ciepło właściwe (25), 0x3119 maks. zasobnika (70), 0x311A alarm maks. (90), 0x311B alarm min. (−34). Czujniki: moduł 0x45 TPDO3 w1/w2/w3, TPDO4 w0 (PROTOKOL §9b); skala NTC taka jak bufora/CWU (np. raw(400) kotła → 28,2 °C). Wyjście pompy: **0x445 B2 0x01**.
@@ -748,10 +748,26 @@ Kolejne reguły w każdym tiku (ostatnia pasująca wygrywa; temperatury w dC):
 2. T1 < T2 + 10·0x3117 → pompa 0, **status 0** [W: OFF przy 29,5 / 28,2].
 3. T2 > 10·0x3119 → pompa 0, **status 5** (zasobnik nagrzany) [W: przy T2 71,0 °C; 69,3 → status 0].
 4. T2 > 10·(0x3119 + 10) ∧ T1 < T2 → pompa 1, **status 7** (schładzanie zasobnika przez kolektor) [W: T2 108 °C, T1 51 °C]. Gdy status ∉ {0,1,5,7} i żadna z reguł 1–4 nie zachodzi → status 0.
-5. T1 < 10·(0x311B + 5) (−29 °C) → pompa 1, **status 3** (ochrona przed mrozem) [W kod; emulacja nie schodzi poniżej −2 °C].
+5. T1 < 10·(0x311B + 5) (−29 °C) → pompa 1, **status 3** (ochrona przed mrozem) [W: T1 −30,4 °C → status 3, pompa 1; −24,6 °C → status 0 (runda 83, druga krzywa NTC)].
 6. T1 > 10·(0x311A − 10) (80 °C) → pompa 1, **status 4** (przegrzanie kolektora – odbiór ciepła) [W: T1 92,2 °C].
 7. **Moc 0x2101** (gdy pompa = 1 i T1 ≥ T3): P [W] = (T1 − T3)[dC] · 0x2116 · 0x3118 / 60 (stała 0xB60B60B6 · 6 >> 40) – czyli przepływ w 0,1 l/min, ciepło właściwe w 0,1 kJ/(kg·K) [W: ΔT 68,0 K, 40, 25 → 11333 W; ΔT 39,0 → 6500]. Inaczej 0.
 8. Czujniki (`0x08073898`): status 1/2 czujnika T1/T2/T3 → **alarmy 40/41/42**, 0 → kasowanie; bez modułu kasuje 40–43 [W: alarm 40 przy raw 4094 na T1]. Czujnik w zwarciu (raw 0) czytany jest jako bardzo gorący (T1 → status 4, T2 → status 7) – jak w rundzie 78.
 
 ### Runda 82 – katalog wszystkich alarmów [W kod]
 Znaleziona tabela firmware **0x0805098C** (72 pary: kod alarmu → id tekstu UI). Uzupełnione kody, których nie było w dokumentacji: 8 (czujnik spalin), 20–23 (czujnik pokojowy obiegu), 24–27 (czujnik zasilania CO), 80–83 (przekroczenie maks. CO: T > maks. + 10 °C przez 120 s), 100–107/116–124 (moduły), 130, 200, 202 (drzwi), 204–206 (przepływomierz), 251–254 (bateria czujnika pokojowego: < 2000 przez 3 h). Przegląd wszystkich wywołań raise/clear/test: kody 7, 8, 43, 116–120, 124, 130, 200, 202, 204–206 **nie są zgłaszane** przez FW2213TK. Pełna tabela z warunkami i reakcjami: `ALARMY.md`, sekcja „Tabela zbiorcza”.
+
+### Runda 83 – przegląd i przyspieszenie narzędzi; druga krzywa NTC [W]
+Na prośbę użytkownika przejrzałem narzędzia i dokumentację pod kątem wydajności i poprawności.
+
+**Wydajność emulatora (profil instrukcji per funkcja):**
+- **70% instrukcji** zjadała `0x08024C58` (zapis emulacji EEPROM, strony 0x08008000/0x0800C000). Emulator mapował ten obszar jako zera, czyli „strona pełna”, więc każdy zapis przeszukiwał całe 16 KB. Poprawka `EMU_EE_FF=1` (strony 0xFF, strona 0 = VALID) zmniejsza liczbę instrukcji na krok z 2,47 mln do 0,74 mln.
+- `emu_start(count=…)` dokładał licznik do każdej instrukcji (~3× w mikroteście). Teraz `count=0` + timeout (`EMU_COUNT`, `EMU_TIMEOUT_S`).
+- **Weryfikacja:** 60 s pracy z CO2/CWU/buforem – 3059 ramek CAN identycznych bit w bit i 639 parametrów identycznych. Krok 1000 tików: **0,25 s → 0,14 s (1,8×)**.
+- Hak `UC_HOOK_MEM_READ` na peryferiach spowalnia wszystkie odczyty RAM (~3,5× w mikroteście). Wariant `mmio_map` (`EMU_MMIO=1`) daje kolejne ok. 25%, ale **zmienia przebieg** (pętla RCC_BDCR 0x08028AF4) – zostawiony jako opcja, domyślnie wyłączony.
+- Następny największy koszt: `0x0802117C` param_push_changed (49% instrukcji: pętla po 660 parametrach co tik) – to normalna praca firmware, nie artefakt.
+
+**Druga krzywa NTC** (`tools/ntc2_cal.py` → `docs/ntc2_cal.json`): czujniki CWU, bufora, solara i zasilania CO mają inną krzywą niż czujnik kotła (`ntc_cal.json`). Zakres od −30,4 °C (raw 3968) do 150 °C (raw ≤ 128); raw ≥ 4032 = błąd czujnika (odczyt 0). **Filtr czujnika:** stała czasowa ok. 8 s, ustalenie ok. 40 s (zmierzone: skok raw 3000 → 1600 daje 20,0 → 49,9 °C w 40 s). Wcześniej dwa razy pomyliłem skale (runda 80 pkt 6 – poprawione; runda 81 – progi liczone z odczytów, więc poprawne).
+
+**Nowa baza skryptów `tools/probe_base.py`:** klasa `Probe` (start, konfiguracja SDO z zapisem do RAM dla parametrów RO, temperatury w °C z właściwą krzywą dla kanału, heartbeat i TPDO modułów, hak alarmów, stan bitu wyjścia z ostatniej ramki, log tylko zmian). Zastępuje ok. 20 kopiowanych linii w każdym `*_probe.py`. Test: ochrona solara przed mrozem (status 3) – potwierdzona.
+
+**Indeks narzędzi:** `tools/README.md` (146 skryptów; rdzeń, zmienne środowiska, pozostałe z datą ostatniej zmiany i opisem).

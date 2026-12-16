@@ -2,6 +2,7 @@
 vTaskDelayUntil (0x080677C2) zastapione: przesuwa prev i licznik ticków, zwraca natychmiast. Zbiera ramki TX z czasem symulacji."""
 import sys;sys.path.insert(0,'/home/user/estyma_re/tools')
 from canlog import *
+import os
 DELAYUNTIL=0x080677c2
 TICKBASE=u32(((0x080677de+4)&~3)+0x570)
 class Sim:
@@ -29,7 +30,10 @@ class Sim:
         if not s.started:
             u.reg_write(UC_ARM_REG_LR,0x08001001);pc=0x08072c94|1;s.started=True
         else: pc=u.reg_read(UC_ARM_REG_PC)|1
-        try: u.emu_start(pc,0x08001000,count=maxins)
+        # count>0 dokleja licznik do KAZDEJ instrukcji (~3x wolniej); zatrzymanie i tak robi delay_hook (emu_stop).
+        # EMU_COUNT=1 przywraca stary limit instrukcji (bezpiecznik na zawieszenie).
+        cnt=maxins if os.environ.get('EMU_COUNT','0')=='1' else 0
+        try: u.emu_start(pc,0x08001000,count=cnt,timeout=int(os.environ.get('EMU_TIMEOUT_S','600'))*1000000)
         except UcError as ex: print('ERR',ex,hex(u.reg_read(UC_ARM_REG_PC)))
     def inject(s,fid,data,dlc=8):
         """wstrzykuje ramke RX miedzy krokami (zachowuje kontekst zadania)"""
