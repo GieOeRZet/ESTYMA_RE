@@ -1,4 +1,4 @@
-# Pseudokod całego sterownika (FW2213TK) – opis spójny (runda 84)
+# Pseudokod całego sterownika (FW2213TK) – opis spójny (runda 84, audyt runda 89: `AUDYT_SPOJNOSCI.md`)
 
 Cel: jeden dokument, z którego da się napisać zamiennik. Zebrane z `SPECYFIKACJA_ZAMIENNIKA.md` (wartości i progi), `LOGIKA_PALNIKA.md` (dowody, rundy 1–83), `ALARMY.md`, `PROTOKOL_CAN.md`. Znaczniki: [W] potwierdzone kodem lub emulacją, [Ś] wnioskowane, [N] niepewne. Parametry oznaczone numerem SDO (np. `0x2003`); wartości domyślne/zestawu 180 w nawiasie.
 Jednostki: temperatury wewnętrznie w **dC** (0,1 °C), parametry temperatur w °C (porównania `10·param`). Tik logiki = **0,1 s**.
@@ -117,7 +117,8 @@ Stany: 0 Postój, 1 Rozpalanie, 2 Rozżarzanie, 5 Modulacja, 6 Wygaszanie, 7 Czy
 
 ```
 co przebieg:
-  if alarm in {4, 6, 51, 200, 201}: stan = 10                     # blokada (petla 0x08062C00..0x08062C2A)
+  start (zimny): stan = BKPSRAM[BO+0x1A8] ; brak waznego zapisu -> stan = 6   # 0x08063FC2 [W kod]
+  if alarm in {4, 6, 51, 200, 201}: stan = 10                     # blokada (petla 0x08062C00..0x08062C2A); 200 niezglaszany; 131/139/140 ustawia sam palnik
   if modul IO BIG offline (alarm 110): stan = 0 natychmiast        # bez wygaszania; po powrocie -> 6
   switch stan (pellet):
    0: wyjscia off;            if mode == 3: stan = 7
@@ -131,10 +132,14 @@ co przebieg:
       (wczesniejszy opis: ruch 0x228B (120 s) x 0x2258, ~380 s w emulacji - zgodny z powyzszym dla 0x2258 = 3)
       0x2151 "Grate silence mode" = 1 w oknie ciszy 0x3508..0x3509 blokuje jedna sciezke startu ruchu (0x080634B6) [W kod];
       w emulacji ruchy przy 0/112/232 s nadal wystepuja (tylko 2 s przerwy) - efekt praktyczny [N]
-   1: zapalarka ON (podgrzew 0x370D = 30 s), dawka wstepna 0x2256 (15 s), dmuchawa 0x2289 (30 %), moc 30 %
-      plomien (jasnosc > 0x226A = 20 przez 51 probek) -> stan = 2
-      brak plomienia po 600 s -> stan = 7 i ponowna proba; 3 nieudane -> alarm 139, stan = 10
-   2: dmuchawa 0x3704 (40 %), moc 30 %;  po 60 s -> stan = 5
+   1: (0x080634FE [W kod]) wejscie: proby BO+0x268++ ; t = tiki w stanie
+      t == 0: podajnik zasobnika ON przez 0x2256*10 tikow (proba 1), /2 (proba 2), /3 (proba 3)
+      t == 5: zapalarka ON ;  t == 20: podajnik palnika ON przez 0x2256*10 + 200 tikow
+      dmuchawa 0x2289: proba 1 od t >= 0x370D*10 (podgrzew), kolejne od t >= 10 ; moc (wskaznik) 30 %
+      t > 0x370C*600 and plomien (jasnosc > 0x226A przez 51 probek) -> proby = 0, stan = 2
+      t >= 6001 (600 s) -> nieudane: stan = 7 (ponowna proba: bez rusztu, ~40 s) ; 3 nieudane -> alarm 139, stan = 10
+   2: (0x08063C04 [W kod]) dmuchawa 0x3704 ; dozowanie ON1 = 0x2257*0x299A/100 (zasobnik), ON2 = ON1*0x370B/100 (palnik), cykl BO+0x270
+      moc (wskaznik) 30 % ;  po 0x2290*600 tikach (domyslnie 1 min) -> stan = 5
    5: moc = regulator (sec. 4); dozowanie (sec. 5); dmuchawa = charakterystyka (sec. 6); ruch rusztu co 60 s przez 0x3003*0,1 s
       brak plomienia >= 3001 tikow (5 min) -> alarm 140, stan = 10
       tlen < 5 % (modul lambda) przez 15 min -> alarm 203 (informacyjny)
@@ -150,10 +155,10 @@ co przebieg:
            (przy aktywnym zadaniu: 6 -> 7 czyszczenie -> 1)
       licznik >= 36001 tikow (1 h) -> alarm 131, stan 10
   10: wszystkie wyjscia palnika off; wyjscie po skasowaniu/potwierdzeniu alarmu
-drewno (typ 1): 1 (dmuchawa 0x3005 = 20 %, 600 s) -> 2 (0x3006 = 30 %, 180 s) -> 5 (dmuchawa stala 0x3000 = 70 %, bez PID)
+drewno (typ 1): 1 (dmuchawa 0x3005 = 20 %, 600 s) -> 2 (0x3006 = 30 %, 180 s i plomien) -> 5 (dmuchawa stala 0x3000 = 70 %, bez PID)
                 mode 2 -> 8 podtrzymanie (0x3007/0x3717 = 20 %, pauza 0x3715/0x3716); brak plomienia 30 min w stanie 2 -> alarm 140
-   8 (podtrzymanie/pauza, 0x08063B42) [W kod, runda 87]: trwa 0x3715 min (600 tikow/min; 0 = stan przejsciowy, zgodnie z 5 -> 8 -> 0
-      po ~100 tikach); podajnik zasobnika ON = 2*(0x2257*0x3716/100), OFF = 2*cykl[BO+0x270] - ON (0 gdy ON >= cykl);
+   8 (podtrzymanie/pauza, 0x08063B42) [W kod, runda 87]: trwa 0x3715 min (600 tikow/min; 0 = stan przejsciowy);
+      wyjscie ze stanu 8 na drewnie (-> 0 / 5 / zostaje) nieustalone [N, AUDYT C1]; podajnik zasobnika ON = 2*(0x2257*0x3716/100), OFF = 2*cykl[BO+0x270] - ON (0 gdy ON >= cykl);
       podajnik palnika ON2 = ON*0x370B/100 ; dmuchawa = 0x3717 (<= 100 %)
 drewno->pellet (typ 2): jak drewno; po bledzie spalania (alarm 140) zapis 0x299F = 0 i cykl pellet
 ```

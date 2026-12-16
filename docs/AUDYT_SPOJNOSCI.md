@@ -1,0 +1,53 @@
+# Audyt spójności dokumentacji (runda 89, 2026-12-16)
+
+Zakres: `SPECYFIKACJA_ZAMIENNIKA.md` (SPEC), `PSEUDOKOD_STEROWNIKA.md` (PSEUDO), `LOGIKA_PALNIKA.md` (LOGIKA, dziennik rund 1–88), `SPECYFIKACJA_STEROWANIA.md`, `REGULATORY_PID.md`, `ALARMY.md`.
+Metoda: porównanie twierdzeń między dokumentami. Każdą sprzeczność rozstrzygam kodem (adres instrukcji), a gdy kod nie wystarcza, oznaczam ją jako otwartą.
+
+**Zasada od tej rundy:** źródłem prawdy są **SPEC + PSEUDO**. LOGIKA to dziennik dochodzenia (dowody, historia) i może zawierać tezy już obalone, oznaczone niżej. `SPECYFIKACJA_STEROWANIA.md` jest nieaktualna (rundy ≤ 30).
+
+## A. Sprzeczności rozstrzygnięte i poprawione w SPEC/PSEUDO
+
+| # | Twierdzenie | Sprzeczne z | Rozstrzygnięcie (dowód) |
+|---|---|---|---|
+| A1 | SPEC/PSEUDO: stan 2 pellet „60 s → 5” (stała) | LOGIKA r.36 (0x2290 bez wpływu na **drewno**); real kocioł 0x2290 = 2 min | Handler pellet `0x08063C04`: koniec, gdy licznik ≥ **0x2290 · 600** tików (`0x08063C4C ldrb [BO+0x10E]`, `smulbb 0x258`). 60 s to tylko domyślne 0x2290 = 1. U użytkownika 120 s. [W kod] |
+| A2 | SPEC/PSEUDO: w stanie 2 „moc 30 %”, bez dozowania | kod `0x08063C04` | W stanie 2 **jest dozowanie**: zasobnik ON1 = 0x2257 · **0x299A** (Incandescing fuel, 20 %) / 100, palnik ON2 = ON1 · 0x370B / 100, w cyklu BO+0x270; dmuchawa 0x3704. Moc 30 % to tylko wskaźnik 0x4005 (bufor 20 próbek zablokowany na 30). [W kod] |
+| A3 | SPEC/PSEUDO: stan 1 „płomień potwierdzony → 2” | kod `0x080634FE` | Detektor jest pytany dopiero po **0x370C · 600** tików (Min fire up time, domyślnie 1 min, `0x0806360C`). Wcześniejszy płomień nie skraca stanu 1. [W kod] |
+| A4 | SPEC/PSEUDO: stan 1 „dawka wstępna 0x2256 (15 s)” | kod `0x08063546..0x080635A4` | Dawka zależy od numeru próby: 1 → 0x2256 · 10 tików, 2 → ½, 3 → ⅓ (podajnik zasobnika, wyjście BO+0x10). Podajnik palnika (BO+0x30) od tiku 20 przez 0x2256 · 10 + 200 tików. Zapalarka ON w tiku 5. Dmuchawa 0x2289: w 1. próbie po 0x370D · 10 tików (podgrzew), w kolejnych od tiku 10. [W kod] |
+| A5 | LOGIKA r.38: nieudane rozpalanie „1 → 7 → 6 → 0 → nowa próba” | LOGIKA r.39 (emulacja naturalna: 7 → 1 → 7 (40 s) → 1) | Prawdziwa jest r.39. W stanie 7 przejście do 6 wymaga płomienia **przy liczniku prób = 0** (`0x08063456..0x08063462`), a przy ponownej próbie licznik > 0. Sekwencja z r.38 to artefakt wymuszania flagi `BO+0x1DB` pokiem. Ponowna próba: czyszczenie bez ruchów rusztu, dmuchawa 0x2289, ~40 s. [W kod + emulacja] |
+| A6 | PSEUDO §3: blokada „alarm in {4, 6, 51, 200, 201}”; PSEUDO §14 / SPEC §9: „4, 6, 51, 131, 139, 140, 201” | ALARMY (200 nigdy niezgłaszany) | Oba mechanizmy istnieją. (a) Pętla `0x08062C00..C2A` testuje 4, 6, 51, 200, 201; kod 200 jest w zbiorze, ale FW2213 go nie zgłasza. (b) Palnik sam przechodzi do 10 przy 131, 139, 140. W SPEC/PSEUDO teraz jedna, połączona lista. [W kod] |
+| A7 | SPEC: brak zachowania po zaniku zasilania | LOGIKA (zimny start → 6), `0x08063FC2` | Przy starcie stan odtwarzany z BKPSRAM (`[BO+0x1A8]`). Flaga zapisu = 0 daje stan **6** (zachowawcze wygaszanie po zaniku zasilania). Dopisane do SPEC §3a i PSEUDO. [W kod] |
+| A8 | SPEC §3b drewno: „2 (180 s) → 5” | Ghidra/r.46 (`0x08063026`) | 2 → 5 po 1800 tikach **i** płomieniu. Bez płomienia stan 2 trwa do 18000 tików (30 min), potem alarm 140. [W kod + emulacja r.46] |
+| A9 | SPEC nagłówek: „Zebrane z LOGIKA (rundy 1–57)” | stan faktyczny (rundy 1–89) | Poprawione. |
+| A10 | SPEC §5/§9a: „ON2 = 4×ON1” | real kocioł 0x370B = 150 % | 4× to tylko preset 180 (0x370B = 400). Wzór ogólny ON2 = ON1 · 0x370B / 100. Poprawione w §9a. |
+
+## B. Tezy obalone w LOGIKA (dziennik), nie korzystać
+
+| Sekcja LOGIKA | Teza | Zastąpiona przez |
+|---|---|---|
+| „KOREKTA NAZW STANÓW” r.5 | 1 → 2 po stałym timeoucie 10 min; stan 2 trwa do zdjęcia żądania | r.39 (pellet: 1 → 2 po płomieniu, 600 s to limit próby) i A1. Pomiary r.4–13 były na **drewnie** (harness pisał 0x299F = 1, r.87). |
+| „Stan 7 … martwe etykiety” r.5/8, „Czyszczenie siedzi w stanie 1” r.14 | stany 6 i 7 nie są ustawiane; czyszczenie to podfaza stanu 1 | r.37 (zapisy 6 i 7 istnieją) i r.88 (stan 7 `0x080633C6`). Kod z r.14 (`0x0806340A..0x080634FA`) to handler stanu 7, nie ogon rozpalania. |
+| „Wyjście z modulacji” r.6, tabela „Cykl 0→1→2→5→8→0” r.10, r.12–13 | gaszenie 5 → 8 → 0; normalna praca 5 ⇄ 8 | Dotyczy **drewna**. Pellet: mode 2 → 8 → (po 0x3715) 6 → 0; mode 1 → 6 (r.40, r.87). |
+| r.10 wiersz 1→2 | „zawsze timeout 6001 tików, niezależnie od płomienia” | drewno: tak; pellet: A3 |
+| r.36 opis stanu 8 | „podajnik palnika ON = MaxFeeding · PausePower / 100, magazynu ON · 0x370B / 100” | r.87: zasobnik ON = 2 · 0x2257 · 0x3716 / 100, palnik ON · 0x370B / 100 (nazwy wyjść były zamienione) |
+| r.37 opis stanu 6 | „po 600 tikach dmuchawa 100 %” | r.87: 600 tików **bez płomienia**, liczone po oknie 120 s |
+| r.38 | sekwencja 1 → 7 → 6 → 0 | A5 |
+| „Detektor płomienia i rozpalanie” | „po 0x1771 wywołań → 0x1DB, próba ≥ 3 → alarm 0x8B” | zgodne z kodem, dokładne czasy w A3/A4 |
+| r.8 | 0x2999 „Burner max continuous work time” odrzucony | parametr **jest czytany** w `0x08062C9A` (porównanie licznika z 60 · 0x2999), skutek nieustalony (C2) |
+
+`SPECYFIKACJA_STEROWANIA.md` (indeks z procentami, rundy ≤ 30): nieaktualny w całości, np. „stany 3/4/6/7/9 nie ustawiane w kodzie”. Dopisany baner.
+
+## C. Otwarte (kod nie rozstrzyga bez dalszej pracy)
+
+| # | Kwestia | Co wiadomo | Jak domknąć |
+|---|---|---|---|
+| C1 | Drewno, wyjście ze stanu 8 | r.6: 8 → 0 po ~100 tikach (mode 1); r.13: 8 ⇄ 5 (mode 3/2); r.43: zostaje w 8; PSEUDO: „0 = przejściowy 5 → 8 → 0” | przeczytać dyspozytor drewna `0x08063F88` (gałąź stanu 8) |
+| C2 | 0x2999 Burner max continuous work time | `0x08062C9A`: flaga = licznik < 60 · 0x2999 (bajt `[r7]`), reszta zapisana w `[r7+4]` | prześledzić czytelników flagi `[r7]` |
+| C3 | Pola `BO+0x269` i `BO+0x285` w stanie 7 | 0x269 zerowany w 1/2/5, warunkuje dmuchawę 100 %; 0x285 zapisywany w `0x08062C56`, czytany też w stanie 6 i w `0x0804D15E` (GUI?) | przeczytać `0x08062C56` |
+| C4 | 0x2273 Burner blower correction | czytany w `0x08063F42` (`0x08063F24` zapisuje BO+0x4E), brak w SPEC | przeczytać `0x08063F24` |
+| C5 | Efekt 0x2151 w stanie 7 | kod: blokuje start ruchu w oknie ciszy; emulacja r.87: ruchy nadal są | sprawdzić, czy ruchy z r.87 nie pochodzą z innej ścieżki (np. `0x0806441E` przy wejściu) |
+
+## D. Sprawdzone, bez sprzeczności
+
+- Pompa kotła ON ≥ 0x2207 − 10, OFF < 0x2207 − 12 (wygląda dziwnie, ale tak jest w kodzie: `0x08068CAC sub #0xa`, `0x08068CB8 subs #0xc`).
+- PID (SPEC §4 = PSEUDO §4 = REGULATORY_PID r.28–31), dozowanie (§5 = r.49), dmuchawa (§6 = r.48), mode (§2 = r.45), stan 6 (r.87), stan 8 pellet (r.87), alarm 203 (ALARMY = PSEUDO: tlen < 5,0 %, 9001 tików ≈ 15 min).
+- Wartości parametrów w SPEC/PSEUDO kontra `parametry.csv` i presety: `tools/doc_consistency.py` (r.87), bez rozbieżności.

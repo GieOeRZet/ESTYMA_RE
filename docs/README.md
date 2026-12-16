@@ -3,7 +3,7 @@
 Cel projektu: **pełny reverse engineering** firmware `FW2213TK` (panel/sterownik Estyma igneoTOUCH) tak, aby na jego podstawie dało się zbudować własny sterownik (z danych: sprzęt, protokół, logika, wzory, parametry). **Na razie NIE budujemy softu** – tylko analiza i dokumentacja. Nie dodawać niczego, o co użytkownik nie prosił.
 
 ## Szybki start dla nowej sesji
-0. **Najpierw przeczytaj `SPECYFIKACJA_ZAMIENNIKA.md`** – skondensowana specyfikacja całej logiki (palnik, PID, dozowanie, pompy, CO, bufor, CWU, solar, paliwo, alarmy, wyjścia). Szczegóły i dowody: `LOGIKA_PALNIKA.md` (dziennik rund 1–83), alarmy: `ALARMY.md` (tabela zbiorcza 72 kodów), CAN: `PROTOKOL_CAN.md`, parametry wg konfiguracji: `PARAMETRY_KONFIGURACJE.md`.
+0. **Najpierw przeczytaj `SPECYFIKACJA_ZAMIENNIKA.md`** – skondensowana specyfikacja całej logiki (palnik, PID, dozowanie, pompy, CO, bufor, CWU, solar, paliwo, alarmy, wyjścia). Szczegóły i dowody: `LOGIKA_PALNIKA.md` (dziennik rund 1–89; tezy obalone: `AUDYT_SPOJNOSCI.md` §B), alarmy: `ALARMY.md` (tabela zbiorcza 72 kodów), CAN: `PROTOKOL_CAN.md`, parametry wg konfiguracji: `PARAMETRY_KONFIGURACJE.md`.
 1. Plik: `docs/FW2213TK.bin` (sha256 `1d679d68…c5071`), surowy obraz Cortex-M4/Thumb-2, **baza 0x08010000** (offset pliku + 0x08010000). Bootloader (0x08000000–0xFFFF) poza plikiem.
 2. Narzędzia: **`tools/README.md`** (indeks 146 skryptów). Rdzeń: `fwlib.py` (BASE, dis, func_start), `emu.py`/`boot.py`/`sched.py` (emulator Unicorn: `Sim().run_estyma(ticków)`, `inject`, `sdo_read/sdo_write`, ramki TX w `sm.frames`). **Nowe skrypty pisać na `tools/probe_base.py`** (klasa `Probe`: konfiguracja, temperatury w °C z właściwą krzywą NTC, heartbeat modułów, alarmy, wyjścia).
 3. Emulacja: 1000 tików ≈ 1 s, logika 10 Hz, krok ≈ 0,14 s czasu rzeczywistego (runda 83). Przed `inject` zawsze `run_estyma(2000+)`. Haki pamięci Unicorn: **tylko wąskie zakresy** (szeroki zakres 0x20023F6A–0x200246CA i bloki IT psują emulację – runda 65); domyślnie hak kodu. Moduły CAN muszą nadawać heartbeat, inaczej logika nie czyta swoich parametrów.
@@ -29,6 +29,7 @@ Cel projektu: **pełny reverse engineering** firmware `FW2213TK` (panel/sterowni
 | `ANALIZA_FUNKCJI.md` | pseudokod odtworzony: krzywa grzewcza CO, biblioteka pomocnicza | wysoka/średnia |
 | `FUNKCJE.md`, `func_param_xref.json` | katalog funkcji: które parametry czyta/zapisuje (z emulacji) | wysoka co do dostępu, niepełna |
 | `SPECYFIKACJA_ZAMIENNIKA.md` | **specyfikacja zamiennika – punkt wejścia** |
+| `AUDYT_SPOJNOSCI.md` | audyt sprzeczności między dokumentami (runda 89): rozstrzygnięcia, tezy obalone, otwarte |
 | `PSEUDOKOD_STEROWNIKA.md` | pseudokod całego sterownika w kolejności pętli 10 Hz | [W]/[Ś] w tekście | [W]/[Ś]/[N] w tekście |
 | `ALARMY.md` | tabela zbiorcza 72 alarmów (warunek, kasowanie, reakcja) | wysoka |
 | `PARAMETRY_KONFIGURACJE.md`, `param_reads/` | które parametry są czytane w której konfiguracji | wysoka |

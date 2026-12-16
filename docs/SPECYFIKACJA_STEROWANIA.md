@@ -1,5 +1,7 @@
 # Specyfikacja sterowania kotła (do wymiany sterownika) – indeks i stan RE
 
+> **NIEAKTUALNE (stan z rund ≤ 30).** Obowiązujący opis: `SPECYFIKACJA_ZAMIENNIKA.md`, `PSEUDOKOD_STEROWNIKA.md`; audyt: `AUDYT_SPOJNOSCI.md`.
+
 Cel: zastąpić oryginalny sterownik. Ten plik to mapa: co jest rozebrane, gdzie to leży, czego brakuje. Pewność: [W] potwierdzone w kodzie/emulacji, [Ś] wnioskowane, [N] niepewne. Oceny % są szacunkowe (nie mierzone).
 
 | Obszar | Gdzie opisane | Stan | Luki |

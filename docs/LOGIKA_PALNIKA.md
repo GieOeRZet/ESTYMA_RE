@@ -1,4 +1,7 @@
 # Logika palnika / kotła – ustalenia z emulacji (stan: w toku)
+
+> **Dziennik dochodzenia (rundy 1–89).** Obowiązujący opis: `SPECYFIKACJA_ZAMIENNIKA.md` i `PSEUDOKOD_STEROWNIKA.md`. Tezy obalone w tym pliku (m.in. rundy 5, 6, 8, 10, 12–14, 36–38): `AUDYT_SPOJNOSCI.md` §B. Pomiary rund 4–36 z harnessów zapisujących 0x299F = 1 dotyczą **drewna**.
+
 Wszystko z analizy statycznej + emulacji Unicorn (bez sprzętu). Pewność: Ś = średnia, N = niska.
 
 ## Obiekty i adresy [W = zweryfikowane w emulatorze]
