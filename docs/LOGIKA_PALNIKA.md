@@ -526,3 +526,6 @@ Wszystko w kotle zależy od konfiguracji i funkcji. Wniosek „0x3010/0x3012/0x2
 
 ### Runda 54 – obiekt rusztu: funkcja żądania ruchu `0x0806424C` [W kod]
 `0x0806424C(obj, czas)`: ruch jest żądany tylko gdy **flaga „włączony” `[obj+0xA]==1`** (źródło flagi – parametr/konfiguracja, jeszcze nieustalone) i nie trwa już ruch (`[obj+0x2D]`); wtedy ustawia `[obj+0x2D]=1` i zapisuje czas ruchu `[obj+0xE]=czas`. Wykonanie ruchu to maszyna `0x0806426C` (wyjście przez obiekt `+0x10`, `0x08028130/38/3C`; czas ×5 → rozdzielczość 0,1 s→0,5 s?). Zgodnie z uwagą użytkownika ruch rusztu zależy więc od flagi konfiguracyjnej obiektu rusztu, nie tylko od 0x3003 – do zbadania: co ustawia `[obj+0xA]` (kandydaci: 0x218A „Is grate cleaning on”, 0x2276, 0x2279 test rusztu).
+
+### Runda 55 – co włącza ruszt: `[obj+0xA]` = parametr 0x218A [W]
+Obiekt rusztu leży w `BO+0xB4`; `[obj+0xA]` = `BO+0xBE` = **0x218A „Is grate cleaning on”** (z MAPA_POL_OBIEKTOW: `+0xBE`). Zakres parametru w tabeli: **min 1, max 1, domyślnie 1** – w tym wydaniu nie da się go wyłączyć (stale „włączony”). Czyli ruch rusztu w modulacji zależy od 0x3003 (>0), a nie od konfiguracji ON/OFF; „Grate silence mode” 0x2151 i interwały 0x3010/0x3012 nadal nieczytane w testowanych konfiguracjach (sprawdzane w przeglądzie drewna).
