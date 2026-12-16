@@ -24,7 +24,7 @@ def start(boiler_temp_c=15, cwu_temp_c=10, flame_after_step=5, steps=100, step_t
     u.mem_write(0x20020f5b, bytes([1]))                     # boiler on/off
     u.mem_write(0x200210b6, struct.pack('<H',80))            # manual temp 80C
     sm.run_estyma(2500)
-    sm.sdo_write(10655, 1)                                   # "Burning type" przez SDO 0x604
+    sm.sdo_write(10655,int(__import__('os').environ.get('BT','1')))                                   # "Burning type" przez SDO 0x604
     # faza 1: tylko obecnosc modulu, bez plomienia - pozwala mode naturalnie dojsc do 3
     for _ in range(10):
         sm.inject(0x756,b'\x05',1)

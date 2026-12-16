@@ -21,7 +21,7 @@ def tk(T):
 sm.sdo_write(8194,3);sm.sdo_write(8453,1);sm.sdo_write(8292,3)
 for _ in range(5): tk(300)
 u.mem_write(BO+0x1cb,bytes([0]));u.mem_write(BO+0x11c,bytes([0]))
-sm.sdo_write(10655,1)
+sm.sdo_write(10655,int(__import__('os').environ.get('BT','1')))
 for i in range(1000): tk(300+min(i,300))
 print('READ');[print(k,dict(v.most_common(6))) for k,v in R.items()]
 print('WRITE');[print(k,dict(v.most_common(6))) for k,v in W.items()]

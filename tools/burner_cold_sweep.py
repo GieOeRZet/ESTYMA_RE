@@ -26,7 +26,7 @@ def inp(rdC):
         if r0<=rdC<=r1: return t0+(t1-t0)*(rdC-r0)/(r1-r0) if r1>r0 else t0
     return tab[-1][1] if rdC>tab[-1][0] else tab[0][1]
 print('cal low',tab[:4],flush=True)
-sm.sdo_write(10655,1)
+sm.sdo_write(10655,int(__import__('os').environ.get('BT','1')))
 for _ in range(10): tk(inp(580),False)
 u.mem_write(BO+0x1cb,bytes([0]));u.mem_write(BO+0x11c,bytes([0]))
 ev=[];last={}

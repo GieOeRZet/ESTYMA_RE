@@ -18,7 +18,7 @@ def tk(T):
     sm.run_estyma(1000,maxins=4_000_000_000)
 for _ in range(5): tk(30)
 u.mem_write(BO+0x1cb,bytes([0]));u.mem_write(BO+0x11c,bytes([0]))
-sm.sdo_write(10655,1)
+sm.sdo_write(10655,int(__import__('os').environ.get('BT','1')))
 for t in range(1000):
     tk(40)
     if t%20==0:

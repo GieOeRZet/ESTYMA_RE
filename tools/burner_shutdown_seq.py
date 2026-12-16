@@ -5,7 +5,7 @@ from unicorn import UC_HOOK_MEM_WRITE
 from unicorn.arm_const import UC_ARM_REG_PC
 sm=Sim();u=sm.e.uc
 u.mem_write(0x20020f5b,bytes([1]));u.mem_write(0x200210b6,struct.pack('<H',80))
-sm.run_estyma(2500);sm.sdo_write(10655,1)
+sm.run_estyma(2500);sm.sdo_write(10655,int(__import__('os').environ.get('BT','1')))
 for _ in range(10): tick(sm,flame=False)
 u.mem_write(BO+0x1cb,bytes([0]));u.mem_write(BO+0x11c,bytes([0]))
 for _ in range(5): tick(sm,flame=True)

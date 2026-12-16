@@ -17,7 +17,7 @@ def probe(skip_mode_overwrite=False, ticks=30000, step=3000):
     u.mem_write(BO+0xf2, bytes([3]))   # mode=3 (wariant wymagany przez handler stanu 0)
     u.mem_write(BO+0x1cb, bytes([0]))  # odblokowanie
     u.mem_write(BO+0x15a, bytes([0]))
-    sm.sdo_write(10655, 1)  # "Burning type" przez prawdziwa ramke SDO 0x604
+    sm.sdo_write(10655,int(__import__('os').environ.get('BT','1')))  # "Burning type" przez prawdziwa ramke SDO 0x604
     out=[]
     for i in range(ticks//step):
         sm.run_estyma(step)
