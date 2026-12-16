@@ -81,6 +81,10 @@ Uzupełnienie (runda 64): pompa ładowania bufora = ładowanie ∧ T kotła ≥ 
 ## 8b. CWU – progi [W]
 Temperatura wynikowa 0x201A wg programu CWU (komfort 0x2010=45 / eco 0x2012=30 / harmonogram). Ładowanie startuje gdy CWU < wynikowa − 0x2212 (5), kończy przy CWU ≥ wynikowa. W czasie ładowania zapotrzebowanie dla kotła = wynikowa + 0x2216 (5), pompa CWU wg §7.
 
+- **Pompa CWU** [W kod, runda 80]: ON przy ładowaniu, gdy T kotła ≥ CWU + 0x2218 (5 °C); OFF przy ≤ CWU + 0x2218 − 1. Zrzut ciepła do CWU przy przegrzaniu kotła (maks. 30 min). CWU > 0x201C (70 °C) → pompa OFF zawsze.
+- **Cyrkulacja** [W]: tylko program 3 (albo 2 w godzinach komfortu) i CWU ≥ 40 °C; cykl 0x374C min przerwy (10) + 0x374B min pracy (2); wyjście 0x27E B0 0x04.
+- **Antylegionella 0x2297** [W]: wtorek 01:00 (RTC) → wynikowa = 0x201C (70 °C), zapotrzebowanie 75 °C; koniec przy CWU ≥ 70 °C albo po 3 h.
+
 ## 8c. Funkcje dodatkowe (rundy 65–68) [W]
 - **Kaskada (master 0x350C=1):** sterowana buforem. Poziom 0→1 przy ładowaniu bufora; w górę co 0x3517 min, gdy energia < 0x3515 lub góra < 0x2280; w dół co 0x3518 min, gdy energia > 0x3516 i góra > 0x2280 (min. 1); bez ładowania poziom 0. Kocioł n pracuje (zadana = 0x2211), gdy poziom ≥ jego 0x3511..0x3514, inaczej zadana 7 (wył.).
 - **Lato:** uśredniona T zewn. ≥ 0x372A → lato; ≤ 0x372A − 2 → zima.
