@@ -4,7 +4,7 @@ import sys,struct;sys.path.insert(0,'/home/user/estyma_re/tools')
 from burner_full_cycle import *
 sm=Sim();u=sm.e.uc
 u.mem_write(0x20020f5b,bytes([1]));sm.run_estyma(2500)
-for p,v in ((0x2107,1),(0x2105,1),(8194,3),(8195,65)): sm.sdo_write(p,v)
+for p,v in ((0x2107,1),(0x2105,1),(8194,2),(8195,65)): sm.sdo_write(p,v)
 L={}
 def tk(top,bot,Tk=60):
     for n in (0x56,0x45): sm.inject(0x700+n,b'\x05',1)
@@ -17,11 +17,11 @@ def tk(top,bot,Tk=60):
     sm.inject(0x4c5,struct.pack('<4H',2500,raw(int(bot*10)),2500,2500))
     sm.frames.clear();sm.run_estyma(1000,maxins=4_000_000_000)
     for (ts,fid,dlc,d) in sm.frames: L[fid]=bytes(d[:dlc]).hex()
-seq=[t for t in range(30,91,2)]+[t for t in range(90,29,-2)]
+seq=[t for t in range(40,91,1)]+[t for t in range(90,39,-1)]
 for _ in range(5): tk(40,30)
 prev=None
 for top in seq:
-    for k in range(10): tk(top,top-15)
+    for k in range(6): tk(top,top-15)
     st=u.mem_read(BO+0x11c,1)[0]
     r=(sm.sdo_read(0x2112),sm.sdo_read(0x2113),sm.sdo_read(0x3174),sm.sdo_read(0x2211),sm.sdo_read(0x2004),L.get(0x256),L.get(0x445))
     print('top',top,'stanPal',st,'mode',u.mem_read(BO+0xf2,1)[0],'odczyt top/bot',r[0],r[1],'energia%',r[2],'needed',r[3],'zad_kotla',r[4],'0x256',r[5],'0x445',r[6],flush=True)

@@ -66,6 +66,9 @@ Interpolacja liniowa charakterystyki 0x2261–0x2265 na poziomach mocy 20/40/60/
 ## 8. Obwody CO [W]
 Tryb ręczny (0x2146.. temp.) lub pogodowy: krzywa −20 °C→55, −10→50, 0→45, +10→30 °C, max 70 (interpolacja liniowa), korekta pokojowa (współczynnik 6), obniżenie eco 5 °C. `CH needed temp` = calc + 0x22B1 (10 °C) → zapotrzebowanie dla kotła. Harmonogramy tygodniowe (programy 0x2065..). Szczegóły: ANALIZA_FUNKCJI.md.
 
+## 8a. Bufor i zadana kotła [W]
+Ładowanie bufora startuje gdy góra < 0x2114 (45 °C), kończy gdy dół ≥ 0x2115 (65 °C). W czasie ładowania zapotrzebowanie = 0x2115 + 0x299B (20) = 85 °C. Program kotła auto (0x2002=2): zadana 0x2004 = max(zapotrzebowań CO/CWU/bufor), obcięta do 80 °C, bez zapotrzebowania 60 °C; program ręczny (3): 0x2003. Energia bufora 0x3174 liniowo 0–100 % (≈33–72 °C odczytu góry). Czujniki: CAN IO 0x45 (PROTOKOL_CAN §9b).
+
 ## 9. Alarmy kluczowe [W]
 139 nieudane rozpalanie (3 próby); 140 brak płomienia/opału (stan 5: 300 s; drewno stan 2: 30 min); 131 błąd wygaszania; 203 niski tlen (moduł lambda, stan 5, 15 min); 110 brak modułu CAN po ~32 s; 100–107 moduły; czujniki: kaskada alarmów 6, 2, 1, 4, 30; przegrzanie i STB; 160/161 serwisowe czyszczenie wymiennika/palnika (kg paliwa). Pełna lista: ALARMY.md.
 

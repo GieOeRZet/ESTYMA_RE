@@ -548,3 +548,11 @@ Wcześniejszy wpis „pomiar się nie udał” był błędny: krzywa została ju
 - **Energia bufora 0x3174 ≈ liniowa**: 0 % przy odczycie góry ≲33 °C, 100 % przy ≈72 °C (np. 36,7 °C → 11 %, 51,2 °C → 49 %); zgodne z obu kierunkami (bez histerezy na samej energii).
 - `Buffer needed temp` 0x2211 = 85 °C stale; zadana kotła 0x2004 nie zmieniła się (65) – przy kotle 60 °C bufor nie podbił zadanej w tym teście (inaczej niż w przeglądzie kanałów, gdzie 0x2004 → 80; zależy od warunku ładowania [N]).
 - **Korekta (powtórka ze stanem palnika):** zmiany RPDO 0x256 B1 nie pochodzą od bufora, tylko od palnika, który w tym teście przechodził 6 → 7 → 1: **B1 0x10 i 0x08 to dwa kierunki ruchu rusztu** (w Czyszczeniu: 0x10 przez 120 s, potem 0x08 przez 120 s – zgodnie ze wskaźnikiem 0x2276 = 1/2), B1 0x20 = zapalarka (stan 1). Bufor w tym teście nie sterował żadnym wyjściem 0x256 (pompa bufora/ładowania – nieustalona [N]; możliwe wyjście w module 0x45/0x445 lub w 0x27x).
+
+### Runda 62 – bufor: progi ładowania i zadana kotła [W emulacja]
+`tools/buffer_out.py`, `tools/buffer_hold.py`, `tools/buffer_thresh.py` (bufor włączony, czujniki z CAN IO 0x45, program kotła 0x2002=2 auto):
+- **Start ładowania:** gdy odczyt **góry bufora < 0x2114 „Buffer top set temperature” (45 °C)** – zmierzono przejście przy 44,4 °C.
+- **Koniec ładowania:** gdy **dół bufora ≥ 0x2115 „Buffer bottom set temperature” (65 °C)** – zmierzono przy 65,3 °C. Między progami stan ładowania się utrzymuje (histereza: zaczęty przy zimnym buforze trwa do góry 72 °C i dalej; z ciepłego bufora nie startuje do 44 °C).
+- **Zapotrzebowanie bufora** 0x2211 „Buffer needed temp” = **85 °C = 0x2115 (65) + 0x299B „Increase source temperature” (20)** w czasie ładowania; poza ładowaniem 0 / 7 (brak).
+- **Zadana kotła 0x2004 w programie auto (2)** = max zapotrzebowań, **obcięta do 80 °C**; bez zapotrzebowania **60 °C** (minimum). W programie ręcznym (3) zadana = 0x2003 (65), bufor jej nie podnosi.
+- Bufor nie ma w tym układzie osobnego wyjścia pompy w RPDO 0x256 (ładowanie przez pompę kotła, B0 0x20, zależnie od T kotła); dedykowana pompa bufora (jeśli jest) – nie zaobserwowana [N].
