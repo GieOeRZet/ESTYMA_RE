@@ -512,3 +512,11 @@ Stąd praca: palnik grzeje poniżej Zadana−10 °C i gasi po osiągnięciu Zada
 | 10 | 30 | 17 | 68 | **34 %** |
 | 180 | 45 | 25 | 100 | **50 %** |
 Wzór potwierdzony: ON1=⌊EE·FA/100⌋, ON2=ON1·0x370B/100; jednostka = tik palnika (0,1 s), więc ON2=100 = 10 s pracy podajnika na 20 s cyklu. Dla kotła 180 podajnik pracuje ~1,47× dłużej niż w zestawie 10 przy tej samej mocy – zgodnie z Max Feeding 45/30. Przy 100 % mocy: ON2 = 45·4 = 180 z 200 tików (90 % wypełnienia) w zestawie 180, 120 (60 %) w zestawie 10.
+
+## Runda 52–53 – ruch rusztu w modulacji (Grate move in modulation) [W kod + emulacja]
+Wskaźnik ruchu rusztu 0x2276 (8822: 0 stoi, 1/2 ruch) logowany w `pellet_cycle.py`:
+- **Czyszczenie w starcie (stan 7/1):** ruszt rusza (8822=1/2) na „Grate full move time” 0x228B (120 s) – dla zestawu 10 widać 1 (0–112 s) → 2 (112–232 s) → 1 → 0 (353 s).
+- **Modulacja (stan 5):** gdy `0x3003 Grate move in modulation` > 0 (zestaw 180: 50 = 5 s), ruszt wykonuje **ruch 5 s co 60 s** (579–584, 639–644, 699–704 s …). Zestaw 10 (0x3003=0) – brak ruchów w modulacji. Zmiana 0x3003 na 100 → impuls 10 s, okres bez zmian.
+- Kod: `0x08063A00` – licznik, po osiągnięciu **0x3C (60) wywołuje `0x0806424C`** (ruch rusztu na czas 0x3003·0,1 s); okres 60 s jest **stałą w kodzie**.
+- **Parametry `0x3010` (interwał [kg]), `0x3012` (interwał [min]) i `0x2151` (Grate silence mode) NIE są czytane przez logikę** (hook odczytu na `BO+0x14C/0x14E/0x146` – tylko ogólny odczyt tabeli `0x08021664`); zmiana 0x3012=20 i 0x3010=10 nie zmieniła okresu. To parametry martwe w tym wydaniu [W] (obecne w tabeli/GUI, bez efektu).
+Dla zamiennika: modulacja – impuls rusztu co 60 s o długości 0x3003·0,1 s (tylko gdy >0), czyszczenie przy starcie 0x228B s × (0x2258 razy).
