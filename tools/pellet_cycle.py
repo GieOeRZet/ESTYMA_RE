@@ -1,5 +1,5 @@
 """Sciezka PELLET (Burning type 0, bez zewnetrznego zadania): mode z kotla steruje maszyna stanow.
-argv: t_plomien_start(s, -1=nigdy) t_temp_up(s, -1=nigdy) liczba_krokow
+argv: t_plomien_start(s, -1=nigdy; env FREL=n: plomien n s po wejsciu w stan 1) t_temp_up(s, -1=nigdy) liczba_krokow
 Log: zmiany stanu + co 30 s: dmuchawa, zapalarka(8787), podajniki(8785/8786), moc, PID, mode, alarmy."""
 import sys,struct;sys.path.insert(0,'/home/user/estyma_re/tools')
 from burner_full_cycle import *
@@ -30,13 +30,15 @@ for kv in filter(None,__import__("os").environ.get("SETP","").split(",")):
 BT=int(__import__("os").environ.get("BT","0"))
 if BT: sm.sdo_write(10655,BT)
 u.mem_write(BO+0x1cb,bytes([0]));u.mem_write(BO+0x11c,bytes([0]))
-prev=-1;T=30
+prev=-1;T=30;t1=None;FREL=int(__import__('os').environ.get('FREL','-1'))   # FREL: plomien FREL s po pierwszym wejsciu w stan 1
 for t in range(N):
     if tu>=0 and t>=tu and not (int(__import__('os').environ.get('TDN','-1'))>=0 and t>=int(__import__('os').environ['TDN'])): T=min(float(__import__("os").environ.get("TMAX","80")),T+float(__import__("os").environ.get("TSTEP","0.05")))
     if int(__import__('os').environ.get('TDN','-1'))>=0 and t>=int(__import__('os').environ['TDN']): T=max(30,T-0.2)
     fl = tf>=0 and t>=tf and t<int(__import__("os").environ.get("FOFF","1000000000"))
+    if FREL>=0: fl = t1 is not None and t>=t1+FREL and t<int(__import__("os").environ.get("FOFF","1000000000"))
     tk(T,fl)
     s=u.mem_read(BO+0x11c,1)[0]
+    if s==1 and t1 is None: t1=t
     if s!=prev: print('t=%d stan %d -> dmuchawa %d'%(t,s,sm.sdo_read(0x4007)),'mode',u.mem_read(BO+0xf2,1)[0],'T8193',sm.sdo_read(8193),'zad8196',sm.sdo_read(8196),'hOn',sm.sdo_read(8712),'hOff',sm.sdo_read(8849),'alarmy',sm.sdo_read(16400),sm.sdo_read(16401),'proby268',u.mem_read(BO+0x268,1)[0],flush=True);prev=s
     g=sm.sdo_read(8822)
     if g!=globals().get('pg'): print('  grate8822',t,g,flush=True); pg=g

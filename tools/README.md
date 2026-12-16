@@ -174,7 +174,7 @@ Zysk łącznie: krok 1000 tików 0,25 s → 0,14 s (1,8×), wyniki identyczne.
 |---|---|---|
 | `fuelstore_probe.py` | 86 | Dodatkowy magazyn paliwa: cykl silników, czujnik pełnego 0x7F, alarm 150 |
 | `doc_consistency.py` | 87 | Wartości `0xNNNN = V` w dokumentach vs parametry.csv / presety 10 i 180 |
-| `static_access.py` | 87 | Statyczne śledzenie rejestrów (arg+offset, literał, tail call) → dostępy ldr/str; moduł dla static_this |
+| `static_access.py` | 87/88 | Statyczne śledzenie rejestrów (arg+offset, literał, tail call) → dostępy ldr/str; moduł dla static_this. v2 (r.88): przepływ danych po CFG (b/bcc/cbz/tbb/tbh, bloki IT z warunkowymi mov/add i stanem krawędzi skoku po IT, scalenie = część wspólna). Nie widzi adresów liczonych w pętli/indeksie (tablice) |
 | `static_this.py` | 87 | Mapa funkcja → obiekt this (ziarno: planista + vtable, propagacja przez bl/b) → `docs/static_param_access.json` |
 | `burnoff_probe.py` | 87 | Stan 6 Wygaszanie z gaśnięciem płomienia, weryfikacja 0x226B |
 | `hall_probe.py` | 87 | 0x299D HALL Activated: regulacja obrotów dmuchawy i alarm 201 |
