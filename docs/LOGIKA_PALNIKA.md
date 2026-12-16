@@ -579,3 +579,24 @@ Algorytm (co tik, gdy bufor skonfigurowany i zezwolenia +0xA6/+0xA7 = 1):
 7. **Zezwolenie poboru z bufora dla obiegów:** góra > 0x2281 → ON, < 0x2281 − 1 → OFF (`0x08020D74`).
 8. **Przegrzanie:** góra > 90,0 °C → flaga przegrzania dla obiegów (`0x08020DD2`, odbiór ciepła) i pompa bufora OFF.
 9. Temperatura źródła przekazywana obiegom = max(T kotła, góra bufora) (`0x08020E06`).
+
+### Runda 65 – ślepa plamka hooków zamknięta; kaskada i tryb lato [W kod + W odczyty]
+**Metoda:** zakres RAM 0x20023F6A–0x200246CA był wyłączony z hooków (bug Unicorna). `param_reads.py` dostał env `RANGES="a-b:…"` – hooki na **wąskich podzakresach** działają bez awarii (scenariusze G1/G2/G3_180). Tak więc „nieczytane” kaskada/magazyn zewn./czyszczenie wymiennika/pogoda były ślepą plamką, nie martwym kodem. Dodatkowo przegląd z heartbeat+TPDO wszystkich modułów (env `MODS`, M1–M3_180): tylko +3 parametry (0x2148, 0x2149, 0x3524) – poprzednie scenariusze były prawie kompletne. Razem czytanych: 332 + 40 z zakresu wyłączonego.
+
+**Kaskada (master)** – `0x080204A4`, obiekt **0x2002435C** (+6 = 0x350C master, +8 = 0x351A liczba podrzędnych, +0x13..+0x16 = 0x3511..0x3514 „power level” mastera i podrzędnych 1–3, +0x17 = 0x3515 min. energia, +0x18 = 0x3516 maks. energia, +0x19/+0x1A = 0x3517/0x3518 czasy [min], +0x1B = 0x3519 bieżący poziom, +0x1C poziom maks., +0x1E/+0x20 = 0x351B/0x351C liczniki [s]); +0x24 → obiekt bufora. Wykonywana co 10 tików (≈1 s), tylko gdy 0x350C = 1. **Kaskada jest sterowana buforem:**
+1. Poziom maks. = max(0x3511, 0x3512..0x351(1+N)).
+2. **W górę:** gdy bufor się ładuje ∧ (energia < 0x3515 ∨ góra/10 < wynikowa góra 0x2280): poziom 0 → 1 od razu; dalej licznik_w_górę++ co s, po > 60·0x3517 s poziom++ (do maks.), liczniki = 0.
+3. **W dół:** gdy energia > 0x3516 ∧ góra/10 > 0x2280: licznik_w_dół++, po > 60·0x3518 s poziom−− (nie niżej niż 1), liczniki = 0; inaczej licznik_w_dół = 0.
+4. Bufor nie ładuje → poziom = 0, liczniki = 0.
+5. Każdy kocioł (master i podrzędne) dostaje zadaną = zapotrzebowanie bufora 0x2211, gdy bieżący poziom ≥ jego „power level”, inaczej 7 (= wyłączony). Podrzędne – przez obiekty zdalnych kotłów (0x200D/E/F „Remote boiler n requested temp”, wysyłane SDO do węzłów 0x6F–0x71; odczyty 0x200A–C).
+
+**Temperatura zewnętrzna / lato** – obiekt **0x20024630** (`0x0806EA62`): +0xC = 0x215F chwilowa, +0xE = 0x3721 uśredniona, +0x10 = 0x3747 kalibracja (dodawana do obu), +0x13 = 0x2164 ważność prognozy [min] (−1 co 600 tików = 60 s), +0x1C = 0x3729 lato, +0x1D = 0x372A próg lata. **Lato = 1 gdy uśredniona ≥ 0x372A; = 0 gdy ≤ 0x372A − 2 °C** (histereza 2 °C).
+
+**Magazyn zewnętrzny paliwa** (G2): czytane 0x351E (test), 0x3522 (`0x08075706`) – logika podajnika magazynu `0x080756xx` [N do rozpisania]. Test zapalarki 0x2284 czytany w `0x08062E44` i `0x0801DAC4..` (sterownik wyjścia).
+
+### Runda 66 – czyszczenie wymiennika (exchanger cleaner) [W/Ś]
+Obiekt **0x20024650** (`0x08075D50` tik, `0x08075DD6` start): +6 = 0x2285 test, +7 = 0x216A żądanie czyszczenia, +0x10 wyjście auto, +0x11 wyjście wynikowe, +0x12 tryb testu, +0x14 licznik testu, +0x16 licznik czasu, +0x18 = 0x3121 czas czyszczenia [s] (0–30, domyślnie 0). `tools/exch_probe.py`.
+- **Start** (`0x08075DD6`): jeśli żądanie = 0 → żądanie = 1, licznik = 10·0x3121 (tiki 0,1 s). Tik: licznik > 0 → wyjście = 1, licznik−−; licznik = 0 → żądanie = 0.
+- **Wyzwolenie** z `boiler_main_tick` (`0x08068C3C`): flaga kotła 0x200210FE (+0x1A) = 1 ∧ (brak okna ciszy `0x080285AC` ∨ 0x216B „Exchanger silence mode” = 0) → start, flaga = 0. Flaga ma wartość 1 po starcie systemu (czyszczenie po włączeniu zasilania) [W emulacja]; w pełnym cyklu pellet (700 s) nie zaobserwowano kolejnego wyzwolenia – inne źródła flagi [N].
+- **Test 0x2285:** 1 = wymuszone OFF, 2 = wymuszone ON, przez 300 tików obiektu; po przyjęciu wartość parametru → 0x6F (111, znacznik „przyjęto”).
+- **Wyjście fizyczne: RPDO 0x27E B0 = 0x02** (bramka/osprzęt dodatkowy, węzeł 0x7E) [W: test 2].

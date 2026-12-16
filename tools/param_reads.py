@@ -44,6 +44,7 @@ def hk(uc,acc,ad,sz,v,ud):
 u.mem_write(0x20020f5b,bytes([1]));sm.run_estyma(2500)
 print([(hex(a),hex(b)) for a,b in CL]);HR=os.environ.get("HR")
 if HR is not None: CL=[CL[int(x)] for x in HR.split(":")]
+if os.environ.get('RANGES'): CL=[tuple(int(v,16) for v in r.split('-')) for r in os.environ['RANGES'].split(':')]  # np. 20024362-2002437d
 for a,b in CL: u.hook_add(UC_HOOK_MEM_READ,hk,begin=a,end=b)
 sm.sdo_write(8194,3);sm.sdo_write(8453,1);sm.sdo_write(8292,3);sm.sdo_write(8195,65)
 if os.environ.get('PRESET'):
@@ -59,7 +60,11 @@ def tk(T=30,fl=1):
     sm.inject(0x2d6,struct.pack('<4H',raw(int(T*10)),0,0,raw(100)))
     sm.inject(0x3d6,struct.pack('<4H',raw(300),0,raw(250),0))
     sm.inject(0x4d6,struct.pack('<4H',0,0,0,3000 if fl else 4500))
-    if os.environ.get('MOD45'):  # modul bufor/solar: gora 40, dol 30 -> ladowanie
+    if os.environ.get('MODS'):  # wszystkie znane moduly: heartbeat + TPDO1-4 wartosc bazowa 2500 (bez 0x45/0x56/0x57)
+        for n in [0x40,0x41,0x42,0x43,0x44,0x46,0x47,0x48,0x49,0x4a,0x4b,0x4c,0x54,0x55,0x5b,0x64,0x65,0x66,0x67,0x6f,0x70,0x71,0x78,0x7f]:
+            sm.inject(0x700+n,b'\x05',1)
+            for c in (0x180,0x280,0x380,0x480): sm.inject(c+n,struct.pack('<4H',2500,2500,2500,2500))
+    if os.environ.get('MOD45') or os.environ.get('MODS'):  # modul bufor/solar: gora 40, dol 30 -> ladowanie
         sm.inject(0x745,b'\x05',1)
         sm.inject(0x2c5,struct.pack('<4H',raw(400),raw(400),raw(300),2500))
         sm.inject(0x3c5,struct.pack('<4H',raw(350),raw(600),2500,2500))

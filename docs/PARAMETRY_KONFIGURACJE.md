@@ -1,40 +1,29 @@
 # Parametry a konfiguracje – które czyta logika (hook odczytu RAM, `tools/param_reads.py`)
 
-Scenariusze (preset 180, 1300 s): P180 = pellet; W180 = drewno (Burning type 1); C180 = 2 obwody CO + CWU + bufor + solar (0x2105=2, 0x2106/7/8=1); K180 = kaskada master (0x350c=1, 0x351a=2, 0x2105=1).
+Scenariusze (preset 180, 1300 s): P180 = pellet; W180 = drewno (Burning type 1); C180 = 2 obwody CO + CWU + bufor + solar (0x2105=2, 0x2106/7/8=1); K180 = kaskada master (0x350c=1, 0x351a=2, 0x2105=1); D/E/F180 – patrz runda 56; B180/S180/X180 = z modułem bufora/solara 0x45 (MOD45, runda 64); M1/M2/M3_180 = heartbeat+TPDO wszystkich modułów (MODS) dla P180 / pełnej instalacji / kaskady.
 
 Zakres: hook na 8 zakresach RAM parametrów (bez 0x20023F6A..0x200246CA – pamięć zewn. magazynu/zdalnych kotłów, hook psuje emulację; sprawdzane statycznie). Odczyty w blokach IT (3 parametry) dopisane ręcznie z analizy statycznej.
 
-Scenariusze: C180=262, D180=304, E180=247, F180=223, K180=248, P180=247, W180=229; wspólne dla wszystkich: 219; razem czytane: 315 z 655; nieczytane w żadnym: 340 (zapisywalnych 172).
+Scenariusze: B180=260, C180=262, D180=304, E180=247, F180=223, H180=247, K180=248, M1_180=303, M2_180=303, M3_180=304, P180=247, S180=260, W180=229, X180=261; wspólne dla wszystkich: 219; razem czytane: 332 z 655; nieczytane w żadnym: 323 (zapisywalnych 163).
 
 
-## Czytane tylko w C180 (1)
+## Czytane tylko w B180 (0)
 | PID | nazwa | PC |
 |---|---|---|
-| 0x2147 | Tch set manual [C] | 0x806e4e8 |
 
-## Czytane tylko w D180 (44)
+## Czytane tylko w C180 (0)
 | PID | nazwa | PC |
 |---|---|---|
-| 0x2018 | Room measured temp | 0x806e434 |
-| 0x2019 | Room measured temp | 0x806e434 |
+
+## Czytane tylko w D180 (18)
+| PID | nazwa | PC |
+|---|---|---|
 | 0x2049 | CH eco temp set [dC] | 0x806e408 |
 | 0x204a | CH eco temp set [dC] | 0x806e408 |
 | 0x204b | CH eco temp set [dC] | 0x806e408 |
-| 0x2066 | CH program | 0x806e3e8, 0x806e464, 0x806e484 |
-| 0x2067 | CH program | 0x806e3e8, 0x806e464, 0x806e484 |
 | 0x2127 | CH schedule monday | 0x8069786 |
 | 0x2128 | CH schedule monday | 0x8069786 |
 | 0x2129 | CH schedule monday | 0x8069786 |
-| 0x2144 | CH mode | 0x806e4e4 |
-| 0x2145 | CH mode | 0x806e4e4 |
-| 0x2168 | CH res [dC] | 0x806e418, 0x806e438, 0x806e632 |
-| 0x2169 | CH res [dC] | 0x806e418, 0x806e438, 0x806e632 |
-| 0x22af | CH temp calc | 0x806e62a, 0x806e6ba, 0x806e6de |
-| 0x22b0 | CH temp calc | 0x806e62a, 0x806e6ba, 0x806e6de |
-| 0x22b3 | CH delta source [C] | 0x806e6e2 |
-| 0x22b4 | CH delta source [C] | 0x806e6e2 |
-| 0x22bf | Room temp hysteresis [C] | 0x806e444 |
-| 0x22c0 | Room temp hysteresis [C] | 0x806e444 |
 | 0x22c9 | CH temp for 0C [C] | 0x806e516, 0x806e554 |
 | 0x22ca | CH temp for 0C [C] | 0x806e516, 0x806e554 |
 | 0x22cb | CH temp for 0C [C] | 0x806e516, 0x806e554 |
@@ -43,18 +32,6 @@ Scenariusze: C180=262, D180=304, E180=247, F180=223, K180=248, P180=247, W180=22
 | 0x22ce | CH temp for -20C [C] | 0x806e50c |
 | 0x22cf | CH temp for -20C [C] | 0x806e50c |
 | 0x22d0 | CH temp for -20C [C] | 0x806e50c |
-| 0x22d7 | CH max temp [C] | 0x806e6c0 |
-| 0x22d8 | CH max temp [C] | 0x806e6c0 |
-| 0x22e7 | CH temp lowering [C] | 0x806e62c |
-| 0x22e8 | CH temp lowering [C] | 0x806e62c |
-| 0x22eb | Min CH temp for pump [C] | 0x806e6f0 |
-| 0x22ec | Min CH temp for pump [C] | 0x806e6f0 |
-| 0x22f3 | Permament pump | 0x806e47a, 0x806e4a0 |
-| 0x22f4 | Permament pump | 0x806e47a, 0x806e4a0 |
-| 0x22fb | Tch lowering for energ. consumption reduction | 0x806e666 |
-| 0x22fc | Tch lowering for energ. consumption reduction | 0x806e666 |
-| 0x2307 | CH room set temp. adjustment [dC] | 0x806e414 |
-| 0x2308 | CH room set temp. adjustment [dC] | 0x806e414 |
 | 0x400c | CH temp for -10C [C] | 0x806e542 |
 | 0x400d | CH temp for -10C [C] | 0x806e542 |
 | 0x400e | CH temp for -10C [C] | 0x806e542 |
@@ -64,19 +41,37 @@ Scenariusze: C180=262, D180=304, E180=247, F180=223, K180=248, P180=247, W180=22
 | PID | nazwa | PC |
 |---|---|---|
 
-## Czytane tylko w F180 (3)
+## Czytane tylko w F180 (2)
 | PID | nazwa | PC |
 |---|---|---|
 | 0x2003 | Boiler set manual temp[C] | 0x80690f6 |
-| 0x2154 | Hot water 1 schedule monday | 0x8069786 |
 | 0x2209 | Boiler schedule monday | 0x8069786 |
 
-## Czytane tylko w K180 (1)
+## Czytane tylko w H180 (0)
 | PID | nazwa | PC |
 |---|---|---|
-| 0x3174 | Buffer internal energy [%] | 0x8026836 |
+
+## Czytane tylko w K180 (0)
+| PID | nazwa | PC |
+|---|---|---|
+
+## Czytane tylko w M1_180 (0)
+| PID | nazwa | PC |
+|---|---|---|
+
+## Czytane tylko w M2_180 (0)
+| PID | nazwa | PC |
+|---|---|---|
+
+## Czytane tylko w M3_180 (0)
+| PID | nazwa | PC |
+|---|---|---|
 
 ## Czytane tylko w P180 (0)
+| PID | nazwa | PC |
+|---|---|---|
+
+## Czytane tylko w S180 (0)
 | PID | nazwa | PC |
 |---|---|---|
 
@@ -89,6 +84,10 @@ Scenariusze: C180=262, D180=304, E180=247, F180=223, K180=248, P180=247, W180=22
 | 0x3007 | Pause blower power on wood [%] | 0x80631a6 |
 | 0x300b | Stop burning wood | 0x8062f5a, 0x8062f92 |
 
+## Czytane tylko w X180 (0)
+| PID | nazwa | PC |
+|---|---|---|
+
 ## Nieczytane w żadnym scenariuszu – zapisywalne (kandydaci na martwe/zależne od funkcji)
 | PID | nazwa |
 |---|---|
@@ -99,8 +98,6 @@ Scenariusze: C180=262, D180=304, E180=247, F180=223, K180=248, P180=247, W180=22
 | 0x2034 | CH comf temp set [dC] |
 | 0x2035 | CH comf temp set [dC] |
 | 0x2048 | CH eco temp set [dC] |
-| 0x2114 | Buffer top set temperature |
-| 0x2116 | Solar flow [l/min] |
 | 0x2124 | Total fuel counter[hg] |
 | 0x2126 | CH schedule monday |
 | 0x212a | CH schedule tuesday |
@@ -127,8 +124,6 @@ Scenariusze: C180=262, D180=304, E180=247, F180=223, K180=248, P180=247, W180=22
 | 0x213f | CH schedule sunday |
 | 0x2140 | CH schedule sunday |
 | 0x2141 | CH schedule sunday |
-| 0x2148 | Tch set manual [C] |
-| 0x2149 | Tch set manual [C] |
 | 0x2151 | Grate silence mode |
 | 0x2155 | Hot water 1 schedule tuesday |
 | 0x2156 | Hot water 1 schedule wednesday |
@@ -158,7 +153,6 @@ Scenariusze: C180=262, D180=304, E180=247, F180=223, K180=248, P180=247, W180=22
 | 0x227a | exh. fan char. 5 |
 | 0x227e | Pwr reg. Ki 2 |
 | 0x227f | Pwr reg. Kd 2 |
-| 0x2282 | Buffer is automatic top temperature |
 | 0x2284 | Igniter test |
 | 0x2285 | Exchanger cleaner test |
 | 0x2288 | Blower test power |
@@ -194,19 +188,15 @@ Scenariusze: C180=262, D180=304, E180=247, F180=223, K180=248, P180=247, W180=22
 | 0x232a | CH circuit name part3 |
 | 0x232b | CH circuit name part3 |
 | 0x232c | CH circuit name part3 |
-| 0x299b | Increase source temperature [°C] |
 | 0x3008 | Sec. air modulation MIN [%] |
 | 0x3009 | Sec. air modulation MAX [%] |
 | 0x300e | Burner blower minimal RPM [*100] |
 | 0x3010 | Grate move interval in modulation [kg] |
-| 0x3011 | Burner pwr. depend of buf. energy level |
 | 0x3012 | Grate move interval in modulation [min] |
 | 0x3013 | Burner blower max RPM |
-| 0x3118 | Solar liquid specific heat [kJ/(kg * C)] |
 | 0x3121 | Exchanger cleaning duration [s] |
 | 0x3129 | Boiler min hydraulic pressure [0.1bar] |
 | 0x312a | Boiler max hydraulic pressure [0.1bar] |
-| 0x3170 | Buffer pump delta min temperature |
 | 0x350c | Is this device cascade master |
 | 0x3511 | Cascade master power level |
 | 0x3512 | Cascade slave 1 power level |
@@ -264,8 +254,3 @@ Scenariusze: C180=262, D180=304, E180=247, F180=223, K180=248, P180=247, W180=22
 | 0x3748 | Storage feeder pause in predose[s] |
 | 0x374b | Hot water 1 circular pump fork time |
 | 0x374c | Hot water 1 circular pump pause time |
-
-## Wnioski (runda 56)
-- Pełne drzewo odczytów zależy od konfiguracji: pellet 247, drewno 229 (+5 parametrów „on wood”: 0x3000/3005/3006/3007/300B, a bez 18 pellet-owych), 2 obwody CO+CWU+bufor+solar 262 (+15: obwód CO 2 – program, tryb, temp. ręczna, histereza, temp. max, obniżenie, min. pompy, pompa stała…), kaskada master 248 (+1: Buffer internal energy), **4 obwody CO + pogodowy + harmonogram: 304 (+44: krzywa grzewcza −20/−10/0 °C, harmonogram, obwody 3 i 4)**.
-- Zapisanie parametrów testów (blower/igniter/grate/exchanger/pump tests = 1) nie uruchomiło ich w scenariuszu E (247 = jak pellet) – testy wymagają warunku (np. palnik wyłączony/menu serwisowe), do zbadania.
-- Kaskada i bufor/solar bez fizycznych modułów CAN (czujniki, rozszerzenia) prawie nic nie dodają – logika czeka na dane z modułów.
