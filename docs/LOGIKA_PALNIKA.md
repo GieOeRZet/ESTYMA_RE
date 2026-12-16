@@ -556,3 +556,10 @@ Wcześniejszy wpis „pomiar się nie udał” był błędny: krzywa została ju
 - **Zapotrzebowanie bufora** 0x2211 „Buffer needed temp” = **85 °C = 0x2115 (65) + 0x299B „Increase source temperature” (20)** w czasie ładowania; poza ładowaniem 0 / 7 (brak).
 - **Zadana kotła 0x2004 w programie auto (2)** = max zapotrzebowań, **obcięta do 80 °C**; bez zapotrzebowania **60 °C** (minimum). W programie ręcznym (3) zadana = 0x2003 (65), bufor jej nie podnosi.
 - Bufor nie ma w tym układzie osobnego wyjścia pompy w RPDO 0x256 (ładowanie przez pompę kotła, B0 0x20, zależnie od T kotła); dedykowana pompa bufora (jeśli jest) – nie zaobserwowana [N].
+
+### Runda 63 – CWU: progi ładowania i zapotrzebowanie [W emulacja]
+`tools/hw_thresh.py` (CWU 0x2106=1, program CWU 0x2014=1 → temperatura wynikowa 0x201A = 30 °C = „economical” 0x2012; czujnik CWU = IO BIG TPDO3 w0; rampa w dół i w górę, program kotła auto):
+- **Start ładowania:** CWU < wynikowa − 0x2212 „Hot water 1 histeresis” (5) = 25 °C – zmierzono przy 24,5 °C.
+- **Koniec:** CWU ≥ wynikowa (30 °C) – zmierzono przy 30,2 °C.
+- W czasie ładowania: pompa CWU 0x2278 = 1, zapotrzebowanie 0x2111 = **wynikowa + 0x2216 (5) = 35 °C**; poza: 7 (brak).
+- Wcześniejsza reguła pompy CWU (ON gdy źródło ≥ zasobnik + Δ) dotyczy dodatkowego warunku na kotle – oba warunki razem.
