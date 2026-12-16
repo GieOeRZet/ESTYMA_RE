@@ -126,5 +126,20 @@ Panel wysyła stany wyjść ramkami RPDO (moduł CAN IO BIG to „głupie” I/O
 - Które z trzech sterowań dmuchawy jest fizycznie użyte w kotle 180: 0x201 B2–3 (węzeł 1), 0x556 PWM, 0x356 triak (typ 0x3712 = 3) – wszystkie są wysyłane jednocześnie; do sprawdzenia na sprzęcie.
 
 ## 11. Wartości zestawu 180 dla funkcji dodatkowych
+
+**Kocioł użytkownika (odczyt 2026-12-16, FW 2213 potwierdzony `0x3664`) [W]:** nastawy odbiegające od presetu 180 (pełna lista: `docs/kociol_real/POROWNANIE.md`; wartości raw):
+- charakterystyka dmuchawy `0x2261–0x2265` = 35/43/50/57/65 (preset 50/55/60/67/75);
+- Max Feeding `0x2257` = 53 (5,3 s; preset 45);
+- `0x370B` = 150 % (preset 400);
+- ruszt w modulacji `0x3003` = 200 [Ś] (preset 50);
+- moc minimalna `0x2270` = 35 (preset 50);
+- dmuchawa: rozpalanie `0x2289` = 46, rozżarzanie `0x3704` = 50, wygaszanie `0x300C` = 60;
+- czas rozżarzania `0x2290` = 2 min; próg jasności `0x226A` = 30; predose `0x2256` = 20 s;
+- histerezy kotła `0x2208`/`0x2291` = 15/5;
+- ciśnienie `0x3129`/`0x312A` = 0,5/1,5 bar;
+- `0x2207` = 30 °C;
+- korekta dmuchawy `0x2273` = 18;
+- 1 obieg CO pogodowy: `0x22C5`/`0x22C9` = 34/28, max `0x22D5` = 34 °C, mieszacz `0x22B5` = 120 s.
+
 0x226B czas wygaszania = 3 min (wszystkie 23 presety); 0x3715 pauza = 0 min (stan 8 przejściowy), 0x2151 = 0, **0x299D HALL Activated = 0** (nie ma w żadnym presecie, czyli ustawienie użytkownika; bez czujnika obrotów nie ma regulacji obrotów ani alarmu 201) – runda 87.
 0x3121 czas czyszczenia wymiennika = **0 s** (czyszczenie nieaktywne w 180), 0x3129/0x312A ciśnienie = 0,1/2,0 bar, 0x2003 zadana = 65 (granice 60–80; 80 = też zadana w trybie kominiarza i limit programu auto). Pozostałe (0x3122=180 min, 0x216B=0, 0x3011=0, 0x3515/3516=50/80, 0x372A, 0x2281=25, 0x3170=5, 0x2114=45, 0x2115=65, 0x299B=20, 0x2212=5, 0x2216=5) – wartości domyślne, nie ma ich w presecie.
