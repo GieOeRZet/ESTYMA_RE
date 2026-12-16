@@ -1,0 +1,465 @@
+# Parametry nieczytane przez logikę w teście 0–1300 s (pellet, zestaw 10)
+
+Metoda: hook odczytu na RAM każdego parametru (`tools/dead_params.py`), pominięte odczyty przez tabelę `0x08021664`. [W dla odczytanych, [Ś] dla martwych: nie wyzwolone w tym scenariuszu (może być używany w innych trybach: CO/CWU/solar/kaskada/alarmy).]
+
+Przebadano 584 z 639 parametrów; czytane przez logikę: 225; nieczytane: 359 (w tym zapisywalnych 227).
+
+## Zapisywalne, nieczytane w teście
+| PID | nazwa |
+|---|---|
+| 0x0003 | Language |
+| 0x0004 | Parameters set Number |
+| 0x2010 | Hot water 1 comfort temperature |
+| 0x2033 | CH comf temp set [dC] |
+| 0x2034 | CH comf temp set [dC] |
+| 0x2035 | CH comf temp set [dC] |
+| 0x2048 | CH eco temp set [dC] |
+| 0x2049 | CH eco temp set [dC] |
+| 0x204a | CH eco temp set [dC] |
+| 0x204b | CH eco temp set [dC] |
+| 0x2065 | CH program |
+| 0x2066 | CH program |
+| 0x2067 | CH program |
+| 0x2114 | Buffer top set temperature |
+| 0x2116 | Solar flow [l/min] |
+| 0x2126 | CH schedule monday |
+| 0x2127 | CH schedule monday |
+| 0x2128 | CH schedule monday |
+| 0x2129 | CH schedule monday |
+| 0x212a | CH schedule tuesday |
+| 0x212b | CH schedule tuesday |
+| 0x212c | CH schedule tuesday |
+| 0x212d | CH schedule tuesday |
+| 0x212e | CH schedule wednesday |
+| 0x212f | CH schedule wednesday |
+| 0x2130 | CH schedule wednesday |
+| 0x2131 | CH schedule wednesday |
+| 0x2132 | CH schedule thursday |
+| 0x2133 | CH schedule thursday |
+| 0x2134 | CH schedule thursday |
+| 0x2135 | CH schedule thursday |
+| 0x2136 | CH schedule friday |
+| 0x2137 | CH schedule friday |
+| 0x2138 | CH schedule friday |
+| 0x2139 | CH schedule friday |
+| 0x213a | CH schedule saturday |
+| 0x213b | CH schedule saturday |
+| 0x213c | CH schedule saturday |
+| 0x213d | CH schedule saturday |
+| 0x213e | CH schedule sunday |
+| 0x213f | CH schedule sunday |
+| 0x2140 | CH schedule sunday |
+| 0x2141 | CH schedule sunday |
+| 0x2143 | CH mode |
+| 0x2144 | CH mode |
+| 0x2145 | CH mode |
+| 0x2147 | Tch set manual [C] |
+| 0x2148 | Tch set manual [C] |
+| 0x2149 | Tch set manual [C] |
+| 0x2154 | Hot water 1 schedule monday |
+| 0x2155 | Hot water 1 schedule tuesday |
+| 0x2156 | Hot water 1 schedule wednesday |
+| 0x2157 | Hot water 1 schedule thursday |
+| 0x2158 | Hot water 1 schedule friday |
+| 0x2159 | Hot water 1 schedule saturday |
+| 0x215a | Airflow speed for 30% of power [m/s] |
+| 0x215b | Airflow speed for 100% of power [m/s] |
+| 0x2160 | Hot water 1 schedule sunday |
+| 0x2161 | Weather forecast 0 |
+| 0x2162 | Weather forecast 1 |
+| 0x2163 | Weather forecast 2 |
+| 0x2167 | CH res [dC] |
+| 0x2168 | CH res [dC] |
+| 0x2169 | CH res [dC] |
+| 0x216c | Boiler minimal return temperature |
+| 0x216d | Boiler return mixer test |
+| 0x216e | Boiler mixer opening time [s] |
+| 0x2207 | Boiler minimal pump temperature |
+| 0x2209 | Boiler schedule monday |
+| 0x220a | Boiler schedule tuesday |
+| 0x220b | Boiler schedule wednesday |
+| 0x220c | Boiler schedule thursday |
+| 0x220d | Boiler schedule friday |
+| 0x220e | Boiler schedule saturday |
+| 0x220f | Boiler schedule sunday |
+| 0x225a | Pwr reg. speed |
+| 0x2265 | blower char. 5 |
+| 0x2268 | exh. fan char. 1 |
+| 0x226e | exh. fan char. 2 |
+| 0x226f | exh. fan char. 3 |
+| 0x2273 | Burner blower corretion |
+| 0x2275 | exh. fan char. 4 |
+| 0x227a | exh. fan char. 5 |
+| 0x227b | Pwr reg. Kp |
+| 0x227c | Pwr reg. Ki |
+| 0x227d | Pwr reg. Kd |
+| 0x227e | Pwr reg. Ki 2 |
+| 0x227f | Pwr reg. Kd 2 |
+| 0x2282 | Buffer is automatic top temperature |
+| 0x2286 | Boiler pump test |
+| 0x2288 | Blower test power |
+| 0x228a | Pwr reg. Kp 2 |
+| 0x2291 | Boiler off histeresis |
+| 0x2298 | Exhaust fan test power |
+| 0x22b2 | CH delta source [C] |
+| 0x22b3 | CH delta source [C] |
+| 0x22b4 | CH delta source [C] |
+| 0x22b5 | CH mixer opening time [s] |
+| 0x22b6 | CH mixer opening time [s] |
+| 0x22b7 | CH mixer opening time [s] |
+| 0x22b8 | CH mixer opening time [s] |
+| 0x22be | Room temp hysteresis [C] |
+| 0x22bf | Room temp hysteresis [C] |
+| 0x22c0 | Room temp hysteresis [C] |
+| 0x22c5 | CH temp for -20C [C] |
+| 0x22c6 | CH temp for -20C [C] |
+| 0x22c7 | CH temp for -20C [C] |
+| 0x22c8 | CH temp for -20C [C] |
+| 0x22c9 | CH temp for 0C [C] |
+| 0x22ca | CH temp for 0C [C] |
+| 0x22cb | CH temp for 0C [C] |
+| 0x22cc | CH temp for 0C [C] |
+| 0x22cd | CH temp for -20C [C] |
+| 0x22ce | CH temp for -20C [C] |
+| 0x22cf | CH temp for -20C [C] |
+| 0x22d0 | CH temp for -20C [C] |
+| 0x22d6 | CH max temp [C] |
+| 0x22d7 | CH max temp [C] |
+| 0x22d8 | CH max temp [C] |
+| 0x22d9 | CH correction factor [C] |
+| 0x22da | CH correction factor [C] |
+| 0x22db | CH correction factor [C] |
+| 0x22dc | CH correction factor [C] |
+| 0x22e5 | CH temp lowering [C] |
+| 0x22e6 | CH temp lowering [C] |
+| 0x22e7 | CH temp lowering [C] |
+| 0x22e8 | CH temp lowering [C] |
+| 0x22ea | Min CH temp for pump [C] |
+| 0x22eb | Min CH temp for pump [C] |
+| 0x22ec | Min CH temp for pump [C] |
+| 0x22f2 | Permament pump |
+| 0x22f3 | Permament pump |
+| 0x22f4 | Permament pump |
+| 0x22fa | Tch lowering for energ. consumption reduction |
+| 0x22fb | Tch lowering for energ. consumption reduction |
+| 0x22fc | Tch lowering for energ. consumption reduction |
+| 0x2306 | CH room set temp. adjustment [dC] |
+| 0x2307 | CH room set temp. adjustment [dC] |
+| 0x2308 | CH room set temp. adjustment [dC] |
+| 0x2315 | Automatic summer recognition |
+| 0x2316 | Automatic summer recognition |
+| 0x2317 | Automatic summer recognition |
+| 0x2318 | Automatic summer recognition |
+| 0x2321 | CH circuit name part1 |
+| 0x2322 | CH circuit name part1 |
+| 0x2323 | CH circuit name part1 |
+| 0x2324 | CH circuit name part1 |
+| 0x2325 | CH circuit name part2 |
+| 0x2326 | CH circuit name part2 |
+| 0x2327 | CH circuit name part2 |
+| 0x2328 | CH circuit name part2 |
+| 0x2329 | CH circuit name part3 |
+| 0x232a | CH circuit name part3 |
+| 0x232b | CH circuit name part3 |
+| 0x232c | CH circuit name part3 |
+| 0x299a | Incandenscing fuel [%] |
+| 0x299b | Increase source temperature [°C] |
+| 0x299f | Burning type |
+| 0x3000 | Modulation blower power on wood [%] |
+| 0x3003 | Grate move in modulation [0.1s] |
+| 0x3005 | Fireup blower power on wood [%] |
+| 0x3006 | Incandescing blower power on wood [%] |
+| 0x3007 | Pause blower power on wood [%] |
+| 0x3008 | Sec. air modulation MIN [%] |
+| 0x3009 | Sec. air modulation MAX [%] |
+| 0x300b | Stop burning wood |
+| 0x300e | Burner blower minimal RPM [*100] |
+| 0x3010 | Grate move interval in modulation [kg] |
+| 0x3011 | Burner pwr. depend of buf. energy level |
+| 0x3012 | Grate move interval in modulation [min] |
+| 0x3013 | Burner blower max RPM |
+| 0x3118 | Solar liquid specific heat [kJ/(kg * C)] |
+| 0x3122 | Exchanger cleaning interval [min] |
+| 0x3123 |  |
+| 0x3124 |  |
+| 0x3129 | Boiler min hydraulic pressure [0.1bar] |
+| 0x312a | Boiler max hydraulic pressure [0.1bar] |
+| 0x3170 | Buffer pump delta min temperature |
+| 0x3520 | Ext. fuel storage motor 1 transport. time [s] |
+| 0x3521 | Ext. fuel storage time [s] to empty transport. hose |
+| 0x3526 | Ext. fuel storage motor 1 overrun time [s] |
+| 0x3605 | Lambda oxygen control |
+| 0x3629 | Energy meter type |
+| 0x3700 | Storage feeder period [s] |
+| 0x3701 | Min EGT required [C] |
+| 0x3702 | Nominal exhaust gas temp. [C] |
+| 0x3703 | Max exhaust gas temp. [C] |
+| 0x3704 | Blower power in incandescing [%] |
+| 0x3705 | Blower power in hold/pause [%] |
+| 0x3707 | EGT sensor type |
+| 0x3708 | Boiler pump overrun [min] |
+| 0x3709 | Nominal power [kW] |
+| 0x370a | Boiler image selector |
+| 0x370e | Pellet predose [g] |
+| 0x3713 |  |
+| 0x3714 |  |
+| 0x3715 | Burner pause time [min] |
+| 0x3716 | Burner pause power [%] |
+| 0x3717 | Burner pause blower power [%] |
+| 0x371b | Min airflow (blower 100%) [dm/s] |
+| 0x3723 | Settings recovered count |
+| 0x3727 | Burner feeder absolut work time [s] |
+| 0x372f | Is automatic time synchronization |
+| 0x3730 | SSID part 1 |
+| 0x3731 | SSID part 2 |
+| 0x3732 | SSID part 3 |
+| 0x3733 | SSID part 4 |
+| 0x3734 | SSID part 5 |
+| 0x3735 | SSID part 6 |
+| 0x3736 | KEY part 1 |
+| 0x3737 | KEY part 2 |
+| 0x3738 | KEY part 3 |
+| 0x3739 | KEY part 4 |
+| 0x373a | KEY part 5 |
+| 0x373b | KEY part 6 |
+| 0x373e |  |
+| 0x3741 |  |
+| 0x3742 |  |
+| 0x3743 |  |
+| 0x3748 | Storage feeder pause in predose[s] |
+| 0x374b | Hot water 1 circular pump fork time |
+| 0x374c | Hot water 1 circular pump pause time |
+| 0x374d | Burner plug disc. possible |
+| 0x400c | CH temp for -10C [C] |
+| 0x400d | CH temp for -10C [C] |
+| 0x400e | CH temp for -10C [C] |
+| 0x400f | CH temp for -10C [C] |
+
+## Czytane przez logikę (PID, nazwa, adresy PC)
+| PID | nazwa | PC |
+|---|---|---|
+| 0x0005 | Default settings request | 0x8028684 |
+| 0x2001 | Boiler temp[dC] | 0x80209e2, 0x8020b40 |
+| 0x2002 | Boiler program | 0x8068c20, 0x80690c6 |
+| 0x2003 | Boiler set manual temp[C] | 0x80690f6 |
+| 0x2004 | Boiler set result temp[C] | 0x8068f52 |
+| 0x2005 | Boiler on/off | 0x8028328, 0x806912e |
+| 0x2006 | Burner external permission | 0x8069136 |
+| 0x2012 | Hot water 1 economical temperature | 0x8071e4a |
+| 0x2014 | Hot water 1 program | 0x8071e38, 0x8071f74, 0x807200c |
+| 0x2016 | Room measured temp | 0x806e434 |
+| 0x201a | Hot water 1 result temperature | 0x8071e7c |
+| 0x201c | Hot water 1 temperature max | 0x8071fe2 |
+| 0x2032 | CH comf temp set [dC] | 0x806e40e |
+| 0x2064 | CH program | 0x806e3e8, 0x806e464, 0x806e484 |
+| 0x2102 | Solar temperature 2 [C] | 0x80737aa |
+| 0x2105 | Heating configuration | 0x8028566, 0x806e3d6, 0x806e89c |
+| 0x2106 | Hot water configuration | 0x8071d42, 0x8071df0 |
+| 0x2107 | Buffer configuration | 0x80281e4 |
+| 0x2108 | Solar configuration | 0x8028592, 0x80738e8 |
+| 0x2109 | Solar temperature 1 [C] | 0x80737ae |
+| 0x2110 | Hot water 1 measured temperature | 0x8071e7e, 0x8071f06, 0x8071f86 |
+| 0x2111 | Hot water 1 needed temp. [C] | 0x8020d00 |
+| 0x2115 | Buffer bottom set temperature | 0x8026808 |
+| 0x2122 | Compatibility igneo solar pump state | 0x807267c, 0x80726aa, 0x80726da |
+| 0x2123 | Lambda module presence | 0x8073d62 |
+| 0x2142 | CH mode | 0x806e4e4 |
+| 0x2146 | Tch set manual [C] | 0x806e4e8 |
+| 0x214a | CH mixer test | 0x8069538 |
+| 0x214b | CH mixer test | 0x8069538 |
+| 0x214c | CH mixer test | 0x8069538 |
+| 0x214d | CH mixer test | 0x8069538 |
+| 0x214e | Oxygen for 30% of power [%] | 0x802648c |
+| 0x2151 | Grate silence mode | 0x80634b6 |
+| 0x2152 | Oxygen for 100% of power [%] | 0x8026488 |
+| 0x2153 | Burner inertia [min] | 0x8062cd8 |
+| 0x215f | Outside temperature | 0x806eaba |
+| 0x2164 | Weather validity left time [min] | 0x806ea72 |
+| 0x2165 | Compatibility timestamp | 0x80287c8, 0x807279c, 0x80728fe |
+| 0x2166 | CH res [dC] | 0x806e418, 0x806e438, 0x806e632 |
+| 0x216a | Exchanger cleaning request | 0x8075d50, 0x8075dda |
+| 0x216b | Exchanger silence mode | 0x8068c4a |
+| 0x218a | Is grate cleaning on | 0x8063418, 0x806349c, 0x80634cc |
+| 0x2208 | Boiler on histeresis | 0x8068f54 |
+| 0x2210 | Hot water 1 heat now | 0x8071e64 |
+| 0x2211 | Buffer needed temp. [°C] | 0x8020d00 |
+| 0x2212 | Hot water 1 histeresis | 0x8071e9c |
+| 0x2214 | Hot water 1 source | 0x8011a98, 0x8071f78 |
+| 0x2216 | Hot water 1 delta source | 0x8071eb6 |
+| 0x2218 | Hot water 1 delta min temperature | 0x8071f04, 0x8071f84 |
+| 0x2250 | Burner brightness | 0x8020936 |
+| 0x2251 | Burner storage feeder | 0x8064092 |
+| 0x2252 | Burner burner feeder | 0x8064092 |
+| 0x2253 | Burner igniter | 0x8062e40 |
+| 0x2254 | Burner blower | 0x802597e, 0x80259e2, 0x80259ec |
+| 0x2256 | Pellet predose [s] | 0x8063554, 0x80635e6 |
+| 0x2257 | Max Feeding [s] | 0x8063a18, 0x8063c6c, 0x8063d66 |
+| 0x2258 | Grate cleaning number | 0x8063492 |
+| 0x2259 | Burner storage feeder test | 0x8064062 |
+| 0x2260 | Burner storage feeder work time during refuling [s] | 0x8062d18 |
+| 0x2261 | blower char. 1 | 0x8063e80 |
+| 0x2262 | blower char. 2 | 0x8063e7c, 0x8063e98 |
+| 0x2263 | blower char. 3 | 0x8063e94, 0x8063eb0 |
+| 0x2264 | blower char. 4 | 0x8063eac |
+| 0x2266 | Refueling need request | 0x8062d12 |
+| 0x226a | Brightness threshold | 0x8020934 |
+| 0x226b | Burning off time [min] | 0x80637ac |
+| 0x226c | Burner feeder temperature [dC] | 0x8062ecc, 0x8062ee4 |
+| 0x226d | Burner storage feeding time [dS] | 0x8064044, 0x80640de |
+| 0x2270 | Min power | 0x8028358 |
+| 0x2271 | Max power | 0x8028356 |
+| 0x2272 | Feeder rate [dkg/h] | 0x8062c3c, 0x8062d86, 0x8063ee0 |
+| 0x2278 | Hot water pump state | 0x806969c, 0x80696ca, 0x80696d8 |
+| 0x2279 | Burner grate test | 0x8028150 |
+| 0x2281 | Buffer minimal pump temperature | 0x8026806 |
+| 0x2283 | Blower test | 0x802591a |
+| 0x2285 | Exchanger cleaner test | 0x8075d6a |
+| 0x2289 | Blower power during fire up | 0x80635d2 |
+| 0x228b | Grate full move time [s] | 0x806439a |
+| 0x228c | Exhaust fan power | 0x80258fc, 0x8025910, 0x8025a04 |
+| 0x2290 | Incandescing time [min] | 0x8063c4c |
+| 0x2292 | Fuel calorific [kWh/kg] | 0x8063edc |
+| 0x2293 | Exhaust fan test | 0x802591a |
+| 0x2295 | Burner feeder test | 0x8062da4 |
+| 0x2296 | HW1 pump test | 0x8069684 |
+| 0x2297 | HW1 anti legionella | 0x8071d9c |
+| 0x2299 | CH pump state | 0x806969c, 0x80696d8 |
+| 0x229a | CH pump state | 0x806969c, 0x80696d8 |
+| 0x229b | CH pump state | 0x806969c, 0x80696d8 |
+| 0x229c | CH pump state | 0x806969c, 0x80696d8 |
+| 0x229d | CH pump test | 0x8069684 |
+| 0x229e | CH pump test | 0x8069684 |
+| 0x229f | CH pump test | 0x8069684 |
+| 0x22a0 | CH pump test | 0x8069684 |
+| 0x22a1 | Room temp sensor type | 0x8011ab4, 0x80282ae, 0x806e450 |
+| 0x22a2 | Room temp sensor type | 0x8011ab8, 0x80282c6, 0x806e840 |
+| 0x22a3 | Room temp sensor type | 0x8011abc, 0x80282de, 0x806e840 |
+| 0x22a4 | Room temp sensor type | 0x8011ac0, 0x80282f6, 0x806e840 |
+| 0x22a5 | CH sensor use | 0x806e7f0, 0x806e8c2, 0x806e9c4 |
+| 0x22a6 | CH sensor use | 0x806e9c4 |
+| 0x22a7 | CH sensor use | 0x806e9c4 |
+| 0x22a8 | CH sensor use | 0x806e9c4 |
+| 0x22ad | CH temp calc | 0x806e6ba, 0x806e6de, 0x806e6f2 |
+| 0x22b1 | CH delta source [C] | 0x806e6e2 |
+| 0x22b9 | CH mixer state | 0x8069560 |
+| 0x22ba | CH mixer state | 0x8069560 |
+| 0x22bb | CH mixer state | 0x8069560 |
+| 0x22bc | CH mixer state | 0x8069560 |
+| 0x22bd | Room temp hysteresis [C] | 0x806e444 |
+| 0x22c1 | Room sensor cal [C] | 0x806e892 |
+| 0x22c2 | Room sensor cal [C] | 0x806e892 |
+| 0x22c3 | Room sensor cal [C] | 0x806e892 |
+| 0x22c4 | Room sensor cal [C] | 0x806e892 |
+| 0x22d1 | CH source | 0x8011a7a |
+| 0x22d2 | CH source | 0x8011a82 |
+| 0x22d3 | CH source | 0x8011a8a |
+| 0x22d4 | CH source | 0x8011a92 |
+| 0x22d5 | CH max temp [C] | 0x806e6c0 |
+| 0x22e9 | Min CH temp for pump [C] | 0x806e6f0 |
+| 0x22f1 | Permament pump | 0x806e4a0 |
+| 0x22f5 | CH needed temp. [C] | 0x8020d00 |
+| 0x22f6 | CH needed temp. [C] | 0x8020d00 |
+| 0x22f7 | CH needed temp. [C] | 0x8020d00 |
+| 0x22f8 | CH needed temp. [C] | 0x8020d00 |
+| 0x22f9 | Tch lowering for energ. consumption reduction | 0x806e666 |
+| 0x2305 | CH room set temp. adjustment [dC] | 0x806e414 |
+| 0x2311 | Room temp. radio sensor time since lasr rec. | 0x801f09c |
+| 0x2312 | Room temp. radio sensor time since lasr rec. | 0x801f09c |
+| 0x2313 | Room temp. radio sensor time since lasr rec. | 0x801f09c |
+| 0x2314 | Room temp. radio sensor time since lasr rec. | 0x801f09c |
+| 0x2999 | Burner max continuous work time [h] | 0x8062c9a, 0x8062cae |
+| 0x299d | HALL Activated | 0x802596a, 0x8025a0a |
+| 0x299e | Boiler pump work mode | 0x8068d1c, 0x8068d2e |
+| 0x3001 | Start burning wood | 0x8028310 |
+| 0x3004 | Virt. energy consumer requested temp [C] | 0x801dbd2 |
+| 0x300c | Blower power in burning off [%] | 0x8063730 |
+| 0x300d | Hot water priority | 0x8071db0 |
+| 0x300f | Virt. consumer maximal power | 0x8020d02 |
+| 0x3116 | Solar delta on [C] | 0x80737a8 |
+| 0x3117 | Solar delta off [C] | 0x80737c4 |
+| 0x3119 | Solar temperature water max [C] | 0x80737d8 |
+| 0x311a | Solar temperature alarm max[C] | 0x8073834 |
+| 0x311b | Solar temperature alarm min[C] | 0x807381c |
+| 0x311c | Solar pump state | 0x806969c, 0x80696d8 |
+| 0x311f | Solar pump test | 0x8069684 |
+| 0x3120 | Solar status | 0x8073806 |
+| 0x3121 | Exchanger cleaning duration [s] | 0x8075dea |
+| 0x3500 | Main module type | 0x8011aa8, 0x8028482 |
+| 0x3501 | Autoconfig activation | 0x8028216, 0x8028238, 0x8028278 |
+| 0x3502 | CH expansion module type | 0x8011aac, 0x80284f4 |
+| 0x3505 | Outside temperature sensor configuration | 0x8011aa4, 0x80281e8, 0x80286c6 |
+| 0x3506 | Sound alarm activation | 0x8024f5a |
+| 0x3508 | Silence hours from | 0x80285b2, 0x8028610 |
+| 0x3509 | Silence hours to | 0x80285b0, 0x802862a |
+| 0x350a | Return to boiler temperature sensor | 0x8068e22, 0x8069032, 0x8069162 |
+| 0x350b | Profile number | 0x8011ab0 |
+| 0x350d | Pressure sensor | 0x8068e72 |
+| 0x351e | External fuel storage motor 1 test | 0x80756f2 |
+| 0x351f | External fuel storage motor 2 test | 0x8064062 |
+| 0x3522 | External fuel storage motor 1 state | 0x8075706 |
+| 0x3523 | External fuel storage motor 2 state | 0x80640b0 |
+| 0x3525 | Additional fuel storage | 0x802859e, 0x807de5e |
+| 0x360a | State on closing actuator out in stop | 0x802812a |
+| 0x362b | Airflow meter | 0x8063f36 |
+| 0x370b | Burner feeder % of stor. feeder | 0x8063a5e, 0x8063c9c |
+| 0x370c | Min fire up time [min] | 0x806360c |
+| 0x370d | Igniter preheat time [s] | 0x80635ba |
+| 0x370f | Burning off burner feeder work time [s] | 0x8063712 |
+| 0x3712 | Blower type | 0x802833c |
+| 0x3718 | Next service date timestamp | 0x8028798 |
+| 0x3719 | Confirm. service date timestamp | 0x80287c6 |
+| 0x371e | Airflowmeter 2 flow | 0x8073f16 |
+| 0x3720 | Outside temp. averaging period [h] | 0x802834a |
+| 0x3721 | Outside temperature averaged | 0x806ea8e, 0x806eac0, 0x806eaca |
+| 0x3722 | Start settings recovery | 0x8072a00 |
+| 0x372a | Summer time threshold temp. [C] | 0x806eac8 |
+| 0x3747 | Outside calibration [dC] | 0x806eab6 |
+| 0x3749 | Hot water circular pump state | 0x806969c, 0x80696d8 |
+| 0x374a | HW1 circular pump test | 0x8069684 |
+| 0x3750 | Sweep mode | 0x8068bac, 0x8068c04, 0x8068d84 |
+| 0x4005 | Burner power [%] | 0x8063992, 0x80639a0, 0x8063ef0 |
+| 0x4007 | Blower power [%] | 0x80258fc, 0x8025910, 0x8025a04 |
+| 0x4008 | Burning type active | 0x80690aa |
+| 0x400a | Virt. energy consumer set temp [C] | 0x8020d00 |
+| 0x4010 | Alarm register | 0x8024e84, 0x802501e, 0x802504e |
+| 0x4011 | Alarm register | 0x8024e84, 0x8025026, 0x802504e |
+| 0x4012 | Alarm register | 0x8024e84, 0x802501e, 0x802504e |
+| 0x4013 | Alarm register | 0x8024e84, 0x8025026, 0x802504e |
+| 0x4014 | Alarm register | 0x8024e84, 0x802501e, 0x802504e |
+| 0x4015 | Alarm register | 0x8024e84, 0x8025026, 0x802504e |
+| 0x4016 | Alarm register | 0x8024e84, 0x802501e, 0x802504e |
+| 0x4017 | Alarm register | 0x8024e84, 0x8025026, 0x802504e |
+| 0x4018 | Alarm register | 0x8024e84, 0x802501e, 0x802504e |
+| 0x4019 | Alarm register | 0x8024e84, 0x8025026, 0x802504e |
+| 0x401a | Alarm register | 0x8024e84, 0x802501e, 0x802504e |
+| 0x401b | Alarm register | 0x8024e84, 0x8025026, 0x802504e |
+| 0x401c | Alarm register | 0x8024e84, 0x802501e, 0x802504e |
+| 0x401d | Alarm register | 0x8024e84, 0x8025026, 0x802504e |
+| 0x401e | Alarm register | 0x8024e84, 0x802501e, 0x802504e |
+| 0x401f | Alarm register | 0x8024e84, 0x8025026, 0x802504e |
+| 0x4020 | Alarm register | 0x8024e84, 0x802501e, 0x802504e |
+| 0x4021 | Alarm register | 0x8024e84, 0x8025026, 0x802504e |
+| 0x4022 | Alarm register | 0x8024e84, 0x802501e, 0x802504e |
+| 0x4023 | Alarm register | 0x8024e84, 0x8025026, 0x802504e |
+| 0x4024 | Alarm date timestamp | 0x8024ed8 |
+| 0x4025 | Alarm date timestamp | 0x8024ed8 |
+| 0x4026 | Alarm date timestamp | 0x8024ed8 |
+| 0x4027 | Alarm date timestamp | 0x8024ed8 |
+| 0x4028 | Alarm date timestamp | 0x8024ed8 |
+| 0x4029 | Alarm date timestamp | 0x8024ed8 |
+| 0x402a | Alarm date timestamp | 0x8024ed8 |
+| 0x402b | Alarm date timestamp | 0x8024ed8 |
+| 0x402c | Alarm date timestamp | 0x8024ed8 |
+| 0x402d | Alarm date timestamp | 0x8024ed8 |
+| 0x402e | Alarm date timestamp | 0x8024ed8 |
+| 0x402f | Alarm date timestamp | 0x8024ed8 |
+| 0x4030 | Alarm date timestamp | 0x8024ed8 |
+| 0x4031 | Alarm date timestamp | 0x8024ed8 |
+| 0x4032 | Alarm date timestamp | 0x8024ed8 |
+| 0x4033 | Alarm date timestamp | 0x8024ed8 |
+| 0x4034 | Alarm date timestamp | 0x8024ed8 |
+| 0x4035 | Alarm date timestamp | 0x8024ed8 |
+| 0x4036 | Alarm date timestamp | 0x8024ed8 |
+| 0x4037 | Alarm date timestamp | 0x8024ed8 |
+| 0x404d | Number of alarms | 0x8024fc4 |
+| 0x404e | Request reset alarm memory | 0x8024f08 |
