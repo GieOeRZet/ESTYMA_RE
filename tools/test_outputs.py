@@ -2,7 +2,8 @@
 import sys,struct;sys.path.insert(0,'/home/user/estyma_re/tools')
 from burner_full_cycle import *
 sm=Sim();u=sm.e.uc
-u.mem_write(0x20020f5b,bytes([1]));sm.run_estyma(2500)
+import os
+u.mem_write(0x20020f5b,bytes([int(os.environ.get("BON","1"))]));sm.run_estyma(2500)
 sm.sdo_write(8194,3);sm.sdo_write(8453,1)
 def tk(T=95):
     sm.inject(0x756,b'\x05',1)
@@ -12,7 +13,8 @@ def tk(T=95):
     sm.run_estyma(1000,maxins=4_000_000_000)
 for _ in range(5): tk(95)
 u.mem_write(BO+0x1cb,bytes([0]));u.mem_write(BO+0x11c,bytes([0]))
-for _ in range(150): tk(95)
+for _ in range(int(os.environ.get("WARM","150"))): tk(95)
+if os.environ.get("BON")=="0": sm.sdo_write(0x2005,0)
 OUT={'zap':8787,'p1':8785,'p2':8786,'dm':0x4007,'bpump':8823}
 def snap(): return {k:sm.sdo_read(v) for k,v in OUT.items()}
 print('baza',snap(),'stan',u.mem_read(BO+0x11c,1)[0],flush=True)
