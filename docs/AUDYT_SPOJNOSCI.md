@@ -58,7 +58,7 @@ Nadal otwarte (kod nie rozstrzyga bez dalszej pracy):
 
 | # | Kwestia | Jak domknąć |
 |---|---|---|
-| C6 | Źródło korekty chwilowej BO+0x156 (`0x08026430`, wołane w `0x080639E4`) i warunek `[BO+0x1A4+0x22] ∈ {0,1}` w `0x08063F24` | przeczytać `0x08026430` i konstruktor obiektu BO+0x1A4 |
+| C6 (**ZAMKNIĘTE r.90**: `0x08026430` = regulator lambda, zob. PSEUDOKOD, sekcja „Regulacja lambda”; warunek `[BO+0x1A4+0x22]` nadal [Ś]) | Źródło korekty chwilowej BO+0x156 (`0x08026430`, wołane w `0x080639E4`) i warunek `[BO+0x1A4+0x22] ∈ {0,1}` w `0x08063F24` | przeczytać `0x08026430` i konstruktor obiektu BO+0x1A4 |
 | C7 | Tekst 0x2151 vs rzeczywisty ruch rusztu na wejściu stanu 7 (czy `0x0806441E` sam sprawdza okno ciszy) | przeczytać `0x0806441E` |
 
 ## D. Sprawdzone, bez sprzeczności

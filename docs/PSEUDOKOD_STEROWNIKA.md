@@ -208,6 +208,14 @@ wentylator spalin: 0x456 B2-3 = triak, tabela typu 1
 
 ---
 
+
+### Regulacja lambda (korekta dmuchawy, `0x3605`) [W kod, runda 90]
+Tylko w stanie 5 (pellet, `0x0806391C`), **co 30 tików (3 s)**:
+1. `0x0802647A`: cel O2 = interpolacja liniowa po mocy palnika (`BO+0xEE`, 30…100 %) między `0x214E` (O2 przy 30 % mocy, 0,1 %, domyślnie 120 = 12,0 %) a `0x2152` (przy 100 %, domyślnie 80 = 8,0 %); poza zakresem obcięte do końców. Wynik w `BO+0x158` = parametr `0x371D` „Oxygen target [0.1%]” (tylko odczyt, widoczny po SDO).
+2. Gdy `0x3605` = 1: `0x08026430`: pomiar = s16 `[[BO+0x194]+6]` (= `0x371F` tlen uśredniony, 0,1 %) ważny tylko gdy `[+0xA]` i `[+0xB]` ≠ 0 (moduł lambda obecny i ramki świeże). Błąd = cel − pomiar. Błąd < −1 (za dużo tlenu) → korekta `BO+0x156` −1 (dolny limit −15, `BO+0x162`); błąd ≥ 2 (za mało tlenu) → +1 (górny limit +15, `BO+0x163`); martwa strefa −1…+1. Korekta to s16 punktów % dmuchawy dodawanych w `0x08063F24` do krzywej i `0x2273` (→ ±15 pkt, krok 1 pkt/3 s).
+3. Gdy `0x3605` = 0: korekta `BO+0x156` zerowana co 3 s — brak regulacji.
+Zerowanie `BO+0x156` przy wejściu w stany: inicjalizacja palnika `0x080261BC..` (limity −15/+15 ustawiane w konstruktorze). Przy braku ważnego pomiaru (r1 niezainicjowane w gałęzi „nie”) zachowanie [N] — w zamienniku: **zamrozić korektę**.
+
 ## 7. Pompy i mieszacze – sterowniki generyczne [W]
 
 ```

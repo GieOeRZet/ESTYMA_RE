@@ -6,7 +6,7 @@
 
 ## 1. Funkcje logiki aplikacji vs dokumentacja
 
-Zakres: funkcje sklasyfikowane jako logika aplikacji (`klasyfikacja_funkcji_v4.tsv`, klasy APP_LOGIKA, APP_LOGIKA?, INNE?) w obszarach logiki (0x08010000–0x0802A000 i 0x08061000–0x08080000; obszar 0x0802A–0x08061 to GUI/TouchGFX, poza zakresem). **Razem 569 funkcji, 120352 B; opisanych 155 funkcji (27 %), 88378 B (73 % bajtów).** Klasyfikator ma szum (klasa „?”), a podział na podsystemy to przedziały adresów od kotwic z PSEUDOKOD §0a – wiersz = obszar, nie dowód przynależności [Ś].
+Zakres: funkcje sklasyfikowane jako logika aplikacji (`klasyfikacja_funkcji_v4.tsv`, klasy APP_LOGIKA, APP_LOGIKA?, INNE?) w obszarach logiki (0x08010000–0x0802A000 i 0x08061000–0x08080000; obszar 0x0802A–0x08061 to GUI/TouchGFX, poza zakresem). **Razem 569 funkcji, 120352 B; opisanych 157 funkcji (27 %), 88618 B (73 % bajtów).** Klasyfikator ma szum (klasa „?”), a podział na podsystemy to przedziały adresów od kotwic z PSEUDOKOD §0a – wiersz = obszar, nie dowód przynależności [Ś].
 
 | obszar (od adresu) | podsystem | funkcji | opisanych | bajtów | opisanych B | pokrycie | PID czytane statycznie | największe nieopisane (rozmiar@adres) | opis behawioralny (poza adresami) |
 |---|---|---|---|---|---|---|---|---|---|
@@ -19,8 +19,8 @@ Zakres: funkcje sklasyfikowane jako logika aplikacji (`klasyfikacja_funkcji_v4.t
 | `0x08020fce` | Rozsyłanie zmienionych parametrów (param_push) | 10 | 3 | 1700 | 492 | 28 % | 0 | 302@0x0802100c, 286@0x0802143c, 204@0x08021368 |  |
 | `0x08021748` | Tabela parametrów: odczyt/zapis/EEPROM | 32 | 4 | 12746 | 10732 | 84 % | 1 | 610@0x0802417c, 330@0x08024a70, 176@0x08024cc0 |  |
 | `0x08024e6c` | Menedżer alarmów | 22 | 9 | 2346 | 936 | 39 % | 3 | 784@0x080253f4, 128@0x08025374, 124@0x08025704 |  |
-| `0x080258d8` | Dmuchawa/wentylator spalin, biblioteka PID | 9 | 5 | 870 | 566 | 65 % | 11 | 206@0x0802617c |  |
-| `0x08026384` | Wyjścia dwustanowe, tryby testowe | 33 | 7 | 4786 | 1132 | 23 % | 16 | 1302@0x0802789a, 904@0x08026cb8, 694@0x080275e0 |  |
+| `0x080258d8` | Dmuchawa/wentylator spalin, biblioteka PID | 9 | 6 | 870 | 772 | 88 % | 11 |  |  |
+| `0x08026384` | Wyjścia dwustanowe, tryby testowe | 33 | 8 | 4786 | 1166 | 24 % | 16 | 1302@0x0802789a, 904@0x08026cb8, 694@0x080275e0 |  |
 | `0x080280fc` | Autokonfiguracja modułów, wyjścia wykonawcze | 27 | 7 | 2226 | 876 | 39 % | 13 | 318@0x08028840, 304@0x0802847c, 216@0x080282a4 |  |
 | `0x0802906e` | RTC / czas / pomocnicze | 19 | 0 | 894 | 0 | 0 % | 0 | 194@0x080292ec | RTC: akcesory czasu/daty `0x08028F18`/`0x08028FF8` opisane w ANALIZA_FUNKCJI (leżą w obszarze 0x080280FC); reszta obszaru bez opisu [Ś] |
 | `0x08061518` | Obszar przed palnikiem (nierozpoznany) | 20 | 1 | 2334 | 522 | 22 % | 0 | 512@0x080621d4, 364@0x0806291a, 134@0x08062a86 |  |
@@ -45,7 +45,7 @@ Kolumna „nieopisane” to parametry, które funkcja **czyta** (statyka v2), a 
 | `0x080633C6` | stan 7 Czyszczenie | 4 | 4 |  |
 | `0x080634FE` | stan 1 Rozpalanie | 4 | 4 |  |
 | `0x08063C04` | stan 2 Rozżarzanie | 5 | 5 |  |
-| `0x0806391C` | stan 5 Modulacja (dozowanie, limiter) | 5 | 3 | 0x3605 Lambda oxygen control; 0x4005 Burner power [%]* |
+| `0x0806391C` | stan 5 Modulacja (dozowanie, limiter) | 5 | 3 | 0x3605 Lambda oxygen control*; 0x4005 Burner power [%]* |
 | `0x08063B42` | stan 8 Podtrzymanie (pellet) | 5 | 5 |  |
 | `0x080636D2` | stan 6 Wygaszanie | 4 | 4 |  |
 | `0x08063F24` | dmuchawa w modulacji | 2 | 0 | 0x2273 Burner blower corretion*; 0x4005 Burner power [%]* |
@@ -68,7 +68,7 @@ Kolumna „nieopisane” to parametry, które funkcja **czyta** (statyka v2), a 
 
 | | opisany w SPEC/PSEUDO/ALARMY/PROTOKOL | nieopisany tam |
 |---|---|---|
-| **czytany przez logikę** (statyka v2) | 259 (w tym 67 instancji o tej samej nazwie, np. CO2–CO4) | **93** (luka specyfikacji) |
+| **czytany przez logikę** (statyka v2) | 262 (w tym 67 instancji o tej samej nazwie, np. CO2–CO4) | **90** (luka specyfikacji) |
 | **nieczytany** w statyce | 67 (RO/wyjścia/CAN lub tablice poza trackerem) | 236 (głównie GUI, harmonogramy, Wi-Fi, liczniki – `PARAMETRY_MARTWE.md`) |
 
 Dowolny dokument (także LOGIKA/MAPA/KONFIGURACJE) wymienia 461 z 655 parametrów.
@@ -101,7 +101,6 @@ Najpierw te czytane w funkcjach palnika/kotła (priorytet dla zamiennika), potem
 - `0x3125`  – 0x08068a68
 - `0x3126`  – 0x08068a68
 - `0x3602` Is fuel reserve – 0x08064162
-- `0x3605` Lambda oxygen control – 0x0806391c
 - `0x3606` Input IN17 config – 0x08064104
 - `0x3749` Hot water circular pump state – 0x0806967c
 - `0x374d` Burner plug disc. possible – 0x08062e36, 0x08062e76
@@ -113,8 +112,6 @@ Najpierw te czytane w funkcjach palnika/kotła (priorytet dla zamiennika), potem
 - `0x2017` Room measured temp – 0x0806e3c4
 - `0x2018` Room measured temp – 0x0806e3c4
 - `0x2019` Room measured temp – 0x0806e3c4
-- `0x214e` Oxygen for 30% of power [%] – 0x0802647a
-- `0x2152` Oxygen for 100% of power [%] – 0x0802647a
 - `0x2164` Weather validity left time [min] – 0x0806ea62
 - `0x2166` CH res [dC] – 0x0806e3c4
 - `0x2167` CH res [dC] – 0x0806e3c4
