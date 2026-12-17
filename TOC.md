@@ -1,0 +1,1034 @@
+# TOC – pełny spis treści repozytorium ESTYMA_RE (z adnotacjami)
+
+Generowany: `python3 tools/gen_toc.py` (po każdej zmianie plików – uruchomić i zacommitować).
+Zasada: **najpierw ten plik**, potem konkretny dokument/sekcja; nie przeszukiwać repo w ciemno.
+Graf kodu i dekompilacji: `graphify-out/` (patrz „Graphify” na końcu).
+
+## 0. Od czego zacząć
+
+| Pytanie | Gdzie |
+|---|---|
+| Jak działa sterownik (do zamiennika)? | `docs/SPECYFIKACJA_ZAMIENNIKA.md`, `docs/PSEUDOKOD_STEROWNIKA.md` |
+| Co jest pewne, co obalone, co otwarte? | `docs/AUDYT_SPOJNOSCI.md`, SPEC §10 |
+| Dowód / adres dla twierdzenia | `docs/LOGIKA_PALNIKA.md` (dziennik rund), `docs/dekompilacja/FW2213TK_ghidra.c` |
+| Parametr: nazwa, zakres, RAM | `docs/parametry.csv`, `docs/PARAMETRY.md`; kto czyta: `docs/static_param_access.json` |
+| Alarm: warunek i reakcja | `docs/ALARMY.md` |
+| Ramki CAN, wejścia/wyjścia | `docs/PROTOKOL_CAN.md` |
+| Realny kocioł użytkownika | `docs/kociol_real/` |
+| Menu / ekrany / widgety | `docs/zewnetrzne_teklapellet/ui_model/`, `docs/KATALOG_EKRANOW.md` |
+| Emulator i harnessy | `tools/README.md`; rdzeń `tools/emu.py`, `tools/sched.py`, `tools/fwlib.py` |
+| Kto woła funkcję firmware | `graphify callers <nazwa>` / `callees` (nazwy z `docs/nazwy_funkcji.tsv`) |
+
+## 1. Dokumenty – spis sekcji
+
+### `docs/SPECYFIKACJA_ZAMIENNIKA.md`
+**ŹRÓDŁO PRAWDY nr 1** – zwarta specyfikacja algorytmów zamiennika (wartości, progi, stany) — 146 linii
+- [1. Architektura](docs/SPECYFIKACJA_ZAMIENNIKA.md#1-architektura)
+- [2. Decyzja kotła: `mode` [W]](docs/SPECYFIKACJA_ZAMIENNIKA.md#2-decyzja-kotła-mode-w)
+- [3. Maszyna stanów palnika [W]](docs/SPECYFIKACJA_ZAMIENNIKA.md#3-maszyna-stanów-palnika-w)
+  - [3a. Pellet (typ 0)](docs/SPECYFIKACJA_ZAMIENNIKA.md#3a-pellet-typ-0)
+  - [3b. Drewno (typ 1)](docs/SPECYFIKACJA_ZAMIENNIKA.md#3b-drewno-typ-1)
+  - [3c. Drewno→pellet (typ 2)](docs/SPECYFIKACJA_ZAMIENNIKA.md#3c-drewnopellet-typ-2)
+- [4. Regulator mocy PID (pellet, stan 5) [W]](docs/SPECYFIKACJA_ZAMIENNIKA.md#4-regulator-mocy-pid-pellet-stan-5-w)
+- [5. Dozowanie paliwa (stan 5) [W]](docs/SPECYFIKACJA_ZAMIENNIKA.md#5-dozowanie-paliwa-stan-5-w)
+- [6. Dmuchawa w modulacji [W]](docs/SPECYFIKACJA_ZAMIENNIKA.md#6-dmuchawa-w-modulacji-w)
+- [7. Pompy [W]](docs/SPECYFIKACJA_ZAMIENNIKA.md#7-pompy-w)
+- [8. Obwody CO [W] (runda 75)](docs/SPECYFIKACJA_ZAMIENNIKA.md#8-obwody-co-w-runda-75)
+- [8a. Bufor i zadana kotła [W]](docs/SPECYFIKACJA_ZAMIENNIKA.md#8a-bufor-i-zadana-kotła-w)
+- [8b. CWU – progi [W]](docs/SPECYFIKACJA_ZAMIENNIKA.md#8b-cwu--progi-w)
+- [8c. Funkcje dodatkowe (rundy 65–68) [W]](docs/SPECYFIKACJA_ZAMIENNIKA.md#8c-funkcje-dodatkowe-rundy-6568-w)
+- [8e. Solar [W] (runda 81)](docs/SPECYFIKACJA_ZAMIENNIKA.md#8e-solar-w-runda-81)
+- [8d. Paliwo i utrata modułów [W] (rundy 78–79)](docs/SPECYFIKACJA_ZAMIENNIKA.md#8d-paliwo-i-utrata-modułów-w-rundy-7879)
+- [8f. Dodatkowy magazyn paliwa (0x3525) [W] (runda 86)](docs/SPECYFIKACJA_ZAMIENNIKA.md#8f-dodatkowy-magazyn-paliwa-0x3525-w-runda-86)
+- [9. Alarmy kluczowe [W]](docs/SPECYFIKACJA_ZAMIENNIKA.md#9-alarmy-kluczowe-w)
+- [9a. Wyjścia fizyczne (CAN IO BIG, węzeł 0x56) [W]](docs/SPECYFIKACJA_ZAMIENNIKA.md#9a-wyjścia-fizyczne-can-io-big-węzeł-0x56-w)
+- [10. Otwarte [N]](docs/SPECYFIKACJA_ZAMIENNIKA.md#10-otwarte-n)
+- [11. Wartości zestawu 180 dla funkcji dodatkowych](docs/SPECYFIKACJA_ZAMIENNIKA.md#11-wartości-zestawu-180-dla-funkcji-dodatkowych)
+
+### `docs/PSEUDOKOD_STEROWNIKA.md`
+**ŹRÓDŁO PRAWDY nr 2** – pseudokod całości w kolejności pętli 10 Hz — 374 linii
+- [0. Architektura czasowa [W]](docs/PSEUDOKOD_STEROWNIKA.md#0-architektura-czasowa-w)
+  - [0a. Kolejność jednego przebiegu [W, emulacja: hak na 0x080247EC, konfiguracja CO2+CWU+bufor+solar]](docs/PSEUDOKOD_STEROWNIKA.md#0a-kolejność-jednego-przebiegu-w-emulacja-hak-na-0x080247ec-konfiguracja-co2cwubuforsolar)
+- [1. Wejścia [W]](docs/PSEUDOKOD_STEROWNIKA.md#1-wejścia-w)
+- [2. Kocioł – decyzja `mode` dla palnika [W] (`0x08068A68`, co 10 przebiegów)](docs/PSEUDOKOD_STEROWNIKA.md#2-kocioł--decyzja-mode-dla-palnika-w-0x08068a68-co-10-przebiegów)
+  - [2.1 Zadana kotła](docs/PSEUDOKOD_STEROWNIKA.md#21-zadana-kotła)
+- [3. Palnik – maszyna stanów [W] (`0x08062B0C`, BO = 0x20020C4C)](docs/PSEUDOKOD_STEROWNIKA.md#3-palnik--maszyna-stanów-w-0x08062b0c-bo--0x20020c4c)
+- [4. Regulator mocy [W] (`0x0806926C`, co 60 s w stanie 5)](docs/PSEUDOKOD_STEROWNIKA.md#4-regulator-mocy-w-0x0806926c-co-60-s-w-stanie-5)
+- [5. Dozowanie paliwa [W] (stan 5)](docs/PSEUDOKOD_STEROWNIKA.md#5-dozowanie-paliwa-w-stan-5)
+- [6. Dmuchawa [W]](docs/PSEUDOKOD_STEROWNIKA.md#6-dmuchawa-w)
+- [7. Pompy i mieszacze – sterowniki generyczne [W]](docs/PSEUDOKOD_STEROWNIKA.md#7-pompy-i-mieszacze--sterowniki-generyczne-w)
+- [8. Obieg CO n (n = 0..3) [W] (`0x0806E3C4`, obj 0x200208EC + 0xD8·n)](docs/PSEUDOKOD_STEROWNIKA.md#8-obieg-co-n-n--03-w-0x0806e3c4-obj-0x200208ec--0xd8n)
+  - [8.1 Temperatura zewnętrzna i lato (`0x0806EA62`)](docs/PSEUDOKOD_STEROWNIKA.md#81-temperatura-zewnętrzna-i-lato-0x0806ea62)
+- [9. CWU [W] (`0x08071D38`, obj 0x20022148)](docs/PSEUDOKOD_STEROWNIKA.md#9-cwu-w-0x08071d38-obj-0x20022148)
+- [10. Solar [W] (`0x08073798`, wymaga 0x2108 i modułu 0x45)](docs/PSEUDOKOD_STEROWNIKA.md#10-solar-w-0x08073798-wymaga-0x2108-i-modułu-0x45)
+- [11. Bufor [W] (`0x080264F4`, obj 0x20022090, wymaga modułu 0x45)](docs/PSEUDOKOD_STEROWNIKA.md#11-bufor-w-0x080264f4-obj-0x20022090-wymaga-modułu-0x45)
+- [12. Kaskada, czyszczenie, ciśnienie [W]](docs/PSEUDOKOD_STEROWNIKA.md#12-kaskada-czyszczenie-ciśnienie-w)
+- [13. Paliwo [W] (`0x08064104`, obj 0x20022300)](docs/PSEUDOKOD_STEROWNIKA.md#13-paliwo-w-0x08064104-obj-0x20022300)
+  - [13.1 Dodatkowy magazyn paliwa (0x3525 = 1) [W, runda 86]](docs/PSEUDOKOD_STEROWNIKA.md#131-dodatkowy-magazyn-paliwa-0x3525--1-w-runda-86)
+- [14. Alarmy [W] (`0x08025198` zgłoś, `0x08025104` kasuj, `0x0802516C` test)](docs/PSEUDOKOD_STEROWNIKA.md#14-alarmy-w-0x08025198-zgłoś-0x08025104-kasuj-0x0802516c-test)
+- [15. Wyjścia [W] (RPDO do modułów; moduł IO BIG to „głupie” I/O)](docs/PSEUDOKOD_STEROWNIKA.md#15-wyjścia-w-rpdo-do-modułów-moduł-io-big-to-głupie-io)
+- [16. Szkielet zamiennika (kolejność wywołań co 100 ms)](docs/PSEUDOKOD_STEROWNIKA.md#16-szkielet-zamiennika-kolejność-wywołań-co-100-ms)
+
+### `docs/AUDYT_SPOJNOSCI.md`
+**audyt sprzeczności (r.89)**: rozstrzygnięcia, tezy obalone w LOGIKA, otwarte — 53 linii
+- [A. Sprzeczności rozstrzygnięte i poprawione w SPEC/PSEUDO](docs/AUDYT_SPOJNOSCI.md#a-sprzeczności-rozstrzygnięte-i-poprawione-w-specpseudo)
+- [B. Tezy obalone w LOGIKA (dziennik), nie korzystać](docs/AUDYT_SPOJNOSCI.md#b-tezy-obalone-w-logika-dziennik-nie-korzystać)
+- [C. Otwarte (kod nie rozstrzyga bez dalszej pracy)](docs/AUDYT_SPOJNOSCI.md#c-otwarte-kod-nie-rozstrzyga-bez-dalszej-pracy)
+- [D. Sprawdzone, bez sprzeczności](docs/AUDYT_SPOJNOSCI.md#d-sprawdzone-bez-sprzeczności)
+
+### `docs/ALARMY.md`
+alarmy: tabela zbiorcza 72 kodów (warunek, czas, kasowanie, reakcja, adres) — 172 linii
+- [Weryfikacja progów w kodzie (runda 9) – [W] = zgodne z kodem](docs/ALARMY.md#weryfikacja-progów-w-kodzie-runda-9--w--zgodne-z-kodem)
+- [Weryfikacja dynamiczna alarmów (`tools/alarm_dyn.py`, runda 21)](docs/ALARMY.md#weryfikacja-dynamiczna-alarmów-toolsalarm_dynpy-runda-21)
+  - [Alarmy czujników: 36 (temp. zewnętrzna), 250, 40–43 (solary) – analiza statyczna (runda 21)](docs/ALARMY.md#alarmy-czujników-36-temp-zewnętrzna-250-4043-solary--analiza-statyczna-runda-21)
+  - [Alarmy 50 „Rezerwa paliwa” i 51 „Brak paliwa” (`0x08064162`, `0x08064146`) – runda 21](docs/ALARMY.md#alarmy-50-rezerwa-paliwa-i-51-brak-paliwa-0x08064162-0x08064146--runda-21)
+  - [Alarmy 150, 151 (magazyn paliwa) i 115, 123 (moduły) – runda 22](docs/ALARMY.md#alarmy-150-151-magazyn-paliwa-i-115-123-moduły--runda-22)
+- [Tabela zbiorcza wszystkich alarmów (runda 82)](docs/ALARMY.md#tabela-zbiorcza-wszystkich-alarmów-runda-82)
+
+### `docs/ANALIZA_FUNKCJI.md`
+pseudokod odtworzony: krzywa grzewcza CO, biblioteka pomocnicza — 614 linii
+- [Biblioteka pomocnicza](docs/ANALIZA_FUNKCJI.md#biblioteka-pomocnicza)
+- [Obieg CO (grzewczy) – `0x0806E3C4` (obiekt per obieg; wywoływany co tick zadania)](docs/ANALIZA_FUNKCJI.md#obieg-co-grzewczy--0x0806e3c4-obiekt-per-obieg-wywoływany-co-tick-zadania)
+- [Funkcja pokojowa – `0x0806E834` (odczyt czujników temperatury pokojowej)](docs/ANALIZA_FUNKCJI.md#funkcja-pokojowa--0x0806e834-odczyt-czujników-temperatury-pokojowej)
+- [Pass Ghidra #2 – sterowniki wyjść siłowych (pompy/mieszacze) (pewność: S, z dekompilacji, bez weryfikacji sprzętowej)](docs/ANALIZA_FUNKCJI.md#pass-ghidra-2--sterowniki-wyjść-siłowych-pompymieszacze-pewność-s-z-dekompilacji-bez-weryfikacji-sprzętowej)
+- [Pass Ghidra #2 – obieg CWU (pewność: S)](docs/ANALIZA_FUNKCJI.md#pass-ghidra-2--obieg-cwu-pewność-s)
+- [Pass Ghidra #2 – obieg solarny `0x08073798` (pewność: S)](docs/ANALIZA_FUNKCJI.md#pass-ghidra-2--obieg-solarny-0x08073798-pewność-s)
+- [Korekta: mechanizm alarmów (pewność: S)](docs/ANALIZA_FUNKCJI.md#korekta-mechanizm-alarmów-pewność-s)
+- [Pass Ghidra #2 – `boiler_main_tick 0x08068A68` (struktura kotła, ~100 ms) (pewność: S)](docs/ANALIZA_FUNKCJI.md#pass-ghidra-2--boiler_main_tick-0x08068a68-struktura-kotła-100-ms-pewność-s)
+- [Pass Ghidra #2 – agregator źródeł/kaskady `boiler+0x8` (pewność: S)](docs/ANALIZA_FUNKCJI.md#pass-ghidra-2--agregator-źródełkaskady-boiler0x8-pewność-s)
+- [Pass Ghidra #2 – regulator kaskady (pewność: S) – namierzony dzięki rozszerzonemu func_xref (scenariusz `cascade_master`)](docs/ANALIZA_FUNKCJI.md#pass-ghidra-2--regulator-kaskady-pewność-s--namierzony-dzięki-rozszerzonemu-func_xref-scenariusz-cascade_master)
+- [Pass Ghidra #2 – dyspozytor kaskady `FUN_080204A4` (co 1 s) (pewność: S)](docs/ANALIZA_FUNKCJI.md#pass-ghidra-2--dyspozytor-kaskady-fun_080204a4-co-1-s-pewność-s)
+- [Pass Ghidra #2 – klasyfikacja alarmów `FUN_0802503C` (pewność: S)](docs/ANALIZA_FUNKCJI.md#pass-ghidra-2--klasyfikacja-alarmów-fun_0802503c-pewność-s)
+- [Pass Ghidra #2 – centralny agregator zapotrzebowania na ciepło `FUN_080267C6` (pewność: S)](docs/ANALIZA_FUNKCJI.md#pass-ghidra-2--centralny-agregator-zapotrzebowania-na-ciepło-fun_080267c6-pewność-s)
+- [Pass Ghidra #2 – harmonogram tygodniowy `schedule_active 0x08069714` (pewność: S)](docs/ANALIZA_FUNKCJI.md#pass-ghidra-2--harmonogram-tygodniowy-schedule_active-0x08069714-pewność-s)
+- [Pass Ghidra #2 – licznik wydajności podajnika/paliwa `FUN_08063D44`/`FUN_08063DD8` (pewność: S)](docs/ANALIZA_FUNKCJI.md#pass-ghidra-2--licznik-wydajności-podajnikapaliwa-fun_08063d44fun_08063dd8-pewność-s)
+- [Pass Ghidra #2 – odbiór danych z modułu Lambda `FUN_08073E10` (pewność: S)](docs/ANALIZA_FUNKCJI.md#pass-ghidra-2--odbiór-danych-z-modułu-lambda-fun_08073e10-pewność-s)
+- [Pass Ghidra #2 – mapa ID alarmów: miejsca wywołania `alarm_raise`/`alarm_deactivate`/`alarm_test` (pewność: S)](docs/ANALIZA_FUNKCJI.md#pass-ghidra-2--mapa-id-alarmów-miejsca-wywołania-alarm_raisealarm_deactivatealarm_test-pewność-s)
+  - [Dynamiczne ID (nie-literałowe) — `FUN_0806e834`](docs/ANALIZA_FUNKCJI.md#dynamiczne-id-nie-literałowe--fun_0806e834)
+  - [Próba dynamicznego dopasowania ID→nazwa (ekran "Historia alarmów") — NIEUDANA, udokumentowana jako otwarty wątek](docs/ANALIZA_FUNKCJI.md#próba-dynamicznego-dopasowania-idnazwa-ekran-historia-alarmów--nieudana-udokumentowana-jako-otwarty-wątek)
+- [Pass Ghidra #2 – regulacja obwodu bufora (zasobnika ciepła) `FUN_080264f4`/`FUN_080266b8` (pewność: S)](docs/ANALIZA_FUNKCJI.md#pass-ghidra-2--regulacja-obwodu-bufora-zasobnika-ciepła-fun_080264f4fun_080266b8-pewność-s)
+  - [Doprecyzowanie semantyki tablicy `obiekt+0x8` ("multi-source/door")](docs/ANALIZA_FUNKCJI.md#doprecyzowanie-semantyki-tablicy-obiekt0x8-multi-sourcedoor)
+- [Pass Ghidra #2 – magazyn paliwa zewnętrzny (fuel storage), sterowniki silników `FUN_080756d4`/`FUN_080756ee` (pewność: S)](docs/ANALIZA_FUNKCJI.md#pass-ghidra-2--magazyn-paliwa-zewnętrzny-fuel-storage-sterowniki-silników-fun_080756d4fun_080756ee-pewność-s)
+- [Pass Ghidra #2 – korekta: `FUN_08073d38` to generyczny watchdog komunikacji modułu (nie tylko solar) (pewność: S)](docs/ANALIZA_FUNKCJI.md#pass-ghidra-2--korekta-fun_08073d38-to-generyczny-watchdog-komunikacji-modułu-nie-tylko-solar-pewność-s)
+- [Pass Ghidra #2 – potwierdzenie 4 instancji obwodu CH (CH1-4) wprost z adresów RAM (pewność: W)](docs/ANALIZA_FUNKCJI.md#pass-ghidra-2--potwierdzenie-4-instancji-obwodu-ch-ch1-4-wprost-z-adresów-ram-pewność-w)
+- [Pass Ghidra #2 – potwierdzenie dynamiczne `ch_circuit_control 0x0806e3c4` (pewność: W)](docs/ANALIZA_FUNKCJI.md#pass-ghidra-2--potwierdzenie-dynamiczne-ch_circuit_control-0x0806e3c4-pewność-w)
+- [Pass Ghidra #2 – centralny resolver obecności podsystemów `FUN_0802837c` (pewność: S)](docs/ANALIZA_FUNKCJI.md#pass-ghidra-2--centralny-resolver-obecności-podsystemów-fun_0802837c-pewność-s)
+- [Pass Ghidra #2 – potwierdzenie: resolver `FUN_0802837c` bramkuje tiki obiegów (pewność: W)](docs/ANALIZA_FUNKCJI.md#pass-ghidra-2--potwierdzenie-resolver-fun_0802837c-bramkuje-tiki-obiegów-pewność-w)
+- [Pass Ghidra #2 – test wyjść (Out Test) vs RPDO: wynik negatywny, ale czysty i rozstrzygający (pewność: S)](docs/ANALIZA_FUNKCJI.md#pass-ghidra-2--test-wyjść-out-test-vs-rpdo-wynik-negatywny-ale-czysty-i-rozstrzygający-pewność-s)
+- [Pass Ghidra #2 – test wyjść vs RPDO: wynik negatywny potwierdzony też w stanie bezczynnym (pewność: S)](docs/ANALIZA_FUNKCJI.md#pass-ghidra-2--test-wyjść-vs-rpdo-wynik-negatywny-potwierdzony-też-w-stanie-bezczynnym-pewność-s)
+- [Pass Ghidra #2 – pierwsze potwierdzenie fizycznego wyjścia: dmuchawa = PWM na TIM2 CH1 (0x40000034) (pewność: W)](docs/ANALIZA_FUNKCJI.md#pass-ghidra-2--pierwsze-potwierdzenie-fizycznego-wyjścia-dmuchawa--pwm-na-tim2-ch1-0x40000034-pewność-w)
+- [Pass Ghidra #2 – rozszerzony test peryferiów (+GPIO): nadal tylko TIM2_CCR1 (pewność: S)](docs/ANALIZA_FUNKCJI.md#pass-ghidra-2--rozszerzony-test-peryferiów-gpio-nadal-tylko-tim2_ccr1-pewność-s)
+- [Pass Ghidra #2 – pełnozakresowy test peryferiów (APB/AHB + bit-band): zamknięcie rundy (pewność: W – metoda; S – wniosek)](docs/ANALIZA_FUNKCJI.md#pass-ghidra-2--pełnozakresowy-test-peryferiów-apbahb--bit-band-zamknięcie-rundy-pewność-w--metoda-s--wniosek)
+- [Pass Ghidra #2 – rozstrzygnięcie: `8453 "Heating configuration"` = liczba aktywnych obwodów CO (1-4), nie zwykły on/off (pewność: W)](docs/ANALIZA_FUNKCJI.md#pass-ghidra-2--rozstrzygnięcie-8453-heating-configuration--liczba-aktywnych-obwodów-co-1-4-nie-zwykły-onoff-pewność-w)
+- [Pass Ghidra #2 – FUN_08020640: NIE jest ścieżką zapisu wyjścia fizycznego (negatyw)](docs/ANALIZA_FUNKCJI.md#pass-ghidra-2--fun_08020640-nie-jest-ścieżką-zapisu-wyjścia-fizycznego-negatyw)
+- [Pass Ghidra #2 – Retry ID alarmu -> nazwa: potwierdzony negatyw (inna kolejność też nic nie zmienia)](docs/ANALIZA_FUNKCJI.md#pass-ghidra-2--retry-id-alarmu---nazwa-potwierdzony-negatyw-inna-kolejność-też-nic-nie-zmienia)
+- [Pass Ghidra #2 – Scrollowane crawl-y BUFFER/CASCADE: porzucone (zbyt wolne, nie trafiły w gałąź)](docs/ANALIZA_FUNKCJI.md#pass-ghidra-2--scrollowane-crawl-y-buffercascade-porzucone-zbyt-wolne-nie-trafiły-w-gałąź)
+- [Pass Ghidra #2 – Weryfikacja: ekrany BUFFER/CASCADE/HEATING-2/SOLAR NIE wymagają przewijania](docs/ANALIZA_FUNKCJI.md#pass-ghidra-2--weryfikacja-ekrany-buffercascadeheating-2solar-nie-wymagają-przewijania)
+- [Pass Ghidra #2 – `13573` (czujnik temp. zewn.) i `13830` (IN17 config): negatyw, brak nowych ekranów](docs/ANALIZA_FUNKCJI.md#pass-ghidra-2--13573-czujnik-temp-zewn-i-13830-in17-config-negatyw-brak-nowych-ekranów)
+- [Pass Ghidra #2 – `13569`/`8194`/`8212`: negatyw (bez nowych ekranów)](docs/ANALIZA_FUNKCJI.md#pass-ghidra-2--1356981948212-negatyw-bez-nowych-ekranów)
+- [Pass Ghidra #2 – Próba dynamicznego namierzenia instancji obiektu "historii" (vtable 0x80a43dc): negatyw](docs/ANALIZA_FUNKCJI.md#pass-ghidra-2--próba-dynamicznego-namierzenia-instancji-obiektu-historii-vtable-0x80a43dc-negatyw)
+- [Pass Ghidra #2 – uzupełnienie: dekodowanie domyślnej maski harmonogramu CO/CWU](docs/ANALIZA_FUNKCJI.md#pass-ghidra-2--uzupełnienie-dekodowanie-domyślnej-maski-harmonogramu-cocwu)
+- [Pass Ghidra #2 – VideRoom PIN: ekran niedostępny bez symulacji wykrycia modułu (CAN)](docs/ANALIZA_FUNKCJI.md#pass-ghidra-2--videroom-pin-ekran-niedostępny-bez-symulacji-wykrycia-modułu-can)
+- [Pass Ghidra #2 – sprostowanie: "ekran VideRoom PIN" to po prostu linia na ekranie INFO (bez detekcji modułu)](docs/ANALIZA_FUNKCJI.md#pass-ghidra-2--sprostowanie-ekran-videroom-pin-to-po-prostu-linia-na-ekranie-info-bez-detekcji-modułu)
+
+### `docs/DRZEWO_PARAMETROW.md`
+Drzewo parametrów wg funkcji (wszystkie PID-y) — 734 linii
+- [CO/obiegi (205 PID, w tym RW: 143)](docs/DRZEWO_PARAMETROW.md#coobiegi-205-pid-w-tym-rw-143)
+- [Inne (121 PID, w tym RW: 66)](docs/DRZEWO_PARAMETROW.md#inne-121-pid-w-tym-rw-66)
+- [Palnik/dmuchawa/rozpalanie (86 PID, w tym RW: 51)](docs/DRZEWO_PARAMETROW.md#palnikdmuchawarozpalanie-86-pid-w-tym-rw-51)
+- [Harmonogramy (52 PID, w tym RW: 8)](docs/DRZEWO_PARAMETROW.md#harmonogramy-52-pid-w-tym-rw-8)
+- [Kocioł (37 PID, w tym RW: 23)](docs/DRZEWO_PARAMETROW.md#kocioł-37-pid-w-tym-rw-23)
+- [CWU (28 PID, w tym RW: 23)](docs/DRZEWO_PARAMETROW.md#cwu-28-pid-w-tym-rw-23)
+- [Magazyn paliwa (28 PID, w tym RW: 21)](docs/DRZEWO_PARAMETROW.md#magazyn-paliwa-28-pid-w-tym-rw-21)
+- [Alarmy (24 PID, w tym RW: 22)](docs/DRZEWO_PARAMETROW.md#alarmy-24-pid-w-tym-rw-22)
+- [Solar (17 PID, w tym RW: 9)](docs/DRZEWO_PARAMETROW.md#solar-17-pid-w-tym-rw-9)
+- [Bufor (14 PID, w tym RW: 6)](docs/DRZEWO_PARAMETROW.md#bufor-14-pid-w-tym-rw-6)
+- [Kaskada (13 PID, w tym RW: 10)](docs/DRZEWO_PARAMETROW.md#kaskada-13-pid-w-tym-rw-10)
+- [Temperatura zewn./czujniki (12 PID, w tym RW: 6)](docs/DRZEWO_PARAMETROW.md#temperatura-zewnczujniki-12-pid-w-tym-rw-6)
+- [Sieć/Internet/WiFi (8 PID, w tym RW: 6)](docs/DRZEWO_PARAMETROW.md#siećinternetwifi-8-pid-w-tym-rw-6)
+- [Ekran/system (6 PID, w tym RW: 5)](docs/DRZEWO_PARAMETROW.md#ekransystem-6-pid-w-tym-rw-5)
+- [Pompy (4 PID, w tym RW: 4)](docs/DRZEWO_PARAMETROW.md#pompy-4-pid-w-tym-rw-4)
+
+### `docs/DRZEWO_USTAWIEN.md`
+Drzewo ustawień i powiązanie ekranów z parametrami (PID) — 333 linii
+- [Widok 1 – Ekran główny (kafle: Ogrzewanie 1/2, CWU, Kocioł; pasek dolny) (`0x803bdf0`)](docs/DRZEWO_USTAWIEN.md#widok-1--ekran-główny-kafle-ogrzewanie-12-cwu-kocioł-pasek-dolny-0x803bdf0)
+- [Widok 2 – MENU (lista; pozycje warunkowe) (`0x804bf7c`)](docs/DRZEWO_USTAWIEN.md#widok-2--menu-lista-pozycje-warunkowe-0x804bf7c)
+- [Widok 5 – KOCIOŁ (ciśnienie, energia, T. powrotu) (`0x804c33e`)](docs/DRZEWO_USTAWIEN.md#widok-5--kocioł-ciśnienie-energia-t-powrotu-0x804c33e)
+- [Widok 8 – PALNIK (jasność, obroty, T. palnika) (`0x804cce0`)](docs/DRZEWO_USTAWIEN.md#widok-8--palnik-jasność-obroty-t-palnika-0x804cce0)
+- [Widok 11 – Ogrzewanie/CWU – tryb (A) (`0x804d19c`)](docs/DRZEWO_USTAWIEN.md#widok-11--ogrzewaniecwu--tryb-a-0x804d19c)
+- [Widok 14 – Ogrzewanie/CWU – tryb (B) (`0x804d5d0`)](docs/DRZEWO_USTAWIEN.md#widok-14--ogrzewaniecwu--tryb-b-0x804d5d0)
+- [Widok 17 – INTERNET (zmiany zdalne, WiFi) (`0x804d8a0`)](docs/DRZEWO_USTAWIEN.md#widok-17--internet-zmiany-zdalne-wifi-0x804d8a0)
+- [Widok 19 – BUFOR (`0x804de50`)](docs/DRZEWO_USTAWIEN.md#widok-19--bufor-0x804de50)
+- [Widok 22 – SOLARY (`0x804e020`)](docs/DRZEWO_USTAWIEN.md#widok-22--solary-0x804e020)
+- [Widok 24 – MAGAZYN PALIWA (`0x804e1bc`)](docs/DRZEWO_USTAWIEN.md#widok-24--magazyn-paliwa-0x804e1bc)
+- [Widok 26 – KASKADA (`0x804e34c`)](docs/DRZEWO_USTAWIEN.md#widok-26--kaskada-0x804e34c)
+- [Widok 28 – NASTAWY (histereza) (`0x804e5ac`)](docs/DRZEWO_USTAWIEN.md#widok-28--nastawy-histereza-0x804e5ac)
+- [Widok 29 – HISTORIA ALARMÓW (`0x804fbe6`)](docs/DRZEWO_USTAWIEN.md#widok-29--historia-alarmów-0x804fbe6)
+- [Widok 31 – INFO (`0x8050b30`)](docs/DRZEWO_USTAWIEN.md#widok-31--info-0x8050b30)
+- [Widok 33 – TEST WYJŚĆ (`0x8050bc0`)](docs/DRZEWO_USTAWIEN.md#widok-33--test-wyjść-0x8050bc0)
+- [Widok 34 – PROGRAM (harmonogram Pn/Wt…) (`0x8051100`)](docs/DRZEWO_USTAWIEN.md#widok-34--program-harmonogram-pnwt-0x8051100)
+- [Widok 35 – PALNIK (<) (`0x80515dc`)](docs/DRZEWO_USTAWIEN.md#widok-35--palnik--0x80515dc)
+- [Widok 36 – SIEĆ (`0x80516c4`)](docs/DRZEWO_USTAWIEN.md#widok-36--sieć-0x80516c4)
+- [Tryb ręczny vs pogodowy obiegu CO – gdzie to wchodzi w logikę](docs/DRZEWO_USTAWIEN.md#tryb-ręczny-vs-pogodowy-obiegu-co--gdzie-to-wchodzi-w-logikę)
+
+### `docs/EKRANY_ZASOBY.md`
+Ekrany GUI ↔ zasoby (bitmapy, teksty, parametry) — 692 linii
+- [Ekrany (18 unikalnych)](docs/EKRANY_ZASOBY.md#ekrany-18-unikalnych)
+  - [Ekran 1: Wyłączony / Poniedziałek](docs/EKRANY_ZASOBY.md#ekran-1-wyłączony--poniedziałek)
+  - [Ekran 2: Wyłączony / EKRAN GŁ. / PALNIK](docs/EKRANY_ZASOBY.md#ekran-2-wyłączony--ekran-gł--palnik)
+  - [Ekran 3: Korekta powietrza [%] / Moc min [%] / Moc max [%]](docs/EKRANY_ZASOBY.md#ekran-3-korekta-powietrza---moc-min---moc-max-)
+  - [Ekran 4: Paliwo / Poniedziałek / E](docs/EKRANY_ZASOBY.md#ekran-4-paliwo--poniedziałek--e)
+  - [Ekran 5: MENU](docs/EKRANY_ZASOBY.md#ekran-5-menu)
+  - [Ekran 6: KOCIOŁ](docs/EKRANY_ZASOBY.md#ekran-6-kocioł)
+  - [Ekran 7: Wyłączony / MENU / PALNIK](docs/EKRANY_ZASOBY.md#ekran-7-wyłączony--menu--palnik)
+  - [Ekran 8: OGRZEWANIE 1](docs/EKRANY_ZASOBY.md#ekran-8-ogrzewanie-1)
+  - [Ekran 9: MENU / HISTORIA ALARMÓW](docs/EKRANY_ZASOBY.md#ekran-9-menu--historia-alarmów)
+  - [Ekran 10: INFO](docs/EKRANY_ZASOBY.md#ekran-10-info)
+  - [Ekran 11: Temperatura zadana  [°C] / Histereza załączenia [°C] / Histereza wyłączenia [°C]](docs/EKRANY_ZASOBY.md#ekran-11-temperatura-zadana--c--histereza-załączenia-c--histereza-wyłączenia-c)
+  - [Ekran 12: Temperatura komfortowa [°C] / Temperatura ekonomiczna [°C] / Histereza [°C]](docs/EKRANY_ZASOBY.md#ekran-12-temperatura-komfortowa-c--temperatura-ekonomiczna-c--histereza-c)
+  - [Ekran 13: Temperatura komfortowa [°C] / Temperatura ekonomiczna [°C] / Histereza [°C]](docs/EKRANY_ZASOBY.md#ekran-13-temperatura-komfortowa-c--temperatura-ekonomiczna-c--histereza-c)
+  - [Ekran 14: BUFOR](docs/EKRANY_ZASOBY.md#ekran-14-bufor)
+  - [Ekran 15: Temp. minimalna (góra) [°C] / Temp. maksymalna (dół) [°C]](docs/EKRANY_ZASOBY.md#ekran-15-temp-minimalna-góra-c--temp-maksymalna-dół-c)
+  - [Ekran 16: KASKADA / Stopień mocy ](docs/EKRANY_ZASOBY.md#ekran-16-kaskada--stopień-mocy-)
+  - [Ekran 17: Master stopień mocy / Slave 1 stopień mocy / Slave 2 stopień mocy](docs/EKRANY_ZASOBY.md#ekran-17-master-stopień-mocy--slave-1-stopień-mocy--slave-2-stopień-mocy)
+  - [Ekran 18: OGRZEWANIE 2](docs/EKRANY_ZASOBY.md#ekran-18-ogrzewanie-2)
+- [Bitmapa → ekrany](docs/EKRANY_ZASOBY.md#bitmapa--ekrany)
+
+### `docs/EMULACJA_GUI.md`
+Emulacja interfejsu (TouchGFX) w Unicorn — 26 linii
+- [Zasada działania](docs/EMULACJA_GUI.md#zasada-działania)
+- [Co to daje](docs/EMULACJA_GUI.md#co-to-daje)
+- [Narzędzia](docs/EMULACJA_GUI.md#narzędzia)
+- [Ograniczenia](docs/EMULACJA_GUI.md#ograniczenia)
+
+### `docs/FUNKCJE.md`
+katalog funkcji: które parametry czyta/zapisuje (z emulacji) — 76 linii
+
+### `docs/KATALOG_EKRANOW.md`
+Katalog ekranów FW2213TK (HMI igneoTOUCH) — 379 linii
+- [1. Widoki (18)](docs/KATALOG_EKRANOW.md#1-widoki-18)
+- [2. Warunki widoczności (sweepy; reszta konfiguracji bez wpływu na te widoki)](docs/KATALOG_EKRANOW.md#2-warunki-widoczności-sweepy-reszta-konfiguracji-bez-wpływu-na-te-widoki)
+- [Drzewo menu (z crawla emulatora)](docs/KATALOG_EKRANOW.md#drzewo-menu-z-crawla-emulatora)
+  - [Konfiguracja domyslna](docs/KATALOG_EKRANOW.md#konfiguracja-domyslna)
+  - [Konfiguracja `buffer`: 8455 (Buffer configuration)=1](docs/KATALOG_EKRANOW.md#konfiguracja-buffer-8455-buffer-configuration1)
+  - [Konfiguracja `cascade`: 8453 (Heating configuration)=1, 13580 (Is this device cascade master)=1, 13594 (Cascade slaves number)=3](docs/KATALOG_EKRANOW.md#konfiguracja-cascade-8453-heating-configuration1-13580-is-this-device-cascade-master1-13594-cascade-slaves-number3)
+  - [Konfiguracja `bufcasc`: 8455 (Buffer configuration)=1, 13580 (Is this device cascade master)=1, 13594 (Cascade slaves number)=2](docs/KATALOG_EKRANOW.md#konfiguracja-bufcasc-8455-buffer-configuration1-13580-is-this-device-cascade-master1-13594-cascade-slaves-number2)
+  - [Konfiguracja `ch2`: 8453 (Heating configuration)=1, 8293 (CH program)=2](docs/KATALOG_EKRANOW.md#konfiguracja-ch2-8453-heating-configuration1-8293-ch-program2)
+  - [Konfiguracja `ch2b`: 8453 (Heating configuration)=2](docs/KATALOG_EKRANOW.md#konfiguracja-ch2b-8453-heating-configuration2)
+  - [Konfiguracja `solar`: 8453 (Heating configuration)=1](docs/KATALOG_EKRANOW.md#konfiguracja-solar-8453-heating-configuration1)
+  - [Konfiguracja `in17`: 13830 (Input IN17 config)=1](docs/KATALOG_EKRANOW.md#konfiguracja-in17-13830-input-in17-config1)
+  - [Konfiguracja `outtemp1`: 13573 (Outside temperature sensor configuration)=1](docs/KATALOG_EKRANOW.md#konfiguracja-outtemp1-13573-outside-temperature-sensor-configuration1)
+  - [Konfiguracja `outtemp2`: 13573 (Outside temperature sensor configuration)=2](docs/KATALOG_EKRANOW.md#konfiguracja-outtemp2-13573-outside-temperature-sensor-configuration2)
+- [3b. Wyniki sondowania emulatorem (przebiegi 1–10, `tools/ekrany_skok.py`, `ekrany_stany.py`, `ekrany_popupy.py`, `ekrany_edycje.py`, `ekrany_scroll.py`, `ekrany_menu_koniec.py`)](docs/KATALOG_EKRANOW.md#3b-wyniki-sondowania-emulatorem-przebiegi-110-toolsekrany_skokpy-ekrany_stanypy-ekrany_popupypy-ekrany_edycjepy-ekrany_scrollpy-ekrany_menu_koniecpy)
+  - [P1 (KOCIOŁ/PALNIK)](docs/KATALOG_EKRANOW.md#p1-kociołpalnik)
+  - [P1 korekta (uwaga użytkownika): wniosek "8483 lambda dodaje wentylator i 100" był NIEPEWNY: render bazowy PALNIK złapany w trakcie rysowania (settle za krótki); ikona wentylatora i ikona wykresu obecne też w bazie; zestawy text/bitmap identyczne. -> powtórka P3 z EXTRA=3 settle.](docs/KATALOG_EKRANOW.md#p1-korekta-uwaga-użytkownika-wniosek-8483-lambda-dodaje-wentylator-i-100-był-niepewny-render-bazowy-palnik-złapany-w-trakcie-rysowania-settle-za-krótki-ikona-wentylatora-i-ikona-wykresu-obecne-też-w-bazie-zestawy-textbitmap-identyczne---powtórka-p3-z-extra3-settle)
+  - [P2 (CO / CWU)](docs/KATALOG_EKRANOW.md#p2-co--cwu)
+  - [P3 KOREKTA PALNIK (zweryfikowane z EXTRA=3 settle, uwaga użytkownika słuszna)](docs/KATALOG_EKRANOW.md#p3-korekta-palnik-zweryfikowane-z-extra3-settle-uwaga-użytkownika-słuszna)
+  - [P4 (BUFOR/SOLARY/MAGAZYN/KASKADA – wartości dynamiczne)](docs/KATALOG_EKRANOW.md#p4-buforsolarymagazynkaskada--wartości-dynamiczne)
+  - [P5 (statusy; jeden boot ekrany_stany.py)](docs/KATALOG_EKRANOW.md#p5-statusy-jeden-boot-ekrany_stanypy)
+  - [P6 (TEST WYJŚĆ / HISTORIA ALARMÓW)](docs/KATALOG_EKRANOW.md#p6-test-wyjść--historia-alarmów)
+  - [P7 kody alarmów (rejestr 16400+ -> tekst): 1 czujnik kotła(275), 2 przegrzanie kotła(276), 3 czujnik powrotu(362), 4 czujnik palnika/podajnika(311), 5 STB(360), 6 przegrzanie palnika/podajnika(312), 7 przerwanie obwodu bezpieczeństwa(361), 8 czujnik temp.(402); 9..32 brak tekstu (w zakresie 0-32).](docs/KATALOG_EKRANOW.md#p7-kody-alarmów-rejestr-16400---tekst-1-czujnik-kotła275-2-przegrzanie-kotła276-3-czujnik-powrotu362-4-czujnik-palnikapodajnika311-5-stb360-6-przegrzanie-palnikapodajnika312-7-przerwanie-obwodu-bezpieczeństwa361-8-czujnik-temp402-932-brak-tekstu-w-zakresie-0-32)
+  - [P8 popupy edycji (ekrany_edycje.py)](docs/KATALOG_EKRANOW.md#p8-popupy-edycji-ekrany_edycjepy)
+  - [P9 listy przewijane](docs/KATALOG_EKRANOW.md#p9-listy-przewijane)
+  - [P10 koniec MENU](docs/KATALOG_EKRANOW.md#p10-koniec-menu)
+  - [Kody alarmow (rejestr 16400+ -> tekst, widok HISTORIA ALARMOW)](docs/KATALOG_EKRANOW.md#kody-alarmow-rejestr-16400---tekst-widok-historia-alarmow)
+- [3c. Pokrycie bitmap (przebieg GUI-1: `tools/ekrany_bitmapy.py`)](docs/KATALOG_EKRANOW.md#3c-pokrycie-bitmap-przebieg-gui-1-toolsekrany_bitmapypy)
+- [4. Niewiadome (jawnie)](docs/KATALOG_EKRANOW.md#4-niewiadome-jawnie)
+  - [Aktualizacja pokrycia bitmap (dalsze sondy, `tools/ekrany_sciezki.py`)](docs/KATALOG_EKRANOW.md#aktualizacja-pokrycia-bitmap-dalsze-sondy-toolsekrany_sciezkipy)
+
+### `docs/LOGIKA_PALNIKA.md`
+dziennik dochodzenia rund 1–89 (dowody, adresy); tezy obalone: AUDYT §B — 810 linii
+- [Obiekty i adresy [W = zweryfikowane w emulatorze]](docs/LOGIKA_PALNIKA.md#obiekty-i-adresy-w--zweryfikowane-w-emulatorze)
+- [Wnioski z przebiegów (`tools/burn_run.py`, `burn_trace.py`, `burn_force.py`; surowe `docs/burn_*_raw.json`)](docs/LOGIKA_PALNIKA.md#wnioski-z-przebiegów-toolsburn_runpy-burn_tracepy-burn_forcepy-surowe-docsburn__rawjson)
+- [Skalowanie NTC (`tools/ntc_cal.py`, `docs/ntc_cal.json`)](docs/LOGIKA_PALNIKA.md#skalowanie-ntc-toolsntc_calpy-docsntc_caljson)
+- [Otwarte (kolejne przebiegi)](docs/LOGIKA_PALNIKA.md#otwarte-kolejne-przebiegi)
+- [Aktualizacja: naprawa limitu emulatora + zapisy do `obj+0x1C4` (runda 4, cel: logika zastępująca sterownik)](docs/LOGIKA_PALNIKA.md#aktualizacja-naprawa-limitu-emulatora--zapisy-do-obj0x1c4-runda-4-cel-logika-zastępująca-sterownik)
+  - [Powtórzenie `tools/ignite_run.py` z naprawionym `maxins` (60000 ticków zamiast ucinanych na 22500) [W]](docs/LOGIKA_PALNIKA.md#powtórzenie-toolsignite_runpy-z-naprawionym-maxins-60000-ticków-zamiast-ucinanych-na-22500-w)
+  - [Korekta ważna: `0x40024154`/`0x40024174` to tylko LUSTRO (persystencja), nie źródło [W]](docs/LOGIKA_PALNIKA.md#korekta-ważna-0x400241540x40024174-to-tylko-lustro-persystencja-nie-źródło-w)
+  - [KOREKTA (ważna): błąd zakresu hooka Unicorn + prawdziwa tożsamość pól [W]](docs/LOGIKA_PALNIKA.md#korekta-ważna-błąd-zakresu-hooka-unicorn--prawdziwa-tożsamość-pól-w)
+  - [POTWIERDZENIE EKSPERYMENTALNE [W] – `sm.sdo_write(10655, 1)` RZECZYWIŚCIE ustawia `BO+0x1C4`](docs/LOGIKA_PALNIKA.md#potwierdzenie-eksperymentalne-w--smsdo_write10655-1-rzeczywiście-ustawia-bo0x1c4)
+  - [Kolejna bariera znaleziona: `mode` (`BO+0xF2`) jest re-derywowany co tick przez `boiler_main_tick`, nie trzyma się poke'a [W]](docs/LOGIKA_PALNIKA.md#kolejna-bariera-znaleziona-mode-bo0xf2-jest-re-derywowany-co-tick-przez-boiler_main_tick-nie-trzyma-się-pokea-w)
+  - [SUKCES: naturalny start palnika z symulacją modułu CAN (`tools/burner_natural_start.py`) [W]](docs/LOGIKA_PALNIKA.md#sukces-naturalny-start-palnika-z-symulacją-modułu-can-toolsburner_natural_startpy-w)
+  - [DOMKNIĘCIE: pełny cykl 0→1→2→5 potwierdzony, sterowany WYŁĄCZNIE zewnętrznym żądaniem [W]](docs/LOGIKA_PALNIKA.md#domknięcie-pełny-cykl-0125-potwierdzony-sterowany-wyłącznie-zewnętrznym-żądaniem-w)
+- [Maszyna stanów palnika – wyniki eksperymentów z wymuszaniem flag (`tools/flag_sweep.py`, `flag_sweep2.py`, `state_graph.py`; surowe: `flag_sweep*_raw.json`, `state_graph_raw.json`) [W: zachowanie w emulatorze; Ś: nazwy]](docs/LOGIKA_PALNIKA.md#maszyna-stanów-palnika--wyniki-eksperymentów-z-wymuszaniem-flag-toolsflag_sweeppy-flag_sweep2py-state_graphpy-surowe-flag_sweep_rawjson-state_graph_rawjson-w-zachowanie-w-emulatorze-ś-nazwy)
+- [Detektor płomienia i rozpalanie [W = emulacja/kod; Ś = interpretacja]](docs/LOGIKA_PALNIKA.md#detektor-płomienia-i-rozpalanie-w--emulacjakod-ś--interpretacja)
+- [Pass Ghidra #1 – flagi i rozpalanie (źródło: docs/dekompilacja/FW2213TK_ghidra.c; pewność: S – z dekompilatora, nieweryfikowane na sprzęcie)](docs/LOGIKA_PALNIKA.md#pass-ghidra-1--flagi-i-rozpalanie-źródło-docsdekompilacjafw2213tk_ghidrac-pewność-s--z-dekompilatora-nieweryfikowane-na-sprzęcie)
+- [Potwierdzenie polami parametrów (pewność: W – dopasowanie adresu RAM 1:1)](docs/LOGIKA_PALNIKA.md#potwierdzenie-polami-parametrów-pewność-w--dopasowanie-adresu-ram-11)
+- [KOREKTA NAZW STANÓW + mechanizm alarmu „max continuous work time” (runda 5)](docs/LOGIKA_PALNIKA.md#korekta-nazw-stanów--mechanizm-alarmu-max-continuous-work-time-runda-5)
+  - [Mechanizm alarmu (stan 10) – ZNALEZIONY [W]](docs/LOGIKA_PALNIKA.md#mechanizm-alarmu-stan-10--znaleziony-w)
+- [Stan 7 „Czyszczenie” oraz stany 3/4/9 – KOREKTA: martwe etykiety, brak zapisu w kodzie [Ś]](docs/LOGIKA_PALNIKA.md#stan-7-czyszczenie-oraz-stany-349--korekta-martwe-etykiety-brak-zapisu-w-kodzie-ś)
+- [Wyjście z modulacji: decyzja kotła o trybie palnika (`mode`) i sekwencja gaszenia (runda 6) [W/Ś]](docs/LOGIKA_PALNIKA.md#wyjście-z-modulacji-decyzja-kotła-o-trybie-palnika-mode-i-sekwencja-gaszenia-runda-6-wś)
+- [Procenty: skąd bierze się „Burner power [%]” (0x4005 = `BO+0xF0`) (runda 7) [Ś]](docs/LOGIKA_PALNIKA.md#procenty-skąd-bierze-się-burner-power--0x4005--bo0xf0-runda-7-ś)
+- [KOREKTA (runda 8): alarm po długim biegu to 140, nie „max continuous work time”; źródło zewnętrzne [Ś]](docs/LOGIKA_PALNIKA.md#korekta-runda-8-alarm-po-długim-biegu-to-140-nie-max-continuous-work-time-źródło-zewnętrzne-ś)
+- [Cykl 0→1→2→5→8→0 – stan wiedzy po porównaniu z opisem zewnętrznym (runda 10)](docs/LOGIKA_PALNIKA.md#cykl-012580--stan-wiedzy-po-porównaniu-z-opisem-zewnętrznym-runda-10)
+- [Zadana kotła: „Boiler program” (0x2002) i wynikowa zadana (0x2004) – potwierdzone w kodzie `0x080690BA` (runda 11) [W]](docs/LOGIKA_PALNIKA.md#zadana-kotła-boiler-program-0x2002-i-wynikowa-zadana-0x2004--potwierdzone-w-kodzie-0x080690ba-runda-11-w)
+- [NATURALNY cykl z realną zadaną (65 °C, program 3) – wynik `tools/burner_real_cycle.py` (runda 12) [W emulacji]](docs/LOGIKA_PALNIKA.md#naturalny-cykl-z-realną-zadaną-65-c-program-3--wynik-toolsburner_real_cyclepy-runda-12-w-emulacji)
+- [Naturalny cykl – zdarzenia z zapisem stanu (runda 13, bieg zakończony: 5000 kroków ≈ 4,2 mln ticków ≈ 70 min) [W w emulacji]](docs/LOGIKA_PALNIKA.md#naturalny-cykl--zdarzenia-z-zapisem-stanu-runda-13-bieg-zakończony-5000-kroków--42-mln-ticków--70-min-w-w-emulacji)
+- [Czyszczenie rusztu siedzi W stanie 1 (Rozpalanie), nie jako osobny stan 7 (runda 14) [Ś]](docs/LOGIKA_PALNIKA.md#czyszczenie-rusztu-siedzi-w-stanie-1-rozpalanie-nie-jako-osobny-stan-7-runda-14-ś)
+- [Test: zadana 50 °C (limity 45–60), spadek temperatury kotła od ~70 °C do ~8 °C (`tools/burner_cold_sweep.py`, runda 15) [W w emulacji]](docs/LOGIKA_PALNIKA.md#test-zadana-50-c-limity-4560-spadek-temperatury-kotła-od-70-c-do-8-c-toolsburner_cold_sweeppy-runda-15-w-w-emulacji)
+- [Test: zadana 41 °C, limity 40–50, histereza ON/OFF = 0, wzrost temperatury po odpaleniu (`tools/burner_hyst0_rise.py`, runda 16) [W w emulacji]](docs/LOGIKA_PALNIKA.md#test-zadana-41-c-limity-4050-histereza-onoff--0-wzrost-temperatury-po-odpaleniu-toolsburner_hyst0_risepy-runda-16-w-w-emulacji)
+- [PĘTLA Z ODBIORNIKIEM (AUTO + CO1 60 °C) – pełny cykl potwierdzony w emulacji (`tools/burner_auto_co.py`, runda 18) [W]](docs/LOGIKA_PALNIKA.md#pętla-z-odbiornikiem-auto--co1-60-c--pełny-cykl-potwierdzony-w-emulacji-toolsburner_auto_copy-runda-18-w)
+- [Odbiornik CWU (`tools/cwu_probe.py`, runda 19) [W w emulacji]](docs/LOGIKA_PALNIKA.md#odbiornik-cwu-toolscwu_probepy-runda-19-w-w-emulacji)
+- [Pompy: CWU i kotła w funkcji temperatury kotła (`tools/pump_probe.py`, runda 20) [W w emulacji, progi przybliżone do kroku 4–5 °C]](docs/LOGIKA_PALNIKA.md#pompy-cwu-i-kotła-w-funkcji-temperatury-kotła-toolspump_probepy-runda-20-w-w-emulacji-progi-przybliżone-do-kroku-45-c)
+- [Runda 21 – obiekt pompy z kodu (`0x0806967C..0x08069706`)](docs/LOGIKA_PALNIKA.md#runda-21--obiekt-pompy-z-kodu-0x0806967c0x08069706)
+- [Runda 22 – pompa kotła: skąd bierze się żądanie (`boiler_main_tick`, `0x08068C8E..0x08068DC0`, `tools/pump_demand.py`)](docs/LOGIKA_PALNIKA.md#runda-22--pompa-kotła-skąd-bierze-się-żądanie-boiler_main_tick-0x08068c8e0x08068dc0-toolspump_demandpy)
+- [Runda 23 – pompa CWU: warunki z kodu (`0x08071EEC..0x08072002`)](docs/LOGIKA_PALNIKA.md#runda-23--pompa-cwu-warunki-z-kodu-0x08071eec0x08072002)
+- [Runda 24 – obwód CO: pompa i żądanie do kotła (`0x0806E6E0..0x0806E826`) [Ś]](docs/LOGIKA_PALNIKA.md#runda-24--obwód-co-pompa-i-żądanie-do-kotła-0x0806e6e00x0806e826-ś)
+- [Runda 25 – program 1 pompy kotła i zabezpieczenie 98,3 °C](docs/LOGIKA_PALNIKA.md#runda-25--program-1-pompy-kotła-i-zabezpieczenie-983-c)
+- [Runda 26 – korekta: „45 °C” to parametr 0x2207 (potwierdzone w emulacji)](docs/LOGIKA_PALNIKA.md#runda-26--korekta-45-c-to-parametr-0x2207-potwierdzone-w-emulacji)
+- [Runda 27 – mapowanie wartości z kodu na parametry (PID) – audyt „nieznanych” [N]](docs/LOGIKA_PALNIKA.md#runda-27--mapowanie-wartości-z-kodu-na-parametry-pid--audyt-nieznanych-n)
+- [Runda 36 – parametry czasowe palnika: co zmienia czas przejścia 1→2 (`tools/timer_probe.py`) [W – drewno]](docs/LOGIKA_PALNIKA.md#runda-36--parametry-czasowe-palnika-co-zmienia-czas-przejścia-12-toolstimer_probepy-w--drewno)
+- [Runda 37 – KOREKTA: stany 6 i 7 SĄ ustawiane w kodzie (`tools/state67_probe.py`) [W]](docs/LOGIKA_PALNIKA.md#runda-37--korekta-stany-6-i-7-są-ustawiane-w-kodzie-toolsstate67_probepy-w)
+- [Runda 38 – sekwencja nieudanego rozpalania: 1 → 7 → 6 → 0 → ponowna próba [W/Ś]](docs/LOGIKA_PALNIKA.md#runda-38--sekwencja-nieudanego-rozpalania-1--7--6--0--ponowna-próba-wś)
+- [Runda 39 – ścieżka PELLET (Burning type 0) – pełny cykl [W emulacja]](docs/LOGIKA_PALNIKA.md#runda-39--ścieżka-pellet-burning-type-0--pełny-cykl-w-emulacja)
+  - [Runda 40 – wygaszanie na ścieżce pellet: normalny wyzwalacz stanu 6 [W emulacja]](docs/LOGIKA_PALNIKA.md#runda-40--wygaszanie-na-ścieżce-pellet-normalny-wyzwalacz-stanu-6-w-emulacja)
+  - [Runda 41 – zamknięcie cyklu pellet: 6 → 0 [W emulacja]](docs/LOGIKA_PALNIKA.md#runda-41--zamknięcie-cyklu-pellet-6--0-w-emulacja)
+- [Runda 42 – czy firmware jest „pod różne kotły”? Co wybiera typ kotła [W]](docs/LOGIKA_PALNIKA.md#runda-42--czy-firmware-jest-pod-różne-kotły-co-wybiera-typ-kotła-w)
+  - [Runda 43 – Burning type 1/2 (drewno) vs 0 (pellet): porównanie cykli [W emulacja]](docs/LOGIKA_PALNIKA.md#runda-43--burning-type-12-drewno-vs-0-pellet-porównanie-cykli-w-emulacja)
+  - [Runda 44 – Burning type 2 „drewno→pellet”: mechanizm przełączenia [W kod + emulacja]](docs/LOGIKA_PALNIKA.md#runda-44--burning-type-2-drewnopellet-mechanizm-przełączenia-w-kod--emulacja)
+  - [Runda 45 – dokładne progi `mode` (histereza kotła) [W kod + emulacja]](docs/LOGIKA_PALNIKA.md#runda-45--dokładne-progi-mode-histereza-kotła-w-kod--emulacja)
+  - [Runda 46 – drewno bez płomienia: alarm po 30 min [W emulacja]](docs/LOGIKA_PALNIKA.md#runda-46--drewno-bez-płomienia-alarm-po-30-min-w-emulacja)
+- [Runda 47 – gdzie ustawić pellet/drewno i presety wg typu kotła [W/Ś]](docs/LOGIKA_PALNIKA.md#runda-47--gdzie-ustawić-pelletdrewno-i-presety-wg-typu-kotła-wś)
+  - [Runda 48 – ponowny start po wygaszeniu i test z presetem 180 [W emulacja]](docs/LOGIKA_PALNIKA.md#runda-48--ponowny-start-po-wygaszeniu-i-test-z-presetem-180-w-emulacja)
+  - [Runda 49 – dozowanie: zestaw 10 vs 180 [W emulacja]](docs/LOGIKA_PALNIKA.md#runda-49--dozowanie-zestaw-10-vs-180-w-emulacja)
+- [Runda 52–53 – ruch rusztu w modulacji (Grate move in modulation) [W kod + emulacja]](docs/LOGIKA_PALNIKA.md#runda-5253--ruch-rusztu-w-modulacji-grate-move-in-modulation-w-kod--emulacja)
+  - [Uwaga metodyczna (od użytkownika) do rund 52–53](docs/LOGIKA_PALNIKA.md#uwaga-metodyczna-od-użytkownika-do-rund-5253)
+  - [Runda 54 – obiekt rusztu: funkcja żądania ruchu `0x0806424C` [W kod]](docs/LOGIKA_PALNIKA.md#runda-54--obiekt-rusztu-funkcja-żądania-ruchu-0x0806424c-w-kod)
+  - [Runda 55 – co włącza ruszt: `[obj+0xA]` = parametr 0x218A [W]](docs/LOGIKA_PALNIKA.md#runda-55--co-włącza-ruszt-obj0xa--parametr-0x218a-w)
+  - [Runda 56 – parametry a konfiguracje; testy wyjść serwisowych [W/N]](docs/LOGIKA_PALNIKA.md#runda-56--parametry-a-konfiguracje-testy-wyjść-serwisowych-wn)
+  - [Runda 57 – krzywa pogodowa CO: korekta [W]](docs/LOGIKA_PALNIKA.md#runda-57--krzywa-pogodowa-co-korekta-w)
+  - [Runda 58 – korekty: testy wyjść i krzywa CO [W/N]](docs/LOGIKA_PALNIKA.md#runda-58--korekty-testy-wyjść-i-krzywa-co-wn)
+  - [Runda 61 – bufor: energia i wyjścia przy rampie temperatur [W pomiar / N interpretacja]](docs/LOGIKA_PALNIKA.md#runda-61--bufor-energia-i-wyjścia-przy-rampie-temperatur-w-pomiar--n-interpretacja)
+  - [Runda 62 – bufor: progi ładowania i zadana kotła [W emulacja]](docs/LOGIKA_PALNIKA.md#runda-62--bufor-progi-ładowania-i-zadana-kotła-w-emulacja)
+  - [Runda 63 – CWU: progi ładowania i zapotrzebowanie [W emulacja]](docs/LOGIKA_PALNIKA.md#runda-63--cwu-progi-ładowania-i-zapotrzebowanie-w-emulacja)
+  - [Runda 64 – bufor: pełna logika, pompa ładowania, moc od energii (0x3011) [W/Ś]](docs/LOGIKA_PALNIKA.md#runda-64--bufor-pełna-logika-pompa-ładowania-moc-od-energii-0x3011-wś)
+  - [Runda 65 – ślepa plamka hooków zamknięta; kaskada i tryb lato [W kod + W odczyty]](docs/LOGIKA_PALNIKA.md#runda-65--ślepa-plamka-hooków-zamknięta-kaskada-i-tryb-lato-w-kod--w-odczyty)
+  - [Runda 66 – czyszczenie wymiennika (exchanger cleaner) [W/Ś]](docs/LOGIKA_PALNIKA.md#runda-66--czyszczenie-wymiennika-exchanger-cleaner-wś)
+  - [Runda 67 – czujniki opcjonalne: mieszacz powrotu, ciśnienie, przegrzanie, interwał czyszczenia [W kod]](docs/LOGIKA_PALNIKA.md#runda-67--czujniki-opcjonalne-mieszacz-powrotu-ciśnienie-przegrzanie-interwał-czyszczenia-w-kod)
+  - [Runda 68 – tryb kominiarza (Sweep mode 0x3750) [W emulacja + kod]](docs/LOGIKA_PALNIKA.md#runda-68--tryb-kominiarza-sweep-mode-0x3750-w-emulacja--kod)
+  - [Runda 69 – testy serwisowe wyjść palnika (z modułem IO BIG obecnym) [W emulacja]](docs/LOGIKA_PALNIKA.md#runda-69--testy-serwisowe-wyjść-palnika-z-modułem-io-big-obecnym-w-emulacja)
+  - [Runda 70 – typ dmuchawy 0x3712 = tabela triaka; granice zadanej; korekty [W]](docs/LOGIKA_PALNIKA.md#runda-70--typ-dmuchawy-0x3712--tabela-triaka-granice-zadanej-korekty-w)
+  - [Runda 71 – pełna mapa wyjść z obecnymi wszystkimi modułami [W emulacja]](docs/LOGIKA_PALNIKA.md#runda-71--pełna-mapa-wyjść-z-obecnymi-wszystkimi-modułami-w-emulacja)
+  - [Runda 72 – CWU i bufor jednocześnie [W emulacja]](docs/LOGIKA_PALNIKA.md#runda-72--cwu-i-bufor-jednocześnie-w-emulacja)
+  - [Runda 73 – długie cykle z modułami dla typów spalania 0/1/2 [W emulacja]](docs/LOGIKA_PALNIKA.md#runda-73--długie-cykle-z-modułami-dla-typów-spalania-012-w-emulacja)
+  - [Runda 74 – czujnik ciśnienia i węzeł 0x57 w praktyce; moduł lambda [W emulacja]](docs/LOGIKA_PALNIKA.md#runda-74--czujnik-ciśnienia-i-węzeł-0x57-w-praktyce-moduł-lambda-w-emulacja)
+  - [Runda 75 – obieg CO: dokładna krzywa, korekta pokojowa, obniżenie, lato, próg pompy [W emulacja + kod]](docs/LOGIKA_PALNIKA.md#runda-75--obieg-co-dokładna-krzywa-korekta-pokojowa-obniżenie-lato-próg-pompy-w-emulacja--kod)
+  - [Runda 76 – mieszacz obiegu CO: czujnik zasilania i regulacja [W emulacja]](docs/LOGIKA_PALNIKA.md#runda-76--mieszacz-obiegu-co-czujnik-zasilania-i-regulacja-w-emulacja)
+  - [Runda 77 – obieg CO2 (czujnik, mieszacz) i harmonogramy [W]](docs/LOGIKA_PALNIKA.md#runda-77--obieg-co2-czujnik-mieszacz-i-harmonogramy-w)
+  - [Runda 78 – utrata modułu IO BIG i awarie czujników w trakcie modulacji [W emulacja]](docs/LOGIKA_PALNIKA.md#runda-78--utrata-modułu-io-big-i-awarie-czujników-w-trakcie-modulacji-w-emulacja)
+  - [Runda 79 – paliwo: zapas, rezerwa, brak, dosypywanie [W emulacja + kod]](docs/LOGIKA_PALNIKA.md#runda-79--paliwo-zapas-rezerwa-brak-dosypywanie-w-emulacja--kod)
+  - [Runda 80 – CWU: pompa, cyrkulacja, antylegionella [W kod + W emulacja]](docs/LOGIKA_PALNIKA.md#runda-80--cwu-pompa-cyrkulacja-antylegionella-w-kod--w-emulacja)
+  - [Runda 81 – solar: pompa, statusy, moc, czujniki [W kod + W emulacja]](docs/LOGIKA_PALNIKA.md#runda-81--solar-pompa-statusy-moc-czujniki-w-kod--w-emulacja)
+  - [Runda 82 – katalog wszystkich alarmów [W kod]](docs/LOGIKA_PALNIKA.md#runda-82--katalog-wszystkich-alarmów-w-kod)
+  - [Runda 83 – przegląd i przyspieszenie narzędzi; druga krzywa NTC [W]](docs/LOGIKA_PALNIKA.md#runda-83--przegląd-i-przyspieszenie-narzędzi-druga-krzywa-ntc-w)
+  - [Runda 84 – pętla główna i pseudokod całości [W emulacja + synteza]](docs/LOGIKA_PALNIKA.md#runda-84--pętla-główna-i-pseudokod-całości-w-emulacja--synteza)
+  - [Runda 85 – weryfikacja pseudokodu: alarm 80, alarm 1, start logiki [W]](docs/LOGIKA_PALNIKA.md#runda-85--weryfikacja-pseudokodu-alarm-80-alarm-1-start-logiki-w)
+  - [Runda 86 – dodatkowy (zewnętrzny) magazyn paliwa [W kod + W emulacja]](docs/LOGIKA_PALNIKA.md#runda-86--dodatkowy-zewnętrzny-magazyn-paliwa-w-kod--w-emulacja)
+  - [Runda 87 – spójność dokumentacji, statyczna mapa dostępów, korekta „martwych” parametrów [W]](docs/LOGIKA_PALNIKA.md#runda-87--spójność-dokumentacji-statyczna-mapa-dostępów-korekta-martwych-parametrów-w)
+
+### `docs/MAPA_POL_OBIEKTOW.md`
+mapa pól obiektów (BO+offset → parametr/znaczenie) — 195 linii
+- [Obiekt palnika BO (baza 0x20020C4C)](docs/MAPA_POL_OBIEKTOW.md#obiekt-palnika-bo-baza-0x20020c4c)
+- [Obiekt kotła (baza 0x20020ED4)](docs/MAPA_POL_OBIEKTOW.md#obiekt-kotła-baza-0x20020ed4)
+- [Regulator mocy (pod-obiekt) (baza 0x20020FEC)](docs/MAPA_POL_OBIEKTOW.md#regulator-mocy-pod-obiekt-baza-0x20020fec)
+
+### `docs/MAPA_SYSTEMU.md`
+mapa obiektów systemu, planista, kolejność tików — 347 linii
+- [1. Rdzeń czasowy](docs/MAPA_SYSTEMU.md#1-rdzeń-czasowy)
+- [2. Palnik (`docs/LOGIKA_PALNIKA.md`)](docs/MAPA_SYSTEMU.md#2-palnik-docslogika_palnikamd)
+- [3. Kocioł (pojedynczy) – `boiler_main_tick 0x08068A68`](docs/MAPA_SYSTEMU.md#3-kocioł-pojedynczy--boiler_main_tick-0x08068a68)
+- [4. Kaskada kotłów (nowe, pewność S)](docs/MAPA_SYSTEMU.md#4-kaskada-kotłów-nowe-pewność-s)
+- [5. Obiegi grzewcze (CO) – `ch_circuit_control 0x0806E3C4`](docs/MAPA_SYSTEMU.md#5-obiegi-grzewcze-co--ch_circuit_control-0x0806e3c4)
+- [6. CWU – `FUN_08071D38`](docs/MAPA_SYSTEMU.md#6-cwu--fun_08071d38)
+- [6a. Bufor ciepła (zasobnik) – `buffer_tick 0x080264f4` / `buffer_update_temps 0x080266b8`](docs/MAPA_SYSTEMU.md#6a-bufor-ciepła-zasobnik--buffer_tick-0x080264f4--buffer_update_temps-0x080266b8)
+- [6b. Resolver konfiguracji/obecności podsystemów – `FUN_0802837c`](docs/MAPA_SYSTEMU.md#6b-resolver-konfiguracjiobecności-podsystemów--fun_0802837c)
+- [7. Solar – `FUN_08073798`](docs/MAPA_SYSTEMU.md#7-solar--fun_08073798)
+- [8. Moduł Lambda (sonda tlenu) – `FUN_08073E10`](docs/MAPA_SYSTEMU.md#8-moduł-lambda-sonda-tlenu--fun_08073e10)
+- [9. Generyczne sterowniki wyjść (reużywane wszędzie)](docs/MAPA_SYSTEMU.md#9-generyczne-sterowniki-wyjść-reużywane-wszędzie)
+- [10. Protokół CAN / SDO / parametry](docs/MAPA_SYSTEMU.md#10-protokół-can--sdo--parametry)
+- [11. GUI / interfejs](docs/MAPA_SYSTEMU.md#11-gui--interfejs)
+- [12. Otwarte wątki (do kolejnych rund)](docs/MAPA_SYSTEMU.md#12-otwarte-wątki-do-kolejnych-rund)
+- [16. Dodatek – runda 3: mapa menu pogłębiona (BUFFER/CASCADE/HEATING-2/SOLAR bez scrolla domknięte), seria negatywów parametrycznych](docs/MAPA_SYSTEMU.md#16-dodatek--runda-3-mapa-menu-pogłębiona-buffercascadeheating-2solar-bez-scrolla-domknięte-seria-negatywów-parametrycznych)
+- [13. Dodatek – regulacja O2 (lambda), runda 4 dynamicznego mapowania](docs/MAPA_SYSTEMU.md#13-dodatek--regulacja-o2-lambda-runda-4-dynamicznego-mapowania)
+- [14. Dodatek – 3 kolejne drzewa menu z crawlera (solar/CH2/broad głębszy)](docs/MAPA_SYSTEMU.md#14-dodatek--3-kolejne-drzewa-menu-z-crawlera-solarch2broad-głębszy)
+- [15. Dodatek – runda 2 crawlerów: pełne potwierdzenie menu zależnego od konfiguracji](docs/MAPA_SYSTEMU.md#15-dodatek--runda-2-crawlerów-pełne-potwierdzenie-menu-zależnego-od-konfiguracji)
+- [17. Dodatek – wyjścia fizyczne ROZWIĄZANE (22/22) + ramka 0x201](docs/MAPA_SYSTEMU.md#17-dodatek--wyjścia-fizyczne-rozwiązane-2222--ramka-0x201)
+- [18. Klasyfikacja funkcji: biblioteka vs aplikacja (`tools/klasyfikuj_funkcje.py`)](docs/MAPA_SYSTEMU.md#18-klasyfikacja-funkcji-biblioteka-vs-aplikacja-toolsklasyfikuj_funkcjepy)
+- [19. Zasoby GUI: bitmapy TouchGFX (`tools/wyciagnij_bitmapy.py` → `zasoby/`)](docs/MAPA_SYSTEMU.md#19-zasoby-gui-bitmapy-touchgfx-toolswyciagnij_bitmapypy--zasoby)
+- [20. Zasoby GUI: fonty TouchGFX (`tools/wyciagnij_fonty.py` → `zasoby/fonty/`, `zasoby/fonty.tsv`)](docs/MAPA_SYSTEMU.md#20-zasoby-gui-fonty-touchgfx-toolswyciagnij_fontypy--zasobyfonty-zasobyfontytsv)
+- [21. Klasyfikacja funkcji — wersja 2 (krok „doprecyzowanie”)](docs/MAPA_SYSTEMU.md#21-klasyfikacja-funkcji--wersja-2-krok-doprecyzowanie)
+- [22. Ekrany GUI ↔ zasoby (krok 3): `docs/EKRANY_ZASOBY.md`](docs/MAPA_SYSTEMU.md#22-ekrany-gui--zasoby-krok-3-docsekrany_zasobymd)
+- [23. Klasyfikacja v3 – propagacja (tools/klasyfikuj_v3.py)](docs/MAPA_SYSTEMU.md#23-klasyfikacja-v3--propagacja-toolsklasyfikuj_v3py)
+- [24. Klasyfikacja v4 + proba Ghidry i zrodel bibliotek (tools/klasyfikuj_v4.py)](docs/MAPA_SYSTEMU.md#24-klasyfikacja-v4--proba-ghidry-i-zrodel-bibliotek-toolsklasyfikuj_v4py)
+
+### `docs/PARAMETRY.md`
+tabela 655 parametrów (PID, nazwa, typ, zakres, domyślna, RAM) — 663 linii
+
+### `docs/PARAMETRY_KONFIGURACJE.md`
+które parametry działają w jakiej konfiguracji (CO/CWU/bufor/solar/moduły) — 302 linii
+- [Czytane tylko w B180 (0)](docs/PARAMETRY_KONFIGURACJE.md#czytane-tylko-w-b180-0)
+- [Czytane tylko w C180 (0)](docs/PARAMETRY_KONFIGURACJE.md#czytane-tylko-w-c180-0)
+- [Czytane tylko w D180 (18)](docs/PARAMETRY_KONFIGURACJE.md#czytane-tylko-w-d180-18)
+- [Czytane tylko w E180 (0)](docs/PARAMETRY_KONFIGURACJE.md#czytane-tylko-w-e180-0)
+- [Czytane tylko w F180 (2)](docs/PARAMETRY_KONFIGURACJE.md#czytane-tylko-w-f180-2)
+- [Czytane tylko w G1_180 (17)](docs/PARAMETRY_KONFIGURACJE.md#czytane-tylko-w-g1_180-17)
+- [Czytane tylko w G2_180 (4)](docs/PARAMETRY_KONFIGURACJE.md#czytane-tylko-w-g2_180-4)
+- [Czytane tylko w G3_180 (10)](docs/PARAMETRY_KONFIGURACJE.md#czytane-tylko-w-g3_180-10)
+- [Czytane tylko w H180 (0)](docs/PARAMETRY_KONFIGURACJE.md#czytane-tylko-w-h180-0)
+- [Czytane tylko w K180 (0)](docs/PARAMETRY_KONFIGURACJE.md#czytane-tylko-w-k180-0)
+- [Czytane tylko w L0_180 (0)](docs/PARAMETRY_KONFIGURACJE.md#czytane-tylko-w-l0_180-0)
+- [Czytane tylko w L1_180 (0)](docs/PARAMETRY_KONFIGURACJE.md#czytane-tylko-w-l1_180-0)
+- [Czytane tylko w L2_180 (0)](docs/PARAMETRY_KONFIGURACJE.md#czytane-tylko-w-l2_180-0)
+- [Czytane tylko w M1_180 (0)](docs/PARAMETRY_KONFIGURACJE.md#czytane-tylko-w-m1_180-0)
+- [Czytane tylko w M2_180 (0)](docs/PARAMETRY_KONFIGURACJE.md#czytane-tylko-w-m2_180-0)
+- [Czytane tylko w M3_180 (0)](docs/PARAMETRY_KONFIGURACJE.md#czytane-tylko-w-m3_180-0)
+- [Czytane tylko w P180 (0)](docs/PARAMETRY_KONFIGURACJE.md#czytane-tylko-w-p180-0)
+- [Czytane tylko w Q1_180 (6)](docs/PARAMETRY_KONFIGURACJE.md#czytane-tylko-w-q1_180-6)
+- [Czytane tylko w Q2_180 (0)](docs/PARAMETRY_KONFIGURACJE.md#czytane-tylko-w-q2_180-0)
+- [Czytane tylko w Q3_180 (0)](docs/PARAMETRY_KONFIGURACJE.md#czytane-tylko-w-q3_180-0)
+- [Czytane tylko w S180 (0)](docs/PARAMETRY_KONFIGURACJE.md#czytane-tylko-w-s180-0)
+- [Czytane tylko w W180 (1)](docs/PARAMETRY_KONFIGURACJE.md#czytane-tylko-w-w180-1)
+- [Czytane tylko w X180 (0)](docs/PARAMETRY_KONFIGURACJE.md#czytane-tylko-w-x180-0)
+- [Nieczytane w żadnym scenariuszu – zapisywalne (kandydaci na martwe/zależne od funkcji)](docs/PARAMETRY_KONFIGURACJE.md#nieczytane-w-żadnym-scenariuszu--zapisywalne-kandydaci-na-martwezależne-od-funkcji)
+
+### `docs/PARAMETRY_MARTWE.md`
+parametry czytane / nieczytane (hooki + analiza statyczna v2, r.88) — 753 linii
+- [Zapisywalne, nieczytane w testowanych scenariuszach](docs/PARAMETRY_MARTWE.md#zapisywalne-nieczytane-w-testowanych-scenariuszach)
+- [Czytane przez logikę](docs/PARAMETRY_MARTWE.md#czytane-przez-logikę)
+- [Runda 88 – klasyfikacja listy „zapisywalne nieczytane” po analizie statycznej v2 (`tools/static_access.py` CFG, `tools/static_this.py`)](docs/PARAMETRY_MARTWE.md#runda-88--klasyfikacja-listy-zapisywalne-nieczytane-po-analizie-statycznej-v2-toolsstatic_accesspy-cfg-toolsstatic_thispy)
+  - [Czytane statycznie (funkcja @ instrukcja)](docs/PARAMETRY_MARTWE.md#czytane-statycznie-funkcja--instrukcja)
+  - [Bez odczytu (dynamicznie i statycznie)](docs/PARAMETRY_MARTWE.md#bez-odczytu-dynamicznie-i-statycznie)
+
+### `docs/PERYFERIA.md`
+statyczny katalog 1353 funkcji (rozmiar, callees, stringi, peryferia) i mapa peryferiów — 42 linii
+
+### `docs/PINY.md`
+mapa pinów MCU z konfiguracji GPIO (AF, kierunki) — 88 linii
+
+### `docs/PRESETY_MODELI.md`
+23 presety modeli kotłów (zestawy nastaw), m.in. 180 Draco Bio Compact — 21 linii
+- [Typ kotła](docs/PRESETY_MODELI.md#typ-kotła)
+- [Modele (numer zestawu; nazwa; moc nominalna kW)](docs/PRESETY_MODELI.md#modele-numer-zestawu-nazwa-moc-nominalna-kw)
+- [Presety – pełna tabela](docs/PRESETY_MODELI.md#presety--pełna-tabela)
+- [Wnioski dla RE i zamiennika [Ś]](docs/PRESETY_MODELI.md#wnioski-dla-re-i-zamiennika-ś)
+
+### `docs/PROTOKOL_CAN.md`
+protokół CAN: SDO, PDO, moduły, mapa wejść/wyjść, heartbeat — 382 linii
+- [1. Warstwa fizyczna / łącza](docs/PROTOKOL_CAN.md#1-warstwa-fizyczna--łącza)
+- [2. Panel jako serwer SDO (węzeł 4) — **kluczowe dla ESP32** [W]](docs/PROTOKOL_CAN.md#2-panel-jako-serwer-sdo-węzeł-4--kluczowe-dla-esp32-w)
+- [3. Ramki odbierane przez panel (fuzz 0x000–0x7FF, `docs/rx_fuzz.json`) [W: reakcja; Ś: znaczenie]](docs/PROTOKOL_CAN.md#3-ramki-odbierane-przez-panel-fuzz-0x0000x7ff-docsrx_fuzzjson-w-reakcja-ś-znaczenie)
+- [4. Ramki wysyłane do modułów (częściowo)](docs/PROTOKOL_CAN.md#4-ramki-wysyłane-do-modułów-częściowo)
+- [5. Wnioski dla zdalnego sterowania (ESP32)](docs/PROTOKOL_CAN.md#5-wnioski-dla-zdalnego-sterowania-esp32)
+- [5b. Okresowe TX panelu (symulacja, docs/tx_profile.md) [Ś]](docs/PROTOKOL_CAN.md#5b-okresowe-tx-panelu-symulacja-docstx_profilemd-ś)
+- [6. Do zrobienia (otwarte)](docs/PROTOKOL_CAN.md#6-do-zrobienia-otwarte)
+- [6a. Rozstrzygnięcie: logika sterowania jest w panelu, CAN IO BIG to "dumb I/O" [Ś]](docs/PROTOKOL_CAN.md#6a-rozstrzygnięcie-logika-sterowania-jest-w-panelu-can-io-big-to-dumb-io-ś)
+- [7. Mapa wyjść CAN IO BIG (eksperyment emulacyjny, pewność: NISKA–ŚREDNIA)](docs/PROTOKOL_CAN.md#7-mapa-wyjść-can-io-big-eksperyment-emulacyjny-pewność-niskaśrednia)
+- [8. Wstrzykiwanie symulowanych TPDO (`tools/tpdo_inject.py`, surowe: `docs/tpdo_inject_raw.json`) [emulacja, pewność niska–średnia]](docs/PROTOKOL_CAN.md#8-wstrzykiwanie-symulowanych-tpdo-toolstpdo_injectpy-surowe-docstpdo_inject_rawjson-emulacja-pewność-niskaśrednia)
+- [9. Mapa wejść TPDO → parametry (`tools/chan_sweep.py`, `docs/chan_sweep_raw.json`) [emulacja, pewność ŚREDNIA]](docs/PROTOKOL_CAN.md#9-mapa-wejść-tpdo--parametry-toolschan_sweeppy-docschan_sweep_rawjson-emulacja-pewność-średnia)
+- [9a. Dodatek – niezmapowane słowa TPDO CAN IO/BIG (CAN IO 0/1 TPDO2–4, BIG TPDO1 w0–w2/TPDO4)](docs/PROTOKOL_CAN.md#9a-dodatek--niezmapowane-słowa-tpdo-can-iobig-can-io-01-tpdo24-big-tpdo1-w0w2tpdo4)
+- [9b. Dodatek – jak obieg CO wybiera źródło temperatury pokojowej (pewność: Ś)](docs/PROTOKOL_CAN.md#9b-dodatek--jak-obieg-co-wybiera-źródło-temperatury-pokojowej-pewność-ś)
+- [5c. Dodatek – pełny profil okresowych TX przy obecności symulowanych modułów (`docs/tx_profile2.md`)](docs/PROTOKOL_CAN.md#5c-dodatek--pełny-profil-okresowych-tx-przy-obecności-symulowanych-modułów-docstx_profile2md)
+- [7a. Dodatek – ponowny test wyjść fizycznych PRZY OBECNOŚCI realistycznych modułów: negatyw potwierdzony, mocniej](docs/PROTOKOL_CAN.md#7a-dodatek--ponowny-test-wyjść-fizycznych-przy-obecności-realistycznych-modułów-negatyw-potwierdzony-mocniej)
+- [3a. Dodatek – potwierdzone numery węzłów SLAVE 1-3 (kaskada) [W]](docs/PROTOKOL_CAN.md#3a-dodatek--potwierdzone-numery-węzłów-slave-1-3-kaskada-w)
+- [6a-bis. NMT/SYNC: panel ich nie wysyła [Ś]](docs/PROTOKOL_CAN.md#6a-bis-nmtsync-panel-ich-nie-wysyła-ś)
+- [3b. Dodatek – VideRoom: mapowanie bajtów TPDO1 (0x1E4-0x1E7) nieudane, wymaga parowania PIN](docs/PROTOKOL_CAN.md#3b-dodatek--videroom-mapowanie-bajtów-tpdo1-0x1e4-0x1e7-nieudane-wymaga-parowania-pin)
+- [3c. Sprostowanie: węzły 0x48-0x4C i 0x78,0x7F to NIE "CAN IO MINI"/"CAN GATEWAY" — to czujniki radiowe i magazyn paliwa [W]](docs/PROTOKOL_CAN.md#3c-sprostowanie-węzły-0x48-0x4c-i-0x780x7f-to-nie-can-io-minican-gateway--to-czujniki-radiowe-i-magazyn-paliwa-w)
+- [3d. Potwierdzenie: węzły 0x54/0x55 to Airflowmeter 1/2 (przepływomierz powietrza spalania) [W]](docs/PROTOKOL_CAN.md#3d-potwierdzenie-węzły-0x540x55-to-airflowmeter-12-przepływomierz-powietrza-spalania-w)
+- [3e. Węzeł 0x57 (drugi TPDO CAN IO BIG?) – efekty złożone, niejednoznaczne [N]](docs/PROTOKOL_CAN.md#3e-węzeł-0x57-drugi-tpdo-can-io-big--efekty-złożone-niejednoznaczne-n)
+- [5d. Ramka `0x201` = moc dmuchawy dla węzła 1 (RPDO) [W]](docs/PROTOKOL_CAN.md#5d-ramka-0x201--moc-dmuchawy-dla-węzła-1-rpdo-w)
+- [7b. Przyczyna wcześniejszych negatywów testów wyjść: wartość 1 = „wymuś WYŁ”, nie „ZAŁ” [W]](docs/PROTOKOL_CAN.md#7b-przyczyna-wcześniejszych-negatywów-testów-wyjść-wartość-1--wymuś-wył-nie-zał-w)
+- [7c. MAPA WYJŚĆ FIZYCZNYCH → bity RPDO (test = 2, wymuszone ZAŁ) [W, emulacja]](docs/PROTOKOL_CAN.md#7c-mapa-wyjść-fizycznych--bity-rpdo-test--2-wymuszone-zał-w-emulacja)
+- [3f. VideRoom (0x64–0x67) i CAN IO Mini (0x78…): układ ramek z kodu [Ś, statycznie]](docs/PROTOKOL_CAN.md#3f-videroom-0x640x67-i-can-io-mini-0x78-układ-ramek-z-kodu-ś-statycznie)
+- [7d. Weryfikacja mapy wyjść w NORMALNYM cyklu pellet (runda 59) [W emulacja]](docs/PROTOKOL_CAN.md#7d-weryfikacja-mapy-wyjść-w-normalnym-cyklu-pellet-runda-59-w-emulacja)
+- [9b. Mapa wejść z włączonym buforem/CWU/solarem, węzły 0x40–0x47, 0x56, 0x57 (runda 60) [W emulacja]](docs/PROTOKOL_CAN.md#9b-mapa-wejść-z-włączonym-buforemcwusolarem-węzły-0x400x47-0x56-0x57-runda-60-w-emulacja)
+- [7e. Uzupełnienie (runda 69): testy palnika z obecnym modułem IO BIG [W]](docs/PROTOKOL_CAN.md#7e-uzupełnienie-runda-69-testy-palnika-z-obecnym-modułem-io-big-w)
+- [7f. Mapa wyjść z obecnymi wszystkimi modułami (runda 71) [W]](docs/PROTOKOL_CAN.md#7f-mapa-wyjść-z-obecnymi-wszystkimi-modułami-runda-71-w)
+- [9c. Dodatkowy magazyn paliwa (runda 86) [W]](docs/PROTOKOL_CAN.md#9c-dodatkowy-magazyn-paliwa-runda-86-w)
+- [10. CAN IO BIG (0x56) z prawdziwego kotła: konfiguracja PDO (skan SDO v1, TeklaPelletCANv2) [W]](docs/PROTOKOL_CAN.md#10-can-io-big-0x56-z-prawdziwego-kotła-konfiguracja-pdo-skan-sdo-v1-teklapelletcanv2-w)
+
+### `docs/RAPORT_FW2213TK.md`
+wstępny raport: baza, wektory, zegary, zadania RTOS, stringi, CRC — 89 linii
+- [1. Najważniejsze wnioski](docs/RAPORT_FW2213TK.md#1-najważniejsze-wnioski)
+- [2. Mapa pamięci (adresy z bazą 0x08010000)](docs/RAPORT_FW2213TK.md#2-mapa-pamięci-adresy-z-bazą-0x08010000)
+- [3. Tablica wektorów (plik 0x00, adres 0x08010000)](docs/RAPORT_FW2213TK.md#3-tablica-wektorów-plik-0x00-adres-0x08010000)
+- [4. Parametry sterownika (baza wiedzy o protokole/UI)](docs/RAPORT_FW2213TK.md#4-parametry-sterownika-baza-wiedzy-o-protokoleui)
+  - [Moduły i modele (ciągi)](docs/RAPORT_FW2213TK.md#moduły-i-modele-ciągi)
+- [5. Zadania RTOS i CAN](docs/RAPORT_FW2213TK.md#5-zadania-rtos-i-can)
+- [6. Taktowanie (SystemInit 0x08074518)](docs/RAPORT_FW2213TK.md#6-taktowanie-systeminit-0x08074518)
+- [7. Czego nie zrobiono / otwarte](docs/RAPORT_FW2213TK.md#7-czego-nie-zrobiono--otwarte)
+- [8. Odtwarzalność](docs/RAPORT_FW2213TK.md#8-odtwarzalność)
+
+### `docs/README.md`
+ESTYMA_RE – indeks dokumentacji (CZYTAJ NAJPIERW) — 59 linii
+- [Szybki start dla nowej sesji](docs/README.md#szybki-start-dla-nowej-sesji)
+- [Opis obrazu i zasady od użytkownika (punkt odniesienia)](docs/README.md#opis-obrazu-i-zasady-od-użytkownika-punkt-odniesienia)
+- [Mapa dokumentów](docs/README.md#mapa-dokumentów)
+- [Wyniki w skrócie [wszystko z analizy statycznej + emulacji, NIE ze sprzętu]](docs/README.md#wyniki-w-skrócie-wszystko-z-analizy-statycznej--emulacji-nie-ze-sprzętu)
+- [Jak odtwarzać kluczowe wyniki](docs/README.md#jak-odtwarzać-kluczowe-wyniki)
+- [Zakres „do zrobienia” (pełny RE)](docs/README.md#zakres-do-zrobienia-pełny-re)
+- [Poza zakresem (nie zlecone)](docs/README.md#poza-zakresem-nie-zlecone)
+- [Dekompilacja Ghidra](docs/README.md#dekompilacja-ghidra)
+
+### `docs/REGULATORY_PID.md`
+regulator mocy PID: wzór, nastawy, pomiary; charakterystyki dmuchawy — 221 linii
+- [Regulator mocy palnika („Pwr reg.”)](docs/REGULATORY_PID.md#regulator-mocy-palnika-pwr-reg)
+- [Charakterystyki dmuchawy i wentylatora spalin (moc % → obroty %)](docs/REGULATORY_PID.md#charakterystyki-dmuchawy-i-wentylatora-spalin-moc---obroty-)
+- [Dozowanie paliwa](docs/REGULATORY_PID.md#dozowanie-paliwa)
+- [Regulator PID mocy – odczyt z kodu i emulacji (runda 28, `tools/pid_probe.py`)](docs/REGULATORY_PID.md#regulator-pid-mocy--odczyt-z-kodu-i-emulacji-runda-28-toolspid_probepy)
+- [Odpowiedź regulatora PID na uchyb (`tools/pid_step.py`, zadana 65 °C, stan 5, domyślne nastawy)](docs/REGULATORY_PID.md#odpowiedź-regulatora-pid-na-uchyb-toolspid_steppy-zadana-65-c-stan-5-domyślne-nastawy)
+- [Dokładny wzór regulatora (runda 29: biblioteka PID `0x080262B6` / `0x08026310`, stała `0x08069420 = 10000.0f`) [W]](docs/REGULATORY_PID.md#dokładny-wzór-regulatora-runda-29-biblioteka-pid-0x080262b6--0x08026310-stała-0x08069420--100000f-w)
+- [Jak wyjście PID trafia do palnika (`boiler_main_tick`, `0x08068BD8..0x08068C3A`) [W co do przepływu, Ś co do nazw]](docs/REGULATORY_PID.md#jak-wyjście-pid-trafia-do-palnika-boiler_main_tick-0x08068bd80x08068c3a-w-co-do-przepływu-ś-co-do-nazw)
+- [Dmuchawa w fazach palnika (runda 30, `tools/blower_probe.py`) [W – drewno]](docs/REGULATORY_PID.md#dmuchawa-w-fazach-palnika-runda-30-toolsblower_probepy-w--drewno)
+- [Runda 31 – weryfikacja modelu PID, moc → dmuchawa, korekta „pułapu” (`pid_neg.py`, `pid_cap.py`)](docs/REGULATORY_PID.md#runda-31--weryfikacja-modelu-pid-moc--dmuchawa-korekta-pułapu-pid_negpy-pid_cappy)
+- [Runda 32 – funkcja ustawienia mocy palnika (`0x08063E48`, vtable palnika +4; `tools/cap_probe.py`) [W]](docs/REGULATORY_PID.md#runda-32--funkcja-ustawienia-mocy-palnika-0x08063e48-vtable-palnika-4-toolscap_probepy-w)
+- [Runda 33 – od mocy zadanej do dozowania paliwa (modulacja, `0x0806391C..0x08063B3A`) [W co do przepływu, Ś co do nazw]](docs/REGULATORY_PID.md#runda-33--od-mocy-zadanej-do-dozowania-paliwa-modulacja-0x0806391c0x08063b3a-w-co-do-przepływu-ś-co-do-nazw)
+- [Runda 34 – weryfikacja dozowania i watchdoga płomienia w emulacji (`tools/dose_probe.py`) [W]](docs/REGULATORY_PID.md#runda-34--weryfikacja-dozowania-i-watchdoga-płomienia-w-emulacji-toolsdose_probepy-w)
+- [Runda 35 – korekta nazw: pola dozowania to parametry użytkownika [W]](docs/REGULATORY_PID.md#runda-35--korekta-nazw-pola-dozowania-to-parametry-użytkownika-w)
+- [Odpowiedź PID przy uchybie ujemnym (runda 50) [W emulacja]](docs/REGULATORY_PID.md#odpowiedź-pid-przy-uchybie-ujemnym-runda-50-w-emulacja)
+- [Wpływ „Pwr reg. speed” (0x225A) (runda 51) [W emulacja]](docs/REGULATORY_PID.md#wpływ-pwr-reg-speed-0x225a-runda-51-w-emulacja)
+
+### `docs/SPECYFIKACJA_STEROWANIA.md`
+NIEAKTUALNY indeks z rund ≤ 30 — 62 linii
+- [Uzgodnienia między źródłami](docs/SPECYFIKACJA_STEROWANIA.md#uzgodnienia-między-źródłami)
+- [Najbliższe kroki](docs/SPECYFIKACJA_STEROWANIA.md#najbliższe-kroki)
+- [Aktualizacja (rundy 21–24)](docs/SPECYFIKACJA_STEROWANIA.md#aktualizacja-rundy-2124)
+- [Aktualizacja (rundy 25–38)](docs/SPECYFIKACJA_STEROWANIA.md#aktualizacja-rundy-2538)
+- [Aktualizacja (rundy 39–44): model spalania pellet vs drewno [W emulacja]](docs/SPECYFIKACJA_STEROWANIA.md#aktualizacja-rundy-3944-model-spalania-pellet-vs-drewno-w-emulacja)
+
+### `docs/SPRZET_PANELU.md`
+Sprzęt panelu igneoTOUCH (z RE FW2213TK) — wyświetlacz, dotyk, pamięć, zegary — 52 linii
+- [1. MCU i zegary [W]](docs/SPRZET_PANELU.md#1-mcu-i-zegary-w)
+- [2. Wyświetlacz [W]](docs/SPRZET_PANELU.md#2-wyświetlacz-w)
+- [3. Pamięć zewnętrzna [W]](docs/SPRZET_PANELU.md#3-pamięć-zewnętrzna-w)
+- [4. Dotyk [W]](docs/SPRZET_PANELU.md#4-dotyk-w)
+- [5. Inne piny/peryferia (znane / nieznane)](docs/SPRZET_PANELU.md#5-inne-pinyperyferia-znane--nieznane)
+- [6. Wnioski: wymiana panelu / dotyku](docs/SPRZET_PANELU.md#6-wnioski-wymiana-panelu--dotyku)
+
+### `docs/STEROWANIE_ZDALNE.md`
+Sterowanie zdalne / zastąpienie panelu — specyfikacja dla ESP32 (z RE FW2213TK) — 63 linii
+- [0. Dwa tryby użycia](docs/STEROWANIE_ZDALNE.md#0-dwa-tryby-użycia)
+- [1. Warstwa fizyczna [W/Ś]](docs/STEROWANIE_ZDALNE.md#1-warstwa-fizyczna-wś)
+- [2. Tryb A — SDO do panelu (węzeł 4) [W] (§2)](docs/STEROWANIE_ZDALNE.md#2-tryb-a--sdo-do-panelu-węzeł-4-w-2)
+- [3. Tryb B — co panel nadaje do modułów [W/Ś]](docs/STEROWANIE_ZDALNE.md#3-tryb-b--co-panel-nadaje-do-modułów-wś)
+  - [3.1 Mapa wyjść (RPDO → fizyczne) [W, §7c]](docs/STEROWANIE_ZDALNE.md#31-mapa-wyjść-rpdo--fizyczne-w-7c)
+  - [3.2 Wejścia (TPDO → panel) [W/Ś] (§3, §9)](docs/STEROWANIE_ZDALNE.md#32-wejścia-tpdo--panel-wś-3-9)
+- [4. Czego brakuje / ryzyka](docs/STEROWANIE_ZDALNE.md#4-czego-brakuje--ryzyka)
+
+### `docs/kociol_real/POROWNANIE.md`
+realny kocioł vs domyślne vs preset 180 (`real_compare.py`) — 217 linii
+- [Rozne od presetu 180 (25)](docs/kociol_real/POROWNANIE.md#rozne-od-presetu-180-25)
+- [Rozne od domyslnej, preset nie nadpisuje (159)](docs/kociol_real/POROWNANIE.md#rozne-od-domyslnej-preset-nie-nadpisuje-159)
+- [Rozklad (flags, writable): podane vs niepodane](docs/kociol_real/POROWNANIE.md#rozklad-flags-writable-podane-vs-niepodane)
+- [Niepodane przez panel (206)](docs/kociol_real/POROWNANIE.md#niepodane-przez-panel-206)
+
+### `docs/kociol_real/ZRODLA_TEKLAPELLET.md`
+co wzięto z TeklaPellet/HA: FW 2213, jednostki, PDO BIG, statystyki — 60 linii
+- [1. Źródła](docs/kociol_real/ZRODLA_TEKLAPELLET.md#1-źródła)
+- [2. Ustalenia [W = pomiar na prawdziwym kotle]](docs/kociol_real/ZRODLA_TEKLAPELLET.md#2-ustalenia-w--pomiar-na-prawdziwym-kotle)
+- [3. CAN IO BIG (węzeł 86 = 0x56): konfiguracja PDO z prawdziwego modułu [W]](docs/kociol_real/ZRODLA_TEKLAPELLET.md#3-can-io-big-węzeł-86--0x56-konfiguracja-pdo-z-prawdziwego-modułu-w)
+- [4. Rozbieżność do wyjaśnienia na magistrali [N]](docs/kociol_real/ZRODLA_TEKLAPELLET.md#4-rozbieżność-do-wyjaśnienia-na-magistrali-n)
+
+### `docs/tx_profile.md`
+okresowy profil TX panelu — 68 linii
+
+### `docs/tx_profile2.md`
+Profil ramek TX panelu (symulacja EstymaTask, 62000 ms, z symulowanymi modulami: heartbeat+TPDO1-4 ze wszystkich znanych wezlow) — 192 linii
+
+### `docs/zewnetrzne_teklapellet/README.md`
+kopia materiałów TeklaPelletCANv2 (commit 4335420; repo odpięte – nie zaglądać) — 11 linii
+
+### `docs/zewnetrzne_teklapellet/re_docs/RE_ALARMY_WARUNKI_2026-12-14.md`
+RE: warunki wyzwalania alarmów (z kodu binarki FW2213TK) — 58 linii
+- [Klucz do adresów (ważne, bo to myli)](docs/zewnetrzne_teklapellet/re_docs/RE_ALARMY_WARUNKI_2026-12-14.md#klucz-do-adresów-ważne-bo-to-myli)
+- [Alarmy paliwa (wcześniej OPEN: „progi alarmów paliwa 0x32/0x33”) — HARD](docs/zewnetrzne_teklapellet/re_docs/RE_ALARMY_WARUNKI_2026-12-14.md#alarmy-paliwa-wcześniej-open-progi-alarmów-paliwa-0x320x33--hard)
+- [Alarmy czujników palnika/podajnika — `FUN_08052e76` (HARD, pola struktury INFERENCE)](docs/zewnetrzne_teklapellet/re_docs/RE_ALARMY_WARUNKI_2026-12-14.md#alarmy-czujników-palnikapodajnika--fun_08052e76-hard-pola-struktury-inference)
+- [Alarm 52 „Zalecany coroczny przegląd” — `FUN_08018768` (HARD, znaczenie pól INFERENCE)](docs/zewnetrzne_teklapellet/re_docs/RE_ALARMY_WARUNKI_2026-12-14.md#alarm-52-zalecany-coroczny-przegląd--fun_08018768-hard-znaczenie-pól-inference)
+- [Alarm 36 „Uszkodzenie czujnika temp. zewnętrznej” i 250 „Słaba bateria w czujniku zewnętrznym” — `FUN_080186ae` (HARD, szczegóły INFERENCE)](docs/zewnetrzne_teklapellet/re_docs/RE_ALARMY_WARUNKI_2026-12-14.md#alarm-36-uszkodzenie-czujnika-temp-zewnętrznej-i-250-słaba-bateria-w-czujniku-zewnętrznym--fun_080186ae-hard-szczegóły-inference)
+- [Alarmy magazynu paliwa 150/151 — `FUN_0806423c` (HARD)](docs/zewnetrzne_teklapellet/re_docs/RE_ALARMY_WARUNKI_2026-12-14.md#alarmy-magazynu-paliwa-150151--fun_0806423c-hard)
+- [Pozostałe stałe kody w kodzie (niezanalizowane)](docs/zewnetrzne_teklapellet/re_docs/RE_ALARMY_WARUNKI_2026-12-14.md#pozostałe-stałe-kody-w-kodzie-niezanalizowane)
+- [Dezasemblacja (bez Ghidry): kolejne alarmy — HARD z kodu, nazwy pól i PID INFERENCE](docs/zewnetrzne_teklapellet/re_docs/RE_ALARMY_WARUNKI_2026-12-14.md#dezasemblacja-bez-ghidry-kolejne-alarmy--hard-z-kodu-nazwy-pól-i-pid-inference)
+- [Alarmy rozpalania i wygaszania (maszyna stanów palnika, `0x8053240`..`0x8054160`) — HARD z kodu, jednostki i PID INFERENCE/OPEN](docs/zewnetrzne_teklapellet/re_docs/RE_ALARMY_WARUNKI_2026-12-14.md#alarmy-rozpalania-i-wygaszania-maszyna-stanów-palnika-0x80532400x8054160--hard-z-kodu-jednostki-i-pid-inferenceopen)
+- [Stan palnika w kodzie i alarmy dmuchawy/tlenu (dezasemblacja, HARD; mapowanie pól INFERENCE)](docs/zewnetrzne_teklapellet/re_docs/RE_ALARMY_WARUNKI_2026-12-14.md#stan-palnika-w-kodzie-i-alarmy-dmuchawytlenu-dezasemblacja-hard-mapowanie-pól-inference)
+
+### `docs/zewnetrzne_teklapellet/re_docs/RE_CAN_PANEL_PARAMETRY_2026-12-08.md`
+RE: ustawienia CAN panelu Estyma (FW2213TK) a nasz modul (2026-12-08) — 97 linii
+- [1. Przepustowosc: bxCAN panelu](docs/zewnetrzne_teklapellet/re_docs/RE_CAN_PANEL_PARAMETRY_2026-12-08.md#1-przepustowosc-bxcan-panelu)
+  - [Zegar (SystemInit/SetSysClock, 0x8074518..0x80745FE)](docs/zewnetrzne_teklapellet/re_docs/RE_CAN_PANEL_PARAMETRY_2026-12-08.md#zegar-systeminitsetsysclock-0x80745180x80745fe)
+  - [Konfiguracja CAN (funkcja 0x8070B6C, jedyne wywolanie 0x806FDB0 z `movs r0,#0x7d`; inny argument niz 125 kbit/s => zwraca 0 i nie inicjuje)](docs/zewnetrzne_teklapellet/re_docs/RE_CAN_PANEL_PARAMETRY_2026-12-08.md#konfiguracja-can-funkcja-0x8070b6c-jedyne-wywolanie-0x806fdb0-z-movs-r00x7d-inny-argument-niz-125-kbits--zwraca-0-i-nie-inicjuje)
+- [2. Filtry, ID, timeouty, bledy](docs/zewnetrzne_teklapellet/re_docs/RE_CAN_PANEL_PARAMETRY_2026-12-08.md#2-filtry-id-timeouty-bledy)
+- [3. Porownanie z naszym modulem (MCP2515)](docs/zewnetrzne_teklapellet/re_docs/RE_CAN_PANEL_PARAMETRY_2026-12-08.md#3-porownanie-z-naszym-modulem-mcp2515)
+  - [Rekomendacje dla modulu (NIE wdrozone)](docs/zewnetrzne_teklapellet/re_docs/RE_CAN_PANEL_PARAMETRY_2026-12-08.md#rekomendacje-dla-modulu-nie-wdrozone)
+- [4. Okresowe ramki panelu a nasz modul; wykrywanie konfliktu wezla (C8)](docs/zewnetrzne_teklapellet/re_docs/RE_CAN_PANEL_PARAMETRY_2026-12-08.md#4-okresowe-ramki-panelu-a-nasz-modul-wykrywanie-konfliktu-wezla-c8)
+- [5. Zgodnosc z dokumentem producenta (`vendor_sdo_scada.json`, STRONG, zrodlo zewnetrzne)](docs/zewnetrzne_teklapellet/re_docs/RE_CAN_PANEL_PARAMETRY_2026-12-08.md#5-zgodnosc-z-dokumentem-producenta-vendor_sdo_scadajson-strong-zrodlo-zewnetrzne)
+- [OPEN](docs/zewnetrzne_teklapellet/re_docs/RE_CAN_PANEL_PARAMETRY_2026-12-08.md#open)
+- [Uzupelnienie 2026-12-10: rola panelu i modulu "BIG" (pomiar przez HA na kotle wlasciciela)](docs/zewnetrzne_teklapellet/re_docs/RE_CAN_PANEL_PARAMETRY_2026-12-08.md#uzupelnienie-2026-12-10-rola-panelu-i-modulu-big-pomiar-przez-ha-na-kotle-wlasciciela)
+
+### `docs/zewnetrzne_teklapellet/re_docs/RE_UZUPELNIENIA_EDYTORY_PROGI_2026-12-08.md`
+RE: edytory tekstu, progi i reguly (uzupelnienie 2026-12-08) — 74 linii
+- [1. Edytory tekstu](docs/zewnetrzne_teklapellet/re_docs/RE_UZUPELNIENIA_EDYTORY_PROGI_2026-12-08.md#1-edytory-tekstu)
+  - [1.1 Wspolny widget klawiatury rolkowej (STRONG + MEASURED)](docs/zewnetrzne_teklapellet/re_docs/RE_UZUPELNIENIA_EDYTORY_PROGI_2026-12-08.md#11-wspolny-widget-klawiatury-rolkowej-strong--measured)
+  - [1.2 Okno "Nazwa" obwodu CO (MEASURED + STRONG)](docs/zewnetrzne_teklapellet/re_docs/RE_UZUPELNIENIA_EDYTORY_PROGI_2026-12-08.md#12-okno-nazwa-obwodu-co-measured--strong)
+  - [1.3 Ekran INTERNET: SSID i haslo (MEASURED + STRONG)](docs/zewnetrzne_teklapellet/re_docs/RE_UZUPELNIENIA_EDYTORY_PROGI_2026-12-08.md#13-ekran-internet-ssid-i-haslo-measured--strong)
+- [2. Progi i reguly](docs/zewnetrzne_teklapellet/re_docs/RE_UZUPELNIENIA_EDYTORY_PROGI_2026-12-08.md#2-progi-i-reguly)
+- [3. Propozycja zmian (opis, bez edycji plikow)](docs/zewnetrzne_teklapellet/re_docs/RE_UZUPELNIENIA_EDYTORY_PROGI_2026-12-08.md#3-propozycja-zmian-opis-bez-edycji-plikow)
+- [4. Krok weryfikacji](docs/zewnetrzne_teklapellet/re_docs/RE_UZUPELNIENIA_EDYTORY_PROGI_2026-12-08.md#4-krok-weryfikacji)
+- [5. Czego nie udalo sie ustalic (konkretnie)](docs/zewnetrzne_teklapellet/re_docs/RE_UZUPELNIENIA_EDYTORY_PROGI_2026-12-08.md#5-czego-nie-udalo-sie-ustalic-konkretnie)
+- [Dodatek 2026-12-10: rezerwa paliwa `0x3602` i przegląd rejestrów „live”](docs/zewnetrzne_teklapellet/re_docs/RE_UZUPELNIENIA_EDYTORY_PROGI_2026-12-08.md#dodatek-2026-12-10-rezerwa-paliwa-0x3602-i-przegląd-rejestrów-live)
+
+### `docs/zewnetrzne_teklapellet/re_docs/RE_UZUPELNIENIA_KASKADA_MAGAZYN_INFO_BUFOR_2026-12-08.md`
+RE: Kaskada, Magazyn, Info (linie 2-3), Bufor T1-T3 (uzupelnienie 2026-12-08) — 71 linii
+- [1. INFO (Informacje o programie) - widok vptr 0x0808F638, konstruktor RUNTIME 0x0806F458](docs/zewnetrzne_teklapellet/re_docs/RE_UZUPELNIENIA_KASKADA_MAGAZYN_INFO_BUFOR_2026-12-08.md#1-info-informacje-o-programie---widok-vptr-0x0808f638-konstruktor-runtime-0x0806f458)
+- [2. BUFOR (wiersz 8, widok 0x0808EDB0, ctor 0x08055A8C, update 0x0804DF78)](docs/zewnetrzne_teklapellet/re_docs/RE_UZUPELNIENIA_KASKADA_MAGAZYN_INFO_BUFOR_2026-12-08.md#2-bufor-wiersz-8-widok-0x0808edb0-ctor-0x08055a8c-update-0x0804df78)
+- [3. KASKADA (wiersz 9, widok 0x0808EE18)](docs/zewnetrzne_teklapellet/re_docs/RE_UZUPELNIENIA_KASKADA_MAGAZYN_INFO_BUFOR_2026-12-08.md#3-kaskada-wiersz-9-widok-0x0808ee18)
+- [4. MAGAZYN (wiersz 10, widok 0x0808EB74)](docs/zewnetrzne_teklapellet/re_docs/RE_UZUPELNIENIA_KASKADA_MAGAZYN_INFO_BUFOR_2026-12-08.md#4-magazyn-wiersz-10-widok-0x0808eb74)
+- [5. Propozycja zmian (opis, bez edycji plikow produktowych)](docs/zewnetrzne_teklapellet/re_docs/RE_UZUPELNIENIA_KASKADA_MAGAZYN_INFO_BUFOR_2026-12-08.md#5-propozycja-zmian-opis-bez-edycji-plikow-produktowych)
+- [6. Weryfikacja na emulatorze / zrzucie oryginalu](docs/zewnetrzne_teklapellet/re_docs/RE_UZUPELNIENIA_KASKADA_MAGAZYN_INFO_BUFOR_2026-12-08.md#6-weryfikacja-na-emulatorze--zrzucie-oryginalu)
+- [7. Co dalej OPEN (z powodem)](docs/zewnetrzne_teklapellet/re_docs/RE_UZUPELNIENIA_KASKADA_MAGAZYN_INFO_BUFOR_2026-12-08.md#7-co-dalej-open-z-powodem)
+
+### `docs/zewnetrzne_teklapellet/ui_model/coverage_matrix_agent.md`
+Pokrycie wizualne (agent UI, E3) — 36 linii
+
+### `docs/zewnetrzne_teklapellet/ui_model/menu_tree.md`
+Drzewo menu (szkielet, PASS 65) — 175 linii
+- [HOME](docs/zewnetrzne_teklapellet/ui_model/menu_tree.md#home)
+- [MENU (21 wierszy)](docs/zewnetrzne_teklapellet/ui_model/menu_tree.md#menu-21-wierszy)
+- [Krawedzie zmierzone (poziom 0)](docs/zewnetrzne_teklapellet/ui_model/menu_tree.md#krawedzie-zmierzone-poziom-0)
+- [Listy NASTAWY: liczba pozycji wg poziomu 0/1/2/3](docs/zewnetrzne_teklapellet/ui_model/menu_tree.md#listy-nastawy-liczba-pozycji-wg-poziomu-0123)
+- [OPEN](docs/zewnetrzne_teklapellet/ui_model/menu_tree.md#open)
+
+### `esp32/estyma_gateway/README.md`
+Estyma gateway (ESP32) – brama CAN do panelu igneoTOUCH — 8 linii
+
+### `tools/README.md`
+Narzędzia (tools/) – indeks — 182 linii
+- [Rdzeń emulatora i bazy](tools/README.md#rdzeń-emulatora-i-bazy)
+  - [Zmienne środowiska emulatora (runda 83)](tools/README.md#zmienne-środowiska-emulatora-runda-83)
+- [Pozostałe skrypty](tools/README.md#pozostałe-skrypty)
+- [Dodane po indeksie (rundy 86–87)](tools/README.md#dodane-po-indeksie-rundy-8687)
+
+### `tools/ghidra/README.md`
+Dekompilacja w Ghidrze (headless) — 4 linii
+
+## 2. Wszystkie pliki (katalog → plik → adnotacja)
+
+Dla plików danych: **tworzy/czyta** = skrypty w `tools/`, **cytowany w** = dokumenty.
+
+### `./`
+| plik | adnotacja | tworzy/czyta | cytowany w |
+|---|---|---|---|
+| `.gitignore` | ignorowane: cache, build |  |  |
+| `.graphifyignore` | wykluczenia dla graphify (bitmapy, binarki, zrzuty) |  |  |
+| `TOC.md` | TEN PLIK – pełny spis treści z adnotacjami (generowany: `tools/gen_toc.py`) |  |  |
+
+### `analiza/`
+| plik | adnotacja | tworzy/czyta | cytowany w |
+|---|---|---|---|
+| `FW2213TK_kopia.bin` | **ORYGINAŁ firmware – tylko do odczytu** | fwlib.py, verify_crc.py | docs/RAPORT_FW2213TK.md, docs/README.md, docs/zewnetrzne_teklapellet/re_docs/RE_ALARMY_WARUNKI_2026-12-14.md, docs/zewnetrzne_teklapellet/re_docs/RE_CAN_PANEL_PARAMETRY_2026-12-08.md … |
+
+### `docs/`
+| plik | adnotacja | tworzy/czyta | cytowany w |
+|---|---|---|---|
+| `ALARMY.md` | alarmy: tabela zbiorcza 72 kodów (warunek, czas, kasowanie, reakcja, adres) |  |  |
+| `ANALIZA_FUNKCJI.md` | pseudokod odtworzony: krzywa grzewcza CO, biblioteka pomocnicza |  |  |
+| `AUDYT_SPOJNOSCI.md` | **audyt sprzeczności (r.89)**: rozstrzygnięcia, tezy obalone w LOGIKA, otwarte |  |  |
+| `DRZEWO_PARAMETROW.md` | Drzewo parametrów wg funkcji (wszystkie PID-y) |  |  |
+| `DRZEWO_USTAWIEN.md` | Drzewo ustawień i powiązanie ekranów z parametrami (PID) |  |  |
+| `EKRANY_ZASOBY.md` | Ekrany GUI ↔ zasoby (bitmapy, teksty, parametry) |  |  |
+| `EMULACJA_GUI.md` | Emulacja interfejsu (TouchGFX) w Unicorn |  |  |
+| `FUNKCJE.md` | katalog funkcji: które parametry czyta/zapisuje (z emulacji) |  |  |
+| `FW2213TK.bin` | kopia robocza obrazu firmware (baza 0x08010000, sha256 w docs/README.md) | ekrany_statyczne.py, klasyfikuj_funkcje.py, klasyfikuj_v3.py, klasyfikuj_v4.py … | docs/README.md, tools/ghidra/README.md |
+| `KATALOG_EKRANOW.md` | Katalog ekranów FW2213TK (HMI igneoTOUCH) |  |  |
+| `KATALOG_FUNKCJI.tsv` | statyczny katalog 1353 funkcji (rozmiar, callees, stringi, peryferia) | catalog.py, klasyfikuj_funkcje.py | docs/PERYFERIA.md, docs/README.md |
+| `LOGIKA_PALNIKA.md` | dziennik dochodzenia rund 1–89 (dowody, adresy); tezy obalone: AUDYT §B |  |  |
+| `MAPA_POL_OBIEKTOW.md` | mapa pól obiektów (BO+offset → parametr/znaczenie) |  |  |
+| `MAPA_SYSTEMU.md` | mapa obiektów systemu, planista, kolejność tików |  |  |
+| `PARAMETRY.md` | tabela 655 parametrów (PID, nazwa, typ, zakres, domyślna, RAM) |  |  |
+| `PARAMETRY_KONFIGURACJE.md` | które parametry działają w jakiej konfiguracji (CO/CWU/bufor/solar/moduły) |  |  |
+| `PARAMETRY_MARTWE.md` | parametry czytane / nieczytane (hooki + analiza statyczna v2, r.88) |  |  |
+| `PERYFERIA.md` | statyczny katalog 1353 funkcji (rozmiar, callees, stringi, peryferia) i mapa peryferiów |  |  |
+| `PINY.md` | mapa pinów MCU z konfiguracji GPIO (AF, kierunki) |  |  |
+| `PRESETY_MODELI.md` | 23 presety modeli kotłów (zestawy nastaw), m.in. 180 Draco Bio Compact |  |  |
+| `PROTOKOL_CAN.md` | protokół CAN: SDO, PDO, moduły, mapa wejść/wyjść, heartbeat |  |  |
+| `PSEUDOKOD_STEROWNIKA.md` | **ŹRÓDŁO PRAWDY nr 2** – pseudokod całości w kolejności pętli 10 Hz |  |  |
+| `RAPORT_FW2213TK.md` | wstępny raport: baza, wektory, zegary, zadania RTOS, stringi, CRC |  |  |
+| `README.md` | ESTYMA_RE – indeks dokumentacji (CZYTAJ NAJPIERW) |  |  |
+| `REGULATORY_PID.md` | regulator mocy PID: wzór, nastawy, pomiary; charakterystyki dmuchawy |  |  |
+| `SPECYFIKACJA_STEROWANIA.md` | NIEAKTUALNY indeks z rund ≤ 30 |  |  |
+| `SPECYFIKACJA_ZAMIENNIKA.md` | **ŹRÓDŁO PRAWDY nr 1** – zwarta specyfikacja algorytmów zamiennika (wartości, progi, stany) |  |  |
+| `SPRZET_PANELU.md` | Sprzęt panelu igneoTOUCH (z RE FW2213TK) — wyświetlacz, dotyk, pamięć, zegary |  |  |
+| `STEROWANIE_ZDALNE.md` | Sterowanie zdalne / zastąpienie panelu — specyfikacja dla ESP32 (z RE FW2213TK) |  |  |
+| `TEKSTY_UI.tsv` | teksty GUI (id → PL/EN/…) | ekrany_doc.py, tekstyUI.py | docs/ALARMY.md, docs/ANALIZA_FUNKCJI.md, docs/EMULACJA_GUI.md, docs/MAPA_SYSTEMU.md … |
+| `alarm_raise_clear_sites.csv` | miejsca zgłoszenia/kasowania alarmów w kodzie: rodzaj, adres, kod, tekst PL (`alarm_scan.py`) |  | docs/ALARMY.md, docs/zewnetrzne_teklapellet/re_docs/RE_ALARMY_WARUNKI_2026-12-14.md |
+| `bitmapy_pokrycie.json` | które bitmapy firmware zostały zobaczone w emulacji GUI, a które nie |  | docs/KATALOG_EKRANOW.md |
+| `bitmapy_wyzwalacze.json` | bitmapa → warunek/parametr, który ją pokazuje (ikony stanu) |  | docs/KATALOG_EKRANOW.md |
+| `bm_trigger.json` | wcześniejsza wersja bitmapy_wyzwalacze.json (duplikat) |  |  |
+| `bright_sweep_raw.json` | wynik `bright_sweep.py`: Szukanie zrodla 'Burner brightness' (0x2250): skan slow TPDO1-4 modulow CAN IO (0x40,0x41,0x56) wartosciami testowymi. — JSON lista, 16 elementów | bright_sweep.py | docs/LOGIKA_PALNIKA.md |
+| `burn_force2_raw.json` | wynik `burn_force2.py`: Wymuszenie pol obiektu palnika (lista poke: offset->wartosc), 4 procesy. Obserwacja stanu 0x11c + parametrow + RPDO. — JSON obiekt, 4 kluczy (np. T100, T150, T200, T150+mode2) | burn_force2.py |  |
+| `burn_force_raw.json` | wynik `burn_force.py`: Wymuszenie trybu palnika (obj 0x20020c4c +0x1c4 = 0x20020e10) i obserwacja maszyny stanow + RPDO. 4 procesy. — JSON obiekt, 4 kluczy (np. mode1_cold, mode2_cold, mode1_warm, mode1_hot) | burn_force.py |  |
+| `burn_run_raw.json` | wynik `burn_run.py`: Dlugi przebieg z realistycznymi temperaturami: os czasu zmian RPDO i stanu palnika 0x2007. — JSON obiekt, 4 kluczy (np. cold300, cold150, warm600, hot850) | burn_run.py |  |
+| `burn_trace_raw.json` | wynik `burn_trace.py`: Trace stanu palnika: co 500 ticków odczyt parametrow wyjsc/stanu + zmiany RPDO. 4 scenariusze rownolegle. — JSON obiekt, 4 kluczy (np. cold, cold_prog1, cold_prog3, hot) | burn_trace.py |  |
+| `ch_curve_full.json` | wynik `ch_curve_full.py`: Pelna krzywa grzewcza CO1 (tryb pogodowy): temp. zewn. wstrzykiwana TPDO2 w3 CAN IO BIG przez kalibracje NTC (raw()), surowe ADC 1000..4095. — JSON lista, 45 elementów | ch_curve_full.py |  |
+| `ch_curve_raw.json` | wynik `ch_curve.py`: Weryfikacja krzywej grzewczej CO w emulatorze: zmienia temp. zewnetrzna (TPDO2 w3 CAN IO BIG) i czyta 0x22AD/0x22F5/0x2166. 4 procesy po zak — JSON lista, 25 elementów | ch_curve.py | docs/ANALIZA_FUNKCJI.md, docs/LOGIKA_PALNIKA.md |
+| `chan_sweep_buf_raw.json` | wynik `chan_sweep_buf.py`: Sweep kanalow TPDO z wlaczonym buforem+CWU+solar: baza 2500 na wszystkich, jeden word=300; diff parametrow (SDO) i RPDO vs baza. — JSON lista, 160 elementów | chan_sweep_buf.py | docs/PROTOKOL_CAN.md |
+| `chan_sweep_raw.json` | wynik `chan_sweep.py`: Sweep kanalow TPDO: baza 2500 na wszystkich, jeden word=300; diff parametrow (SDO) i RPDO vs baza. — JSON lista, 48 elementów | chan_sweep.py | docs/PROTOKOL_CAN.md |
+| `dmuchawa_triak_tabele.csv` | tabele opóźnienia triaka dmuchawy wg typu 0x3712 |  | docs/LOGIKA_PALNIKA.md, docs/README.md, docs/SPECYFIKACJA_ZAMIENNIKA.md |
+| `ekrany_statyczne.json` | wynik `ekrany_bitmapy.py`: Dla widoku (instancja idx0): baseline + kazdy parametr z ekrany_wiazania.json ustawiany na kilka wartosci -> nowe bitmapy (odczyt tablicy Bi — JSON lista, 37 elementów | ekrany_bitmapy.py, ekrany_edycje.py, ekrany_hooki.py, ekrany_menu_koniec.py … | tools/README.md |
+| `ekrany_wiazania.json` | wynik `ekrany_bitmapy.py`: Dla widoku (instancja idx0): baseline + kazdy parametr z ekrany_wiazania.json ustawiany na kilka wartosci -> nowe bitmapy (odczyt tablicy Bi — JSON obiekt, 18 kluczy (np. 1, 2, 5, 8) | ekrany_bitmapy.py, ekrany_wiazania.py | docs/DRZEWO_USTAWIEN.md, docs/KATALOG_EKRANOW.md, docs/LOGIKA_PALNIKA.md, tools/README.md |
+| `ekrany_zasoby.json` | wynik `ekrany_doc.py`: Scala /tmp/cr/ekr_*.json (tools/ekrany_zasoby.py) -> docs/ekrany_zasoby.json, docs/EKRANY_ZASOBY.md, zasoby/ekrany/*.png — JSON lista, 18 elementów | ekrany_doc.py | docs/MAPA_SYSTEMU.md, tools/README.md |
+| `flag_sweep2_raw.json` | wynik `flag_sweep2.py`: Sweep flag bloku zdarzen palnika obj+0x1c7..0x1f0: wymusza po kolei kazda =1 (scenariusz zimny kociol), notuje stany/wyjscia. 4 procesy. — JSON lista, 43 elementów | flag_sweep2.py |  |
+| `flag_sweep_raw.json` | wynik `flag_sweep.py`: Sweep flag bloku zdarzen palnika obj+0x1c7..0x1f0: wymusza po kolei kazda =1 (scenariusz zimny kociol), notuje stany/wyjscia. 4 procesy. — JSON lista, 43 elementów | flag_sweep.py |  |
+| `flame_run_raw.json` | wynik `flame_run.py`: Rozpalanie z jasnoscia plomienia (Burner brightness 0x2250 vs Brightness threshold 0x226a, debounce 51 probek, detektor @0x08020924). — JSON obiekt, 4 kluczy (np. bright100_cold, bright100_warm, bright0_cold, brig) | flame_run.py |  |
+| `func_param_xref.json` | dynamiczne (emulacja) odczyty/zapisy parametrów per funkcja | func_xref.py, func_xref2.py, func_xref3.py, func_xref4.py … | docs/ANALIZA_FUNKCJI.md, docs/LOGIKA_PALNIKA.md, docs/README.md, tools/README.md |
+| `gateway_sweep_raw.json` | surowe wyniki testu bramy SDO w emulatorze (3 scenariusze) |  |  |
+| `ignite_run_raw.json` | wynik `ignite_run.py`: Pelny przebieg rozpalania w emulatorze z symulowanym plomieniem (CAN IO BIG 0x4D6 w3: jasnosc = clamp((4420-raw)/10,0..100)). — JSON obiekt, 4 kluczy (np. flame_at_9000, flame_never, flame_immediately, fla) | ignite_run.py | docs/LOGIKA_PALNIKA.md |
+| `insn_param_map.json` | instrukcja → parametr (hook emulatora) | annot.py, func_xref.py, func_xref2.py, func_xref3.py … |  |
+| `io_map_raw.json` | wynik `io_map_par.py`: Rownolegle (4 procesy) mapowanie wyjsc: dla kazdego testu osobny emulator; porownanie zbiorow payloadow RPDO z przebiegiem kontrolnym. — JSON obiekt, 2 kluczy (np. ctrl, tests) | io_map_par.py | docs/PROTOKOL_CAN.md |
+| `klasyfikacja_funkcji.tsv` | klasyfikacja funkcji firmware (GUI/logika/biblioteka) – kolejne wersje klasyfikatora `klasyfikuj_*.py` (2361 wierszy; kolumny: addr	size	klasa	nazwa	osiagalna_z	n_wywolujacych	ram	mmio	uzasadnienie) | ekrany_statyczne.py, klasyfikuj_funkcje.py, klasyfikuj_v3.py | docs/MAPA_SYSTEMU.md |
+| `klasyfikacja_funkcji_v3.tsv` | klasyfikacja funkcji firmware (GUI/logika/biblioteka) – kolejne wersje klasyfikatora `klasyfikuj_*.py` (2361 wierszy; kolumny: addr	size	klasa	nazwa	osiagalna_z	n_wywolujacych	ram	mmio	uzasadnienie	klasa_v3	powod_v3) | klasyfikuj_v3.py, klasyfikuj_v4.py | docs/MAPA_SYSTEMU.md |
+| `klasyfikacja_funkcji_v4.tsv` | klasyfikacja funkcji firmware (GUI/logika/biblioteka) – kolejne wersje klasyfikatora `klasyfikuj_*.py` (2361 wierszy; kolumny: addr	size	klasa	nazwa	osiagalna_z	n_wywolujacych	ram	mmio	uzasadnienie	klasa_v3	powod_v3	k) | klasyfikuj_v4.py |  |
+| `menu_tree_broad.json` | drzewo menu z crawlera GUI w emulacji dla danej konfiguracji – `docs/EMULACJA_GUI.md`, `docs/DRZEWO_USTAWIEN.md` (JSON obiekt, 10 kluczy (np. (6, 213), (6, 38, 41, 336, 338, 343, 344, 345), (1)) |  | docs/ANALIZA_FUNKCJI.md, docs/LOGIKA_PALNIKA.md, docs/MAPA_SYSTEMU.md |
+| `menu_tree_broad_d5.json` | drzewo menu z crawlera GUI w emulacji dla danej konfiguracji – `docs/EMULACJA_GUI.md`, `docs/DRZEWO_USTAWIEN.md` (JSON obiekt, 13 kluczy (np. (6, 213), (6, 38, 41, 336, 338, 343, 344, 345), (1)) |  | docs/MAPA_SYSTEMU.md |
+| `menu_tree_broad_deeper.json` | drzewo menu z crawlera GUI w emulacji dla danej konfiguracji – `docs/EMULACJA_GUI.md`, `docs/DRZEWO_USTAWIEN.md` (JSON obiekt, 13 kluczy (np. (6, 213), (6, 38, 41, 336, 338, 343, 344, 345), (1)) | katalog_drzewo.py | docs/KATALOG_EKRANOW.md, docs/MAPA_SYSTEMU.md |
+| `menu_tree_bufcasc.json` | drzewo menu z crawlera GUI w emulacji dla danej konfiguracji – `docs/EMULACJA_GUI.md`, `docs/DRZEWO_USTAWIEN.md` (JSON obiekt, 14 kluczy (np. (6, 213), (6, 38, 41, 336, 338, 343, 344, 345), (1)) |  | docs/ANALIZA_FUNKCJI.md, docs/MAPA_SYSTEMU.md |
+| `menu_tree_buffer.json` | drzewo menu z crawlera GUI w emulacji dla danej konfiguracji – `docs/EMULACJA_GUI.md`, `docs/DRZEWO_USTAWIEN.md` (JSON obiekt, 13 kluczy (np. (6, 213), (6, 38, 41, 336, 338, 343, 344, 345), (1)) |  | docs/MAPA_SYSTEMU.md |
+| `menu_tree_cascade.json` | drzewo menu z crawlera GUI w emulacji dla danej konfiguracji – `docs/EMULACJA_GUI.md`, `docs/DRZEWO_USTAWIEN.md` (JSON obiekt, 13 kluczy (np. (6, 213), (6, 38, 41, 336, 338, 343, 344, 345), (1)) |  | docs/MAPA_SYSTEMU.md |
+| `menu_tree_ch2.json` | drzewo menu z crawlera GUI w emulacji dla danej konfiguracji – `docs/EMULACJA_GUI.md`, `docs/DRZEWO_USTAWIEN.md` (JSON obiekt, 12 kluczy (np. (6, 213), (6, 38, 41, 336, 338, 343, 344, 345), (1)) |  | docs/MAPA_SYSTEMU.md |
+| `menu_tree_ch2b.json` | drzewo menu z crawlera GUI w emulacji dla danej konfiguracji – `docs/EMULACJA_GUI.md`, `docs/DRZEWO_USTAWIEN.md` (JSON obiekt, 13 kluczy (np. (6, 213), (6, 38, 41, 336, 338, 343, 344, 345), (1)) |  | docs/ANALIZA_FUNKCJI.md, docs/MAPA_SYSTEMU.md |
+| `menu_tree_in17.json` | drzewo menu z crawlera GUI w emulacji dla danej konfiguracji – `docs/EMULACJA_GUI.md`, `docs/DRZEWO_USTAWIEN.md` (JSON obiekt, 13 kluczy (np. (6, 213), (6, 38, 41, 336, 338, 343, 344, 345), (1)) |  |  |
+| `menu_tree_outtemp1.json` | drzewo menu z crawlera GUI w emulacji dla danej konfiguracji – `docs/EMULACJA_GUI.md`, `docs/DRZEWO_USTAWIEN.md` (JSON obiekt, 13 kluczy (np. (6, 213), (6, 38, 41, 336, 338, 343, 344, 345), (1)) |  |  |
+| `menu_tree_outtemp2.json` | drzewo menu z crawlera GUI w emulacji dla danej konfiguracji – `docs/EMULACJA_GUI.md`, `docs/DRZEWO_USTAWIEN.md` (JSON obiekt, 13 kluczy (np. (6, 213), (6, 38, 41, 336, 338, 343, 344, 345), (1)) |  |  |
+| `menu_tree_solar.json` | drzewo menu z crawlera GUI w emulacji dla danej konfiguracji – `docs/EMULACJA_GUI.md`, `docs/DRZEWO_USTAWIEN.md` (JSON obiekt, 13 kluczy (np. (6, 213), (6, 38, 41, 336, 338, 343, 344, 345), (1)) |  | docs/ANALIZA_FUNKCJI.md, docs/MAPA_SYSTEMU.md |
+| `napisy.tsv` | 962 stringi z adresami | gen_strings.py | docs/MAPA_SYSTEMU.md, docs/RAPORT_FW2213TK.md, docs/README.md |
+| `nazwy_funkcji.tsv` | nadane nazwy funkcji (adres → nazwa) – używane w dekompilacji Ghidry | ApplyNames.py, klasyfikuj_funkcje.py | docs/ANALIZA_FUNKCJI.md, docs/README.md, tools/ghidra/README.md |
+| `ntc2_cal.json` | krzywa NTC czujników CWU/bufora/solara/CO (−30..150 °C) | ntc2_cal.py, probe_base.py | docs/LOGIKA_PALNIKA.md, docs/PSEUDOKOD_STEROWNIKA.md, docs/README.md |
+| `ntc_cal.json` | krzywa NTC czujników kotła/podajnika (raw → °C) | burn_force.py, burn_force2.py, burn_run.py, burn_trace.py … | docs/LOGIKA_PALNIKA.md, docs/PSEUDOKOD_STEROWNIKA.md, docs/README.md, docs/STEROWANIE_ZDALNE.md … |
+| `outtest_force_on_raw.json` | wynik `outtest_force_on.py`: Test wyjsc z wartoscia 2 (= wymuszone ZAL w 3-stanowym wzorcu 0=auto/1=wyl/2=zal) -- wczesniejsze — JSON obiekt, 22 kluczy (np. CH mixer test (0x214a), CH mixer test (0x214b), CH) | outtest_force_on.py | docs/PROTOKOL_CAN.md |
+| `outtest_gpio_raw.json` | wynik `outtest_gpio.py`: Sledzi zapisy do calej przestrzeni peryferiow APB1/APB2/AHB1/AHB2 (0x40000000-0x50061000) — JSON obiekt, 6 kluczy (np. none, igniter, blower, storage_feeder) | outtest_gpio.py |  |
+| `outtest_idle_raw.json` | wynik `outtest_idle.py`: Odwrotny eksperyment do outtest_working.py: palnik w stanie 0/6 (wylaczony/bezczynny), — JSON obiekt, 2 kluczy (np. 0, 6) | outtest_idle.py |  |
+| `outtest_working_raw.json` | wynik `outtest_working.py`: Test wyjsc fizycznych (RPDO) z palnikiem realnie w stanie 2 (praca/modulacja), nie bezczynnym. — JSON obiekt, 6 kluczy (np. none, igniter, blower, storage_feeder) | outtest_working.py |  |
+| `parametry.csv` | rejestr 655 parametrów: id_hex,id,name,type,min,max,default,flags,writable,ram – baza dla narzędzi | annot.py, chan_sweep.py, chan_sweep_buf.py, dead_params.py … | docs/ANALIZA_FUNKCJI.md, docs/AUDYT_SPOJNOSCI.md, docs/DRZEWO_PARAMETROW.md, docs/DRZEWO_USTAWIEN.md … |
+| `parametry_pelne.csv` | parametry z dodatkowymi kolumnami (opis, ekrany) | fuzz_rx.py, params_full.py |  |
+| `parametry_rejestracja.csv` | surowa tabela rejestracji parametrów z konstruktora (0x08011xxx–0x08018xxx) |  | docs/RAPORT_FW2213TK.md |
+| `pokrycie_dynamiczne.json` | wynik `klasyfikuj_funkcje.py`: Klasyfikacja funkcji FW2213TK: biblioteka (TouchGFX / FreeRTOS / HAL STM32 / runtime IAR) vs aplikacja Estymy — JSON obiekt, 4 kluczy (np. BOOT, LOGIKA, CAN, GUI) | klasyfikuj_funkcje.py, pokrycie.py | docs/MAPA_SYSTEMU.md |
+| `pokrycie_ekranow.json` | wynik `klasyfikuj_funkcje.py`: Klasyfikacja funkcji FW2213TK: biblioteka (TouchGFX / FreeRTOS / HAL STM32 / runtime IAR) vs aplikacja Estymy — JSON obiekt, 18 kluczy (np. [35, 98, 99], [93, 94, 97, 107, 109, 172], [93, 94) | klasyfikuj_funkcje.py | docs/MAPA_SYSTEMU.md |
+| `presety_modeli.csv` | wartości 23 presetów (kolumna = numer zestawu) – `pellet_cycle.py PRESET=` | doc_consistency.py, dose_probe.py, out_cycle.py, param_reads.py … | docs/LOGIKA_PALNIKA.md, docs/PRESETY_MODELI.md, docs/SPECYFIKACJA_ZAMIENNIKA.md |
+| `real_cycle_events.json` | wynik `burner_real_cycle.py`: Naturalny pelny cykl palnika z realna zadana kotla (Boiler program=3 manual, zadana 65 C) i modelem temperatury. — JSON lista, 14 elementów | burner_real_cycle.py |  |
+| `rx_fuzz.json` | surowe wyniki eksperymentów (patrz skrypty o tej samej nazwie w `tools/`) | fuzz_all.py | docs/PROTOKOL_CAN.md, docs/README.md, tools/README.md |
+| `sdo_scan.csv` | surowe wyniki eksperymentów (patrz skrypty o tej samej nazwie w `tools/`) | sdo_scan.py | docs/PROTOKOL_CAN.md, docs/README.md, tools/README.md |
+| `skok_buffer.json` | sweep struktury ekranów GUI przy zmianie konfiguracji (porównanie z bazą) – `docs/KATALOG_EKRANOW.md` (JSON lista, 37 elementów) |  |  |
+| `skok_cascade.json` | sweep struktury ekranów GUI przy zmianie konfiguracji (porównanie z bazą) – `docs/KATALOG_EKRANOW.md` (JSON lista, 37 elementów) |  |  |
+| `skok_ch2.json` | sweep struktury ekranów GUI przy zmianie konfiguracji (porównanie z bazą) – `docs/KATALOG_EKRANOW.md` (JSON lista, 37 elementów) |  |  |
+| `skok_chexp1.json` | sweep struktury ekranów GUI przy zmianie konfiguracji (porównanie z bazą) – `docs/KATALOG_EKRANOW.md` (JSON lista, 37 elementów) |  |  |
+| `skok_fuel1.json` | sweep struktury ekranów GUI przy zmianie konfiguracji (porównanie z bazą) – `docs/KATALOG_EKRANOW.md` (JSON lista, 37 elementów) |  |  |
+| `skok_hw1.json` | sweep struktury ekranów GUI przy zmianie konfiguracji (porównanie z bazą) – `docs/KATALOG_EKRANOW.md` (JSON lista, 37 elementów) |  |  |
+| `skok_mainmod1.json` | sweep struktury ekranów GUI przy zmianie konfiguracji (porównanie z bazą) – `docs/KATALOG_EKRANOW.md` (JSON lista, 37 elementów) |  |  |
+| `skok_solar.json` | sweep struktury ekranów GUI przy zmianie konfiguracji (porównanie z bazą) – `docs/KATALOG_EKRANOW.md` (JSON lista, 37 elementów) |  |  |
+| `skok_solar2.json` | sweep struktury ekranów GUI przy zmianie konfiguracji (porównanie z bazą) – `docs/KATALOG_EKRANOW.md` (JSON lista, 37 elementów) |  |  |
+| `state_graph_raw.json` | wynik `state_graph.py`: Graf przejsc maszyny stanow palnika: dla kazdego stanu S (0..10) i flagi k (obj+0x1c6..0x1f0) wymusza stan S + flage=1, — JSON lista, 484 elementów | state_graph.py | docs/LOGIKA_PALNIKA.md |
+| `static_param_access.json` | statyczne dostępy do parametrów: PID → [funkcja, instrukcja, mnem, R/W] (`static_this.py`, r.88) | static_this.py | docs/LOGIKA_PALNIKA.md, docs/PARAMETRY_MARTWE.md, tools/README.md |
+| `tpdo_inject_raw.json` | wynik `tpdo_inject.py`: Wstrzykiwanie symulowanych TPDO/heartbeat modulow i obserwacja RPDO (4 procesy). — JSON lista, 4 elementów | tpdo_inject.py | docs/PROTOKOL_CAN.md |
+| `tx_profile.md` | okresowy profil TX panelu |  |  |
+| `tx_profile2.md` | Profil ramek TX panelu (symulacja EstymaTask, 62000 ms, z symulowanymi modulami: heartbeat+TPDO1-4 ze wszystkich znanych wezlow) |  |  |
+| `docs/bm_*.json` (18 plików) | opis bitmap per ekran (id bitmapy → plik, rozmiar, użycie) – `docs/EKRANY_ZASOBY.md` | | |
+
+### `docs/dekompilacja/`
+| plik | adnotacja | tworzy/czyta | cytowany w |
+|---|---|---|---|
+| `FW2213TK_ghidra.c` | pełna dekompilacja Ghidra (85 tys. linii) z nadanymi nazwami; graf wywołań: `graphify callers/callees <nazwa>` | klasyfikuj_funkcje.py | docs/LOGIKA_PALNIKA.md, docs/README.md, tools/ghidra/README.md |
+
+### `docs/kociol_real/`
+| plik | adnotacja | tworzy/czyta | cytowany w |
+|---|---|---|---|
+| `POROWNANIE.md` | realny kocioł vs domyślne vs preset 180 (`real_compare.py`) |  |  |
+| `ZRODLA_TEKLAPELLET.md` | co wzięto z TeklaPellet/HA: FW 2213, jednostki, PDO BIG, statystyki |  |  |
+| `params_2026-12-16.json` | **realny kocioł użytkownika**: 449 parametrów (FW 2213; PIN/SSID/KEY usunięte) | real_compare.py | docs/kociol_real/POROWNANIE.md, docs/kociol_real/ZRODLA_TEKLAPELLET.md |
+| `skale_wyswietlania.csv` | skale wyświetlania 655 PID (z device_model TeklaPellet) | real_compare.py | docs/kociol_real/POROWNANIE.md, docs/kociol_real/ZRODLA_TEKLAPELLET.md, docs/zewnetrzne_teklapellet/README.md |
+
+### `docs/menu_shots/`
+| plik | adnotacja | tworzy/czyta | cytowany w |
+|---|---|---|---|
+| `docs/menu_shots/` (23 plików) | zrzuty ekranów menu z emulacji GUI (`tools/ekrany_*.py`, opis `docs/EMULACJA_GUI.md`) | | |
+
+### `docs/param_reads/`
+| plik | adnotacja | tworzy/czyta | cytowany w |
+|---|---|---|---|
+| `docs/param_reads/` (26 plików) | surowe odczyty parametrów per scenariusz (`tools/param_reads.py`, wynik w `docs/PARAMETRY_MARTWE.md`) | | |
+
+### `docs/zewnetrzne_teklapellet/`
+| plik | adnotacja | tworzy/czyta | cytowany w |
+|---|---|---|---|
+| `README.md` | kopia materiałów TeklaPelletCANv2 (commit 4335420; repo odpięte – nie zaglądać) |  |  |
+
+### `docs/zewnetrzne_teklapellet/re_docs/`
+| plik | adnotacja | tworzy/czyta | cytowany w |
+|---|---|---|---|
+| `RE_ALARMY_WARUNKI_2026-12-14.md` | RE: warunki wyzwalania alarmów (z kodu binarki FW2213TK) |  |  |
+| `RE_CAN_PANEL_PARAMETRY_2026-12-08.md` | RE: ustawienia CAN panelu Estyma (FW2213TK) a nasz modul (2026-12-08) |  |  |
+| `RE_UZUPELNIENIA_EDYTORY_PROGI_2026-12-08.md` | RE: edytory tekstu, progi i reguly (uzupelnienie 2026-12-08) |  |  |
+| `RE_UZUPELNIENIA_KASKADA_MAGAZYN_INFO_BUFOR_2026-12-08.md` | RE: Kaskada, Magazyn, Info (linie 2-3), Bufor T1-T3 (uzupelnienie 2026-12-08) |  |  |
+
+### `docs/zewnetrzne_teklapellet/rejestry_v1/`
+| plik | adnotacja | tworzy/czyta | cytowany w |
+|---|---|---|---|
+| `alarmy-kody.csv` | materiał zewnętrzny TeklaPelletCANv2 (kopia; model UI/rejestrów) (55 wierszy; kolumny: ﻿kod,kod hex,"opis (firmware, bez polskich znaków)",opis (karta),zrodlo) |  |  |
+| `katalog-rejestrow.csv` | materiał zewnętrzny TeklaPelletCANv2 (kopia; model UI/rejestrów) (694 wierszy; kolumny: ﻿wezel,index,sub,nazwa,status,opis / za co odpowiada,typ,zakres min,zakres max,skala / kod) |  | docs/kociol_real/ZRODLA_TEKLAPELLET.md |
+| `snap-197-baseline-2026-11-06.csv` | materiał zewnętrzny TeklaPelletCANv2 (kopia; model UI/rejestrów) (198 wierszy; kolumny: index;id_panelu;nazwa_w_katalogu;wartosc_surowa_2026-11-06_13:18) |  |  |
+
+### `docs/zewnetrzne_teklapellet/ui_model/`
+| plik | adnotacja | tworzy/czyta | cytowany w |
+|---|---|---|---|
+| `alarm_codes_verified.json` | materiał zewnętrzny TeklaPelletCANv2 (kopia; model UI/rejestrów) (JSON obiekt, 5 kluczy (np. schema_version, evidence, method, summary)) |  |  |
+| `alarms.json` | materiał zewnętrzny TeklaPelletCANv2 (kopia; model UI/rejestrów) (JSON obiekt, 9 kluczy (np. schema_version, evidence, history_ring, screen)) |  |  |
+| `coverage_matrix_agent.md` | Pokrycie wizualne (agent UI, E3) |  |  |
+| `device_model.json` | materiał zewnętrzny TeklaPelletCANv2 (kopia; model UI/rejestrów) (JSON obiekt, 19 kluczy (np. schema_version, firmware_sha256, evidence, pids)) | real_compare.py | docs/kociol_real/POROWNANIE.md, docs/kociol_real/ZRODLA_TEKLAPELLET.md, docs/zewnetrzne_teklapellet/README.md, docs/zewnetrzne_teklapellet/re_docs/RE_UZUPELNIENIA_EDYTORY_PROGI_2026-12-08.md … |
+| `enum_labels.json` | materiał zewnętrzny TeklaPelletCANv2 (kopia; model UI/rejestrów) (JSON obiekt, 4 kluczy (np. schema_version, evidence, lists, text_enums)) |  |  |
+| `home_config.json` | materiał zewnętrzny TeklaPelletCANv2 (kopia; model UI/rejestrów) (JSON obiekt, 5 kluczy (np. schema_version, evidence, rules, not_affecting_hom)) |  |  |
+| `home_indicators.json` | materiał zewnętrzny TeklaPelletCANv2 (kopia; model UI/rejestrów) (JSON obiekt, 11 kluczy (np. schema_version, evidence, tiles, fuel_tile)) |  | docs/zewnetrzne_teklapellet/re_docs/RE_UZUPELNIENIA_EDYTORY_PROGI_2026-12-08.md |
+| `levels_widget_deltas.csv` | materiał zewnętrzny TeklaPelletCANv2 (kopia; model UI/rejestrów) (39 wierszy; kolumny: node,n_L0,n_L1,n_L2,n_L3,only_L0_vs_L2,missing_L0_vs_L2,only_L1_vs_L2,missing_L1_vs_L2,onl) |  | docs/zewnetrzne_teklapellet/README.md |
+| `list_dialogs.json` | materiał zewnętrzny TeklaPelletCANv2 (kopia; model UI/rejestrów) (JSON obiekt, 4 kluczy (np. schema_version, evidence, summary, lists)) |  | docs/zewnetrzne_teklapellet/re_docs/RE_UZUPELNIENIA_KASKADA_MAGAZYN_INFO_BUFOR_2026-12-08.md |
+| `list_labels_pl.json` | materiał zewnętrzny TeklaPelletCANv2 (kopia; model UI/rejestrów) (JSON obiekt, 3 kluczy (np. schema_version, evidence, lists)) |  | docs/zewnetrzne_teklapellet/re_docs/RE_UZUPELNIENIA_KASKADA_MAGAZYN_INFO_BUFOR_2026-12-08.md |
+| `list_scales.json` | materiał zewnętrzny TeklaPelletCANv2 (kopia; model UI/rejestrów) (JSON obiekt, 6 kluczy (np. schema_version, evidence, lists, summary)) |  | docs/zewnetrzne_teklapellet/re_docs/RE_UZUPELNIENIA_KASKADA_MAGAZYN_INFO_BUFOR_2026-12-08.md |
+| `lists.json` | materiał zewnętrzny TeklaPelletCANv2 (kopia; model UI/rejestrów) (JSON obiekt, 4 kluczy (np. schema_version, evidence, meta, lists)) |  | docs/zewnetrzne_teklapellet/re_docs/RE_UZUPELNIENIA_KASKADA_MAGAZYN_INFO_BUFOR_2026-12-08.md |
+| `live_sources.json` | materiał zewnętrzny TeklaPelletCANv2 (kopia; model UI/rejestrów) (JSON obiekt, 10 kluczy (np. schema_version, evidence, transport, ntc_curve)) |  | docs/zewnetrzne_teklapellet/re_docs/RE_CAN_PANEL_PARAMETRY_2026-12-08.md |
+| `menu_sweep.json` | materiał zewnętrzny TeklaPelletCANv2 (kopia; model UI/rejestrów) (JSON obiekt, 32 kluczy (np. schema_version, evidence, FULL\|L0, DEFAULT\|L1)) |  |  |
+| `menu_tree.json` | materiał zewnętrzny TeklaPelletCANv2 (kopia; model UI/rejestrów) (JSON obiekt, 8 kluczy (np. schema_version, evidence, meta, nodes)) |  | docs/zewnetrzne_teklapellet/re_docs/RE_UZUPELNIENIA_KASKADA_MAGAZYN_INFO_BUFOR_2026-12-08.md, docs/zewnetrzne_teklapellet/ui_model/menu_tree.md |
+| `menu_tree.md` | Drzewo menu (szkielet, PASS 65) |  |  |
+| `outputs_test.json` | materiał zewnętrzny TeklaPelletCANv2 (kopia; model UI/rejestrów) (JSON obiekt, 6 kluczy (np. schema_version, evidence, screen, rows)) |  |  |
+| `pid_to_point.json` | materiał zewnętrzny TeklaPelletCANv2 (kopia; model UI/rejestrów) (JSON obiekt, 3 kluczy (np. schema_version, evidence, pids)) |  |  |
+| `presenter_widget_map.json` | materiał zewnętrzny TeklaPelletCANv2 (kopia; model UI/rejestrów) (JSON obiekt, 3 kluczy (np. schema_version, evidence, ekrany)) |  |  |
+| `real_panel_screens.json` | materiał zewnętrzny TeklaPelletCANv2 (kopia; model UI/rejestrów) (JSON obiekt, 10 kluczy (np. schema_version, evidence, screens, bottom_row_icon)) |  | docs/zewnetrzne_teklapellet/re_docs/RE_ALARMY_WARUNKI_2026-12-14.md, docs/zewnetrzne_teklapellet/re_docs/RE_UZUPELNIENIA_KASKADA_MAGAZYN_INFO_BUFOR_2026-12-08.md |
+| `screens_config.json` | materiał zewnętrzny TeklaPelletCANv2 (kopia; model UI/rejestrów) (JSON obiekt, 5 kluczy (np. schema_version, evidence, summary, details)) |  |  |
+| `siec_modules.json` | materiał zewnętrzny TeklaPelletCANv2 (kopia; model UI/rejestrów) (JSON obiekt, 9 kluczy (np. schema_version, evidence, row_format, unknown_fall)) |  |  |
+| `uzupelnienia_edytory_progi.json` | materiał zewnętrzny TeklaPelletCANv2 (kopia; model UI/rejestrów) (JSON obiekt, 15 kluczy (np. schema_version, date, evidence, evidence_labels)) |  | docs/zewnetrzne_teklapellet/re_docs/RE_UZUPELNIENIA_EDYTORY_PROGI_2026-12-08.md |
+| `uzupelnienia_kaskada_magazyn_info_bufor.json` | materiał zewnętrzny TeklaPelletCANv2 (kopia; model UI/rejestrów) (JSON obiekt, 11 kluczy (np. schema_version, date, evidence, evidence_labels)) |  | docs/zewnetrzne_teklapellet/re_docs/RE_UZUPELNIENIA_KASKADA_MAGAZYN_INFO_BUFOR_2026-12-08.md |
+| `vendor_sdo_scada.json` | materiał zewnętrzny TeklaPelletCANv2 (kopia; model UI/rejestrów) (JSON obiekt, 7 kluczy (np. schema_version, evidence, transport, parameters)) |  | docs/zewnetrzne_teklapellet/README.md, docs/zewnetrzne_teklapellet/re_docs/RE_CAN_PANEL_PARAMETRY_2026-12-08.md |
+| `write_frames.json` | materiał zewnętrzny TeklaPelletCANv2 (kopia; model UI/rejestrów) (JSON obiekt, 6 kluczy (np. schema_version, evidence, description, frame_forma)) |  |  |
+
+### `esp32/estyma_gateway/`
+| plik | adnotacja | tworzy/czyta | cytowany w |
+|---|---|---|---|
+| `README.md` | Estyma gateway (ESP32) – brama CAN do panelu igneoTOUCH |  |  |
+| `platformio.ini` | ESP32 brama CAN/TWAI 125 kbit/s, SDO węzeł 4 (wcześniejsza praca; „nie budujemy softu”) |  |  |
+
+### `esp32/estyma_gateway/src/`
+| plik | adnotacja | tworzy/czyta | cytowany w |
+|---|---|---|---|
+| `can_bus.cpp` | warstwa TWAI: RX z cache ramek, TX, log, tryb listen-only |  |  |
+| `can_bus.h` | API warstwy TWAI |  |  |
+| `config.h` | piny transceivera CAN i konfiguracja bramy |  |  |
+| `main.cpp` | brama: konsola szeregowa + HTTP, odczyt/zapis parametrów |  |  |
+| `params_gen.h` | tabela parametrów generowana z docs/parametry.csv (`gen_esp32_params.py`) |  |  |
+| `sdo_client.cpp` | klient SDO: kolejka, ponowienia, cache (też push 0x584) |  |  |
+| `sdo_client.h` | API klienta SDO |  |  |
+| `sdo_proto.h` | czysta logika ramek SDO panelu (0x604/0x584), testowalna na hoście |  |  |
+
+### `esp32/estyma_gateway/test/`
+| plik | adnotacja | tworzy/czyta | cytowany w |
+|---|---|---|---|
+| `test_proto.cpp` | test hostowy protokołu SDO (wektory zgodne z tools/sdo_client.py) |  |  |
+
+### `esp32/panel_bridge/`
+| plik | adnotacja | tworzy/czyta | cytowany w |
+|---|---|---|---|
+| `panel_bridge.ino` | prosty mostek ESP32: R/W parametru przez SDO z konsoli (wersja wcześniejsza) |  |  |
+
+### `tools/`
+| plik | adnotacja | tworzy/czyta | cytowany w |
+|---|---|---|---|
+| `README.md` | Narzędzia (tools/) – indeks |  |  |
+| `alarm_dyn.py` | Dynamiczny test alarmow: log zgloszen/skasowan (0x8025198 / 0x8025104) z czasem. Faza A: normalnie, B: brak CAN (alarm 110 ...), C: czujniki poza zakr |  |  |
+| `alarm_scan.py` | Skan statyczny: wszystkie miejsca wywolania alarm_raise/alarm_deactivate/alarm_test |  |  |
+| `alarmnames.py` | Dynamiczne dopasowanie ID alarmu -> ID tekstu (ekran Historia alarmow). |  |  |
+| `annot.py` | Adnotowany dezasemblacja funkcji: python3 tools/annot.py <adres_funkcji_hex> [maxlinii]. Komentarze: parametry, ktore instrukcja czytala/zapisywala w |  |  |
+| `blower_probe.py` | Pelny cykl palnika: log co 20 s: stan, dmuchawa % (0x4007), RPM (0x299c), PID % (0x4006), moc BO+0xF0, zapalarka/podajnik (BO), plus czytniki tabeli b |  |  |
+| `boot.py` | boot firmware w emulatorze (SP, VTOR, reset) – używany przez emu/sched |  |  |
+| `bright_sweep.py` | Szukanie zrodla 'Burner brightness' (0x2250): skan slow TPDO1-4 modulow CAN IO (0x40,0x41,0x56) wartosciami testowymi. |  |  |
+| `bt2_fallback.py` | r.44: Burning type 2 → pellet po fladze błędu BO+0x15A |  |  |
+| `bt2_probe.py` | r.44: porównanie Burning type 1/2 |  |  |
+| `buffer_hold.py` | r.61–62: bufor – utrzymanie temperatury góry, czasy ładowania |  |  |
+| `buffer_hyst.py` | Histereza bufora: wstrzykniecie temperatur bufora (CAN IO 0x45: TPDO2 w0 T1, w1 top, w2 bottom; TPDO3 w0 T2; TPDO4 w1 T3) - rampa gora/dol. |  |  |
+| `buffer_out.py` | Wyjscie pompy/zaworu bufora: kociol goracy, bufor zimny vs goracy; porownanie wszystkich RPDO 0x200-0x5FF i parametrow pomp. |  |  |
+| `buffer_pump.py` | Runda 64: pompa ladowania bufora i ograniczenie mocy od energii bufora (0x3011). |  |  |
+| `buffer_thresh.py` | r.62: progi ładowania bufora (0x2114/0x2115) |  |  |
+| `burn_force.py` | Wymuszenie trybu palnika (obj 0x20020c4c +0x1c4 = 0x20020e10) i obserwacja maszyny stanow + RPDO. 4 procesy. |  |  |
+| `burn_force2.py` | Wymuszenie pol obiektu palnika (lista poke: offset->wartosc), 4 procesy. Obserwacja stanu 0x11c + parametrow + RPDO. |  |  |
+| `burn_run.py` | Dlugi przebieg z realistycznymi temperaturami: os czasu zmian RPDO i stanu palnika 0x2007. |  |  |
+| `burn_trace.py` | Trace stanu palnika: co 500 ticków odczyt parametrow wyjsc/stanu + zmiany RPDO. 4 scenariusze rownolegle. |  |  |
+| `burner_after_shutdown.py` | Co dzieje sie PO zniesieniu zadania: stany 5 -> ? (8 Podtrzymanie / 0). Haki zapisu na BO+0x11C (adres+wartosc). |  |  |
+| `burner_auto_co.py` | Pelna petla z odbiornikiem: kociol program 2 (AUTO), CO1 program 3 zada 60 C. |  |  |
+| `burner_cold_sweep.py` | Zadana 50 C (limity 45..60, reczna, program 3). Temperatura kotla spada od 58 do 0 C; czy palnik sie odpali i przy jakiej temperaturze. |  |  |
+| `burner_full_cycle.py` | Pelny, potwierdzony cykl palnika: zimny start -> Rozpalanie(1) -> Rozzarzanie(2) -> Modulacja(5), |  |  |
+| `burner_gate_probe.py` | Sonda łańcucha bram uruchamiajacych palnik: SDO write "Burning type" (10655) -> BO+0x1C4, |  |  |
+| `burner_hyst0_rise.py` | Zadana 41 C (limity 40..50), histereza ON/OFF=0. Spadek temperatury do odpalenia, po stanie 5 wzrost temperatury ponad 50 C i dalej: co robi palnik (g |  |  |
+| `burner_mode_probe.py` | Sonda logiki trybu palnika w boiler_main_tick (0x8068f44..0x8068fb0): rejestry w momencie decyzji. |  |  |
+| `burner_natural_start.py` | Naturalny start palnika: symulacja obecnosci modulu CAN IO BIG (heartbeat 0x756 + TPDO |  |  |
+| `burner_percent_probe.py` | Procenty w stanie 5: moc palnika %, dmuchawa %, podajniki % w funkcji temperatury i czasu. |  |  |
+| `burner_real_cycle.py` | Naturalny pelny cykl palnika z realna zadana kotla (Boiler program=3 manual, zadana 65 C) i modelem temperatury. |  |  |
+| `burner_shutdown_seq.py` | Sekwencja gaszenia: stan 5, temperatura przekracza zadana (mode->1). Loguje zapisy stanu (PC), dmuchawe, plomien. |  |  |
+| `burner_temp_sweep.py` | Sweep temperatury kotla w stanie 5: sprawdza mode(BO+0xF2) i stan palnika. Weryfikuje logike 0x8068f44 (histereza zadana +/-). |  |  |
+| `burnoff_probe.py` | Stan 6 Wygaszanie z gaśnięciem płomienia, weryfikacja 0x226B |  |  |
+| `burntype_probe.py` | Pelny cykl palnika: log co 20 s: stan, dmuchawa % (0x4007), RPM (0x299c), PID % (0x4006), moc BO+0xF0, zapalarka/podajnik (BO), plus czytniki tabeli b |  |  |
+| `canlog.py` | Podsluch ramek CAN w emulatorze: hak na CanSend (0x0807e59c): r1 = {u16 id; u8 dlc; u8 data[8]}. |  |  |
+| `cap_probe.py` | Argumenty SetPower (0x08063E48) w stanie 5: r1=PID, r2=Min, r3=pulap; odbiornik wirtualny 0x300F = argv[1]. Log rozkladu wywolan i BO+0x276. |  |  |
+| `catalog.py` | Katalog funkcji firmware (statyczny): granice funkcji (push ... lr), rozmiar, wywolywane funkcje (bl), liczba wywolujacych, |  |  |
+| `cg.py` | Graf wywolan: linearny disasm (skipdata) calego zakresu kodu 0x08010000-0x080A6000. bl/b.w + literal-pool xref. |  |  |
+| `ch_curve.py` | Weryfikacja krzywej grzewczej CO w emulatorze: zmienia temp. zewnetrzna (TPDO2 w3 CAN IO BIG) i czyta 0x22AD/0x22F5/0x2166. 4 procesy po zakresie. |  |  |
+| `ch_curve3.py` | Runda 75: obieg CO1 – krzywa pogodowa, korekta pokojowa, lato, obnizenie. Temperatura zewn. wymuszana hookiem |  |  |
+| `ch_curve_full.py` | Pelna krzywa grzewcza CO1 (tryb pogodowy): temp. zewn. wstrzykiwana TPDO2 w3 CAN IO BIG przez kalibracje NTC (raw()), surowe ADC 1000..4095. Wynik doc |  |  |
+| `ch_curve_probe2.py` | Krzywa pogodowa CO obwod 1: temp zewn. (0x215F, dC) -> CH temp calc (0x22AD). tryb pogodowy 0x2142=1, program 2065 argv. |  |  |
+| `ch_mixer.py` | Runda 76: mieszacz obiegu CO1 – kiedy pracuje, skad temperatura zasilania. Hook odczytu 0x22B5 (0x2002095E). |  |  |
+| `chan_sweep.py` | Sweep kanalow TPDO: baza 2500 na wszystkich, jeden word=300; diff parametrow (SDO) i RPDO vs baza. |  |  |
+| `chan_sweep_buf.py` | Sweep kanalow TPDO z wlaczonym buforem+CWU+solar: baza 2500 na wszystkich, jeden word=300; diff parametrow (SDO) i RPDO vs baza. |  |  |
+| `co_overtemp.py` | Runda 85: czas alarmu 80+n (przekroczenie temp. maks. obiegu CO) - 120 s czy 20 min? |  |  |
+| `crawl_bitmapy.py` | Crawl menu (menucrawl) z hookiem odczytu BitmapData: gdzie (sciezka dotkniec) pojawia sie kazda bitmapa. Uzycie: crawl_bitmapy.py <out.json> <cfg.json |  |  |
+| `cwu_buf.py` | Runda 72: CWU i bufor skonfigurowane jednoczesnie - ktore wyjscie dostaje pompa CWU, a ktore pompa bufora. |  |  |
+| `cwu_extra.py` | Runda 80: cyrkulacja CWU (0x374B/0x374C) i antylegionella (0x2297) - weryfikacja dynamiczna |  |  |
+| `cwu_probe.py` | Odbiornik CWU: zadanie/flaga/temperatura w funkcji temperatury zasobnika (komfort 45, histereza 5). Sweep w dol i w gore. |  |  |
+| `dead_params.py` | Ktore parametry sa czytane przez logike (poza tabela 0x08021664 / GUI): hook odczytu na RAM kazdego parametru. argv: BT kroki |  |  |
+| `doc_consistency.py` | Wartości `0xNNNN = V` w dokumentach vs parametry.csv / presety 10 i 180 |  |  |
+| `dose_probe.py` | Stan 5: log BO+0xEE,0xF0,0x276,0x270,0xFA,0x114 i czasow ON/OFF (BO+0x10/+0x30). argv: feederRate(0x2272) flame(1/0) temp |  |  |
+| `ekrany_bitmapy.py` | Dla widoku (instancja idx0): baseline + kazdy parametr z ekrany_wiazania.json ustawiany na kilka wartosci -> nowe bitmapy (odczyt tablicy BitmapData). |  |  |
+| `ekrany_doc.py` | Scala /tmp/cr/ekr_*.json (tools/ekrany_zasoby.py) -> docs/ekrany_zasoby.json, docs/EKRANY_ZASOBY.md, zasoby/ekrany/*.png |  |  |
+| `ekrany_edycje.py` | Po jump-renderze widoku tapuje CAND; gdy tap otwiera okno (nowe teksty bez zmiany widoku) wykonuje edit() (+/-/OK) i zapisuje |  |  |
+| `ekrany_hooki.py` | Mapuje znane stany GUI (z /tmp/cr/ekr_*.json) na widoki: hooki CODE na konstruktorach widokow i funkcjach goto (docs/ekrany_statyczne.json). |  |  |
+| `ekrany_menu_koniec.py` | crawler GUI: domknięcie gałęzi menu (ekrany_statyczne.json) |  |  |
+| `ekrany_popupy.py` | Dla instancji (jump) tapuje siatke CAND; raportuje otwarte okna/popupy (nowe teksty) + zmiany parametrow. Zapis: /tmp/cr/o/pop_<idx>.json + png. |  |  |
+| `ekrany_sciezki.py` | Celowane sciezki: jump do widoku idx0, potem kroki [['tap',x,y],['swipe',n],['run']] z hookiem BitmapData po kazdym kroku. |  |  |
+| `ekrany_scroll.py` | Jump do widoku, potem kolejne swipe w gore; zapis tekstow na kazdym offsecie az hash FB sie nie zmieni. Uzycie: ekrany_scroll.py <cfgjson> <idx0...> |  |  |
+| `ekrany_skok.py` | Render ekranu przez bezposrednie wywolanie goto...Impl (r0=FrontendApplication 0x20020784) zamiast sekwencji dotkniec. |  |  |
+| `ekrany_stany.py` | Jeden boot; dla param pid i listy wartosci -> teksty ekranu (instancja idx). Uzycie: ekrany_stany.py <pid> <idx0> v1,v2,... [pid2=val,...baza] |  |  |
+| `ekrany_statyczne.py` | Statyczny spis ekranow TouchGFX: instancje makeTransition<View,Presenter,Transition> (asercje 'Presenter/Transition allocation' + MVPApplication.hpp), |  |  |
+| `ekrany_wiazania.py` | Dla kazdego z 18 widokow (jump-render goto) zbiera ID parametrow czytanych przez GUI w oknie rysowania (hook odczytu RAM parametrow). |  |  |
+| `ekrany_zasoby.py` | Powiazanie ekranow GUI z zasobami: dla kazdego wezla z docs/menu_tree_<n>.json odtwarza ekran (sciezka dotkniec od main, |  |  |
+| `emu.py` | Emulator Unicorn dla FW2213TK (STM32F4, Cortex-M4). Mapuje flash 0x08010000, RAM, CCM, peryferia jako RAM |  |  |
+| `exch_probe.py` | Runda 66: czyszczenie wymiennika (obiekt 0x20024650) – kiedy startuje (0x08075DD6), ile trwa (0x3121), jakie wyjscie. |  |  |
+| `flag_sweep.py` | Sweep flag bloku zdarzen palnika obj+0x1c7..0x1f0: wymusza po kolei kazda =1 (scenariusz zimny kociol), notuje stany/wyjscia. 4 procesy. |  |  |
+| `flag_sweep2.py` | Sweep flag bloku zdarzen palnika obj+0x1c7..0x1f0: wymusza po kolei kazda =1 (scenariusz zimny kociol), notuje stany/wyjscia. 4 procesy. |  |  |
+| `flame_run.py` | Rozpalanie z jasnoscia plomienia (Burner brightness 0x2250 vs Brightness threshold 0x226a, debounce 51 probek, detektor @0x08020924). |  |  |
+| `fuel_probe.py` | Runda 80: rachunek paliwa – ubytek 0x3601, licznik 0x3507/0x2294, zuzycie 0x3710, rezerwa 0x3603 (alarm 50), brak 0x3604 (alarm 51), dosypywanie 0x226 |  |  |
+| `fuelstore_probe.py` | Dodatkowy magazyn paliwa: cykl silników, czujnik pełnego 0x7F, alarm 150 |  |  |
+| `func_xref.py` | Mapa funkcja -> parametry: sledzenie dynamiczne (hook kodu, wyliczanie adresu efektywnego instrukcji ldr/str). |  |  |
+| `func_xref2.py` | Rozszerzona mapa funkcja<->parametry: dodatkowe scenariusze (CO aktywne z zimna temp. zewn., CWU, solar, kaskada mistrz). |  |  |
+| `func_xref2_shared.py` | wspólne: mapa RAM → parametr dla xref funkcji |  |  |
+| `func_xref3.py` | Trzecia runda mapowania funkcja<->parametr: bufor, kaskada (dluzszy czas), alarmy (test wszystkich 0..999 ID). |  |  |
+| `func_xref4.py` | Czwarta runda mapowania funkcja<->parametr: regulacja O2 (lambda), z symulacja ramek CAN |  |  |
+| `fuzz_all.py` | Pelny fuzz odbioru: ID 0..0x7FF x wzorce danych -> zmiany RAM (adres, stare, nowe) + ramki TX. Wynik: docs/rx_fuzz.json |  |  |
+| `fuzz_rx.py` | Fuzz odbioru CAN w emulatorze: dla kazdego ID 11-bit wstrzykuje ramke do dyspozytora 0x08073b80 |  |  |
+| `fwlib.py` | Wspolna biblioteka: wczytanie obrazu (baza 0x08000000), wyszukiwanie wskaznikow, disasm. |  |  |
+| `gen_esp32_params.py` | Generuje esp32/estyma_gateway/src/params_gen.h z docs/parametry.csv (655 parametrow z rejestru firmware). |  |  |
+| `gen_funkcje.py` | Generuje docs/FUNKCJE.md z docs/func_param_xref.json (funkcje firmware i parametry ktore czytaja/zapisuja; zrodlo: emulacja, tools/func_xref.py). |  |  |
+| `gen_konf.py` | generator PARAMETRY_KONFIGURACJE.md z docs/param_reads/*.json |  |  |
+| `gen_martwe.py` | generator PARAMETRY_MARTWE.md (część dynamiczna) |  |  |
+| `gen_strings.py` | Katalog napisow ASCII (>=5 znakow, NUL-terminated) z adresami w mapie flash (baza 0x08010000). |  |  |
+| `gen_toc.py` | generator TOC.md |  |  |
+| `grate_rd.py` | r.52–55: kto czyta pola rusztu BO+0x14A/0x14C/0x14E/0xBC/0x146 |  |  |
+| `gui_try.py` | eksperyment GUI (wczesny): ślad zdarzeń dotyku |  |  |
+| `gui_try2.py` | eksperyment GUI: kolejka zdarzeń |  |  |
+| `gui_try3.py` | eksperyment GUI: log kolejki |  |  |
+| `gui_try4.py` | eksperyment GUI: log operacji |  |  |
+| `gui_try5.py` | eksperyment GUI: lista operacji ekranu |  |  |
+| `guisim.py` | Emulacja GUI (TouchGFX) FW2213TK: GUITask w Unicorn, HLE kolejki DMA (blit/fill) i kolejek FreeRTOS; zrzut ramki LTDC do PNG. |  |  |
+| `hall_probe.py` | 0x299D HALL Activated: regulacja obrotów dmuchawy i alarm 201 |  |  |
+| `hw_thresh.py` | r.63: progi ładowania CWU (0x2212, program 0x2014) |  |  |
+| `ignite_run.py` | Pelny przebieg rozpalania w emulatorze z symulowanym plomieniem (CAN IO BIG 0x4D6 w3: jasnosc = clamp((4420-raw)/10,0..100)). |  |  |
+| `io_map.py` | Mapowanie wyjsc metoda czarnej skrzynki: wlacz test urzadzenia (parametr *test) i porownaj ostatnie payloady RPDO do modulow. |  |  |
+| `io_map_par.py` | Rownolegle (4 procesy) mapowanie wyjsc: dla kazdego testu osobny emulator; porownanie zbiorow payloadow RPDO z przebiegiem kontrolnym. |  |  |
+| `katalog_drzewo.py` | Generuje sekcje 'drzewo menu' do docs/KATALOG_EKRANOW.md z docs/menu_tree_*.json. |  |  |
+| `klasyfikuj_funkcje.py` | Klasyfikacja funkcji FW2213TK: biblioteka (TouchGFX / FreeRTOS / HAL STM32 / runtime IAR) vs aplikacja Estymy |  |  |
+| `klasyfikuj_v3.py` | Klasyfikacja v3: propagacja klas na NIEOSIAGALNA / INNE? (bez Ghidry z sygnaturami) – glosowanie po grafie wywolan |  |  |
+| `klasyfikuj_v4.py` | v4 = v3 + dowody z napisow: (a) funkcje odwolujace sie do sciezek zrodel TouchGFX (assert .hpp: MVPApplication/TypedText/Bitmap/...) -> TOUCHGFX (W); |  |  |
+| `loss_probe.py` | Runda 78: reakcja palnika i wyjsc na utrate modulu IO BIG oraz na awarie czujnikow w trakcie modulacji (stan 5). |  |  |
+| `menucrawl.py` | Crawler menu panelu igneoTouch w emulatorze GUI. DFS po ekranach (snapshot/restore), dla kazdego ekranu: taps na siatce, |  |  |
+| `movwscan.py` | Skan movw/movt: znajduje instrukcje budujace stala z zakresu (lo,hi). Uzycie: movwscan.py lo hi |  |  |
+| `ntc2_cal.py` | Kalibracja drugiej krzywej NTC (czujniki CWU, bufora, solara, obiegow CO; inna niz NTC kotla w ntc_cal.json). |  |  |
+| `ntc_cal.py` | Kalibracja: surowe u16 w TPDO2 w0 CAN IO BIG (0x2D6) -> 0x2001 [dC]. |  |  |
+| `objmap.py` | Mapa obiektow urzadzen CAN z dyspozytora 0x08073b80 (adres obiektu, handler, bajty +8..+0x1b po inicjalizacji w emulatorze). |  |  |
+| `out_cycle.py` | Weryfikacja mapy wyjsc CAN (PROTOKOL_CAN §7c) w NORMALNYM cyklu pellet: dekoduje ostatnie RPDO 0x256/0x356/0x456/0x201 i porownuje ze stanem palnika i |  |  |
+| `outtest_force_on.py` | Test wyjsc z wartoscia 2 (= wymuszone ZAL w 3-stanowym wzorcu 0=auto/1=wyl/2=zal) -- wczesniejsze |  |  |
+| `outtest_gpio.py` | Sledzi zapisy do calej przestrzeni peryferiow APB1/APB2/AHB1/AHB2 (0x40000000-0x50061000) |  |  |
+| `outtest_idle.py` | Odwrotny eksperyment do outtest_working.py: palnik w stanie 0/6 (wylaczony/bezczynny), |  |  |
+| `outtest_working.py` | Test wyjsc fizycznych (RPDO) z palnikiem realnie w stanie 2 (praca/modulacja), nie bezczynnym. |  |  |
+| `param_reads.py` | Jeden przebieg: ktore parametry czyta logika (hook odczytu na 6 zakresach RAM parametrow, filtr: pomijamy czytnik tabeli 0x08021600-0x08021700). |  |  |
+| `paramram.py` | Odczyt wartosci parametrow z RAM emulatora wg docs/parametry.csv |  |  |
+| `params_full.py` | Pelna ekstrakcja rejestru parametrow: dla kazdego bl AddParam(0x0802143c) odczyt id, adresu RAM, typu, min, max, nazwy. |  |  |
+| `params_live.py` | Rejestr parametrow z zywego RAM po rozruchu w emulatorze (rejestr @0x20008d84, 0x294 wpisow x 0x2c B, start +8). |  |  |
+| `pellet_cycle.py` | harness cyklu pellet (env SETP, PRESET, BT, FREL, FOFF, TMAX, TSTEP, TDN, HOFF) |  |  |
+| `pellet_stop_probe.py` | Runda 87: PELLET (0x299F=0) - wyjscie ze stanu 5 przy osiagnieciu zadanej: mode 1/2 -> stan 6 czy 8? |  |  |
+| `pid_cap.py` | Odpowiedz regulatora PID mocy na uchyb: po wejsciu w stan 5 trzymamy temperature kotla na stalych poziomach (zadana 65), log co 60 s: PV, rampa+0x24, |  |  |
+| `pid_neg.py` | Odpowiedz regulatora PID mocy na uchyb: po wejsciu w stan 5 trzymamy temperature kotla na stalych poziomach (zadana 65), log co 60 s: PV, rampa+0x24, |  |  |
+| `pid_probe.py` | Kto czyta/pisze parametry regulatora mocy (Pwr reg Kp/Ki/Kd, 0x20020FF2..0x20021003) w pelnym cyklu palnika. |  |  |
+| `pid_step.py` | Odpowiedz regulatora PID mocy na uchyb: po wejsciu w stan 5 trzymamy temperature kotla na stalych poziomach (zadana 65), log co 60 s: PV, rampa+0x24, |  |  |
+| `pinmap.py` | Mapa pinow: hooki kodu na GPIO_Init (0x08067D70) i GPIO_PinAFConfig (0x08067DF4) podczas bootu+kilku ticków; wynik docs/PINY.md |  |  |
+| `pokrycie.py` | Pokrycie dynamiczne kodu wg fazy (BOOT / LOGIKA / CAN / GUI): ktore bloki bazowe wykonuja sie w emulatorze. |  |  |
+| `pokrycie_ekranow.py` | Pokrycie kodu per ekran GUI: dla kazdego unikalnego ekranu (z /tmp/cr/ekr_<drzewo>.json) odtwarza sciezke i zapisuje bloki wykonane |  |  |
+| `pressure_probe.py` | Runda 74: czujnik cisnienia (0x350D=1) i wezel 0x57 – skala 0x3333, alarm 53, wplyw na palnik; rezerwa paliwa (0x3607). |  |  |
+| `probe_base.py` | Wspolna baza skryptow testowych (runda 83) - zamiast kopiowania tego samego kodu w kazdym *_probe.py. |  |  |
+| `pump_demand.py` | Kto pisze zadanie pompy (+0x15) w obiektach pomp: lista obiektow z 0x080696D6 i PC zapisow. |  |  |
+| `pump_probe.py` | Pompy CWU/kociola: stan w funkcji temperatury kotla przy stalym zadaniu CWU (zasobnik zimny). Sweep kotla w gore i w dol. |  |  |
+| `pump_probe_tmin.py` | Pompy CWU/kociola: stan w funkcji temperatury kotla przy stalym zadaniu CWU (zasobnik zimny). Sweep kotla w gore i w dol. |  |  |
+| `real_compare.py` | porównanie realny kocioł / domyślne / preset 180 → docs/kociol_real/POROWNANIE.md |  |  |
+| `regparams.py` | Wyciaga rejestracje parametrow: bl 0x0802143c z movw r1,#ID oraz nazwa z literalu (ldr rX,[pc,#i]). |  |  |
+| `sched.py` | Mini-HLE FreeRTOS: uruchamia petle zadania aplikacji (EstymaTask 0x08072C94) w emulatorze. |  |  |
+| `sdo_client.py` | Klient SDO panelu igneoTOUCH (wezel 4): odczyt/zapis parametrow po CAN (0x604 -> 0x584). |  |  |
+| `sdo_scan.py` | Skan serwera SDO panelu (wezel 4) w emulatorze: odczyt kazdego ID z rejestru + proba zapisu. Wynik: docs/sdo_scan.csv |  |  |
+| `selector_probe.py` | Kto czyta/zapisuje 0x370A Boiler image selector (RAM 0x20021fa6). |  |  |
+| `service_tests.py` | Runda 69: testy serwisowe wyjść palnika z modułem IO BIG obecnym; kocioł wyłączony (0x2005=0) i włączony. |  |  |
+| `solar_probe.py` | Runda 81: solar - pompa, statusy 0x3120, moc 0x2101, alarmy czujnikow 40-42 |  |  |
+| `state67_probe.py` | 5) offset_flagi(hex) ; po osiagnieciu stanu ustawia BO+offset=1 i loguje st |  |  |
+| `state_graph.py` | Graf przejsc maszyny stanow palnika: dla kazdego stanu S (0..10) i flagi k (obj+0x1c6..0x1f0) wymusza stan S + flage=1, |  |  |
+| `static_access.py` | statyczny tracker dostępów v2 (CFG, IT, tbb) → acc/calls |  |  |
+| `static_this.py` | ustala „this” funkcji (planista + propagacja) → docs/static_param_access.json |  |  |
+| `structmap.py` | Mapa pol struktury na parametry: python3 tools/structmap.py <id_param_hex> <offset_pola_hex_tego_param> [od] [do] |  |  |
+| `sweep_probe.py` | Runda 67: tryb kominiarza 0x3750 – zachowanie zadanej, mocy, pomp, czas trwania (pole 0x20021108). |  |  |
+| `symexec.py` | Mini-interpreter liniowy (z podazaniem za bezwarunkowym b) do odczytu argumentow wywolan. |  |  |
+| `tekstyUI.py` | Wyciaga tablice tekstow UI (TouchGFX): 8 jezykow x 495 tekstow, tablica wskaznikow @0x080697B8 (UTF-16LE). Zapis docs/TEKSTY_UI.tsv |  |  |
+| `test_outputs.py` | Testy wyjsc serwisowe: ustaw parametr testu i obserwuj wyjscia. Palnik wylaczony (Boiler on/off=0). |  |  |
+| `timer_probe.py` | Czasy przejsc stanow palnika (s) w zaleznosci od parametru: argv = PID_dec wartosc [PID_dec wartosc ...]. Zadanie 10655=1 trzymane, plomien 3000. |  |  |
+| `tpdo_inject.py` | Wstrzykiwanie symulowanych TPDO/heartbeat modulow i obserwacja RPDO (4 procesy). |  |  |
+| `tx_profile.py` | Profil okresowych ramek TX panelu: symulacja EstymaTask przez N ms; wynik docs/tx_profile.md |  |  |
+| `tx_profile2.py` | Profil okresowych ramek TX panelu PRZY OBECNOSCI modulow (heartbeat + TPDO1-4 ze wszystkich |  |  |
+| `verify_crc.py` | Weryfikacja trailera: STM32 HW CRC (poly 0x04C11DB7, init 0xFFFFFFFF, slowa LE, bez odbicia) |  |  |
+| `vt_probe.py` | odczyt vtable obiektu palnika (BO+0/4/8) |  |  |
+| `wyciagnij_bitmapy.py` | Eksport bitmap TouchGFX z FW2213TK: tablica BitmapData @0x08064450 (188 wpisow x 20 B): |  |  |
+| `wyciagnij_fonty.py` | Eksport fontow TouchGFX (ConstFont) z FW2213TK. |  |  |
+| `xref_find.py` | Generyczny skan: wszystkie bl/blx do podanych adresow docelowych, z adresem wywolania |  |  |
+
+### `tools/ghidra/`
+| plik | adnotacja | tworzy/czyta | cytowany w |
+|---|---|---|---|
+| `ApplyNames.py` | -*- coding: utf-8 -*- |  |  |
+| `README.md` | Dekompilacja w Ghidrze (headless) |  |  |
+| `Seed2.py` | -*- coding: utf-8 -*- |  |  |
+| `SeedAndDecompile.py` | -*- coding: utf-8 -*- |  |  |
+| `seeds.txt` | adresy startowe funkcji dla skryptów Ghidry |  |  |
+
+### `zasoby/`
+| plik | adnotacja | tworzy/czyta | cytowany w |
+|---|---|---|---|
+| `arkusz_bitmap.png` | arkusz poglądowy wszystkich bitmap |  |  |
+| `bitmapy.tsv` | wynik `ekrany_doc.py`: Scala /tmp/cr/ekr_*.json (tools/ekrany_zasoby.py) -> docs/ekrany_zasoby.json, docs/EKRANY_ZASOBY.md, zasoby/ekrany/*.png — 189 wierszy; kolumny: id	data	extra	szer	wys	alfa	piksele_B	wspolne_z | ekrany_doc.py, wyciagnij_bitmapy.py | docs/MAPA_SYSTEMU.md |
+| `fonty.tsv` | wynik `wyciagnij_fonty.py`: Eksport fontow TouchGFX (ConstFont) z FW2213TK. — 483 wierszy; kolumny: font	unicode	znak	szer	wys	top	left	advance	offset	bajty | wyciagnij_fonty.py | docs/MAPA_SYSTEMU.md |
+
+### `zasoby/bitmapy/`
+| plik | adnotacja | tworzy/czyta | cytowany w |
+|---|---|---|---|
+| `zasoby/bitmapy/` (188 plików) | bitmapy wyciągnięte z firmware (PNG), opis i wyzwalacze: `docs/EKRANY_ZASOBY.md`, `docs/bitmapy_*.json` | | |
+
+### `zasoby/ekrany/`
+| plik | adnotacja | tworzy/czyta | cytowany w |
+|---|---|---|---|
+| `zasoby/ekrany/` (21 plików) | wyrenderowane ekrany GUI (PNG) – `docs/KATALOG_EKRANOW.md` | | |
+
+### `zasoby/fonty/`
+| plik | adnotacja | tworzy/czyta | cytowany w |
+|---|---|---|---|
+| `zasoby/fonty/` (6 plików) | fonty TouchGFX wyciągnięte z firmware | | |
+
+## 3. Graphify (graf kodu)
+
+- Instalacja (kontener jest ulotny): `pip install graphifyy` (oficjalne repo: github.com/Graphify-Labs/graphify).
+- Odświeżenie grafu bez LLM: `graphify update . && graphify cluster-only . --no-label` (z katalogu repo; wykluczenia `.graphifyignore`).
+- Zakres: `tools/*.py`, `esp32/`, **dekompilacja `docs/dekompilacja/FW2213TK_ghidra.c`** (graf wywołań firmware) i nagłówki `.md`. Ekstrakcja semantyczna dokumentów (LLM) **wyłączona** – wymagałaby wysłania danych do zewnętrznego API; zastępuje ją ten TOC.
+- Zapytania: `graphify def NAZWA`, `callers NAZWA`, `callees NAZWA`, `chain A B`, `outline PLIK`, `query "pytanie"`, `god-nodes`; raport: `graphify-out/GRAPH_REPORT.md`.
+- W repo: `graphify-out/graph.json`, `GRAPH_REPORT.md`, `manifest.json`; `graph.html` i cache – lokalnie (ignorowane).
+

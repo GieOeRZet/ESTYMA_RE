@@ -3,6 +3,7 @@
 Cel projektu: **pełny reverse engineering** firmware `FW2213TK` (panel/sterownik Estyma igneoTOUCH) tak, aby na jego podstawie dało się zbudować własny sterownik (z danych: sprzęt, protokół, logika, wzory, parametry). **Na razie NIE budujemy softu** – tylko analiza i dokumentacja. Nie dodawać niczego, o co użytkownik nie prosił.
 
 ## Szybki start dla nowej sesji
+**Spis wszystkiego: `/TOC.md`** (pełny, z adnotacjami i sekcjami każdego dokumentu; generator `tools/gen_toc.py`). Graf wywołań kodu i dekompilacji: `graphify-out/` (TOC §3).
 0. **Najpierw przeczytaj `SPECYFIKACJA_ZAMIENNIKA.md`** – skondensowana specyfikacja całej logiki (palnik, PID, dozowanie, pompy, CO, bufor, CWU, solar, paliwo, alarmy, wyjścia). Szczegóły i dowody: `LOGIKA_PALNIKA.md` (dziennik rund 1–89; tezy obalone: `AUDYT_SPOJNOSCI.md` §B), alarmy: `ALARMY.md` (tabela zbiorcza 72 kodów), CAN: `PROTOKOL_CAN.md`, parametry wg konfiguracji: `PARAMETRY_KONFIGURACJE.md`.
 1. Plik: `docs/FW2213TK.bin` (sha256 `1d679d68…c5071`), surowy obraz Cortex-M4/Thumb-2, **baza 0x08010000** (offset pliku + 0x08010000). Bootloader (0x08000000–0xFFFF) poza plikiem.
 2. Narzędzia: **`tools/README.md`** (indeks 146 skryptów). Rdzeń: `fwlib.py` (BASE, dis, func_start), `emu.py`/`boot.py`/`sched.py` (emulator Unicorn: `Sim().run_estyma(ticków)`, `inject`, `sdo_read/sdo_write`, ramki TX w `sm.frames`). **Nowe skrypty pisać na `tools/probe_base.py`** (klasa `Probe`: konfiguracja, temperatury w °C z właściwą krzywą NTC, heartbeat modułów, alarmy, wyjścia).

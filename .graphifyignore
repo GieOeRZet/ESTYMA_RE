@@ -1,0 +1,7 @@
+zasoby/
+**/.pio/
+**/__pycache__/
+*.bin
+*.asm
+docs/menu_shots/
+docs/param_reads/
