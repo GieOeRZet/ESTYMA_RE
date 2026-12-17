@@ -28,6 +28,8 @@ COLLAPSE = {
 GROUP = [(re.compile(r'^docs/bm_\d+\.json$'), 'docs/bm_*.json', 'opis bitmap per ekran (id bitmapy → plik, rozmiar, użycie) – `docs/EKRANY_ZASOBY.md`')]
 
 RECZNE = {
+    'docs/MACIERZ_POKRYCIA.md': 'macierz pokrycia RE: podsystemy × funkcje/parametry/alarmy, lista luk (generowana: `tools/coverage_matrix.py`)',
+    'tools/coverage_matrix.py': 'generator `docs/MACIERZ_POKRYCIA.md` (funkcje logiki vs opis w dokumentach, parametry czytane vs opisane, luki)',
     'README.md': 'opis repozytorium',
     'TOC.md': 'TEN PLIK – pełny spis treści z adnotacjami (generowany: `tools/gen_toc.py`)',
     '.gitignore': 'ignorowane: cache, build',

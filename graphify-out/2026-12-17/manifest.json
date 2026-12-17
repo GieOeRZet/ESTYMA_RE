@@ -1854,15 +1854,27 @@
     "semantic_hash": ""
   },
   "tools/gen_toc.py": {
-    "mtime": 1797486625.197145,
-    "seen": 1797486633.7078044,
-    "ast_hash": "70f7d349618b8cbd6b398d3231ef6ed3",
+    "mtime": 1797488772.0542324,
+    "seen": 1797488779.1474347,
+    "ast_hash": "eba166f02e472f8a3d37a467ff711ec6",
     "semantic_hash": ""
   },
   "TOC.md": {
-    "mtime": 1797486920.156696,
-    "seen": 1797486922.4898398,
-    "ast_hash": "7235f4f184dfdf8f05a73e13f8da405d",
+    "mtime": 1797488772.5141623,
+    "seen": 1797488779.1475363,
+    "ast_hash": "78363a4e2550d0111647798492aaedf5",
+    "semantic_hash": ""
+  },
+  "tools/coverage_matrix.py": {
+    "mtime": 1797488697.059789,
+    "seen": 1797488779.147252,
+    "ast_hash": "a8ebeeb6d6f70384de0d643ce40ad1c9",
+    "semantic_hash": ""
+  },
+  "docs/MACIERZ_POKRYCIA.md": {
+    "mtime": 1797488697.1077044,
+    "seen": 1797488779.14755,
+    "ast_hash": "9110cb576b1ddc9a368c945659aba5a9",
     "semantic_hash": ""
   }
 }
