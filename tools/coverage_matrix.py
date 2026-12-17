@@ -96,15 +96,18 @@ L = ['# Macierz pokrycia RE (runda 89; liczona: `python3 tools/coverage_matrix.p
 
 # ---------- 2. funkcje ----------
 tot = [sum(r['fn'] for r in ROW.values()), sum(r['dfn'] for r in ROW.values()), sum(r['B'] for r in ROW.values()), sum(r['dB'] for r in ROW.values())]
+BEH = {0x080200d0: 'serwer SDO opisany **behawioralnie** (bez adresów funkcji): PROTOKOL_CAN §2 [W], `sdo_scan.csv`, emulacja – do zamiennika wystarcza',
+       0x0802906e: 'RTC: akcesory czasu/daty `0x08028F18`/`0x08028FF8` opisane w ANALIZA_FUNKCJI (leżą w obszarze 0x080280FC); reszta obszaru bez opisu [Ś]',
+       0x080666ee: 'warstwa GUI (BOOT+GUI): zachowanie w DRZEWO_USTAWIEN / EKRANY_ZASOBY; nie wpływa na sterowanie – niski priorytet'}
 L += ['## 1. Funkcje logiki aplikacji vs dokumentacja', '',
       f'Zakres: funkcje sklasyfikowane jako logika aplikacji (`klasyfikacja_funkcji_v4.tsv`, klasy APP_LOGIKA, APP_LOGIKA?, INNE?) w obszarach logiki (0x08010000–0x0802A000 i 0x08061000–0x08080000; obszar 0x0802A–0x08061 to GUI/TouchGFX, poza zakresem). '
       f'**Razem {tot[0]} funkcji, {tot[2]} B; opisanych {tot[1]} funkcji ({100*tot[1]//tot[0]} %), {tot[3]} B ({100*tot[3]//tot[2]} % bajtów).** '
       'Klasyfikator ma szum (klasa „?”), a podział na podsystemy to przedziały adresów od kotwic z PSEUDOKOD §0a – wiersz = obszar, nie dowód przynależności [Ś].', '',
-      '| obszar (od adresu) | podsystem | funkcji | opisanych | bajtów | opisanych B | pokrycie | PID czytane statycznie | największe nieopisane (rozmiar@adres) |',
-      '|---|---|---|---|---|---|---|---|---|']
+      '| obszar (od adresu) | podsystem | funkcji | opisanych | bajtów | opisanych B | pokrycie | PID czytane statycznie | największe nieopisane (rozmiar@adres) | opis behawioralny (poza adresami) |',
+      '|---|---|---|---|---|---|---|---|---|---|']
 for n, r in ROW.items():
     big = ', '.join(f'{s}@{a:#010x}' for s, a in sorted(r['big'], reverse=True)[:3])
-    L.append(f"| `{r['a0']:#010x}` | {n} | {r['fn']} | {r['dfn']} | {r['B']} | {r['dB']} | {100*r['dB']//max(r['B'],1)} % | {len(r['pids'])} | {big} |")
+    L.append(f"| `{r['a0']:#010x}` | {n} | {r['fn']} | {r['dfn']} | {r['B']} | {r['dB']} | {100*r['dB']//max(r['B'],1)} % | {len(r['pids'])} | {big} | {BEH.get(r['a0'],'')} |")
 L.append('')
 
 # ---------- 3. stany palnika x parametry ----------

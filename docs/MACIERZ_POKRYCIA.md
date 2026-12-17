@@ -8,32 +8,32 @@
 
 Zakres: funkcje sklasyfikowane jako logika aplikacji (`klasyfikacja_funkcji_v4.tsv`, klasy APP_LOGIKA, APP_LOGIKA?, INNE?) w obszarach logiki (0x08010000–0x0802A000 i 0x08061000–0x08080000; obszar 0x0802A–0x08061 to GUI/TouchGFX, poza zakresem). **Razem 569 funkcji, 120352 B; opisanych 155 funkcji (27 %), 88378 B (73 % bajtów).** Klasyfikator ma szum (klasa „?”), a podział na podsystemy to przedziały adresów od kotwic z PSEUDOKOD §0a – wiersz = obszar, nie dowód przynależności [Ś].
 
-| obszar (od adresu) | podsystem | funkcji | opisanych | bajtów | opisanych B | pokrycie | PID czytane statycznie | największe nieopisane (rozmiar@adres) |
-|---|---|---|---|---|---|---|---|---|
-| `0x080101ac` | Start systemu, konstruktory, tabela rejestracji parametrów | 9 | 3 | 54918 | 54270 | 98 % | 0 | 284@0x08011ae4, 192@0x08011c28 |
-| `0x0801d92c` | Kanały I/O modułów CAN, nadzór węzłów, timery programowe | 121 | 27 | 8842 | 3110 | 35 % | 7 | 506@0x0801e2d2, 408@0x0801f9b2, 328@0x0801f424 |
-| `0x080200d0` | SDO serwer (0x604/0x584) | 6 | 0 | 966 | 0 | 0 % | 0 | 774@0x080200d0 |
-| `0x080204a4` | Kaskada | 3 | 1 | 400 | 128 | 32 % | 13 | 212@0x08020530 |
-| `0x08020640` | Zapalarka, detektor płomienia, filtr temperatury kotła/spalin | 33 | 8 | 1594 | 546 | 34 % | 2 | 182@0x080207e6, 122@0x08020690 |
-| `0x08020cd2` | Agregator odbiorników ciepła | 15 | 5 | 764 | 308 | 40 % | 1 | 134@0x08020eaa, 120@0x08020f4a |
-| `0x08020fce` | Rozsyłanie zmienionych parametrów (param_push) | 10 | 3 | 1700 | 492 | 28 % | 0 | 302@0x0802100c, 286@0x0802143c, 204@0x08021368 |
-| `0x08021748` | Tabela parametrów: odczyt/zapis/EEPROM | 32 | 4 | 12746 | 10732 | 84 % | 1 | 610@0x0802417c, 330@0x08024a70, 176@0x08024cc0 |
-| `0x08024e6c` | Menedżer alarmów | 22 | 9 | 2346 | 936 | 39 % | 3 | 784@0x080253f4, 128@0x08025374, 124@0x08025704 |
-| `0x080258d8` | Dmuchawa/wentylator spalin, biblioteka PID | 9 | 5 | 870 | 566 | 65 % | 11 | 206@0x0802617c |
-| `0x08026384` | Wyjścia dwustanowe, tryby testowe | 33 | 7 | 4786 | 1132 | 23 % | 16 | 1302@0x0802789a, 904@0x08026cb8, 694@0x080275e0 |
-| `0x080280fc` | Autokonfiguracja modułów, wyjścia wykonawcze | 27 | 7 | 2226 | 876 | 39 % | 13 | 318@0x08028840, 304@0x0802847c, 216@0x080282a4 |
-| `0x0802906e` | RTC / czas / pomocnicze | 19 | 0 | 894 | 0 | 0 % | 0 | 194@0x080292ec |
-| `0x08061518` | Obszar przed palnikiem (nierozpoznany) | 20 | 1 | 2334 | 522 | 22 % | 0 | 512@0x080621d4, 364@0x0806291a, 134@0x08062a86 |
-| `0x08062b0c` | Palnik: tik, selektor stanów, handlery stanów | 32 | 28 | 5542 | 5292 | 95 % | 46 | 120@0x08063e5c |
-| `0x080640de` | Podajniki, paliwo (księgowanie, alarmy 50/51) | 12 | 8 | 880 | 726 | 82 % | 9 |  |
-| `0x080666ee` | Warstwa dostępu do parametrów dla GUI (BOOT+GUI) | 45 | 0 | 3348 | 0 | 0 % | 0 | 408@0x08067630, 276@0x080673b4, 262@0x08067224 |
-| `0x08068a68` | Kocioł: mode, pompa kotła, regulator mocy, mieszacz powrotu | 21 | 14 | 3156 | 2498 | 79 % | 60 | 286@0x0806955e, 214@0x08068fe4, 120@0x080691de |
-| `0x0806e3c4` | Obiegi CO 1–4 | 3 | 2 | 1690 | 1628 | 96 % | 108 |  |
-| `0x0806ea62` | Temperatura zewnętrzna, lato/zima | 3 | 2 | 174 | 134 | 77 % | 5 |  |
-| `0x0806fb68` | HAL / RTC / pomocnicze (0x0806F–0x08071) | 40 | 1 | 3214 | 412 | 12 % | 0 | 222@0x08071584, 212@0x08070518, 198@0x0806fd78 |
-| `0x08071d38` | CWU, pompa CWU, cyrkulacja, antylegionella | 33 | 12 | 4448 | 2440 | 54 % | 11 | 342@0x08072b22, 324@0x08072f18, 268@0x080731aa |
-| `0x08073798` | Solar | 3 | 2 | 516 | 514 | 99 % | 11 |  |
-| `0x08073b80` | CAN RX: dekodery PDO/SDO, moduły lambda/przepływomierze | 18 | 6 | 1998 | 1116 | 55 % | 9 | 232@0x08074518, 146@0x08073ca6, 122@0x08074008 |
+| obszar (od adresu) | podsystem | funkcji | opisanych | bajtów | opisanych B | pokrycie | PID czytane statycznie | największe nieopisane (rozmiar@adres) | opis behawioralny (poza adresami) |
+|---|---|---|---|---|---|---|---|---|---|
+| `0x080101ac` | Start systemu, konstruktory, tabela rejestracji parametrów | 9 | 3 | 54918 | 54270 | 98 % | 0 | 284@0x08011ae4, 192@0x08011c28 |  |
+| `0x0801d92c` | Kanały I/O modułów CAN, nadzór węzłów, timery programowe | 121 | 27 | 8842 | 3110 | 35 % | 7 | 506@0x0801e2d2, 408@0x0801f9b2, 328@0x0801f424 |  |
+| `0x080200d0` | SDO serwer (0x604/0x584) | 6 | 0 | 966 | 0 | 0 % | 0 | 774@0x080200d0 | serwer SDO opisany **behawioralnie** (bez adresów funkcji): PROTOKOL_CAN §2 [W], `sdo_scan.csv`, emulacja – do zamiennika wystarcza |
+| `0x080204a4` | Kaskada | 3 | 1 | 400 | 128 | 32 % | 13 | 212@0x08020530 |  |
+| `0x08020640` | Zapalarka, detektor płomienia, filtr temperatury kotła/spalin | 33 | 8 | 1594 | 546 | 34 % | 2 | 182@0x080207e6, 122@0x08020690 |  |
+| `0x08020cd2` | Agregator odbiorników ciepła | 15 | 5 | 764 | 308 | 40 % | 1 | 134@0x08020eaa, 120@0x08020f4a |  |
+| `0x08020fce` | Rozsyłanie zmienionych parametrów (param_push) | 10 | 3 | 1700 | 492 | 28 % | 0 | 302@0x0802100c, 286@0x0802143c, 204@0x08021368 |  |
+| `0x08021748` | Tabela parametrów: odczyt/zapis/EEPROM | 32 | 4 | 12746 | 10732 | 84 % | 1 | 610@0x0802417c, 330@0x08024a70, 176@0x08024cc0 |  |
+| `0x08024e6c` | Menedżer alarmów | 22 | 9 | 2346 | 936 | 39 % | 3 | 784@0x080253f4, 128@0x08025374, 124@0x08025704 |  |
+| `0x080258d8` | Dmuchawa/wentylator spalin, biblioteka PID | 9 | 5 | 870 | 566 | 65 % | 11 | 206@0x0802617c |  |
+| `0x08026384` | Wyjścia dwustanowe, tryby testowe | 33 | 7 | 4786 | 1132 | 23 % | 16 | 1302@0x0802789a, 904@0x08026cb8, 694@0x080275e0 |  |
+| `0x080280fc` | Autokonfiguracja modułów, wyjścia wykonawcze | 27 | 7 | 2226 | 876 | 39 % | 13 | 318@0x08028840, 304@0x0802847c, 216@0x080282a4 |  |
+| `0x0802906e` | RTC / czas / pomocnicze | 19 | 0 | 894 | 0 | 0 % | 0 | 194@0x080292ec | RTC: akcesory czasu/daty `0x08028F18`/`0x08028FF8` opisane w ANALIZA_FUNKCJI (leżą w obszarze 0x080280FC); reszta obszaru bez opisu [Ś] |
+| `0x08061518` | Obszar przed palnikiem (nierozpoznany) | 20 | 1 | 2334 | 522 | 22 % | 0 | 512@0x080621d4, 364@0x0806291a, 134@0x08062a86 |  |
+| `0x08062b0c` | Palnik: tik, selektor stanów, handlery stanów | 32 | 28 | 5542 | 5292 | 95 % | 46 | 120@0x08063e5c |  |
+| `0x080640de` | Podajniki, paliwo (księgowanie, alarmy 50/51) | 12 | 8 | 880 | 726 | 82 % | 9 |  |  |
+| `0x080666ee` | Warstwa dostępu do parametrów dla GUI (BOOT+GUI) | 45 | 0 | 3348 | 0 | 0 % | 0 | 408@0x08067630, 276@0x080673b4, 262@0x08067224 | warstwa GUI (BOOT+GUI): zachowanie w DRZEWO_USTAWIEN / EKRANY_ZASOBY; nie wpływa na sterowanie – niski priorytet |
+| `0x08068a68` | Kocioł: mode, pompa kotła, regulator mocy, mieszacz powrotu | 21 | 14 | 3156 | 2498 | 79 % | 60 | 286@0x0806955e, 214@0x08068fe4, 120@0x080691de |  |
+| `0x0806e3c4` | Obiegi CO 1–4 | 3 | 2 | 1690 | 1628 | 96 % | 108 |  |  |
+| `0x0806ea62` | Temperatura zewnętrzna, lato/zima | 3 | 2 | 174 | 134 | 77 % | 5 |  |  |
+| `0x0806fb68` | HAL / RTC / pomocnicze (0x0806F–0x08071) | 40 | 1 | 3214 | 412 | 12 % | 0 | 222@0x08071584, 212@0x08070518, 198@0x0806fd78 |  |
+| `0x08071d38` | CWU, pompa CWU, cyrkulacja, antylegionella | 33 | 12 | 4448 | 2440 | 54 % | 11 | 342@0x08072b22, 324@0x08072f18, 268@0x080731aa |  |
+| `0x08073798` | Solar | 3 | 2 | 516 | 514 | 99 % | 11 |  |  |
+| `0x08073b80` | CAN RX: dekodery PDO/SDO, moduły lambda/przepływomierze | 18 | 6 | 1998 | 1116 | 55 % | 9 | 232@0x08074518, 146@0x08073ca6, 122@0x08074008 |  |
 
 ## 2. Handlery palnika: parametry czytane vs opis w SPEC §3 / PSEUDOKOD §3
 
