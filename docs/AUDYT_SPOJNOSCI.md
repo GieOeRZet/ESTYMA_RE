@@ -36,15 +36,30 @@ Metoda: porównanie twierdzeń między dokumentami. Każdą sprzeczność rozstr
 
 `SPECYFIKACJA_STEROWANIA.md` (indeks z procentami, rundy ≤ 30): nieaktualny w całości, np. „stany 3/4/6/7/9 nie ustawiane w kodzie”. Dopisany baner.
 
-## C. Otwarte (kod nie rozstrzyga bez dalszej pracy)
+## C. Otwarte kwestie z pierwszego audytu – domknięte kodem (runda 89b)
 
-| # | Kwestia | Co wiadomo | Jak domknąć |
-|---|---|---|---|
-| C1 | Drewno, wyjście ze stanu 8 | r.6: 8 → 0 po ~100 tikach (mode 1); r.13: 8 ⇄ 5 (mode 3/2); r.43: zostaje w 8; PSEUDO: „0 = przejściowy 5 → 8 → 0” | przeczytać dyspozytor drewna `0x08063F88` (gałąź stanu 8) |
-| C2 | 0x2999 Burner max continuous work time | `0x08062C9A`: flaga = licznik < 60 · 0x2999 (bajt `[r7]`), reszta zapisana w `[r7+4]` | prześledzić czytelników flagi `[r7]` |
-| C3 | Pola `BO+0x269` i `BO+0x285` w stanie 7 | 0x269 zerowany w 1/2/5, warunkuje dmuchawę 100 %; 0x285 zapisywany w `0x08062C56`, czytany też w stanie 6 i w `0x0804D15E` (GUI?) | przeczytać `0x08062C56` |
-| C4 | 0x2273 Burner blower correction | czytany w `0x08063F42` (`0x08063F24` zapisuje BO+0x4E), brak w SPEC | przeczytać `0x08063F24` |
-| C5 | Efekt 0x2151 w stanie 7 | kod: blokuje start ruchu w oknie ciszy; emulacja r.87: ruchy nadal są | sprawdzić, czy ruchy z r.87 nie pochodzą z innej ścieżki (np. `0x0806441E` przy wejściu) |
+| # | Kwestia | Rozstrzygnięcie [W kod] |
+|---|---|---|
+| C1 | Drewno, wyjście ze stanu 8 | Handler drewna `0x08062F20` (tabela skoków stanów odczytana z binarki). Stan 5: mode 0 → 0, mode 1/2 → 8, mode 3 → zostaje (przy fladze błędu 0x15A = 1 → 0). Stan 8 (`0x08063174`): mode 2 → zostaje (dmuchawa BO+0x1CA, **bez timera** – 0x3715/0x3716 działają tylko w pellecie `0x08063B42`), mode 3 → 5, mode 0/1 → reset do 0 (`0x08063690`). Zgodne z r.6, r.13 i r.43; wcześniejsza sprzeczność wynikała z różnych wartości `mode` w tych testach. SPEC §3b poprawiona (dotąd przypisywała drewnu pauzę 0x3715/0x3716). |
+| C2 | 0x2999 „Burner max continuous work time [h]” | **Limit pracy ciągłej, tylko pellet** (`0x08062C5A..CBA`). Licznik minut BO+0x13E rośnie co 600 tików w stanie 5, zeruje się w stanach 0 i 9, w pozostałych trzyma wartość. Flaga BO+0x140 = (60·0x2999 < licznik). Przy fladze i mode ≠ 1 stany 5 i 8 przechodzą do **6 (wygaszanie)**, potem 0 → 7 → 1: wymuszony restart z czyszczeniem co 0x2999 h modulacji (u użytkownika 3 h; preset 4 h tam, gdzie jest). BO+0x144 = 60·0x2999 − licznik = parametr **0x3711 „Time to grate cleaning [min]”** (tylko odczyt). Dawniej uznany za nieużywany (r.8, r.87) – błąd. |
+| C3 | Pola BO+0x269 i BO+0x285 | **BO+0x285 = (0x3003 ≠ 0)** (`0x08062C56`). W stanie 7: gdy ≠ 0 – bez ruchów rusztu, koniec po 101 tikach (~10 s); gdy = 0 – ruchy czyszczące (patrz A1/A11). **BO+0x269** jest tylko zerowane (`0x08063674`, `0x0806385C`, `0x0806394A`, `0x08063AD4`, `0x08063C24`) – martwe, dmuchawa 100 % w stanie 7 zależy faktycznie tylko od BO+0x268 (próby) = 0. |
+| C4 | 0x2273 „Burner blower correction” | Dodawana do wyniku krzywej dmuchawy: `clamp(krzywa(moc) + 0x2273 + BO+0x156, 1, 100)` (`0x08063F24`). s16, −10…+40, domyślnie 0 (stąd zgodność pomiarów presetu 180). **U użytkownika +18 pkt**: krzywa 35/43/50/57/65 daje faktycznie 53/61/68/75/83 %. BO+0x156 to korekta chwilowa zerowana przy wejściu w stany (źródło: `0x08026430`) [N]. |
+| C5 | Efekt 0x2151 w stanie 7 | Warunek (okno ciszy ∧ 0x2151 ≠ 0) blokuje tylko ruchy z pętli (od tiku 101). Ruch na **wejściu** do stanu 7 (`0x0806441E`) nie podlega 0x2151 i trwa ~232 s (120 s w każdą stronę) – to są ruchy widoczne w emulacji r.87 (0/112/232 s). Pełny efekt: 0x2151 usuwa ruchy dodatkowe (0x2258 − 1), nie pierwszy. [Ś] |
+
+Nowe sprzeczności wykryte przy domykaniu (poprawione w SPEC/PSEUDO):
+
+| # | Twierdzenie | Rozstrzygnięcie |
+|---|---|---|
+| A11 | „Stan 7 trwa ~380 s” (SPEC, PSEUDO, r.39–41) | Dotyczy tylko `0x3003` = 0 (domyślne; pomiary r.39–41 na domyślnych). **Przy `0x3003` ≠ 0 (preset 180: 50; użytkownik: 200) stan 7 trwa ~10 s.** |
+| A12 | SPEC §3b: drewno „pauza 0x3715/0x3716” w stanie 8 | Tylko pellet (patrz C1). |
+| A13 | SPEC §6: dmuchawa = sama krzywa | Plus korekta 0x2273 (patrz C4). |
+
+Nadal otwarte (kod nie rozstrzyga bez dalszej pracy):
+
+| # | Kwestia | Jak domknąć |
+|---|---|---|
+| C6 | Źródło korekty chwilowej BO+0x156 (`0x08026430`, wołane w `0x080639E4`) i warunek `[BO+0x1A4+0x22] ∈ {0,1}` w `0x08063F24` | przeczytać `0x08026430` i konstruktor obiektu BO+0x1A4 |
+| C7 | Tekst 0x2151 vs rzeczywisty ruch rusztu na wejściu stanu 7 (czy `0x0806441E` sam sprawdza okno ciszy) | przeczytać `0x0806441E` |
 
 ## D. Sprawdzone, bez sprzeczności
 

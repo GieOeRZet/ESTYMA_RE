@@ -29,17 +29,17 @@ Typ spalania 0x299F „Burning type” (nie w presecie; ustawiany osobno): 0 pel
 | stan | wyjścia | wyjście ze stanu |
 |---|---|---|
 | 0 Postój | wszystko off | mode=3 → 7. **Start po zaniku zasilania:** stan z BKPSRAM; brak ważnego zapisu → 6 (wygaszanie) [W kod `0x08063FC2`] |
-| 7 Czyszczenie | dmuchawa 100 %, ruszt: ruch 0x228B (120 s) × 0x2258; 0x2151 = 1 w oknie ciszy blokuje jedną ścieżkę startu ruchu (`0x080634B6`), w emulacji ruchy nadal są [N] | koniec: 30 s łącznego postoju rusztu po wykonaniu 0x2258 ruchów (od 10 s) → 1 (~380 s dla 3 ruchów; ponowna próba: bez ruchów, dmuchawa 0x2289, ~40 s); **płomień przy 0 próbach → 6** [W kod `0x080633C6`, runda 88] |
+| 7 Czyszczenie | dmuchawa 100 % (1. próba) / 0x2289 (kolejne). **Ruszt czyści tylko gdy `0x3003` = 0** („ruch w modulacji” wyłączony) i `0x218A` = 1: ruch na wejściu (nie podlega 0x2151), potem do 0x2258 ruchów w pętli (0x228B = 120 s w obu kierunkach); ruchy z pętli pomijane w oknie ciszy 0x3508–0x3509 przy 0x2151 ≠ 0. **Przy `0x3003` ≠ 0 stan 7 trwa tylko ~10 s (101 tików), bez ruchów** [W kod `0x080633C6`, `BO+0x285` = (0x3003 ≠ 0), runda 89] | `0x3003` ≠ 0: po 101 tikach → 1; `0x3003` = 0: po 30 s łącznego postoju rusztu po ruchach → 1 (~380 s w emulacji; ponowna próba bez ruchów ~40 s); **płomień przy 0 próbach → 6** |
 | 1 Rozpalanie | zapalarka ON od tiku 5; podajnik zasobnika: dawka 0x2256 s w 1. próbie, ½ w 2., ⅓ w 3.; podajnik palnika od tiku 20 przez 0x2256 s + 20 s; dmuchawa 0x2289 po podgrzewie 0x370D s (1. próba) / od 1 s (kolejne); moc 30 % [W kod `0x080634FE`] | płomień (jasność > 0x226A przez 51 próbek) sprawdzany dopiero po 0x370C min → 2; brak po 6001 tikach (600 s) → 7 i ponowna próba; **3 nieudane próby → alarm 139, stan 10** |
 | 2 Rozżarzanie | dmuchawa 0x3704 (40 %); dozowanie: zasobnik ON1 = 0x2257·0x299A/100, palnik ON1·0x370B/100 w cyklu BO+0x270; wskaźnik mocy 30 % [W kod `0x08063C04`] | 0x2290 min (domyślnie 1, kocioł użytkownika 2) → 5 |
-| 5 Modulacja | moc z PID (§4), dozowanie (§5), dmuchawa z charakterystyki (§6), ruch rusztu co 60 s przez 0x3003×0,1 s (180: 5 s) | mode=1 → 6; mode=2 → 8 (przy 0x3715 = 0 od razu dalej do 6) |
+| 5 Modulacja | moc z PID (§4), dozowanie (§5), dmuchawa z charakterystyki (§6), ruch rusztu co 60 s przez 0x3003×0,1 s (180: 5 s) | mode=1 → 6; mode=2 → 8 (przy 0x3715 = 0 od razu dalej do 6); **limit pracy ciągłej: licznik minut w stanie 5 (zerowany w stanie 0) > 60·0x2999 h → przy mode ≠ 1 → 6** (wymuszone wygaszanie, restart przez 0 → 7 → 1; pozostały czas = 0x3711 [min], tylko do odczytu) [W kod `0x08062CA2`, `0x08063364`, runda 89] |
 | 6 Wygaszanie | dmuchawa 0x300C (50 %), podajnik 0x370F (60 s), potem stop; po 120 s liczony czas bez płomienia: 60 s bez płomienia → dmuchawa 100 %, raz ruch rusztu | 0x226B min (3) bez płomienia → 0 (przy żądaniu → 7 → 1); limit 36001 tików → alarm 131 [W runda 87: 182 s / 362 s po zgaśnięciu dla 3 / 6 min] |
-| 8 Podtrzymanie (pauza) | czas 0x3715 min (180: 0 = przejście od razu); podajnik zasobnika ON = 2·0x2257·0x3716/100 w cyklu BO+0x270, palnika ON·0x370B/100; dmuchawa 0x3717 | mode=3 → 5 (bez rozpalania); mode=1 → 6; mode=2 po czasie → 6 [W: 0x3715=2 → 120 s] |
+| 8 Podtrzymanie (pauza) | czas 0x3715 min (180: 0 = przejście od razu); podajnik zasobnika ON = 2·0x2257·0x3716/100 w cyklu BO+0x270, palnika ON·0x370B/100; dmuchawa 0x3717 | limit pracy ciągłej (j.w., flaga BO+0x140) przy mode ≠ 1 → 6 (także przy mode=3); mode=3 → 5 (bez rozpalania); mode=1 → 6; mode=2 po czasie → 6 [W: 0x3715=2 → 120 s] |
 | 10 Alarm | wszystko off | kasowanie alarmu |
 Watchdog płomienia w modulacji: 3001 tików bez płomienia → alarm 140, stan 10.
 
 ### 3b. Drewno (typ 1)
-1 Rozpalanie (dmuchawa 0x3005 = 20 %, 600 s) → 2 (dmuchawa 0x3006 = 30 %; po 180 s **i** płomieniu) → 5 (dmuchawa stała 0x3000 = 70 %, bez PID mocy) → mode=2 → 8 Podtrzymanie (dmuchawa 0x3007/0x3717 = 20 %; pauza 0x3715/0x3716). Brak płomienia 30 min w stanie 2 → alarm 140. Brak czyszczenia i ponawiania prób. Wyjście ze stanu 8 na drewnie nieustalone (AUDYT C1) [N]. Blokada 0x300B „Stop burning wood”.
+1 Rozpalanie (dmuchawa 0x3005 = 20 %, 600 s) → 2 (dmuchawa 0x3006 = 30 %; po 180 s **i** płomieniu) → 5 (dmuchawa stała 0x3000 = 70 %, bez PID mocy) → mode=2 → 8 Podtrzymanie (dmuchawa 0x3007/0x3717 = 20 %; pauza 0x3715/0x3716). Brak płomienia 30 min w stanie 2 → alarm 140. Brak czyszczenia i ponawiania prób. Stan 8 na drewnie (`0x08063174`, bez timera 0x3715/0x3716 – te dotyczą tylko pellet): mode=2 → zostaje (dmuchawa BO+0x1CA), mode=3 → 5, mode=0/1 → reset do 0 (`0x08063690`); stan 5 drewno: mode=0 → 0, mode=1/2 → 8, mode=3 → zostaje (gdy flaga błędu 0x15A=1 → 0) [W kod `0x08062F20`, runda 89]. Blokada 0x300B „Stop burning wood”.
 
 ### 3c. Drewno→pellet (typ 2)
 Jak drewno; przy fladze błędu spalania (np. alarm 140) typ jest trwale zmieniany na 0 (zapis do 0x299F) i palnik przechodzi w cykl pellet.
@@ -57,7 +57,7 @@ Cykl 0x3700 = 20 s (200 tików). `ON1 = moc·MaxFeeding(0x2257)/100`, `ON2 = ON1
 Zestaw 180 (MaxFeeding 45): przy mocy 57 % podajnik 10 s z 20 s; przy 100 % 18 s z 20 s. (Zestaw 10: 6,8 s / 12 s.)
 
 ## 6. Dmuchawa w modulacji [W]
-Interpolacja liniowa charakterystyki 0x2261–0x2265 na poziomach mocy 20/40/60/80/100 %. Zestaw 180: **50/55/60/67/75 %** (zestaw 10: 30/35/40/47/55). Pomiar 180: moc 30→93 % ⇒ dmuchawa 52→72 %.
+Interpolacja liniowa charakterystyki 0x2261–0x2265 na poziomach mocy 20/40/60/80/100 %; **wynik + korekta 0x2273 (s16, −10…+40 pkt, domyślnie 0; kocioł użytkownika +18) + korekta chwilowa BO+0x156 (zerowana przy wejściu w stan), obcięty do 1…100 %** [W kod `0x08063F24`; korekta chwilowa – źródło `0x08026430` [N]]. Zestaw 180: **50/55/60/67/75 %** (zestaw 10: 30/35/40/47/55). Pomiar 180: moc 30→93 % ⇒ dmuchawa 52→72 %.
 
 ## 7. Pompy [W]
 - Pompa kotła: ON gdy T ≥ Tmin(0x2207=45)−10, OFF < Tmin−12; awaryjnie ON przy 85,1 °C; dobieg 0x3708 (180: 0); tryby 1=OFF, 2=ręczny ON, inne=auto; ćwiczenie co ~5 dni przez 51 s.
@@ -123,7 +123,7 @@ Panel wysyła stany wyjść ramkami RPDO (moduł CAN IO BIG to „głupie” I/O
 - ~~Interwały rusztu i Grate silence mode~~ – 0x2151 czytany w stanie 7 (runda 87); 0x3010/0x3012 bez odczytu w kodzie.
 - Miejsce w menu wyboru pellet/drewno (prawdopodobnie poziom serwisowy).
 - ~~Parametry nieczytane~~ – runda 87 (analiza statyczna `tools/static_this.py`): **czytane** są 0x226B (stan 6), 0x2151 (stan 7), 0x3715/0x3716/0x3717 (stan 8), 0x300E/0x3013 (dmuchawa z czujnikiem HALL, 0x299D). Bez odczytu w kodzie (ani dynamicznie, ani statycznie): 0x3010/0x3012 (interwały rusztu), 0x3705, 0x3008/0x3009 (powietrze wtórne), 0x370E, 0x3748 – martwe w FW2213TK [Ś: analiza statyczna pokrywa 211 funkcji z ustalonym this; runda 88, tracker CFG v2, 214 funkcji – wynik bez zmian].
-- 0x2999 „Burner max continuous work time” jest czytany (`0x08062C9A`), skutek nieustalony; 0x2273 korekta dmuchawy (`0x08063F24`) – nieopisana. Pełna lista otwartych: `AUDYT_SPOJNOSCI.md` §C.
+- Źródło korekty chwilowej dmuchawy BO+0x156 (`0x08026430`) i warunek `[BO+0x1A4+0x22]` ∈ {0,1} w `0x08063F24`. Pełna lista: `AUDYT_SPOJNOSCI.md` §C.
 - Które z trzech sterowań dmuchawy jest fizycznie użyte w kotle 180: 0x201 B2–3 (węzeł 1), 0x556 PWM, 0x356 triak (typ 0x3712 = 3) – wszystkie są wysyłane jednocześnie; do sprawdzenia na sprzęcie.
 
 ## 11. Wartości zestawu 180 dla funkcji dodatkowych

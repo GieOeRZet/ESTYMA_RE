@@ -4,12 +4,12 @@
 - cluster-only mode — file stats not available
 
 ## Summary
-- 3959 nodes · 11773 edges · 182 communities (146 shown, 36 thin omitted)
+- 3961 nodes · 11775 edges · 176 communities (142 shown, 34 thin omitted)
 - Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 194 edges (avg confidence: 0.91)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `987d6f17`
+- Built from commit: `a3874a17`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -28,7 +28,7 @@
 - collections
 - FUN_080407bc
 - FUN_0806fd78
-- csv
+- os
 - sys
 - FUN_08047d00
 - FUN_080413a4
@@ -48,10 +48,10 @@
 - 1. Dokumenty – spis sekcji
 - 3b. Wyniki sondowania emulatorem (przebiegi 1–10, `tools/ekrany_skok.py`, `ekrany_stany.py`, `ekrany_popupy.py`, `ekrany_edycje.py`, `ekrany_scroll.py`, `ekrany_menu_koniec.py`)
 - Protokół CAN panelu igneoTOUCH (FW2213TK) — wyniki RE
-- FUN_080264f4
+- ch_circuit_control
 - Runda 52–53 – ruch rusztu w modulacji (Grate move in modulation) [W kod + emulacja]
 - Probe
-- FUN_0803f1ac
+- FUN_0803bdf0
 - Mapa systemu sterowania (stan po rundach RE – aktualizowana na bieżąco)
 - Parametry a konfiguracje – które czyta logika (hook odczytu RAM, `tools/param_reads.py`)
 - pokrycie.py
@@ -68,7 +68,7 @@
 - FUN_080619d4
 - Ekrany (18 unikalnych)
 - Emu
-- FUN_08043434
+- ekrany_doc.py
 - FUN_08040708
 - Drzewo ustawień i powiązanie ekranów z parametrami (PID)
 - sdo_proto.h
@@ -85,10 +85,10 @@
 - FUN_08070afc
 - main.cpp
 - can_bus.h
-- FUN_0801f424
-- FUN_080529a8
+- Analiza firmware FW2213TK (Estyma igneoTOUCH, HMI sterownika kotła)
+- FUN_0804475c
 - can_bus.cpp
-- Crawl
+- Aktualizacja: naprawa limitu emulatora + zapisy do `obj+0x1C4` (runda 4, cel: logika zastępująca sterownik)
 - FUN_0806ffd8
 - ulonglong
 - FUN_0804193a
@@ -109,7 +109,7 @@
 - FUN_08057c1a
 - Sprzęt panelu igneoTOUCH (z RE FW2213TK) — wyświetlacz, dotyk, pamięć, zegary
 - Panel
-- .inject
+- Audyt spójności dokumentacji (runda 89, 2026-12-16)
 - FUN_0802534c
 - FUN_08072b22
 - FUN_08026384
@@ -118,17 +118,17 @@
 - FUN_08066818
 - FUN_080661f4
 - FUN_08070790
-- FUN_0802880e
+- Kociol uzytkownika: realne nastawy vs domyslne vs preset 180
 - Parametry czytane / nieczytane przez logikę (hook odczytu RAM)
 - Specyfikacja sterowania kotła (do wymiany sterownika) – indeks i stan RE
 - Drzewo menu (szkielet, PASS 65)
 - LogEntry
-- static_access.py
+- csv
 - `./`
 - FUN_08010e34
 - FUN_08072638
 - Dane z prawdziwego kotła: zrzut z HA i projekt TeklaPelletCANv2
-- Typ kotła i presety modeli (23 zestawy) – dane od użytkownika (źródło: jego analiza tabeli 23)
+- FUN_0805153a
 - FUN_080731aa
 - FUN_080458d8
 - FUN_0804dda2
@@ -137,14 +137,11 @@
 - FUN_0805c392
 - FUN_08067a74
 - FUN_08070fd4
-- Emulacja interfejsu (TouchGFX) w Unicorn
 - FUN_080455a0
-- FUN_0801f3dc
 - FUN_08020530
 - FUN_0804d37c
 - FUN_08024e6c
 - FUN_08065ddc
-- run
 - FUN_0801f868
 - FUN_080209be
 - FUN_08020b9c
@@ -180,16 +177,12 @@
 - FUN_0804cb2c
 - FUN_08099540
 - FUN_0805b6ec
-- FUN_080281ec
-- Runda 42 – czy firmware jest „pod różne kotły”? Co wybiera typ kotła [W]
 - FUN_080507dc
 - FUN_0803fe78
 - FUN_080798c4
 - TOC – pełny spis treści repozytorium ESTYMA_RE (z adnotacjami)
 - FUN_08049010
 - FUN_08049030
-- FUN_0805dda4
-- FUN_08066a8e
 
 ## God Nodes (most connected - your core abstractions)
 1. `FUN_08042316()` - 223 edges
@@ -204,21 +197,21 @@
 10. `FUN_08041426()` - 76 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `Narzędzia` --references--> `Gui`  [INFERRED]
-  docs/EMULACJA_GUI.md → tools/guisim.py
+- `POTWIERDZENIE EKSPERYMENTALNE [W] – `sm.sdo_write(10655, 1)` RZECZYWIŚCIE ustawia `BO+0x1C4`` --references--> `Sim`  [INFERRED]
+  docs/LOGIKA_PALNIKA.md → tools/sched.py
+- `Pass Ghidra #2 – rozszerzony test peryferiów (+GPIO): nadal tylko TIM2_CCR1 (pewność: S)` --references--> `build()`  [INFERRED]
+  docs/ANALIZA_FUNKCJI.md → tools/func_xref2_shared.py
 - `Runda 83 – przegląd i przyspieszenie narzędzi; druga krzywa NTC [W]` --references--> `Probe`  [INFERRED]
   docs/LOGIKA_PALNIKA.md → tools/probe_base.py
 - `Szybki start dla nowej sesji` --references--> `Probe`  [INFERRED]
   docs/README.md → tools/probe_base.py
 - `Pass Ghidra #2 – VideRoom PIN: ekran niedostępny bez symulacji wykrycia modułu (CAN)` --references--> `Gui`  [INFERRED]
   docs/ANALIZA_FUNKCJI.md → tools/guisim.py
-- `POTWIERDZENIE EKSPERYMENTALNE [W] – `sm.sdo_write(10655, 1)` RZECZYWIŚCIE ustawia `BO+0x1C4`` --references--> `Sim`  [INFERRED]
-  docs/LOGIKA_PALNIKA.md → tools/sched.py
 
 ## Import Cycles
 - None detected.
 
-## Communities (182 total, 36 thin omitted)
+## Communities (176 total, 34 thin omitted)
 
 ### Community 1 - "FUN_08041134"
 Cohesion: 0.05
@@ -226,7 +219,7 @@ Nodes (54): FUN_0803fa76(), FUN_0803fb04(), FUN_0803fb86(), FUN_0803fbd4(), FUN_
 
 ### Community 2 - "undefined4"
 Cohesion: 0.01
-Nodes (191): FUN_0801d93a(), FUN_0801e7d0(), FUN_0801ec6e(), FUN_0801ed86(), FUN_0801ee12(), FUN_0801f13e(), FUN_0801f1ca(), FUN_08020ad6() (+183 more)
+Nodes (153): FUN_0801d93a(), FUN_0801e7d0(), FUN_0801ec6e(), FUN_0801ed86(), FUN_0801ee12(), FUN_0801f13e(), FUN_0801f1ca(), FUN_08020ad6() (+145 more)
 
 ### Community 3 - "uint"
 Cohesion: 0.02
@@ -237,16 +230,16 @@ Cohesion: 0.03
 Nodes (5): full_cycle(), tick(), run(), run(), run()
 
 ### Community 5 - "undefined8"
-Cohesion: 0.08
-Nodes (99): FUN_0801ecb8(), FUN_0801ed10(), FUN_0801ee60(), FUN_0801eec8(), FUN_08020b10(), FUN_08040640(), FUN_08041c9c(), FUN_08043f84() (+91 more)
+Cohesion: 0.04
+Nodes (118): FUN_0801ecb8(), FUN_0801ed10(), FUN_0801ee60(), FUN_0801eec8(), FUN_08020b10(), FUN_08041c9c(), FUN_080439de(), FUN_08043f84() (+110 more)
 
 ### Community 6 - "struct"
 Cohesion: 0.04
-Nodes (32): Aktualizacja: naprawa limitu emulatora + zapisy do `obj+0x1C4` (runda 4, cel: logika zastępująca sterownik), DOMKNIĘCIE: pełny cykl 0→1→2→5 potwierdzony, sterowany WYŁĄCZNIE zewnętrznym żądaniem [W], POTWIERDZENIE EKSPERYMENTALNE [W] – `sm.sdo_write(10655, 1)` RZECZYWIŚCIE ustawia `BO+0x1C4`, Powtórzenie `tools/ignite_run.py` z naprawionym `maxins` (60000 ticków zamiast ucinanych na 22500) [W], SUKCES: naturalny start palnika z symulacją modułu CAN (`tools/burner_natural_start.py`) [W], job(), run(), run() (+24 more)
+Nodes (31): job(), run(), run(), run(), job(), job(), job(), raw_for() (+23 more)
 
 ### Community 7 - "FUN_08068160"
-Cohesion: 0.06
-Nodes (82): CAN_FilterInit(), CAN_Receive(), CAN_Transmit(), CanRxTask(), CanTxTask(), FUN_080287d4(), FUN_08066a04(), FUN_08066a3a() (+74 more)
+Cohesion: 0.07
+Nodes (75): CAN_FilterInit(), CAN_Receive(), CAN_Transmit(), CanRxTask(), CanTxTask(), FUN_080287d4(), FUN_080661d4(), FUN_08066a04() (+67 more)
 
 ### Community 8 - "FUN_080414ba"
 Cohesion: 0.07
@@ -257,16 +250,16 @@ Cohesion: 0.12
 Nodes (32): FUN_080101ac(), FUN_0801d9ac(), FUN_0801dc44(), FUN_0801dc9c(), FUN_0801dd2c(), FUN_0801dd4c(), FUN_0801dd6c(), FUN_0801dd98() (+24 more)
 
 ### Community 10 - "re"
-Cohesion: 0.05
-Nodes (25): scan(), run(), cstr(), u32(), unit_scale(), anchor(), annot(), data_shape() (+17 more)
+Cohesion: 0.04
+Nodes (31): scan(), run(), cstr(), u32(), unit_scale(), anchor(), annot(), data_shape() (+23 more)
 
 ### Community 11 - "FUN_08025260"
 Cohesion: 0.05
-Nodes (64): FUN_0801df64(), FUN_0801e152(), FUN_08025260(), FUN_0804041a(), FUN_08040422(), FUN_080404e6(), FUN_08040516(), FUN_080408ac() (+56 more)
+Nodes (58): FUN_0801df64(), FUN_0801e152(), FUN_08025260(), FUN_0804041a(), FUN_08040422(), FUN_080404e6(), FUN_08040516(), FUN_080408ac() (+50 more)
 
 ### Community 12 - "collections"
 Cohesion: 0.06
-Nodes (18): Pass Ghidra #2 – rozszerzony test peryferiów (+GPIO): nadal tylko TIM2_CCR1 (pewność: S), job(), job(), dc(), job(), h(), build(), job() (+10 more)
+Nodes (15): start(), job(), h(), build(), job(), h(), job(), h() (+7 more)
 
 ### Community 13 - "FUN_080407bc"
 Cohesion: 0.18
@@ -274,11 +267,11 @@ Nodes (48): FUN_08040354(), FUN_08040358(), FUN_080407bc(), FUN_080447dc(), FUN_
 
 ### Community 14 - "FUN_0806fd78"
 Cohesion: 0.06
-Nodes (58): CAN_Init(), FUN_08028998(), FUN_080289a8(), FUN_080289b4(), FUN_08028a5c(), FUN_08028a66(), FUN_08028a78(), FUN_08028a9c() (+50 more)
+Nodes (57): CAN_Init(), FUN_08028998(), FUN_080289a8(), FUN_080289b4(), FUN_08028a5c(), FUN_08028a66(), FUN_08028a78(), FUN_08028a9c() (+49 more)
 
-### Community 15 - "csv"
-Cohesion: 0.03
-Nodes (13): run(), attach(), inject(), restore(), snapshot(), load(), render(), title() (+5 more)
+### Community 15 - "os"
+Cohesion: 0.05
+Nodes (5): run(), run(), load(), render(), title()
 
 ### Community 17 - "FUN_08047d00"
 Cohesion: 0.10
@@ -293,24 +286,24 @@ Cohesion: 0.10
 Nodes (21): FUN_0801dcfc(), FUN_08079cb4(), FUN_08084508(), FUN_0808454c(), FUN_080865f4(), FUN_08086634(), FUN_0808fa40(), FUN_08092068() (+13 more)
 
 ### Community 20 - "longlong"
-Cohesion: 0.09
-Nodes (29): FUN_0801db30(), FUN_0801db78(), FUN_08024dd0(), FUN_080408ec(), FUN_08040912(), FUN_08040980(), FUN_080409c4(), FUN_080409e6() (+21 more)
+Cohesion: 0.06
+Nodes (47): FUN_0801db08(), FUN_0801db30(), FUN_0801db78(), FUN_08024870(), FUN_08024888(), FUN_080248f2(), FUN_080249ca(), FUN_08024a02() (+39 more)
 
 ### Community 21 - "FUN_0803df08"
-Cohesion: 0.09
-Nodes (79): FUN_0801dcd4(), FUN_0803bdf0(), FUN_0803dbf4(), FUN_0803dd4c(), FUN_0803dd76(), FUN_0803df08(), FUN_0803e470(), FUN_0803e716() (+71 more)
+Cohesion: 0.13
+Nodes (65): FUN_0801dcd4(), FUN_0803dbf4(), FUN_0803dd4c(), FUN_0803df08(), FUN_0803fc10(), FUN_0803fc40(), FUN_0803fecc(), FUN_080401f4() (+57 more)
 
 ### Community 22 - "Logika palnika / kotła – ustalenia z emulacji (stan: w toku)"
-Cohesion: 0.06
-Nodes (36): Cykl 0→1→2→5→8→0 – stan wiedzy po porównaniu z opisem zewnętrznym (runda 10), Czyszczenie rusztu siedzi W stanie 1 (Rozpalanie), nie jako osobny stan 7 (runda 14) [Ś], Detektor płomienia i rozpalanie [W = emulacja/kod; Ś = interpretacja], KOREKTA NAZW STANÓW + mechanizm alarmu „max continuous work time” (runda 5), KOREKTA (runda 8): alarm po długim biegu to 140, nie „max continuous work time”; źródło zewnętrzne [Ś], Logika palnika / kotła – ustalenia z emulacji (stan: w toku), Maszyna stanów palnika – wyniki eksperymentów z wymuszaniem flag (`tools/flag_sweep.py`, `flag_sweep2.py`, `state_graph.py`; surowe: `flag_sweep*_raw.json`, `state_graph_raw.json`) [W: zachowanie w emulatorze; Ś: nazwy], Mechanizm alarmu (stan 10) – ZNALEZIONY [W] (+28 more)
+Cohesion: 0.05
+Nodes (41): Cykl 0→1→2→5→8→0 – stan wiedzy po porównaniu z opisem zewnętrznym (runda 10), Czyszczenie rusztu siedzi W stanie 1 (Rozpalanie), nie jako osobny stan 7 (runda 14) [Ś], Detektor płomienia i rozpalanie [W = emulacja/kod; Ś = interpretacja], KOREKTA NAZW STANÓW + mechanizm alarmu „max continuous work time” (runda 5), KOREKTA (runda 8): alarm po długim biegu to 140, nie „max continuous work time”; źródło zewnętrzne [Ś], Logika palnika / kotła – ustalenia z emulacji (stan: w toku), Maszyna stanów palnika – wyniki eksperymentów z wymuszaniem flag (`tools/flag_sweep.py`, `flag_sweep2.py`, `state_graph.py`; surowe: `flag_sweep*_raw.json`, `state_graph_raw.json`) [W: zachowanie w emulatorze; Ś: nazwy], Mechanizm alarmu (stan 10) – ZNALEZIONY [W] (+33 more)
 
 ### Community 23 - "byte"
-Cohesion: 0.09
-Nodes (34): FUN_0801e178(), FUN_0801e5fc(), FUN_0801e6d4(), FUN_0801e85a(), FUN_08025310(), FUN_08028e16(), FUN_08028e4c(), FUN_08028e94() (+26 more)
+Cohesion: 0.10
+Nodes (31): FUN_0801e178(), FUN_0801e5fc(), FUN_0801e6d4(), FUN_0801e85a(), FUN_08025310(), FUN_08028e16(), FUN_08028e4c(), FUN_08028e94() (+23 more)
 
 ### Community 24 - "FUN_08028840"
-Cohesion: 0.15
-Nodes (24): FUN_080208c4(), FUN_0802478c(), FUN_08027dce(), FUN_08027dd8(), FUN_08027de8(), FUN_08027df6(), FUN_08028840(), FUN_080290c4() (+16 more)
+Cohesion: 0.08
+Nodes (43): FUN_080208c4(), FUN_0802478c(), FUN_08024e06(), FUN_080268c4(), FUN_080268e0(), FUN_08026912(), FUN_08026946(), FUN_08026cb8() (+35 more)
 
 ### Community 25 - "FUN_08049494"
 Cohesion: 0.10
@@ -318,31 +311,31 @@ Nodes (41): FUN_0803d696(), FUN_080420f4(), FUN_08042102(), FUN_08042110(), FUN_
 
 ### Community 26 - "Analiza funkcji (pseudokod odtworzony z dezasemblacji)"
 Cohesion: 0.06
-Nodes (33): Analiza funkcji (pseudokod odtworzony z dezasemblacji), Biblioteka pomocnicza, Funkcja pokojowa – `0x0806E834` (odczyt czujników temperatury pokojowej), Obieg CO (grzewczy) – `0x0806E3C4` (obiekt per obieg; wywoływany co tick zadania), Pass Ghidra #2 – `13569`/`8194`/`8212`: negatyw (bez nowych ekranów), Pass Ghidra #2 – `13573` (czujnik temp. zewn.) i `13830` (IN17 config): negatyw, brak nowych ekranów, Pass Ghidra #2 – `boiler_main_tick 0x08068A68` (struktura kotła, ~100 ms) (pewność: S), Pass Ghidra #2 – centralny agregator zapotrzebowania na ciepło `FUN_080267C6` (pewność: S) (+25 more)
+Nodes (34): Analiza funkcji (pseudokod odtworzony z dezasemblacji), Biblioteka pomocnicza, Funkcja pokojowa – `0x0806E834` (odczyt czujników temperatury pokojowej), Obieg CO (grzewczy) – `0x0806E3C4` (obiekt per obieg; wywoływany co tick zadania), Pass Ghidra #2 – `13569`/`8194`/`8212`: negatyw (bez nowych ekranów), Pass Ghidra #2 – `13573` (czujnik temp. zewn.) i `13830` (IN17 config): negatyw, brak nowych ekranów, Pass Ghidra #2 – `boiler_main_tick 0x08068A68` (struktura kotła, ~100 ms) (pewność: S), Pass Ghidra #2 – centralny agregator zapotrzebowania na ciepło `FUN_080267C6` (pewność: S) (+26 more)
 
 ### Community 27 - "FUN_08047212"
 Cohesion: 0.07
-Nodes (35): FUN_0803d3f2(), FUN_0803d850(), FUN_0803d914(), FUN_0803fa72(), FUN_080408d8(), FUN_080420c2(), FUN_080420c4(), FUN_08042276() (+27 more)
+Nodes (37): FUN_0803d336(), FUN_0803d3f2(), FUN_0803d850(), FUN_0803d914(), FUN_0803fa72(), FUN_080408d8(), FUN_080420c2(), FUN_080420c4() (+29 more)
 
 ### Community 28 - "alarm_clear"
-Cohesion: 0.11
-Nodes (31): Korekta: mechanizm alarmów (pewność: S), alarm_clear(), alarm_set(), burner_tick(), FUN_0801de44(), FUN_0801e878(), FUN_0801ed7e(), FUN_0801ff24() (+23 more)
+Cohesion: 0.08
+Nodes (39): Korekta: mechanizm alarmów (pewność: S), alarm_clear(), alarm_set(), burner_tick(), FUN_08011a64(), FUN_0801de44(), FUN_0801e878(), FUN_0801ed7e() (+31 more)
 
 ### Community 29 - "burner_state_action"
-Cohesion: 0.11
-Nodes (32): burner_fireup(), burner_outputs_reset(), burner_state_action(), burner_state_save_load(), burner_state_transition(), burner_work_cycle(), FUN_08020640(), FUN_0802075e() (+24 more)
+Cohesion: 0.13
+Nodes (27): burner_fireup(), burner_outputs_reset(), burner_state_action(), burner_state_save_load(), burner_state_transition(), burner_work_cycle(), FUN_08020640(), FUN_0802089c() (+19 more)
 
 ### Community 30 - "EstymaTask"
-Cohesion: 0.09
-Nodes (24): EstymaTask(), FUN_08046d7e(), FUN_0804921c(), FUN_0804bb36(), FUN_0805ed12(), FUN_0805ed72(), FUN_08070518(), FUN_0807115c() (+16 more)
+Cohesion: 0.07
+Nodes (31): EstymaTask(), FUN_0801d92c(), FUN_08024764(), FUN_080247c8(), FUN_08027dc4(), FUN_08046d7e(), FUN_0804921c(), FUN_0804bb36() (+23 more)
 
 ### Community 31 - "FUN_0803eade"
-Cohesion: 0.10
-Nodes (27): FUN_0803d336(), FUN_0803d4de(), FUN_0803d674(), FUN_0803d828(), FUN_0803e9a4(), FUN_0803eade(), FUN_0803f2f4(), FUN_080403e4() (+19 more)
+Cohesion: 0.13
+Nodes (22): FUN_0803d4dc(), FUN_0803d4de(), FUN_0803d674(), FUN_0803d828(), FUN_0803e9a4(), FUN_0803eade(), FUN_0803f2f4(), FUN_080403e4() (+14 more)
 
 ### Community 32 - "1. Dokumenty – spis sekcji"
 Cohesion: 0.05
-Nodes (39): 1. Dokumenty – spis sekcji, `docs/ALARMY.md`, `docs/AUDYT_SPOJNOSCI.md`, `docs/DRZEWO_PARAMETROW.md`, `docs/DRZEWO_USTAWIEN.md`, `docs/EKRANY_ZASOBY.md`, `docs/EMULACJA_GUI.md`, `docs/FUNKCJE.md` (+31 more)
+Nodes (40): 1. Dokumenty – spis sekcji, `docs/ALARMY.md`, `docs/AUDYT_SPOJNOSCI.md`, `docs/DRZEWO_PARAMETROW.md`, `docs/DRZEWO_USTAWIEN.md`, `docs/EKRANY_ZASOBY.md`, `docs/EMULACJA_GUI.md`, `docs/FUNKCJE.md` (+32 more)
 
 ### Community 33 - "3b. Wyniki sondowania emulatorem (przebiegi 1–10, `tools/ekrany_skok.py`, `ekrany_stany.py`, `ekrany_popupy.py`, `ekrany_edycje.py`, `ekrany_scroll.py`, `ekrany_menu_koniec.py`)"
 Cohesion: 0.06
@@ -352,21 +345,21 @@ Nodes (30): 1. Widoki (18), 2. Warunki widoczności (sweepy; reszta konfiguracji
 Cohesion: 0.07
 Nodes (30): 10. CAN IO BIG (0x56) z prawdziwego kotła: konfiguracja PDO (skan SDO v1, TeklaPelletCANv2) [W], 1. Warstwa fizyczna / łącza, 2. Panel jako serwer SDO (węzeł 4) — **kluczowe dla ESP32** [W], 3. Ramki odbierane przez panel (fuzz 0x000–0x7FF, `docs/rx_fuzz.json`) [W: reakcja; Ś: znaczenie], 3a. Dodatek – potwierdzone numery węzłów SLAVE 1-3 (kaskada) [W], 3b. Dodatek – VideRoom: mapowanie bajtów TPDO1 (0x1E4-0x1E7) nieudane, wymaga parowania PIN, 3d. Potwierdzenie: węzły 0x54/0x55 to Airflowmeter 1/2 (przepływomierz powietrza spalania) [W], 3e. Węzeł 0x57 (drugi TPDO CAN IO BIG?) – efekty złożone, niejednoznaczne [N] (+22 more)
 
-### Community 35 - "FUN_080264f4"
-Cohesion: 0.21
-Nodes (17): Doprecyzowanie semantyki tablicy `obiekt+0x8` ("multi-source/door"), Pass Ghidra #2 – regulacja obwodu bufora (zasobnika ciepła) `FUN_080264f4`/`FUN_080266b8` (pewność: S), FUN_08020cd2(), FUN_08020d50(), FUN_08020d74(), FUN_08020dd2(), FUN_08020dec(), FUN_08020e06() (+9 more)
+### Community 35 - "ch_circuit_control"
+Cohesion: 0.13
+Nodes (18): ch_circuit_control(), FUN_080281e8(), FUN_080690ba(), FUN_08069554(), FUN_0806955a(), FUN_080696c6(), FUN_0806ea24(), FUN_0806eaf0() (+10 more)
 
 ### Community 36 - "Runda 52–53 – ruch rusztu w modulacji (Grate move in modulation) [W kod + emulacja]"
-Cohesion: 0.07
-Nodes (30): Runda 52–53 – ruch rusztu w modulacji (Grate move in modulation) [W kod + emulacja], Runda 54 – obiekt rusztu: funkcja żądania ruchu `0x0806424C` [W kod], Runda 55 – co włącza ruszt: `[obj+0xA]` = parametr 0x218A [W], Runda 56 – parametry a konfiguracje; testy wyjść serwisowych [W/N], Runda 57 – krzywa pogodowa CO: korekta [W], Runda 58 – korekty: testy wyjść i krzywa CO [W/N], Runda 61 – bufor: energia i wyjścia przy rampie temperatur [W pomiar / N interpretacja], Runda 62 – bufor: progi ładowania i zadana kotła [W emulacja] (+22 more)
+Cohesion: 0.06
+Nodes (31): Runda 52–53 – ruch rusztu w modulacji (Grate move in modulation) [W kod + emulacja], Runda 54 – obiekt rusztu: funkcja żądania ruchu `0x0806424C` [W kod], Runda 55 – co włącza ruszt: `[obj+0xA]` = parametr 0x218A [W], Runda 56 – parametry a konfiguracje; testy wyjść serwisowych [W/N], Runda 57 – krzywa pogodowa CO: korekta [W], Runda 58 – korekty: testy wyjść i krzywa CO [W/N], Runda 61 – bufor: energia i wyjścia przy rampie temperatur [W pomiar / N interpretacja], Runda 62 – bufor: progi ładowania i zadana kotła [W emulacja] (+23 more)
 
 ### Community 37 - "Probe"
 Cohesion: 0.09
 Nodes (13): Runda 83 – przegląd i przyspieszenie narzędzi; druga krzywa NTC [W], Dekompilacja Ghidra, ESTYMA_RE – indeks dokumentacji (CZYTAJ NAJPIERW), Jak odtwarzać kluczowe wyniki, Mapa dokumentów, Opis obrazu i zasady od użytkownika (punkt odniesienia), Poza zakresem (nie zlecone), Szybki start dla nowej sesji (+5 more)
 
-### Community 38 - "FUN_0803f1ac"
-Cohesion: 0.11
-Nodes (23): FUN_0803e620(), FUN_0803ea1e(), FUN_0803f1ac(), FUN_080418b4(), FUN_08042bda(), FUN_08044a7c(), FUN_080451c4(), FUN_08048c8c() (+15 more)
+### Community 38 - "FUN_0803bdf0"
+Cohesion: 0.07
+Nodes (46): FUN_0803bdf0(), FUN_0803dd76(), FUN_0803e470(), FUN_0803e620(), FUN_0803e716(), FUN_0803ea1e(), FUN_0803ed08(), FUN_0803f1ac() (+38 more)
 
 ### Community 39 - "Mapa systemu sterowania (stan po rundach RE – aktualizowana na bieżąco)"
 Cohesion: 0.08
@@ -377,7 +370,7 @@ Cohesion: 0.08
 Nodes (25): Czytane tylko w B180 (0), Czytane tylko w C180 (0), Czytane tylko w D180 (18), Czytane tylko w E180 (0), Czytane tylko w F180 (2), Czytane tylko w G1_180 (17), Czytane tylko w G2_180 (4), Czytane tylko w G3_180 (10) (+17 more)
 
 ### Community 41 - "pokrycie.py"
-Cohesion: 0.07
+Cohesion: 0.08
 Nodes (10): rows(), sg(), E2, hk_af(), hk_init(), cb(), cb(), _i() (+2 more)
 
 ### Community 42 - "FUN_080464d0"
@@ -390,7 +383,7 @@ Nodes (36): FUN_0803c294(), FUN_0803ffec(), FUN_0804008c(), FUN_0804079a(), FUN_
 
 ### Community 45 - "FUN_08046ff2"
 Cohesion: 0.16
-Nodes (21): FUN_0803d4dc(), FUN_0804212c(), FUN_0804214c(), FUN_08042220(), FUN_08046ff2(), FUN_080470c0(), FUN_0804716e(), FUN_0804c25c() (+13 more)
+Nodes (20): FUN_0804212c(), FUN_0804214c(), FUN_08046ff2(), FUN_080470c0(), FUN_0804716e(), FUN_0804c178(), FUN_0804c25c(), FUN_0804cabc() (+12 more)
 
 ### Community 46 - "Pseudokod całego sterownika (FW2213TK) – opis spójny (runda 84, audyt runda 89: `AUDYT_SPOJNOSCI.md`)"
 Cohesion: 0.09
@@ -401,12 +394,12 @@ Cohesion: 0.09
 Nodes (22): 10. Otwarte [N], 11. Wartości zestawu 180 dla funkcji dodatkowych, 1. Architektura, 2. Decyzja kotła: `mode` [W], 3. Maszyna stanów palnika [W], 3a. Pellet (typ 0), 3b. Drewno (typ 1), 3c. Drewno→pellet (typ 2) (+14 more)
 
 ### Community 48 - "Gui"
-Cohesion: 0.13
-Nodes (4): Pass Ghidra #2 – Próba dynamicznego namierzenia instancji obiektu "historii" (vtable 0x80a43dc): negatyw, Zasada działania, Gui, gui_run()
+Cohesion: 0.06
+Nodes (11): Pass Ghidra #2 – Próba dynamicznego namierzenia instancji obiektu "historii" (vtable 0x80a43dc): negatyw, Co to daje, Emulacja interfejsu (TouchGFX) w Unicorn, Narzędzia, Ograniczenia, Zasada działania, Gui, Crawl (+3 more)
 
 ### Community 49 - "boiler_main_tick"
-Cohesion: 0.07
-Nodes (37): Pass Ghidra #2 – agregator źródeł/kaskady `boiler+0x8` (pewność: S), Pass Ghidra #2 – klasyfikacja alarmów `FUN_0802503C` (pewność: S), boiler_main_tick(), ch_circuit_control(), FUN_08020e20(), FUN_08020f30(), FUN_0802683c(), FUN_080281e8() (+29 more)
+Cohesion: 0.10
+Nodes (32): Doprecyzowanie semantyki tablicy `obiekt+0x8` ("multi-source/door"), Pass Ghidra #2 – agregator źródeł/kaskady `boiler+0x8` (pewność: S), Pass Ghidra #2 – klasyfikacja alarmów `FUN_0802503C` (pewność: S), Pass Ghidra #2 – regulacja obwodu bufora (zasobnika ciepła) `FUN_080264f4`/`FUN_080266b8` (pewność: S), boiler_main_tick(), FUN_08020cd2(), FUN_08020d50(), FUN_08020d74() (+24 more)
 
 ### Community 50 - "FUN_08024728"
 Cohesion: 0.15
@@ -414,15 +407,15 @@ Nodes (30): FUN_08011c00(), FUN_0801ff70(), FUN_080200d0(), FUN_08020fc2(), FUN_
 
 ### Community 51 - "undefined2"
 Cohesion: 0.09
-Nodes (21): FUN_0801eba0(), FUN_0801ebb2(), FUN_0801edd0(), FUN_0801ef3e(), FUN_0801f042(), FUN_0801f04e(), FUN_0801f056(), FUN_08027e22() (+13 more)
+Nodes (22): FUN_0801eba0(), FUN_0801ebb2(), FUN_0801edd0(), FUN_0801ef3e(), FUN_0801f042(), FUN_0801f04e(), FUN_0801f056(), FUN_08027e22() (+14 more)
 
 ### Community 52 - "FUN_08027f10"
 Cohesion: 0.18
 Nodes (24): FUN_08027e28(), FUN_08027e94(), FUN_08027eea(), FUN_08027f10(), FUN_08027f94(), FUN_08027fdc(), FUN_08028042(), FUN_08028a8a() (+16 more)
 
 ### Community 53 - "FUN_080619d4"
-Cohesion: 0.11
-Nodes (25): FUN_08026848(), FUN_08045cf0(), FUN_0805de0c(), FUN_080615d4(), FUN_080615da(), FUN_080617fe(), FUN_08061824(), FUN_080618f2() (+17 more)
+Cohesion: 0.14
+Nodes (21): FUN_0805de0c(), FUN_080615d4(), FUN_080615da(), FUN_080617fe(), FUN_08061824(), FUN_080618f2(), FUN_080619d4(), FUN_08061a4c() (+13 more)
 
 ### Community 54 - "Ekrany (18 unikalnych)"
 Cohesion: 0.09
@@ -431,10 +424,6 @@ Nodes (21): Bitmapa → ekrany, Ekran 10: INFO, Ekran 11: Temperatura zadana  [�
 ### Community 55 - "Emu"
 Cohesion: 0.07
 Nodes (8): boot(), Emu, Dodane po indeksie (rundy 86–87), Narzędzia (tools/) – indeks, Pozostałe skrypty, Rdzeń emulatora i bazy, Zmienne środowiska emulatora (runda 83), delay_hook()
-
-### Community 56 - "FUN_08043434"
-Cohesion: 0.50
-Nodes (5): FUN_08043434(), FUN_080487f4(), FUN_08048e2c(), FUN_08048e80(), thunk_FUN_08043434()
 
 ### Community 57 - "FUN_08040708"
 Cohesion: 0.21
@@ -453,7 +442,7 @@ Cohesion: 0.13
 Nodes (19): can_rx_dispatch(), CanSend(), FUN_0801dfc6(), FUN_0801e2d2(), FUN_0801f0d0(), FUN_0801f894(), FUN_0801feb4(), FUN_08021748() (+11 more)
 
 ### Community 61 - "klasyfikuj_funkcje.py"
-Cohesion: 0.12
+Cohesion: 0.20
 Nodes (4): kind(), refs_str(), table_funcs(), u32()
 
 ### Community 62 - "FUN_08049090"
@@ -465,16 +454,16 @@ Cohesion: 0.16
 Nodes (12): cached(), cachedAt(), onFrame(), pollTask(), read(), Req, idx, op (+4 more)
 
 ### Community 64 - "FUN_0801dd22"
-Cohesion: 0.19
-Nodes (17): FUN_0801d92c(), FUN_0801dd22(), FUN_08024764(), FUN_080247c8(), FUN_08027dc4(), FUN_0804bae0(), FUN_080517bc(), FUN_080517f6() (+9 more)
+Cohesion: 0.17
+Nodes (18): FUN_0801dd22(), FUN_080442b4(), FUN_0804bae0(), FUN_080517bc(), FUN_080517f6(), FUN_08051834(), FUN_0805186e(), FUN_080518a8() (+10 more)
 
 ### Community 65 - "FUN_08041ccc"
 Cohesion: 0.07
 Nodes (28): FUN_0803d18c(), FUN_0803d29c(), FUN_0803d2c0(), FUN_0803d2e4(), FUN_0803d344(), FUN_0803d398(), FUN_0803d3bc(), FUN_0803d3ce() (+20 more)
 
 ### Community 66 - "FUN_0807024c"
-Cohesion: 0.12
-Nodes (17): FUN_08046d60(), FUN_080473e6(), FUN_08047ca4(), FUN_080491d6(), FUN_08049394(), FUN_080493b0(), FUN_0804bb0a(), FUN_0804bb12() (+9 more)
+Cohesion: 0.20
+Nodes (11): FUN_08046d60(), FUN_080473e6(), FUN_08047ca4(), FUN_080491d6(), FUN_08049394(), FUN_080493b0(), FUN_0804bb0a(), FUN_0804bb12() (+3 more)
 
 ### Community 67 - "Drzewo parametrów wg funkcji (wszystkie PID-y)"
 Cohesion: 0.12
@@ -500,29 +489,29 @@ Nodes (10): authed(), cli(), fmtVal(), jsonParam(), line(), loop(), resolve(), s
 Cohesion: 0.14
 Nodes (11): Seen, count, d, dlc, ms, WriteLog, id, ms (+3 more)
 
-### Community 73 - "FUN_0801f424"
-Cohesion: 0.31
-Nodes (10): FUN_0801f424(), FUN_0801f556(), FUN_0801f5e2(), FUN_0801f648(), FUN_0801f738(), FUN_0801f7b0(), FUN_0801f7f8(), FUN_0802070a() (+2 more)
+### Community 73 - "Analiza firmware FW2213TK (Estyma igneoTOUCH, HMI sterownika kotła)"
+Cohesion: 0.20
+Nodes (9): 1. Najważniejsze wnioski, 2. Mapa pamięci (adresy z bazą 0x08010000), 3. Tablica wektorów (plik 0x00, adres 0x08010000), 4. Parametry sterownika (baza wiedzy o protokole/UI), 5. Zadania RTOS i CAN, 6. Taktowanie (SystemInit 0x08074518), 7. Czego nie zrobiono / otwarte, Analiza firmware FW2213TK (Estyma igneoTOUCH, HMI sterownika kotła) (+1 more)
 
-### Community 74 - "FUN_080529a8"
-Cohesion: 0.12
-Nodes (31): FUN_0803de0c(), FUN_0803ed08(), FUN_08040828(), FUN_08041b24(), FUN_080422c2(), FUN_08042334(), FUN_08042d7c(), FUN_08042f20() (+23 more)
+### Community 74 - "FUN_0804475c"
+Cohesion: 0.08
+Nodes (53): FUN_0803de0c(), FUN_08040640(), FUN_08040828(), FUN_08041b24(), FUN_08042334(), FUN_08042bda(), FUN_080442d4(), FUN_0804439c() (+45 more)
 
 ### Community 75 - "can_bus.cpp"
 Cohesion: 0.16
 Nodes (3): logPush(), rxTask(), send()
 
-### Community 76 - "Crawl"
-Cohesion: 0.16
-Nodes (3): Crawl, isph(), read_all()
+### Community 76 - "Aktualizacja: naprawa limitu emulatora + zapisy do `obj+0x1C4` (runda 4, cel: logika zastępująca sterownik)"
+Cohesion: 0.29
+Nodes (6): Aktualizacja: naprawa limitu emulatora + zapisy do `obj+0x1C4` (runda 4, cel: logika zastępująca sterownik), DOMKNIĘCIE: pełny cykl 0→1→2→5 potwierdzony, sterowany WYŁĄCZNIE zewnętrznym żądaniem [W], Korekta ważna: `0x40024154`/`0x40024174` to tylko LUSTRO (persystencja), nie źródło [W], POTWIERDZENIE EKSPERYMENTALNE [W] – `sm.sdo_write(10655, 1)` RZECZYWIŚCIE ustawia `BO+0x1C4`, Powtórzenie `tools/ignite_run.py` z naprawionym `maxins` (60000 ticków zamiast ucinanych na 22500) [W], SUKCES: naturalny start palnika z symulacją modułu CAN (`tools/burner_natural_start.py`) [W]
 
 ### Community 77 - "FUN_0806ffd8"
 Cohesion: 0.23
 Nodes (13): FUN_08028aae(), FUN_0806ffbe(), FUN_0806ffd8(), FUN_08070174(), FUN_08070ddc(), FUN_08070df6(), FUN_08070e92(), FUN_08070e9e() (+5 more)
 
 ### Community 78 - "ulonglong"
-Cohesion: 0.08
-Nodes (32): blower_output_ramp(), FUN_0801db08(), FUN_0801ede0(), FUN_0801ef4e(), FUN_0801f06a(), FUN_08024870(), FUN_08024888(), FUN_080248f2() (+24 more)
+Cohesion: 0.06
+Nodes (40): blower_output_ramp(), FUN_0801ede0(), FUN_0801ef4e(), FUN_0801f06a(), FUN_0801f3dc(), FUN_0801f424(), FUN_0801f556(), FUN_0801f5e2() (+32 more)
 
 ### Community 79 - "FUN_0804193a"
 Cohesion: 0.18
@@ -557,8 +546,8 @@ Cohesion: 0.20
 Nodes (10): Result, ABORT, BAD_PARAM, DANGER_BLOCKED, LISTEN_ONLY, NO_BUS, OK, RANGE (+2 more)
 
 ### Community 87 - "alarm_test"
-Cohesion: 0.17
-Nodes (11): Alarmy 150, 151 (magazyn paliwa) i 115, 123 (moduły) – runda 22, Alarmy 50 „Rezerwa paliwa” i 51 „Brak paliwa” (`0x08064162`, `0x08064146`) – runda 21, Alarmy czujników: 36 (temp. zewnętrzna), 250, 40–43 (solary) – analiza statyczna (runda 21), ALARMY – mapa miejsc zgłaszania/kasowania (FW2213TK), Tabela zbiorcza wszystkich alarmów (runda 82), Weryfikacja dynamiczna alarmów (`tools/alarm_dyn.py`, runda 21), Weryfikacja progów w kodzie (runda 9) – [W] = zgodne z kodem, Dynamiczne ID (nie-literałowe) — `FUN_0806e834` (+3 more)
+Cohesion: 0.13
+Nodes (12): Alarmy 150, 151 (magazyn paliwa) i 115, 123 (moduły) – runda 22, Alarmy 50 „Rezerwa paliwa” i 51 „Brak paliwa” (`0x08064162`, `0x08064146`) – runda 21, Alarmy czujników: 36 (temp. zewnętrzna), 250, 40–43 (solary) – analiza statyczna (runda 21), ALARMY – mapa miejsc zgłaszania/kasowania (FW2213TK), Tabela zbiorcza wszystkich alarmów (runda 82), Weryfikacja dynamiczna alarmów (`tools/alarm_dyn.py`, runda 21), Weryfikacja progów w kodzie (runda 9) – [W] = zgodne z kodem, Dynamiczne ID (nie-literałowe) — `FUN_0806e834` (+4 more)
 
 ### Community 88 - "FUN_08042316"
 Cohesion: 0.06
@@ -573,8 +562,8 @@ Cohesion: 0.22
 Nodes (8): 1. INFO (Informacje o programie) - widok vptr 0x0808F638, konstruktor RUNTIME 0x0806F458, 2. BUFOR (wiersz 8, widok 0x0808EDB0, ctor 0x08055A8C, update 0x0804DF78), 3. KASKADA (wiersz 9, widok 0x0808EE18), 4. MAGAZYN (wiersz 10, widok 0x0808EB74), 5. Propozycja zmian (opis, bez edycji plikow produktowych), 6. Weryfikacja na emulatorze / zrzucie oryginalu, 7. Co dalej OPEN (z powodem), RE: Kaskada, Magazyn, Info (linie 2-3), Bufor T1-T3 (uzupelnienie 2026-12-08)
 
 ### Community 91 - "2. Wszystkie pliki (katalog → plik → adnotacja)"
-Cohesion: 0.10
-Nodes (21): 2. Wszystkie pliki (katalog → plik → adnotacja), `analiza/`, `docs/`, `docs/dekompilacja/`, `docs/kociol_real/`, `docs/menu_shots/`, `docs/param_reads/`, `docs/zewnetrzne_teklapellet/` (+13 more)
+Cohesion: 0.09
+Nodes (22): 2. Wszystkie pliki (katalog → plik → adnotacja), `analiza/`, `docs/`, `docs/dekompilacja/`, `docs/kociol_real/`, `docs/menu_shots/`, `docs/param_reads/`, `docs/zewnetrzne_teklapellet/` (+14 more)
 
 ### Community 92 - "FUN_08046dae"
 Cohesion: 0.29
@@ -591,6 +580,10 @@ Nodes (12): FUN_08057a8a(), FUN_08057ba6(), FUN_08057c1a(), FUN_08057d64(), FUN_
 ### Community 95 - "Sprzęt panelu igneoTOUCH (z RE FW2213TK) — wyświetlacz, dotyk, pamięć, zegary"
 Cohesion: 0.25
 Nodes (7): 1. MCU i zegary [W], 2. Wyświetlacz [W], 3. Pamięć zewnętrzna [W], 4. Dotyk [W], 5. Inne piny/peryferia (znane / nieznane), 6. Wnioski: wymiana panelu / dotyku, Sprzęt panelu igneoTOUCH (z RE FW2213TK) — wyświetlacz, dotyk, pamięć, zegary
+
+### Community 97 - "Audyt spójności dokumentacji (runda 89, 2026-12-16)"
+Cohesion: 0.33
+Nodes (5): A. Sprzeczności rozstrzygnięte i poprawione w SPEC/PSEUDO, Audyt spójności dokumentacji (runda 89, 2026-12-16), B. Tezy obalone w LOGIKA (dziennik), nie korzystać, C. Otwarte kwestie z pierwszego audytu – domknięte kodem (runda 89b), D. Sprawdzone, bez sprzeczności
 
 ### Community 98 - "FUN_0802534c"
 Cohesion: 0.38
@@ -624,9 +617,9 @@ Nodes (7): FUN_080661f4(), FUN_08066896(), FUN_08066ab4(), FUN_08066bfa(), FUN_0
 Cohesion: 0.29
 Nodes (7): FUN_08070790(), FUN_0807126c(), FUN_080712e0(), FUN_080713c0(), FUN_08071424(), FUN_08071438(), FUN_08071460()
 
-### Community 106 - "FUN_0802880e"
-Cohesion: 0.17
-Nodes (19): FUN_08024e06(), FUN_080268c4(), FUN_080268e0(), FUN_08026912(), FUN_08026946(), FUN_08026cb8(), FUN_0802704c(), FUN_080273cc() (+11 more)
+### Community 106 - "Kociol uzytkownika: realne nastawy vs domyslne vs preset 180"
+Cohesion: 0.33
+Nodes (5): Kociol uzytkownika: realne nastawy vs domyslne vs preset 180, Niepodane przez panel (206), Rozklad (flags, writable): podane vs niepodane, Rozne od domyslnej, preset nie nadpisuje (159), Rozne od presetu 180 (25)
 
 ### Community 107 - "Parametry czytane / nieczytane przez logikę (hook odczytu RAM)"
 Cohesion: 0.29
@@ -644,13 +637,13 @@ Nodes (6): Drzewo menu (szkielet, PASS 65), HOME, Krawedzie zmierzone (poziom 0)
 Cohesion: 0.29
 Nodes (7): logCopy(), LogEntry, d, dlc, id, ms, tx
 
-### Community 112 - "static_access.py"
-Cohesion: 0.20
-Nodes (13): analyse(), taken_state(), cond_branch(), imm(), is_return(), jump_table(), load(), main() (+5 more)
+### Community 112 - "csv"
+Cohesion: 0.06
+Nodes (14): attach(), inject(), restore(), snapshot(), base(), rep(), vote(), EmuTransport (+6 more)
 
 ### Community 113 - "`./`"
-Cohesion: 0.08
-Nodes (15): A. Sprzeczności rozstrzygnięte i poprawione w SPEC/PSEUDO, Audyt spójności dokumentacji (runda 89, 2026-12-16), B. Tezy obalone w LOGIKA (dziennik), nie korzystać, C. Otwarte (kod nie rozstrzyga bez dalszej pracy), D. Sprawdzone, bez sprzeczności, Kociol uzytkownika: realne nastawy vs domyslne vs preset 180, Niepodane przez panel (206), Rozklad (flags, writable): podane vs niepodane (+7 more)
+Cohesion: 0.11
+Nodes (10): Mapa pól obiektów: palnik (BO) i kocioł → parametry (PID), Obiekt kotła (baza 0x20020ED4), Obiekt palnika BO (baza 0x20020C4C), Regulator mocy (pod-obiekt) (baza 0x20020FEC), Modele (numer zestawu; nazwa; moc nominalna kW), Presety – pełna tabela, Typ kotła, Typ kotła i presety modeli (23 zestawy) – dane od użytkownika (źródło: jego analiza tabeli 23) (+2 more)
 
 ### Community 114 - "FUN_08010e34"
 Cohesion: 0.26
@@ -664,9 +657,9 @@ Nodes (13): FUN_08028f18(), FUN_08028ff8(), FUN_080472f6(), FUN_08047372(), FUN_
 Cohesion: 0.33
 Nodes (5): 1. Źródła, 2. Ustalenia [W = pomiar na prawdziwym kotle], 3. CAN IO BIG (węzeł 86 = 0x56): konfiguracja PDO z prawdziwego modułu [W], 4. Rozbieżność do wyjaśnienia na magistrali [N], Dane z prawdziwego kotła: zrzut z HA i projekt TeklaPelletCANv2
 
-### Community 117 - "Typ kotła i presety modeli (23 zestawy) – dane od użytkownika (źródło: jego analiza tabeli 23)"
-Cohesion: 0.33
-Nodes (5): Modele (numer zestawu; nazwa; moc nominalna kW), Presety – pełna tabela, Typ kotła, Typ kotła i presety modeli (23 zestawy) – dane od użytkownika (źródło: jego analiza tabeli 23), Wnioski dla RE i zamiennika [Ś]
+### Community 117 - "FUN_0805153a"
+Cohesion: 0.50
+Nodes (5): FUN_08051376(), FUN_080513b2(), FUN_0805153a(), FUN_0805ae54(), FUN_0805ae6e()
 
 ### Community 118 - "FUN_080731aa"
 Cohesion: 0.67
@@ -697,20 +690,12 @@ Cohesion: 0.40
 Nodes (5): FUN_08066acc(), FUN_08067a5e(), FUN_08067a74(), FUN_08068118(), FUN_080681b4()
 
 ### Community 125 - "FUN_08070fd4"
-Cohesion: 0.40
-Nodes (5): FUN_08070fd4(), FUN_08071874(), FUN_080718a0(), FUN_08071930(), FUN_08071942()
-
-### Community 126 - "Emulacja interfejsu (TouchGFX) w Unicorn"
-Cohesion: 0.40
-Nodes (4): Co to daje, Emulacja interfejsu (TouchGFX) w Unicorn, Narzędzia, Ograniczenia
+Cohesion: 0.67
+Nodes (3): FUN_080718a0(), FUN_08071930(), FUN_08071942()
 
 ### Community 127 - "FUN_080455a0"
 Cohesion: 0.20
 Nodes (12): FUN_08042748(), FUN_08042b94(), FUN_08043432(), FUN_080434cc(), FUN_080455a0(), FUN_0804882a(), FUN_08075730(), FUN_080757ec() (+4 more)
-
-### Community 128 - "FUN_0801f3dc"
-Cohesion: 0.50
-Nodes (4): FUN_0801f3dc(), FUN_0801f7be(), FUN_0801f7da(), FUN_080263f8()
 
 ### Community 129 - "FUN_08020530"
 Cohesion: 0.50
@@ -780,14 +765,6 @@ Nodes (7): FUN_0802637c(), FUN_0809951c(), FUN_08099540(), FUN_08099558(), FUN_0
 Cohesion: 0.29
 Nodes (7): FUN_0805b6ec(), FUN_0805f99a(), FUN_0805f9c6(), FUN_0805f9f6(), FUN_0805fa12(), FUN_0805fae2(), FUN_0805fb12()
 
-### Community 169 - "FUN_080281ec"
-Cohesion: 0.33
-Nodes (6): FUN_08011a64(), FUN_08020f4a(), FUN_080281ec(), FUN_080282a4(), FUN_0802847c(), FUN_08028684()
-
-### Community 170 - "Runda 42 – czy firmware jest „pod różne kotły”? Co wybiera typ kotła [W]"
-Cohesion: 0.40
-Nodes (5): Runda 42 – czy firmware jest „pod różne kotły”? Co wybiera typ kotła [W], Runda 43 – Burning type 1/2 (drewno) vs 0 (pellet): porównanie cykli [W emulacja], Runda 44 – Burning type 2 „drewno→pellet”: mechanizm przełączenia [W kod + emulacja], Runda 45 – dokładne progi `mode` (histereza kotła) [W kod + emulacja], Runda 46 – drewno bez płomienia: alarm po 30 min [W emulacja]
-
 ### Community 171 - "FUN_080507dc"
 Cohesion: 0.50
 Nodes (4): FUN_0805037a(), FUN_080503fc(), FUN_0805049c(), FUN_080507dc()
@@ -806,23 +783,23 @@ Nodes (3): 0. Od czego zacząć, 3. Graphify (graf kodu), TOC – pełny spis tr
 
 ## Knowledge Gaps
 - **29 isolated node(s):** `d`, `dlc`, `id`, `ms`, `tx` (+24 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1296 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **36 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1298 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **34 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `boiler_main_tick()` connect `boiler_main_tick` to `FW2213TK_ghidra.c`, `FUN_080264f4`, `Regulatory (PID) i charakterystyki wentylatora – wykaz parametrów`, `struct`, `Runda 42 – czy firmware jest „pod różne kotły”? Co wybiera typ kotła [W]`, `ulonglong`, `FUN_080691aa`, `Pseudokod całego sterownika (FW2213TK) – opis spójny (runda 84, audyt runda 89: `AUDYT_SPOJNOSCI.md`)`, `Logika palnika / kotła – ustalenia z emulacji (stan: w toku)`, `alarm_test`, `alarm_clear`, `burner_state_action`?**
-  _High betweenness centrality (0.229) - this node is a cross-community bridge._
+- **Why does `boiler_main_tick()` connect `boiler_main_tick` to `FW2213TK_ghidra.c`, `ch_circuit_control`, `Runda 52–53 – ruch rusztu w modulacji (Grate move in modulation) [W kod + emulacja]`, `Regulatory (PID) i charakterystyki wentylatora – wykaz parametrów`, `Aktualizacja: naprawa limitu emulatora + zapisy do `obj+0x1C4` (runda 4, cel: logika zastępująca sterownik)`, `ulonglong`, `FUN_080691aa`, `Pseudokod całego sterownika (FW2213TK) – opis spójny (runda 84, audyt runda 89: `AUDYT_SPOJNOSCI.md`)`, `Logika palnika / kotła – ustalenia z emulacji (stan: w toku)`, `alarm_test`, `alarm_clear`, `burner_state_action`?**
+  _High betweenness centrality (0.230) - this node is a cross-community bridge._
 - **What connects `d`, `dlc`, `id` to the rest of the system?**
   _29 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `FW2213TK_ghidra.c` be split into smaller, more focused modules?**
   _Cohesion score 0.004651162790697674 - nodes in this community are weakly interconnected._
-- **Why does `Sim` connect `struct` to `.inject`, `burner_full_cycle.py`, `run`, `pokrycie.py`, `re`, `collections`, `csv`, `sys`, `Gui`, `Emu`?**
-  _High betweenness centrality (0.146) - this node is a cross-community bridge._
+- **Why does `Sim` connect `struct` to `burner_full_cycle.py`, `pokrycie.py`, `collections`, `Aktualizacja: naprawa limitu emulatora + zapisy do `obj+0x1C4` (runda 4, cel: logika zastępująca sterownik)`, `os`, `Gui`, `sys`, `csv`, `alarm_test`, `Emu`?**
+  _High betweenness centrality (0.167) - this node is a cross-community bridge._
 - **Should `FUN_08041134` be split into smaller, more focused modules?**
   _Cohesion score 0.0517120894479385 - nodes in this community are weakly interconnected._
-- **Why does `SUKCES: naturalny start palnika z symulacją modułu CAN (`tools/burner_natural_start.py`) [W]` connect `struct` to `boiler_main_tick`?**
-  _High betweenness centrality (0.144) - this node is a cross-community bridge._
+- **Why does `SUKCES: naturalny start palnika z symulacją modułu CAN (`tools/burner_natural_start.py`) [W]` connect `Aktualizacja: naprawa limitu emulatora + zapisy do `obj+0x1C4` (runda 4, cel: logika zastępująca sterownik)` to `boiler_main_tick`, `struct`?**
+  _High betweenness centrality (0.164) - this node is a cross-community bridge._
 - **Should `undefined4` be split into smaller, more focused modules?**
-  _Cohesion score 0.010852966841186737 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.0142602495543672 - nodes in this community are weakly interconnected._

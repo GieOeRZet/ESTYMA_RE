@@ -125,9 +125,12 @@ co przebieg:
    7: (0x080633C6, runda 88 [W kod]) wejscie: zeruj liczniki BO+0x1CE (ruchy), 0x1D0 (bezczynnosc), 0x1D2 (tiki), flagi 0x1D4..0x1D6
       dmuchawa = 100 % gdy proby BO+0x268 == 0 i BO+0x269 == 0, inaczej 0x2289 (ponowna proba: lagodny nadmuch)
       plomien (detektor slot1) przy probach == 0 -> flaga 0x1D6 -> selektor: stan = 6  [W emulacja: plomien w 200 s czyszczenia -> 6]
+      BO+0x285 = (0x3003 != 0)   # 0x08062C56 [W]: ruch rusztu w modulacji wlaczony -> stan 7 bez czyszczenia rusztu
+      wejscie: if BO+0x285 == 0 and 0x218A == 1 and BO+0xBA != 0: ruch rusztu (0x0806441E)   # nie podlega 0x2151
       od tiku 101 (BO+0x285 == 0): ruch rusztu (0x08064232) gdy ruchy < 0x2258, ruszt nie pracuje (0x218A/BO+0xBA),
-         proby == 0 i nie okno ciszy 0x2151; inaczej, gdy ruszt stoi: bezczynnosc++
-      koniec (flaga 0x1D4 -> stan 1): bezczynnosc > 300 tikow (30 s postoju rusztu lacznie)  [BO+0x285 != 0: po 101 tikach]
+         proby == 0 i nie (okno ciszy 0x3508..0x3509 and 0x2151 != 0); inaczej, gdy ruszt stoi: bezczynnosc++
+      koniec (flaga 0x1D4 -> stan 1): BO+0x285 == 0: bezczynnosc > 300 tikow (30 s postoju rusztu lacznie);
+                                      BO+0x285 != 0: tik >= 101 (~10 s)   # kocioł użytkownika: 0x3003 = 200 -> 10 s
       => czas ~ 10 s + ruchy rusztu + 30 s; przy ponownej probie (proby > 0) brak ruchow rusztu: ~40 s  [Ś: czas z kodu]
       (wczesniejszy opis: ruch 0x228B (120 s) x 0x2258, ~380 s w emulacji - zgodny z powyzszym dla 0x2258 = 3)
       0x2151 "Grate silence mode" = 1 w oknie ciszy 0x3508..0x3509 blokuje jedna sciezke startu ruchu (0x080634B6) [W kod];
@@ -143,8 +146,11 @@ co przebieg:
    5: moc = regulator (sec. 4); dozowanie (sec. 5); dmuchawa = charakterystyka (sec. 6); ruch rusztu co 60 s przez 0x3003*0,1 s
       brak plomienia >= 3001 tikow (5 min) -> alarm 140, stan = 10
       tlen < 5 % (modul lambda) przez 15 min -> alarm 203 (informacyjny)
+      licznik_min (BO+0x13E) += 1 co 600 tikow w stanie 5 ; = 0 w stanie 0/9 ; limit = 60*0x2999 (3 h) ; 0x3711 = limit - licznik [min]   # 0x08062C5A..CBA, tylko pellet
       if mode == 1: stan = 6 ;  if mode == 2: stan = 8      # selektor 0x08063314 [W kod]; mode 2 -> 8 [W runda 87]
-   8 (pellet): pauza 0x3715 min (szczegoly ponizej, przy drewnie); mode 3 -> stan 5 (wznowienie bez rozpalania);
+      if licznik_min > limit and mode != 1: stan = 6        # BO+0x140, 0x08063364 [W kod, r.89]: wymuszone wygaszanie -> 0 -> 7 -> 1
+   8 (pellet): pauza 0x3715 min (szczegoly ponizej, przy drewnie); if licznik_min > limit and mode != 1: stan 6 (rowniez przy mode 3);
+      mode 3 -> stan 5 (wznowienie bez rozpalania);
       mode 1 -> 6 ; mode 2 i czas minal (BO+0x1F2 = 1) -> 6     [W: 0x3715 = 2 -> 5->8 w 967 s, 8->6 w 1087 s]
       0x3715 = 0 (zestaw 180): 5 -> 8 -> 6 w jednym przebiegu (obserwowane jako 5 -> 6, runda 40)
    6: wejscie: dmuchawa 0x300C (50 %), podajnik 0x370F (60 s) raz, potem stop        [W runda 87]
@@ -158,7 +164,8 @@ co przebieg:
 drewno (typ 1): 1 (dmuchawa 0x3005 = 20 %, 600 s) -> 2 (0x3006 = 30 %, 180 s i plomien) -> 5 (dmuchawa stala 0x3000 = 70 %, bez PID)
                 mode 2 -> 8 podtrzymanie (0x3007/0x3717 = 20 %, pauza 0x3715/0x3716); brak plomienia 30 min w stanie 2 -> alarm 140
    8 (podtrzymanie/pauza, 0x08063B42) [W kod, runda 87]: trwa 0x3715 min (600 tikow/min; 0 = stan przejsciowy);
-      wyjscie ze stanu 8 na drewnie (-> 0 / 5 / zostaje) nieustalone [N, AUDYT C1]; podajnik zasobnika ON = 2*(0x2257*0x3716/100), OFF = 2*cykl[BO+0x270] - ON (0 gdy ON >= cykl);
+      drewno: stan 8 = 0x08063174 (bez timera): mode 2 -> zostaje (dmuchawa BO+0x1CA), mode 3 -> 5, mode 0/1 -> reset 0 ; stan 5 drewno: mode 0 -> 0, mode 1/2 -> 8   # 0x08062F20 [W r.89]
+      (ponizej: opis pellet 0x08063B42) podajnik zasobnika ON = 2*(0x2257*0x3716/100), OFF = 2*cykl[BO+0x270] - ON (0 gdy ON >= cykl);
       podajnik palnika ON2 = ON*0x370B/100 ; dmuchawa = 0x3717 (<= 100 %)
 drewno->pellet (typ 2): jak drewno; po bledzie spalania (alarm 140) zapis 0x299F = 0 i cykl pellet
 ```
@@ -188,7 +195,7 @@ zuzycie [0,1 kg/h] 0x3710 -> ksiegowanie paliwa (sec. 13)
 
 ## 6. Dmuchawa [W]
 ```
-stan 5: dmuchawa = interpolacja liniowa (moc 20/40/60/80/100 %) -> (0x2261..0x2265) ; 180: 50/55/60/67/75 %
+stan 5: dmuchawa = clamp(interpolacja liniowa (moc 20/40/60/80/100 %) -> (0x2261..0x2265) + 0x2273 (s16, -10..40, domysl. 0) + BO+0x156 (korekta chwilowa, 0 po wejsciu w stan), 1, 100) ; 180: 50/55/60/67/75 %   # 0x08063F24 [W]
 wyjscia (wszystkie wysylane naraz): 0x201 B2-3 = %*36 ; 0x556 B0-1 = %*1024/100 (PWM) ; 0x356 B0-1 = opoznienie triaka z tabeli typu 0x3712
 rampa wyjscia 0x080258D8 (start "kopniakiem" 100 %)
 czujnik obrotow (0x299D "HALL Activated" = 1, ustawienie; domyslnie 0) [W kod, runda 87]:
