@@ -216,6 +216,23 @@ Tylko w stanie 5 (pellet, `0x0806391C`), **co 30 tików (3 s)**:
 3. Gdy `0x3605` = 0: korekta `BO+0x156` zerowana co 3 s — brak regulacji.
 Zerowanie `BO+0x156` przy wejściu w stany: inicjalizacja palnika `0x080261BC..` (limity −15/+15 ustawiane w konstruktorze). Przy braku ważnego pomiaru (r1 niezainicjowane w gałęzi „nie”) zachowanie [N] — w zamienniku: **zamrozić korektę**.
 
+
+### Uzupełnienia palnika/kotła (runda 91) [W kod, o ile nie zaznaczono]
+Luki z `MACIERZ_POKRYCIA.md` §3a domknięte czytaniem kodu:
+| PID | znaczenie | dowód |
+|---|---|---|
+| `0x2153` Burner inertia [min] | okres próbkowania i uśredniania mocy: co `0x2153·30` tików palnika (`BO+0x70` mod okres = 0) wywoływane `0x08063D44` (próbka dozowania) i `0x08063DD8` (średnia ważona) → moc %; `0x2153` = 0 wyłącza okres (nic nie liczy) [Ś jednostka: 30 tików/min wynika z 600/20] | `0x08062CBC..D10` |
+| `0x2272`, `0x2292` (+`0x2257`) | moc cieplna szacowana z dozowania (`0x08063ED4`, wynik → `0x3706` Current burner power [dkW]): `P = 0x2292·0x2272·0x2257·moc% ·900 / (BO+0x270·10000·BO+0x134)`; `BO+0x270` = 10·`0x3700` (okres dozownika zasobnika, domyślnie 200), `BO+0x134` = 100 (stała). Domyślnie przy 100 %: 87 dkW. Liczone w stanie 5 co tik. Jednostka dkW [N]; `0x2272` czytany też w `0x08062C3C`/`0x08062D86` (przeliczenia dozowania) | `0x08063ED4`, `0x08063ADA` |
+| `0x2253` Burner igniter | **stan wyjściowy zapalarki (0…100 %)**, nie parametr wejściowy: stany 1/2 go piszą (`0x080635AC`, `0x08063CE6`), `0x08062E36` wystawia go na obiekt wyjścia `[BO+0x190]` w trybie 3-stanowym (`[obj+8]`: 1 → 0, 2 → 1, inaczej wartość) | `0x08062E36` |
+| `0x374D` Burner plug disc. possible | (drewno) gdy = 1 i `0x299F` ≠ 0: alarmy 4, 6, 7 (czujnik/przegrzanie podajnika) są **kasowane i nie liczone** — czujnik palnika może być odłączony; `BO+0x74` = (`0x374D` = 1 ∧ typ = drewno) | `0x08062E36`, `0x08062E76` |
+| `0x3123`/`0x3124` + `0x3125`/`0x3126` (bez nazw w CSV) | **monitor czyszczenia**: `0x3124` = włącz (palnik), `0x3123` = włącz (wymiennik); `0x3126`/`0x3125` = suma paliwa [kg] przy ostatnim czyszczeniu (u32, zapamiętywana); zgłoszenie alarmu 161 / 160, gdy suma spalonego paliwa ≥ zapamiętana + `0x3127` (300 kg) / `0x3128` (1500 kg); suma nigdy nie spada poniżej zapamiętanej (min) | `0x08068B0C..B76` |
+| `0x3602` Is fuel reserve | flaga = (poziom zasobnika `<` próg rezerwy): ustawia/zdejmuje alarm 50 (`0x08064162`); druga flaga (`+0x17`) analogicznie dla progu pustego (alarm 51) | `0x08064162` |
+| `0x3606` Input IN17 config | `= 1` włącza `0x080641AC` (obsługa wejścia IN17 jako czujnika rezerwy zewnętrznego magazynu) [Ś] | `0x08064104` |
+| `0x4008` Burning type active | typ faktycznie pracujący: 0 = pellet; 1 = drewno gdy `[r4+0xC]` = 0 (palnik nie ma płomienia/stanu pracy) po wyborze typu 1/2; przy typie 2 (drewno→pellet) i warunku `[r7+0x1A]` = 1 wraca do 0 (pellet) | `0x08062B84..BC6` |
+| `0x299E` Boiler pump work mode | 0 = pompa po `0x?`·600 tików opóźnienia (`[sl]`·600) po `[obj+0x11E]` = 0 i `0x08020E20` (zezwolenie); 1 = ochrona powrotu `0x08069158` (T powrotu `BO`… `0x4000` < `0x204`−10 °C i brak alarmu 3); 2 = histereza temperatur (`0x0802683C`) [Ś szczegóły trybów] | `0x08068CCC..D6A`, `0x08069158` |
+| `0x2268` / `0x226E` / `0x226F` / `0x2275` / `0x227A` | krzywa wentylatora spalin: punkty przy mocy 20/40/60/80/100 %, poniżej 20 % = `0x2268`, interpolacja liniowa (`0x080252D6`) → `0x228C` Exhaust fan power; test `0x2293`=2 wymusza `0x2298` | `0x080691DE` |
+Pozostaje otwarte: `0x2006` (zezwolenie zewnętrzne: zapis `0x08069084`, odczyt `0x08068F90`), `0x4006` (regulator mocy: odczyt `0x08068AF0`/`C24`, zapis `0x0806941A`), `0x226D`, `0x216A` (`0x08075DD6`), dokładne tryby `0x299E`.
+
 ## 7. Pompy i mieszacze – sterowniki generyczne [W]
 
 ```

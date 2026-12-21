@@ -46,7 +46,7 @@ Graf kodu i dekompilacji: `graphify-out/` (patrz „Graphify” na końcu).
 - [11. Wartości zestawu 180 dla funkcji dodatkowych](docs/SPECYFIKACJA_ZAMIENNIKA.md#11-wartości-zestawu-180-dla-funkcji-dodatkowych)
 
 ### `docs/PSEUDOKOD_STEROWNIKA.md`
-**ŹRÓDŁO PRAWDY nr 2** – pseudokod całości w kolejności pętli 10 Hz — 389 linii
+**ŹRÓDŁO PRAWDY nr 2** – pseudokod całości w kolejności pętli 10 Hz — 406 linii
 - [0. Architektura czasowa [W]](docs/PSEUDOKOD_STEROWNIKA.md#0-architektura-czasowa-w)
   - [0a. Kolejność jednego przebiegu [W, emulacja: hak na 0x080247EC, konfiguracja CO2+CWU+bufor+solar]](docs/PSEUDOKOD_STEROWNIKA.md#0a-kolejność-jednego-przebiegu-w-emulacja-hak-na-0x080247ec-konfiguracja-co2cwubuforsolar)
 - [1. Wejścia [W]](docs/PSEUDOKOD_STEROWNIKA.md#1-wejścia-w)
@@ -57,6 +57,7 @@ Graf kodu i dekompilacji: `graphify-out/` (patrz „Graphify” na końcu).
 - [5. Dozowanie paliwa [W] (stan 5)](docs/PSEUDOKOD_STEROWNIKA.md#5-dozowanie-paliwa-w-stan-5)
 - [6. Dmuchawa [W]](docs/PSEUDOKOD_STEROWNIKA.md#6-dmuchawa-w)
   - [Regulacja lambda (korekta dmuchawy, `0x3605`) [W kod, runda 90]](docs/PSEUDOKOD_STEROWNIKA.md#regulacja-lambda-korekta-dmuchawy-0x3605-w-kod-runda-90)
+  - [Uzupełnienia palnika/kotła (runda 91) [W kod, o ile nie zaznaczono]](docs/PSEUDOKOD_STEROWNIKA.md#uzupełnienia-palnikakotła-runda-91-w-kod-o-ile-nie-zaznaczono)
 - [7. Pompy i mieszacze – sterowniki generyczne [W]](docs/PSEUDOKOD_STEROWNIKA.md#7-pompy-i-mieszacze--sterowniki-generyczne-w)
 - [8. Obieg CO n (n = 0..3) [W] (`0x0806E3C4`, obj 0x200208EC + 0xD8·n)](docs/PSEUDOKOD_STEROWNIKA.md#8-obieg-co-n-n--03-w-0x0806e3c4-obj-0x200208ec--0xd8n)
   - [8.1 Temperatura zewnętrzna i lato (`0x0806EA62`)](docs/PSEUDOKOD_STEROWNIKA.md#81-temperatura-zewnętrzna-i-lato-0x0806ea62)
@@ -340,7 +341,7 @@ dziennik dochodzenia rund 1–89 (dowody, adresy); tezy obalone: AUDYT §B — 8
   - [Runda 87 – spójność dokumentacji, statyczna mapa dostępów, korekta „martwych” parametrów [W]](docs/LOGIKA_PALNIKA.md#runda-87--spójność-dokumentacji-statyczna-mapa-dostępów-korekta-martwych-parametrów-w)
 
 ### `docs/MACIERZ_POKRYCIA.md`
-macierz pokrycia RE: podsystemy × funkcje/parametry/alarmy, lista luk (generowana: `tools/coverage_matrix.py`) — 188 linii
+macierz pokrycia RE: podsystemy × funkcje/parametry/alarmy, lista luk (generowana: `tools/coverage_matrix.py`) — 163 linii
 - [1. Funkcje logiki aplikacji vs dokumentacja](docs/MACIERZ_POKRYCIA.md#1-funkcje-logiki-aplikacji-vs-dokumentacja)
 - [2. Handlery palnika: parametry czytane vs opis w SPEC §3 / PSEUDOKOD §3](docs/MACIERZ_POKRYCIA.md#2-handlery-palnika-parametry-czytane-vs-opis-w-spec-3--pseudokod-3)
 - [3. Parametry (655)](docs/MACIERZ_POKRYCIA.md#3-parametry-655)
@@ -1231,6 +1232,7 @@ Dla plików danych: **tworzy/czyta** = skrypty w `tools/`, **cytowany w** = doku
 | `tx_chains.json` | lancuchy wywolan do CanSend per COB-ID (stan jalowy, skan stosu) | flow_graph.py, tx_callers.py |  |
 | `tx_chains_tests.json` | parametr testowy wyjscia -> zmieniona ramka TX -> nadawca (tools/tx_chains_tests.py) | flow_graph.py, tx_chains_tests.py |  |
 | `tx_taint2_bufor_all.json` | jak tx_taint2_*, scenariusz z buforem (modul 0x45 + 0x2107=1): zaburzenia TPDO/SDO -> ramki TX |  |  |
+| `tx_taint2_co4_all.json` | jak tx_taint2_*, scenariusz CO1-4 (0x2105=4, 0x3502=1, programy=3): zaburzenia TPDO/SDO -> ramki TX |  |  |
 | `tx_taint2_sdo.json` | zapisy SDO (min/max) parametrow -> zmienione ramki TX/bajty (kociol pracuje) |  |  |
 | `tx_taint2_tpdo.json` | zaburzenia slow TPDO 0x56 -> zmienione ramki TX/bajty (kociol pracuje) |  |  |
 
