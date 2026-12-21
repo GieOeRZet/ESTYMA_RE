@@ -206,7 +206,7 @@ Emulacja interfejsu (TouchGFX) w Unicorn — 26 linii
 - [Ograniczenia](docs/EMULACJA_GUI.md#ograniczenia)
 
 ### `docs/FLOW_GRAF.md`
-graf funkcjonalny CAN RX -> logika -> TX (Mermaid, tabele, ograniczenia); generowany `tools/flow_graph.py` — 379 linii
+graf funkcjonalny CAN RX -> logika -> TX (Mermaid, tabele, ograniczenia); generowany `tools/flow_graph.py` — 394 linii
 - [1. Podsystemy: przepływ danych (RAM) i wywołań](docs/FLOW_GRAF.md#1-podsystemy-przepływ-danych-ram-i-wywołań)
 - [2. Wejścia CAN → handler → zasięg](docs/FLOW_GRAF.md#2-wejścia-can--handler--zasięg)
 - [3. Wyjścia TX → nadawca → podsystemy powyżej (≤4 poziomy wywołań wstecz)](docs/FLOW_GRAF.md#3-wyjścia-tx--nadawca--podsystemy-powyżej-4-poziomy-wywołań-wstecz)
@@ -216,6 +216,7 @@ graf funkcjonalny CAN RX -> logika -> TX (Mermaid, tabele, ograniczenia); genero
 - [5c. Słowo ramki RX → parametr → logika (skażenie różnicowe, emulacja) [W]](docs/FLOW_GRAF.md#5c-słowo-ramki-rx--parametr--logika-skażenie-różnicowe-emulacja-w)
 - [7. Strona wyjść: zaburzenie wejścia → ramka TX/bajt → wyjście fizyczne (kocioł pellet pracujący, stan 5) [W, emulacja]](docs/FLOW_GRAF.md#7-strona-wyjść-zaburzenie-wejścia--ramka-txbajt--wyjście-fizyczne-kocioł-pellet-pracujący-stan-5-w-emulacja)
 - [7b. Mieszacze CO1–4 i solar: temperatura wejściowa → impulsy/bity wyjść [W, emulacja]](docs/FLOW_GRAF.md#7b-mieszacze-co14-i-solar-temperatura-wejściowa--impulsybity-wyjść-w-emulacja)
+- [7c. Kaskada (master): energia bufora → stopień `0x3519` → komendy SDO do slave [W, emulacja]](docs/FLOW_GRAF.md#7c-kaskada-master-energia-bufora--stopień-0x3519--komendy-sdo-do-slave-w-emulacja)
 - [6. Ograniczenia i luki grafu](docs/FLOW_GRAF.md#6-ograniczenia-i-luki-grafu)
 
 ### `docs/FUNKCJE.md`
@@ -1291,6 +1292,7 @@ Dla plików danych: **tworzy/czyta** = skrypty w `tools/`, **cytowany w** = doku
 | plik | adnotacja | tworzy/czyta | cytowany w |
 |---|---|---|---|
 | `flow_graph.json` | dane grafu funkcjonalnego (przeplyw podsystemow, RX, TX, testy wyjsc) | flow_graph.py | docs/FLOW_GRAF.md |
+| `mix_solar.json` | wynik tools/mix_solar.py (przebiegi 0x240/0x256/0x445 + sonda parametrów) | flow_graph.py, mix_solar.py | docs/FLOW_GRAF.md |
 | `rx_readers.json` | odczyty adresow zapisanych przez RX per funkcja (normalna praca, 6 s) | flow_graph.py, rx_readers.py |  |
 | `rx_taint.json` | wezel CAN -> parametry zalezne od jego TPDO (skazenie roznicowe) | rx_taint.py |  |
 | `rx_taint_fine.json` | wezel/COB/slowo TPDO -> parametry zmienione (skazenie roznicowe, dokladnosc do slowa) | flow_graph.py, rx_taint.py | docs/FLOW_GRAF.md |
@@ -1543,6 +1545,7 @@ Dla plików danych: **tworzy/czyta** = skrypty w `tools/`, **cytowany w** = doku
 | `klasyfikuj_v4.py` | v4 = v3 + dowody z napisow: (a) funkcje odwolujace sie do sciezek zrodel TouchGFX (assert .hpp: MVPApplication/TypedText/Bitmap/...) -> TOUCHGFX (W); |  |  |
 | `loss_probe.py` | Runda 78: reakcja palnika i wyjsc na utrate modulu IO BIG oraz na awarie czujnikow w trakcie modulacji (stan 5). |  |  |
 | `menucrawl.py` | Crawler menu panelu igneoTouch w emulatorze GUI. DFS po ekranach (snapshot/restore), dla kazdego ekranu: taps na siatce, |  |  |
+| `mix_solar.py` | dynamika mieszaczy CO1-4 i solara: temperatura wejściowa → bity TX (fork z rozgrzanego kotła) → docs/flow/mix_solar.json |  |  |
 | `movwscan.py` | Skan movw/movt: znajduje instrukcje budujace stala z zakresu (lo,hi). Uzycie: movwscan.py lo hi |  |  |
 | `ntc2_cal.py` | Kalibracja drugiej krzywej NTC (czujniki CWU, bufora, solara, obiegow CO; inna niz NTC kotla w ntc_cal.json). |  |  |
 | `ntc_cal.py` | Kalibracja: surowe u16 w TPDO2 w0 CAN IO BIG (0x2D6) -> 0x2001 [dC]. |  |  |

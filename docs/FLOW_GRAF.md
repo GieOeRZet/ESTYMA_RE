@@ -42,8 +42,8 @@ flowchart LR
   nWyjścia_dwustanowe["Wyjścia dwustanowe"]
   nWyjścia_dwustanowe -->|2| nPalnik
   nKocioł -->|2| nCWU
-  nAutokonfig_wyj_wykonawcze -->|2| nReszta_0x0807x
   nAutokonfig_wyj_wykonawcze -->|2| nPrzed_palnikiem
+  nAutokonfig_wyj_wykonawcze -->|2| nReszta_0x0807x
   nPalnik -->|2| nWyjścia_dwustanowe
   nCWU -->|2| nReszta_0x0807x
   nCWU -->|2| nHAL_RTC
@@ -54,11 +54,11 @@ flowchart LR
   nBufor["Bufor"]
   nWyjścia_dwustanowe -->|1| nBufor
   nWyjścia_dwustanowe -->|1| nCWU
-  nBufor -->|1| nPodajniki_paliwo
   nPodajniki_paliwo -->|1| nPalnik
   nBufor -->|1| nPalnik
-  nAutokonfig_wyj_wykonawcze -->|1| nKocioł
+  nBufor -->|1| nPodajniki_paliwo
   nCWU -->|1| nKocioł
+  nAutokonfig_wyj_wykonawcze -->|1| nKocioł
   nRTC___czas___pomocnicze -->|1| nAutokonfig_wyj_wykonawcze
   nCAN_RX_dekodery -->|1| nHAL_RTC
   nHAL_RTC -->|1| nCWU
@@ -369,11 +369,26 @@ Zasilanie 11,7 °C (zimne, poniżej celu 60 °C): wszystkie kierunki A włączon
 Wnioski: (1) T1 > T2 + 10·`0x3116` → pompa ON, status 1, moc `0x2101` ≈ 9383 [W]; (2) T1 < T2 → pompa OFF po ~7–12 s (filtr/opóźnienie), status 0, moc 0 [W]; (3) mróz (T1 ≈ −30 °C, próg `0x311B`+5) → status 3, pompa ON po ~43 s [W]; (4) statusy 5/7 (T2 > `0x3119` ≥ 70 °C) i 4 (T1 > `0x311A`−10) **nieosiągalne w emulacji**: tablica NTC wejścia obcina odczyt (maks. ≈ 76 °C kolektor, ≈ 66 °C zasobnik) – tylko z kodu (PSEUDOKOD §10) [Ś].
 
 
+## 7c. Kaskada (master): energia bufora → stopień `0x3519` → komendy SDO do slave [W, emulacja]
+
+Scenariusz: bufor (`0x2107`=1, węzeł 0x45), `0x350C`=1 (master), `0x351A`=3 (3 slave), `0x3517`=`0x3518`=1 min (domyślnie 30), pellet stan 5 (`tools/cascade.py`, `docs/flow/cascade.json`, 300 s na wariant).
+
+**Wyjście kaskady = zapis SDO do slave:** COB `0x600+n` (n = 5, 6, 7 = SLAVE 1–3), ramka `20 04 30 01 <u32>` = **zapis `0x3004:01`** (komenda/zadana slave). Wartość **`0x55` (85 = `0x2211` Buffer needed temp)** = „pracuj z zadaną”, **`0x07` = stop** (zgodnie z `FUN_080204A4`). Dodatkowo cyklicznie odczyt `40 01 20 01` = **`0x2001:01` (temperatura kotła slave)**. Master (własny kocioł) dostaje komendę wewnętrznie. Pełny skan węzłów `0x601..0x67F` (`40 18 10 02` = odczyt `0x1018:02`) idzie zawsze, także bez kaskady (przy starcie).
+
+| wariant | energia bufora `0x3174` | stopień `0x3519` na końcu | slave 1 (0x605) | slave 2 (0x606) | slave 3 (0x607) |
+|---|---|---|---|---|---|
+| bez kaskady (`0x350C`=0) | 0 | 0 | brak zapisów | brak | brak |
+| bufor zimny | 0 % | **4** | 0x55 od s 1 | 0x07, **0x55 od s 63** | 0x07, **0x55 od s 125** |
+| bufor gorący | 70 % (między min 50 a max 80) | **2** (stoi) | 0x55 od s 1 | 0x07 | 0x07 |
+
+Wnioski: (1) stopień rośnie co **60·`0x3517` s (+2 s)** do limitu `0x351A`+1 [W]; (2) energia w pasmie [`0x3515`, `0x3516`] = stopień się nie zmienia [W]; (3) pierwszy krok następuje od razu, bo licznik `0x351B` startuje z 5678 (wartość inicjalna z dumpu) – na realnym kotle może być inaczej [N]; (4) slave dostaje tylko ramki SDO – **żadnego PDO/RPDO dla kaskady**; (5) odpowiedzi slave (temperatura `0x2001`, `0x200A–0x200C` Remote boiler temp) wracają jako SDO `0x585..0x587` / TPDO1 (węzły 0x6F–0x71 wg PROTOKOL §3a) – ścieżki zwrotnej nie wymuszałem [Ś]; (6) zmniejszanie stopnia (energia > max) nie testowane dynamicznie – tylko z kodu [Ś].
+
+
 ## 6. Ograniczenia i luki grafu
 
 - Przepływ RAM statyczny: rozwiązano 2117 z 10084 dostępów `argN+off` (obiekt znany tylko dla wywołań z `r0=stała` / wejść obiektów; `mov r0,r8` itp. gubi bazę) [Ś].
 - §5b (dynamika zapisów/odczytów) kończy się na polach kanału; skok kanał → parametr domyka §5c (skażenie różnicowe). Hook zapisu RAM na 0x20020000–0x20025000 destabilizuje emulator (Unicorn, derailment ~t=3000 ms), więc **funkcji pośredniczącej** (kto kopiuje pole kanału do parametru) nie znamy z adresu — [N]; znamy tylko zależność wartości [W].
-- §7 (wyjścia) = zależność wartości, nie ścieżka wywołań; bufor, CO2–4, mieszacze i solar pokryte w §7/§7b; **niepokryta: kaskada** oraz statusy solara 4/5/7 (nieosiągalne w emulacji, tylko z kodu).
+- §7 (wyjścia) = zależność wartości, nie ścieżka wywołań; bufor, CO2–4, mieszacze i solar pokryte w §7/§7b; kaskada w §7c (bez ścieżki zwrotnej i zmniejszania stopnia); niepokryte: statusy solara 4/5/7 (nieosiągalne w emulacji, tylko z kodu).
 - Wywołania wirtualne (`blx rN`, vtable obiektów wyjść `0x08028D68`→`[vtbl+8]`) i kolejka zadań nie są w grafie wywołań; łącznik logika → wyjście idzie przez pole obiektu wyjścia (+6/+8). W zamian §4 daje mapę dynamiczną parametr/wyjście → ramka.
 - Wnioski robocze: (a) wartości z modułów trafiają do pól kanału (`0x2002132x`, `0x20023f7x`…), są czytane przez `0x0801E508` (getter kanału) i publikowane przez `param_push 0x080215F6`; (b) lambda: `0x08073E10` zapisuje `0x371F`, czyta go regulator lambda `0x08073D38`/palnik (PSEUDOKOD „Regulacja lambda”).
 - Następny krok: zapis kanał → parametr przez śledzenie *instrukcji* (hook CODE tylko w oknie jednego ticku) albo statyczne rozwiązanie wskaźnika kanału w `0x0801E508`.

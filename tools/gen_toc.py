@@ -28,6 +28,8 @@ COLLAPSE = {
 GROUP = [(re.compile(r'^docs/bm_\d+\.json$'), 'docs/bm_*.json', 'opis bitmap per ekran (id bitmapy → plik, rozmiar, użycie) – `docs/EKRANY_ZASOBY.md`')]
 
 RECZNE = {
+    'tools/cascade.py': 'kaskada master: energia bufora → stopień 0x3519 → zapisy SDO 0x3004:01 do slave (fork) → docs/flow/cascade.json',
+    'docs/flow/cascade.json': 'wynik tools/cascade.py',
     'tools/mix_solar.py': 'dynamika mieszaczy CO1-4 i solara: temperatura wejściowa → bity TX (fork z rozgrzanego kotła) → docs/flow/mix_solar.json',
     'docs/flow/mix_solar.json': 'wynik tools/mix_solar.py (przebiegi 0x240/0x256/0x445 + sonda parametrów)',
     'docs/PROMPTY_GUI_PER_EKRAN.md': 'osobne prompty dla Gemini na każdy ekran GUI + wspólny wstęp stylu',
