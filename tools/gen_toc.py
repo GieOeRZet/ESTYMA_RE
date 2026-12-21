@@ -28,6 +28,8 @@ COLLAPSE = {
 GROUP = [(re.compile(r'^docs/bm_\d+\.json$'), 'docs/bm_*.json', 'opis bitmap per ekran (id bitmapy → plik, rozmiar, użycie) – `docs/EKRANY_ZASOBY.md`')]
 
 RECZNE = {
+    'docs/PROMPTY_GUI_PER_EKRAN.md': 'osobne prompty dla Gemini na każdy ekran GUI + wspólny wstęp stylu',
+    'tools/gen_gui_prompts.py': 'generator docs/PROMPTY_GUI_PER_EKRAN.md',
     'docs/SPEC_GUI_DLA_GEMINI.md': 'brief GUI dla Gemini: ekran→widget→warunek→parametry, wytyczne wizualne, gotowy prompt',
     'tools/gen_gui_spec.py': 'generator docs/SPEC_GUI_DLA_GEMINI.md (źródło: DRZEWO_USTAWIEN.md, tools/gui_spec_head.md, gui_spec_tail.md)',
     'tools/gui_spec_head.md': 'część ręczna briefu GUI (wytyczne, ekrany)',

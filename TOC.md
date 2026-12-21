@@ -518,6 +518,33 @@ NIEAKTUALNY indeks z rund ≤ 30 — 62 linii
 - [Aktualizacja (rundy 25–38)](docs/SPECYFIKACJA_STEROWANIA.md#aktualizacja-rundy-2538)
 - [Aktualizacja (rundy 39–44): model spalania pellet vs drewno [W emulacja]](docs/SPECYFIKACJA_STEROWANIA.md#aktualizacja-rundy-3944-model-spalania-pellet-vs-drewno-w-emulacja)
 
+### `docs/SPEC_GUI_DLA_GEMINI.md`
+brief GUI dla Gemini: ekran→widget→warunek→parametry, wytyczne wizualne, gotowy prompt — 374 linii
+- [1. Parametry sprzętowe](docs/SPEC_GUI_DLA_GEMINI.md#1-parametry-sprzętowe)
+- [2. Wytyczne wizualne](docs/SPEC_GUI_DLA_GEMINI.md#2-wytyczne-wizualne)
+- [3. Nawigacja (graf)](docs/SPEC_GUI_DLA_GEMINI.md#3-nawigacja-graf)
+- [4. Ekrany – opis widgetów i warunków](docs/SPEC_GUI_DLA_GEMINI.md#4-ekrany--opis-widgetów-i-warunków)
+- [5. Tabela: ekran → widget → warunek → parametry](docs/SPEC_GUI_DLA_GEMINI.md#5-tabela-ekran--widget--warunek--parametry)
+  - [Widok 1 – Ekran główny (kafle: Ogrzewanie 1/2, CWU, Kocioł; pasek dolny)](docs/SPEC_GUI_DLA_GEMINI.md#widok-1--ekran-główny-kafle-ogrzewanie-12-cwu-kocioł-pasek-dolny)
+  - [Widok 2 – MENU (lista; pozycje warunkowe)](docs/SPEC_GUI_DLA_GEMINI.md#widok-2--menu-lista-pozycje-warunkowe)
+  - [Widok 5 – KOCIOŁ (ciśnienie, energia, T. powrotu)](docs/SPEC_GUI_DLA_GEMINI.md#widok-5--kocioł-ciśnienie-energia-t-powrotu)
+  - [Widok 8 – PALNIK (jasność, obroty, T. palnika)](docs/SPEC_GUI_DLA_GEMINI.md#widok-8--palnik-jasność-obroty-t-palnika)
+  - [Widok 11 – Ogrzewanie/CWU – tryb (A)](docs/SPEC_GUI_DLA_GEMINI.md#widok-11--ogrzewaniecwu--tryb-a)
+  - [Widok 14 – Ogrzewanie/CWU – tryb (B)](docs/SPEC_GUI_DLA_GEMINI.md#widok-14--ogrzewaniecwu--tryb-b)
+  - [Widok 17 – INTERNET (zmiany zdalne, WiFi)](docs/SPEC_GUI_DLA_GEMINI.md#widok-17--internet-zmiany-zdalne-wifi)
+  - [Widok 19 – BUFOR](docs/SPEC_GUI_DLA_GEMINI.md#widok-19--bufor)
+  - [Widok 22 – SOLARY](docs/SPEC_GUI_DLA_GEMINI.md#widok-22--solary)
+  - [Widok 24 – MAGAZYN PALIWA](docs/SPEC_GUI_DLA_GEMINI.md#widok-24--magazyn-paliwa)
+  - [Widok 26 – KASKADA](docs/SPEC_GUI_DLA_GEMINI.md#widok-26--kaskada)
+  - [Widok 28 – NASTAWY (histereza)](docs/SPEC_GUI_DLA_GEMINI.md#widok-28--nastawy-histereza)
+  - [Widok 29 – HISTORIA ALARMÓW](docs/SPEC_GUI_DLA_GEMINI.md#widok-29--historia-alarmów)
+  - [Widok 31 – INFO](docs/SPEC_GUI_DLA_GEMINI.md#widok-31--info)
+  - [Widok 33 – TEST WYJŚĆ](docs/SPEC_GUI_DLA_GEMINI.md#widok-33--test-wyjść)
+  - [Widok 34 – PROGRAM (harmonogram Pn/Wt…)](docs/SPEC_GUI_DLA_GEMINI.md#widok-34--program-harmonogram-pnwt)
+  - [Widok 35 – PALNIK (<)](docs/SPEC_GUI_DLA_GEMINI.md#widok-35--palnik-)
+  - [Widok 36 – SIEĆ](docs/SPEC_GUI_DLA_GEMINI.md#widok-36--sieć)
+- [6. Gotowy prompt dla Gemini (wklej wraz z załączonymi zrzutami `ekran_01/02/05/06/08.png` jako referencją układu)](docs/SPEC_GUI_DLA_GEMINI.md#6-gotowy-prompt-dla-gemini-wklej-wraz-z-załączonymi-zrzutami-ekran_0102050608png-jako-referencją-układu)
+
 ### `docs/SPRZET_PANELU.md`
 Sprzęt panelu igneoTOUCH (z RE FW2213TK) — wyświetlacz, dotyk, pamięć, zegary — 52 linii
 - [1. MCU i zegary [W]](docs/SPRZET_PANELU.md#1-mcu-i-zegary-w)
@@ -1091,6 +1118,17 @@ Narzędzia (tools/) – indeks — 182 linii
 ### `tools/ghidra/README.md`
 Dekompilacja w Ghidrze (headless) — 4 linii
 
+### `tools/gui_spec_head.md`
+część ręczna briefu GUI (wytyczne, ekrany) — 42 linii
+- [1. Parametry sprzętowe](tools/gui_spec_head.md#1-parametry-sprzętowe)
+- [2. Wytyczne wizualne](tools/gui_spec_head.md#2-wytyczne-wizualne)
+- [3. Nawigacja (graf)](tools/gui_spec_head.md#3-nawigacja-graf)
+- [4. Ekrany – opis widgetów i warunków](tools/gui_spec_head.md#4-ekrany--opis-widgetów-i-warunków)
+
+### `tools/gui_spec_tail.md`
+prompt dla Gemini (część ręczna) — 21 linii
+- [6. Gotowy prompt dla Gemini (wklej wraz z załączonymi zrzutami `ekran_01/02/05/06/08.png` jako referencją układu)](tools/gui_spec_tail.md#6-gotowy-prompt-dla-gemini-wklej-wraz-z-załączonymi-zrzutami-ekran_0102050608png-jako-referencją-układu)
+
 ## 2. Wszystkie pliki (katalog → plik → adnotacja)
 
 Dla plików danych: **tworzy/czyta** = skrypty w `tools/`, **cytowany w** = dokumenty.
@@ -1139,6 +1177,7 @@ Dla plików danych: **tworzy/czyta** = skrypty w `tools/`, **cytowany w** = doku
 | `REGULATORY_PID.md` | regulator mocy PID: wzór, nastawy, pomiary; charakterystyki dmuchawy |  |  |
 | `SPECYFIKACJA_STEROWANIA.md` | NIEAKTUALNY indeks z rund ≤ 30 |  |  |
 | `SPECYFIKACJA_ZAMIENNIKA.md` | **ŹRÓDŁO PRAWDY nr 1** – zwarta specyfikacja algorytmów zamiennika (wartości, progi, stany) |  |  |
+| `SPEC_GUI_DLA_GEMINI.md` | brief GUI dla Gemini: ekran→widget→warunek→parametry, wytyczne wizualne, gotowy prompt |  |  |
 | `SPRZET_PANELU.md` | Sprzęt panelu igneoTOUCH (z RE FW2213TK) — wyświetlacz, dotyk, pamięć, zegary |  |  |
 | `STEROWANIE_ZDALNE.md` | Sterowanie zdalne / zastąpienie panelu — specyfikacja dla ESP32 (z RE FW2213TK) |  |  |
 | `TEKSTY_UI.tsv` | teksty GUI (id → PL/EN/…) | ekrany_doc.py, tekstyUI.py | docs/ALARMY.md, docs/ANALIZA_FUNKCJI.md, docs/EMULACJA_GUI.md, docs/MAPA_SYSTEMU.md … |
@@ -1450,11 +1489,14 @@ Dla plików danych: **tworzy/czyta** = skrypty w `tools/`, **cytowany w** = doku
 | `fwlib.py` | Wspolna biblioteka: wczytanie obrazu (baza 0x08000000), wyszukiwanie wskaznikow, disasm. |  |  |
 | `gen_esp32_params.py` | Generuje esp32/estyma_gateway/src/params_gen.h z docs/parametry.csv (655 parametrow z rejestru firmware). |  |  |
 | `gen_funkcje.py` | Generuje docs/FUNKCJE.md z docs/func_param_xref.json (funkcje firmware i parametry ktore czytaja/zapisuja; zrodlo: emulacja, tools/func_xref.py). |  |  |
+| `gen_gui_spec.py` | generator docs/SPEC_GUI_DLA_GEMINI.md (źródło: DRZEWO_USTAWIEN.md, tools/gui_spec_head.md, gui_spec_tail.md) |  |  |
 | `gen_konf.py` | generator PARAMETRY_KONFIGURACJE.md z docs/param_reads/*.json |  |  |
 | `gen_martwe.py` | generator PARAMETRY_MARTWE.md (część dynamiczna) |  |  |
 | `gen_strings.py` | Katalog napisow ASCII (>=5 znakow, NUL-terminated) z adresami w mapie flash (baza 0x08010000). |  |  |
 | `gen_toc.py` | generator TOC.md |  |  |
 | `grate_rd.py` | r.52–55: kto czyta pola rusztu BO+0x14A/0x14C/0x14E/0xBC/0x146 |  |  |
+| `gui_spec_head.md` | część ręczna briefu GUI (wytyczne, ekrany) |  |  |
+| `gui_spec_tail.md` | prompt dla Gemini (część ręczna) |  |  |
 | `gui_try.py` | eksperyment GUI (wczesny): ślad zdarzeń dotyku |  |  |
 | `gui_try2.py` | eksperyment GUI: kolejka zdarzeń |  |  |
 | `gui_try3.py` | eksperyment GUI: log kolejki |  |  |
