@@ -274,10 +274,10 @@ for k, d in TF.items():
     L.append(f"| {k} | {'; '.join(f'`{q}` {PN.get(q,'')}' for q in pids[:4])}{'…' if len(pids)>4 else ''} | {', '.join(f'{a}: {len(b)}' for a, b in sorted(rd.items(), key=lambda x: -len(x[1]))[:4]) or '— (brak odczytu statycznego)'} |")
 json.dump(G, open('docs/flow/flow_graph.json', 'w'), indent=1, ensure_ascii=False)
 # --- 7: strona wyjsc: zaburzenie wejscia -> ramka TX -> wyjscie fizyczne (scenariusz pracujacego kotla, stan 5)
+import glob
 TT = {}
-for fn_ in ('tpdo', 'sdo'):
-    try: TT[fn_] = json.load(open(f'docs/flow/tx_taint2_{fn_}.json'))
-    except Exception: pass
+for fp in sorted(glob.glob('docs/flow/tx_taint2_*.json')):
+    TT[os.path.basename(fp)[len('tx_taint2_'):-5]] = json.load(open(fp))
 OUTD = {('0x256', 0): 'pompy: CO1 / CWU(bufora) / kotła + mieszacz CO1 (B0 0x02,0x04,0x08,0x10,0x20,0x40)', ('0x256', 1): 'mieszacz CO2, pompa CO2, ruszt, zapalarka (B1 0x02..0x20)',
         ('0x356', 0): 'triak dmuchawy / podajnik palnika', ('0x356', 1): 'triak dmuchawy (opóźnienie)', ('0x356', 2): 'podajnik palnika (B2 0x01)',
         ('0x456', 0): 'podajnik zasobnika', ('0x456', 2): 'wentylator spalin (triak)', ('0x456', 3): 'wentylator spalin (triak)', ('0x556', 0): 'PWM dmuchawy (lo)', ('0x556', 1): 'PWM dmuchawy (hi)',
@@ -285,8 +285,8 @@ OUTD = {('0x256', 0): 'pompy: CO1 / CWU(bufora) / kotła + mieszacz CO1 (B0 0x02
         ('0x445', 2): 'pompa solarna', ('0x27e', 0): 'czyszczenie wymiennika / cyrkulacja CWU', ('0x27f', 0): 'magazyn zewn., silnik 1', ('0x245', 0): 'mieszacz powrotu', ('0x27d', 0): 'moduł Mini (powrót)'}
 PNAME = {int(q['id']): q['name'] for q in PAR}
 L += ['', '## 7. Strona wyjść: zaburzenie wejścia → ramka TX/bajt → wyjście fizyczne (kocioł pellet pracujący, stan 5) [W, emulacja]', '',
-      'Scenariusz bazowy: pellet, stan 5 (modulacja), płomień, kocioł 65 °C, IO BIG 0x56 obecny (`tools/tx_taint2.py`; rozgrzewka jak `pellet_cycle.py`). `fork()` na dzieci, każde stosuje **jedno** zaburzenie (słowo TPDO 0x2D6/0x3D6/0x4D6 albo zapis SDO min/max parametru) i pracuje 6 s; porównuję ładunki wszystkich ramek TX z dzieckiem-bazą. Obejmuje tylko konfigurację bazy (brak bufora, solara, CO2–4 poza testami) [Ś].', '',
-      '| zaburzenie | zmienione ramki → bajty | wyjście (PSEUDOKOD §15) |', '|---|---|---|']
+      'Scenariusz bazowy: pellet, stan 5 (modulacja), płomień, kocioł 65 °C, IO BIG 0x56 obecny (`tools/tx_taint2.py`; rozgrzewka jak `pellet_cycle.py`). `fork()` na dzieci, każde stosuje **jedno** zaburzenie (słowo TPDO 0x2D6/0x3D6/0x4D6 albo zapis SDO min/max parametru) i pracuje 6 s; porównuję ładunki wszystkich ramek TX z dzieckiem-bazą. Scenariusz „bufor” dodaje moduł 0x45 (bufor T1/góra/dół, solar) i `0x2107` = 1; wiersze tego scenariusza pokazuję **tylko gdy różnią się** od pellet-bazy. **Wynik: ramki bazowe obu scenariuszy są identyczne** (pompa bufora dzieli bit 0x256 B0 0x10 z pompą CWU; bufor działa na zapotrzebowanie `0x2211` = 85 i żądanie mocy, nie na osobne wyjście). Poza tym: brak CO2–4 poza testami [Ś].', '',
+      '| scenariusz | zaburzenie | zmienione ramki → bajty | wyjście (PSEUDOKOD §15) |', '|---|---|---|---|']
 G['tx_taint'] = {}
 for kind, d in TT.items():
     for k, v in d['zaburzenia'].items():
@@ -295,8 +295,15 @@ for kind, d in TT.items():
         else: nm = f"TPDO `{a[1]}` słowo {a[2]} = {int(a[3], 16)}"
         fr = '; '.join(f"{c}: B{','.join(map(str, x['bajty']))}" for c, x in v.items())
         outs = sorted({OUTD.get((c, b), '') for c, x in v.items() for b in x['bajty']} - {''})
-        G['tx_taint'][k] = {'zaburzenie': nm, 'ramki': {c: x['bajty'] for c, x in v.items()}}
-        L.append(f"| {nm} | {fr} | {'; '.join(outs)} |")
+        G['tx_taint'][kind + '/' + k] = {'zaburzenie': nm, 'ramki': {c: x['bajty'] for c, x in v.items()}}
+        if kind.startswith('bufor'):
+            ref = {}
+            for kk in ('tpdo', 'sdo'):
+                if kk in TT: ref.update(TT[kk]['zaburzenia'])
+            if k in ref and {c: x['bajty'] for c, x in ref[k].items()} == {c: x['bajty'] for c, x in v.items()}: continue   # bez zmian wzgledem scenariusza pellet
+        scn = 'bufor (+0x45, 0x2107=1)' if kind.startswith('bufor') else 'pellet stan 5'
+        if kind.startswith('bufor') and k in TT.get(kind.split('_')[-1], {}).get('zaburzenia', {}) and False: pass
+        L.append(f"| {scn} | {nm} | {fr} | {'; '.join(outs)} |")
 json.dump(G, open('docs/flow/flow_graph.json', 'w'), indent=1, ensure_ascii=False)
 L += ['', '## 6. Ograniczenia i luki grafu', '',
       f'- Przepływ RAM statyczny: rozwiązano {NOBJ} z {sum(1 for a in acc if a[3]=="a0")} dostępów `argN+off` (obiekt znany tylko dla wywołań z `r0=stała` / wejść obiektów; `mov r0,r8` itp. gubi bazę) [Ś].',

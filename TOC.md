@@ -203,7 +203,7 @@ Emulacja interfejsu (TouchGFX) w Unicorn — 26 linii
 - [Ograniczenia](docs/EMULACJA_GUI.md#ograniczenia)
 
 ### `docs/FLOW_GRAF.md`
-graf funkcjonalny CAN RX -> logika -> TX (Mermaid, tabele, ograniczenia); generowany `tools/flow_graph.py` — 332 linii
+graf funkcjonalny CAN RX -> logika -> TX (Mermaid, tabele, ograniczenia); generowany `tools/flow_graph.py` — 338 linii
 - [1. Podsystemy: przepływ danych (RAM) i wywołań](docs/FLOW_GRAF.md#1-podsystemy-przepływ-danych-ram-i-wywołań)
 - [2. Wejścia CAN → handler → zasięg](docs/FLOW_GRAF.md#2-wejścia-can--handler--zasięg)
 - [3. Wyjścia TX → nadawca → podsystemy powyżej (≤4 poziomy wywołań wstecz)](docs/FLOW_GRAF.md#3-wyjścia-tx--nadawca--podsystemy-powyżej-4-poziomy-wywołań-wstecz)
@@ -773,7 +773,7 @@ Graph Report - estyma_re  (2026-12-17) — 785 linii
 - [Suggested Questions](graphify-out/2026-12-17/GRAPH_REPORT.md#suggested-questions)
 
 ### `graphify-out/2026-12-21/GRAPH_REPORT.md`
-Graph Report - estyma_re  (2026-12-21) — 777 linii
+Graph Report - estyma_re  (2026-12-21) — 800 linii
 - [Corpus Check](graphify-out/2026-12-21/GRAPH_REPORT.md#corpus-check)
 - [Summary](graphify-out/2026-12-21/GRAPH_REPORT.md#summary)
 - [Graph Freshness](graphify-out/2026-12-21/GRAPH_REPORT.md#graph-freshness)
@@ -781,8 +781,7 @@ Graph Report - estyma_re  (2026-12-21) — 777 linii
 - [God Nodes (most connected - your core abstractions)](graphify-out/2026-12-21/GRAPH_REPORT.md#god-nodes-most-connected---your-core-abstractions)
 - [Surprising Connections (you probably didn't know these)](graphify-out/2026-12-21/GRAPH_REPORT.md#surprising-connections-you-probably-didnt-know-these)
 - [Import Cycles](graphify-out/2026-12-21/GRAPH_REPORT.md#import-cycles)
-- [Communities (166 total, 30 thin omitted)](graphify-out/2026-12-21/GRAPH_REPORT.md#communities-166-total-30-thin-omitted)
-  - [Community 0 - "FW2213TK_ghidra.c"](graphify-out/2026-12-21/GRAPH_REPORT.md#community-0---fw2213tk_ghidrac)
+- [Communities (169 total, 28 thin omitted)](graphify-out/2026-12-21/GRAPH_REPORT.md#communities-169-total-28-thin-omitted)
   - [Community 1 - "FUN_08041134"](graphify-out/2026-12-21/GRAPH_REPORT.md#community-1---fun_08041134)
   - [Community 2 - "undefined4"](graphify-out/2026-12-21/GRAPH_REPORT.md#community-2---undefined4)
   - [Community 3 - "uint"](graphify-out/2026-12-21/GRAPH_REPORT.md#community-3---uint)
@@ -794,10 +793,11 @@ Graph Report - estyma_re  (2026-12-21) — 777 linii
   - [Community 9 - "FUN_08024824"](graphify-out/2026-12-21/GRAPH_REPORT.md#community-9---fun_08024824)
   - [Community 10 - "bisect"](graphify-out/2026-12-21/GRAPH_REPORT.md#community-10---bisect)
   - [Community 11 - "FUN_08025260"](graphify-out/2026-12-21/GRAPH_REPORT.md#community-11---fun_08025260)
-  - [Community 12 - "emu.py"](graphify-out/2026-12-21/GRAPH_REPORT.md#community-12---emupy)
+  - [Community 12 - "csv"](graphify-out/2026-12-21/GRAPH_REPORT.md#community-12---csv)
   - [Community 13 - "FUN_080407bc"](graphify-out/2026-12-21/GRAPH_REPORT.md#community-13---fun_080407bc)
   - [Community 14 - "FUN_0806fd78"](graphify-out/2026-12-21/GRAPH_REPORT.md#community-14---fun_0806fd78)
-  - [Community 15 - "csv"](graphify-out/2026-12-21/GRAPH_REPORT.md#community-15---csv)
+  - [Community 15 - "os"](graphify-out/2026-12-21/GRAPH_REPORT.md#community-15---os)
+  - [Community 16 - "sys"](graphify-out/2026-12-21/GRAPH_REPORT.md#community-16---sys)
   - [Community 17 - "EstymaTask"](graphify-out/2026-12-21/GRAPH_REPORT.md#community-17---estymatask)
   - [Community 18 - "FUN_080413a4"](graphify-out/2026-12-21/GRAPH_REPORT.md#community-18---fun_080413a4)
   - [Community 19 - "FUN_0801dcfc"](graphify-out/2026-12-21/GRAPH_REPORT.md#community-19---fun_0801dcfc)
@@ -811,7 +811,7 @@ Graph Report - estyma_re  (2026-12-21) — 777 linii
   - [Community 27 - "FUN_08047212"](graphify-out/2026-12-21/GRAPH_REPORT.md#community-27---fun_08047212)
   - [Community 28 - "alarm_clear"](graphify-out/2026-12-21/GRAPH_REPORT.md#community-28---alarm_clear)
   - [Community 29 - "burner_state_action"](graphify-out/2026-12-21/GRAPH_REPORT.md#community-29---burner_state_action)
-  - [Community 30 - "param_reads.py"](graphify-out/2026-12-21/GRAPH_REPORT.md#community-30---param_readspy)
+  - [Community 30 - "FUN_080529a8"](graphify-out/2026-12-21/GRAPH_REPORT.md#community-30---fun_080529a8)
   - [Community 31 - "FUN_08046ff2"](graphify-out/2026-12-21/GRAPH_REPORT.md#community-31---fun_08046ff2)
   - [Community 32 - "1. Dokumenty – spis sekcji"](graphify-out/2026-12-21/GRAPH_REPORT.md#community-32---1-dokumenty--spis-sekcji)
   - [Community 33 - "3b. Wyniki sondowania emulatorem (przebiegi 1–10, `tools/ekrany_skok.py`, `ekrany_stany.py`, `ekrany_popupy.py`, `ekrany_edycje.py`, `ekrany_scroll.py`, `ekrany_menu_koniec.py`)"](graphify-out/2026-12-21/GRAPH_REPORT.md#community-33---3b-wyniki-sondowania-emulatorem-przebiegi-110-toolsekrany_skokpy-ekrany_stanypy-ekrany_popupypy-ekrany_edycjepy-ekrany_scrollpy-ekrany_menu_koniecpy)
@@ -845,7 +845,7 @@ Graph Report - estyma_re  (2026-12-21) — 777 linii
   - [Community 61 - "FUN_080470c0"](graphify-out/2026-12-21/GRAPH_REPORT.md#community-61---fun_080470c0)
   - [Community 62 - "FUN_08049090"](graphify-out/2026-12-21/GRAPH_REPORT.md#community-62---fun_08049090)
   - [Community 63 - "sdo_client.cpp"](graphify-out/2026-12-21/GRAPH_REPORT.md#community-63---sdo_clientcpp)
-  - [Community 64 - "FUN_0801dd22"](graphify-out/2026-12-21/GRAPH_REPORT.md#community-64---fun_0801dd22)
+  - [Community 64 - "FUN_0807024c"](graphify-out/2026-12-21/GRAPH_REPORT.md#community-64---fun_0807024c)
   - [Community 65 - "FUN_08041ccc"](graphify-out/2026-12-21/GRAPH_REPORT.md#community-65---fun_08041ccc)
   - [Community 66 - "Specyfikacja sterowania kotła (do wymiany sterownika) – indeks i stan RE"](graphify-out/2026-12-21/GRAPH_REPORT.md#community-66---specyfikacja-sterowania-kotła-do-wymiany-sterownika--indeks-i-stan-re)
   - [Community 67 - "Drzewo parametrów wg funkcji (wszystkie PID-y)"](graphify-out/2026-12-21/GRAPH_REPORT.md#community-67---drzewo-parametrów-wg-funkcji-wszystkie-pid-y)
@@ -854,7 +854,7 @@ Graph Report - estyma_re  (2026-12-21) — 777 linii
   - [Community 70 - "FUN_08070afc"](graphify-out/2026-12-21/GRAPH_REPORT.md#community-70---fun_08070afc)
   - [Community 71 - "main.cpp"](graphify-out/2026-12-21/GRAPH_REPORT.md#community-71---maincpp)
   - [Community 72 - "can_bus.h"](graphify-out/2026-12-21/GRAPH_REPORT.md#community-72---can_bush)
-  - [Community 73 - "FUN_0804cb2c"](graphify-out/2026-12-21/GRAPH_REPORT.md#community-73---fun_0804cb2c)
+  - [Community 73 - "FUN_0802880e"](graphify-out/2026-12-21/GRAPH_REPORT.md#community-73---fun_0802880e)
   - [Community 74 - "FUN_080414ba"](graphify-out/2026-12-21/GRAPH_REPORT.md#community-74---fun_080414ba)
   - [Community 75 - "can_bus.cpp"](graphify-out/2026-12-21/GRAPH_REPORT.md#community-75---can_buscpp)
   - [Community 76 - "FUN_080248f2"](graphify-out/2026-12-21/GRAPH_REPORT.md#community-76---fun_080248f2)
@@ -874,10 +874,10 @@ Graph Report - estyma_re  (2026-12-21) — 777 linii
   - [Community 90 - "RE: Kaskada, Magazyn, Info (linie 2-3), Bufor T1-T3 (uzupelnienie 2026-12-08)"](graphify-out/2026-12-21/GRAPH_REPORT.md#community-90---re-kaskada-magazyn-info-linie-2-3-bufor-t1-t3-uzupelnienie-2026-12-08)
   - [Community 91 - "2. Wszystkie pliki (katalog → plik → adnotacja)"](graphify-out/2026-12-21/GRAPH_REPORT.md#community-91---2-wszystkie-pliki-katalog--plik--adnotacja)
   - [Community 92 - "FUN_08046ff2"](graphify-out/2026-12-21/GRAPH_REPORT.md#community-92---fun_08046ff2)
-  - [Community 93 - "FUN_08050fc2"](graphify-out/2026-12-21/GRAPH_REPORT.md#community-93---fun_08050fc2)
-  - [Community 94 - "FUN_08057c1a"](graphify-out/2026-12-21/GRAPH_REPORT.md#community-94---fun_08057c1a)
+  - [Community 93 - "pokrycie.py"](graphify-out/2026-12-21/GRAPH_REPORT.md#community-93---pokryciepy)
+  - [Community 94 - "FUN_0804ec18"](graphify-out/2026-12-21/GRAPH_REPORT.md#community-94---fun_0804ec18)
   - [Community 95 - "Sprzęt panelu igneoTOUCH (z RE FW2213TK) — wyświetlacz, dotyk, pamięć, zegary"](graphify-out/2026-12-21/GRAPH_REPORT.md#community-95---sprzęt-panelu-igneotouch-z-re-fw2213tk--wyświetlacz-dotyk-pamięć-zegary)
-  - [Community 97 - "Audyt spójności dokumentacji (runda 89, 2026-12-16)"](graphify-out/2026-12-21/GRAPH_REPORT.md#community-97---audyt-spójności-dokumentacji-runda-89-2026-12-16)
+  - [Community 97 - "FUN_0801dd22"](graphify-out/2026-12-21/GRAPH_REPORT.md#community-97---fun_0801dd22)
   - [Community 98 - "FUN_0802534c"](graphify-out/2026-12-21/GRAPH_REPORT.md#community-98---fun_0802534c)
   - [Community 99 - "param_setter"](graphify-out/2026-12-21/GRAPH_REPORT.md#community-99---param_setter)
   - [Community 100 - "FUN_08026384"](graphify-out/2026-12-21/GRAPH_REPORT.md#community-100---fun_08026384)
@@ -893,23 +893,23 @@ Graph Report - estyma_re  (2026-12-21) — 777 linii
   - [Community 112 - "static_access.py"](graphify-out/2026-12-21/GRAPH_REPORT.md#community-112---static_accesspy)
   - [Community 113 - "`./`"](graphify-out/2026-12-21/GRAPH_REPORT.md#community-113---)
   - [Community 114 - "FUN_08010e34"](graphify-out/2026-12-21/GRAPH_REPORT.md#community-114---fun_08010e34)
-  - [Community 115 - "FUN_080455a0"](graphify-out/2026-12-21/GRAPH_REPORT.md#community-115---fun_080455a0)
   - [Community 116 - "Dane z prawdziwego kotła: zrzut z HA i projekt TeklaPelletCANv2"](graphify-out/2026-12-21/GRAPH_REPORT.md#community-116---dane-z-prawdziwego-kotła-zrzut-z-ha-i-projekt-teklapelletcanv2)
-  - [Community 117 - "FUN_08051564"](graphify-out/2026-12-21/GRAPH_REPORT.md#community-117---fun_08051564)
-  - [Community 118 - "TOC – pełny spis treści repozytorium ESTYMA_RE (z adnotacjami)"](graphify-out/2026-12-21/GRAPH_REPORT.md#community-118---toc--pełny-spis-treści-repozytorium-estyma_re-z-adnotacjami)
+  - [Community 117 - "FUN_0803ea1e"](graphify-out/2026-12-21/GRAPH_REPORT.md#community-117---fun_0803ea1e)
+  - [Community 118 - "FUN_08046dae"](graphify-out/2026-12-21/GRAPH_REPORT.md#community-118---fun_08046dae)
   - [Community 119 - "Macierz pokrycia RE (runda 89; liczona: `python3 tools/coverage_matrix.py`)"](graphify-out/2026-12-21/GRAPH_REPORT.md#community-119---macierz-pokrycia-re-runda-89-liczona-python3-toolscoverage_matrixpy)
   - [Community 120 - "FUN_0804dda2"](graphify-out/2026-12-21/GRAPH_REPORT.md#community-120---fun_0804dda2)
-  - [Community 121 - "FUN_0804dcc6"](graphify-out/2026-12-21/GRAPH_REPORT.md#community-121---fun_0804dcc6)
+  - [Community 121 - "FUN_08072b22"](graphify-out/2026-12-21/GRAPH_REPORT.md#community-121---fun_08072b22)
   - [Community 122 - "FUN_08021748"](graphify-out/2026-12-21/GRAPH_REPORT.md#community-122---fun_08021748)
   - [Community 123 - "FUN_0805c392"](graphify-out/2026-12-21/GRAPH_REPORT.md#community-123---fun_0805c392)
   - [Community 124 - "FUN_08067a74"](graphify-out/2026-12-21/GRAPH_REPORT.md#community-124---fun_08067a74)
   - [Community 125 - "Typ kotła i presety modeli (23 zestawy) – dane od użytkownika (źródło: jego analiza tabeli 23)"](graphify-out/2026-12-21/GRAPH_REPORT.md#community-125---typ-kotła-i-presety-modeli-23-zestawy--dane-od-użytkownika-źródło-jego-analiza-tabeli-23)
-  - [Community 126 - "FUN_080458d8"](graphify-out/2026-12-21/GRAPH_REPORT.md#community-126---fun_080458d8)
-  - [Community 127 - "FUN_0804279c"](graphify-out/2026-12-21/GRAPH_REPORT.md#community-127---fun_0804279c)
+  - [Community 126 - "Aktualizacja: naprawa limitu emulatora + zapisy do `obj+0x1C4` (runda 4, cel: logika zastępująca sterownik)"](graphify-out/2026-12-21/GRAPH_REPORT.md#community-126---aktualizacja-naprawa-limitu-emulatora--zapisy-do-obj0x1c4-runda-4-cel-logika-zastępująca-sterownik)
+  - [Community 127 - "FUN_0804885c"](graphify-out/2026-12-21/GRAPH_REPORT.md#community-127---fun_0804885c)
   - [Community 128 - "FUN_0803fe78"](graphify-out/2026-12-21/GRAPH_REPORT.md#community-128---fun_0803fe78)
   - [Community 129 - "FUN_08020530"](graphify-out/2026-12-21/GRAPH_REPORT.md#community-129---fun_08020530)
   - [Community 131 - "FUN_08024e6c"](graphify-out/2026-12-21/GRAPH_REPORT.md#community-131---fun_08024e6c)
   - [Community 132 - "FUN_08065ddc"](graphify-out/2026-12-21/GRAPH_REPORT.md#community-132---fun_08065ddc)
+  - [Community 133 - "Parametry czytane / nieczytane przez logikę (hook odczytu RAM)"](graphify-out/2026-12-21/GRAPH_REPORT.md#community-133---parametry-czytane--nieczytane-przez-logikę-hook-odczytu-ram)
   - [Community 134 - "FUN_0801f868"](graphify-out/2026-12-21/GRAPH_REPORT.md#community-134---fun_0801f868)
   - [Community 135 - "FUN_080209be"](graphify-out/2026-12-21/GRAPH_REPORT.md#community-135---fun_080209be)
   - [Community 136 - "FUN_08020b9c"](graphify-out/2026-12-21/GRAPH_REPORT.md#community-136---fun_08020b9c)
@@ -917,12 +917,17 @@ Graph Report - estyma_re  (2026-12-21) — 777 linii
   - [Community 139 - "FUN_080667c6"](graphify-out/2026-12-21/GRAPH_REPORT.md#community-139---fun_080667c6)
   - [Community 140 - "FUN_0807572c"](graphify-out/2026-12-21/GRAPH_REPORT.md#community-140---fun_0807572c)
   - [Community 141 - "FUN_080798c4"](graphify-out/2026-12-21/GRAPH_REPORT.md#community-141---fun_080798c4)
+  - [Community 143 - "FUN_08020fc2"](graphify-out/2026-12-21/GRAPH_REPORT.md#community-143---fun_08020fc2)
+  - [Community 144 - "FUN_08070fd4"](graphify-out/2026-12-21/GRAPH_REPORT.md#community-144---fun_08070fd4)
+  - [Community 145 - "FUN_08063d44"](graphify-out/2026-12-21/GRAPH_REPORT.md#community-145---fun_08063d44)
+  - [Community 149 - "FUN_080731aa"](graphify-out/2026-12-21/GRAPH_REPORT.md#community-149---fun_080731aa)
   - [Community 164 - "FUN_0801f288"](graphify-out/2026-12-21/GRAPH_REPORT.md#community-164---fun_0801f288)
+  - [Community 165 - "FUN_08048e94"](graphify-out/2026-12-21/GRAPH_REPORT.md#community-165---fun_08048e94)
 - [Knowledge Gaps](graphify-out/2026-12-21/GRAPH_REPORT.md#knowledge-gaps)
 - [Suggested Questions](graphify-out/2026-12-21/GRAPH_REPORT.md#suggested-questions)
 
 ### `graphify-out/GRAPH_REPORT.md`
-Graph Report - estyma_re  (2026-12-21) — 775 linii
+Graph Report - estyma_re  (2026-12-21) — 798 linii
 - [Corpus Check](graphify-out/GRAPH_REPORT.md#corpus-check)
 - [Summary](graphify-out/GRAPH_REPORT.md#summary)
 - [Graph Freshness](graphify-out/GRAPH_REPORT.md#graph-freshness)
@@ -930,8 +935,7 @@ Graph Report - estyma_re  (2026-12-21) — 775 linii
 - [God Nodes (most connected - your core abstractions)](graphify-out/GRAPH_REPORT.md#god-nodes-most-connected---your-core-abstractions)
 - [Surprising Connections (you probably didn't know these)](graphify-out/GRAPH_REPORT.md#surprising-connections-you-probably-didnt-know-these)
 - [Import Cycles](graphify-out/GRAPH_REPORT.md#import-cycles)
-- [Communities (166 total, 30 thin omitted)](graphify-out/GRAPH_REPORT.md#communities-166-total-30-thin-omitted)
-  - [Community 0 - "FW2213TK_ghidra.c"](graphify-out/GRAPH_REPORT.md#community-0---fw2213tk_ghidrac)
+- [Communities (169 total, 28 thin omitted)](graphify-out/GRAPH_REPORT.md#communities-169-total-28-thin-omitted)
   - [Community 1 - "FUN_08041134"](graphify-out/GRAPH_REPORT.md#community-1---fun_08041134)
   - [Community 2 - "undefined4"](graphify-out/GRAPH_REPORT.md#community-2---undefined4)
   - [Community 3 - "uint"](graphify-out/GRAPH_REPORT.md#community-3---uint)
@@ -943,10 +947,11 @@ Graph Report - estyma_re  (2026-12-21) — 775 linii
   - [Community 9 - "FUN_08024824"](graphify-out/GRAPH_REPORT.md#community-9---fun_08024824)
   - [Community 10 - "bisect"](graphify-out/GRAPH_REPORT.md#community-10---bisect)
   - [Community 11 - "FUN_08025260"](graphify-out/GRAPH_REPORT.md#community-11---fun_08025260)
-  - [Community 12 - "emu.py"](graphify-out/GRAPH_REPORT.md#community-12---emupy)
+  - [Community 12 - "csv"](graphify-out/GRAPH_REPORT.md#community-12---csv)
   - [Community 13 - "FUN_080407bc"](graphify-out/GRAPH_REPORT.md#community-13---fun_080407bc)
   - [Community 14 - "FUN_0806fd78"](graphify-out/GRAPH_REPORT.md#community-14---fun_0806fd78)
-  - [Community 15 - "csv"](graphify-out/GRAPH_REPORT.md#community-15---csv)
+  - [Community 15 - "os"](graphify-out/GRAPH_REPORT.md#community-15---os)
+  - [Community 16 - "sys"](graphify-out/GRAPH_REPORT.md#community-16---sys)
   - [Community 17 - "EstymaTask"](graphify-out/GRAPH_REPORT.md#community-17---estymatask)
   - [Community 18 - "FUN_080413a4"](graphify-out/GRAPH_REPORT.md#community-18---fun_080413a4)
   - [Community 19 - "FUN_0801dcfc"](graphify-out/GRAPH_REPORT.md#community-19---fun_0801dcfc)
@@ -960,7 +965,7 @@ Graph Report - estyma_re  (2026-12-21) — 775 linii
   - [Community 27 - "FUN_08047212"](graphify-out/GRAPH_REPORT.md#community-27---fun_08047212)
   - [Community 28 - "alarm_clear"](graphify-out/GRAPH_REPORT.md#community-28---alarm_clear)
   - [Community 29 - "burner_state_action"](graphify-out/GRAPH_REPORT.md#community-29---burner_state_action)
-  - [Community 30 - "param_reads.py"](graphify-out/GRAPH_REPORT.md#community-30---param_readspy)
+  - [Community 30 - "FUN_080529a8"](graphify-out/GRAPH_REPORT.md#community-30---fun_080529a8)
   - [Community 31 - "FUN_08046ff2"](graphify-out/GRAPH_REPORT.md#community-31---fun_08046ff2)
   - [Community 32 - "1. Dokumenty – spis sekcji"](graphify-out/GRAPH_REPORT.md#community-32---1-dokumenty--spis-sekcji)
   - [Community 33 - "3b. Wyniki sondowania emulatorem (przebiegi 1–10, `tools/ekrany_skok.py`, `ekrany_stany.py`, `ekrany_popupy.py`, `ekrany_edycje.py`, `ekrany_scroll.py`, `ekrany_menu_koniec.py`)"](graphify-out/GRAPH_REPORT.md#community-33---3b-wyniki-sondowania-emulatorem-przebiegi-110-toolsekrany_skokpy-ekrany_stanypy-ekrany_popupypy-ekrany_edycjepy-ekrany_scrollpy-ekrany_menu_koniecpy)
@@ -994,7 +999,7 @@ Graph Report - estyma_re  (2026-12-21) — 775 linii
   - [Community 61 - "FUN_080470c0"](graphify-out/GRAPH_REPORT.md#community-61---fun_080470c0)
   - [Community 62 - "FUN_08049090"](graphify-out/GRAPH_REPORT.md#community-62---fun_08049090)
   - [Community 63 - "sdo_client.cpp"](graphify-out/GRAPH_REPORT.md#community-63---sdo_clientcpp)
-  - [Community 64 - "FUN_0801dd22"](graphify-out/GRAPH_REPORT.md#community-64---fun_0801dd22)
+  - [Community 64 - "FUN_0807024c"](graphify-out/GRAPH_REPORT.md#community-64---fun_0807024c)
   - [Community 65 - "FUN_08041ccc"](graphify-out/GRAPH_REPORT.md#community-65---fun_08041ccc)
   - [Community 66 - "Specyfikacja sterowania kotła (do wymiany sterownika) – indeks i stan RE"](graphify-out/GRAPH_REPORT.md#community-66---specyfikacja-sterowania-kotła-do-wymiany-sterownika--indeks-i-stan-re)
   - [Community 67 - "Drzewo parametrów wg funkcji (wszystkie PID-y)"](graphify-out/GRAPH_REPORT.md#community-67---drzewo-parametrów-wg-funkcji-wszystkie-pid-y)
@@ -1003,7 +1008,7 @@ Graph Report - estyma_re  (2026-12-21) — 775 linii
   - [Community 70 - "FUN_08070afc"](graphify-out/GRAPH_REPORT.md#community-70---fun_08070afc)
   - [Community 71 - "main.cpp"](graphify-out/GRAPH_REPORT.md#community-71---maincpp)
   - [Community 72 - "can_bus.h"](graphify-out/GRAPH_REPORT.md#community-72---can_bush)
-  - [Community 73 - "FUN_0804cb2c"](graphify-out/GRAPH_REPORT.md#community-73---fun_0804cb2c)
+  - [Community 73 - "FUN_0802880e"](graphify-out/GRAPH_REPORT.md#community-73---fun_0802880e)
   - [Community 74 - "FUN_080414ba"](graphify-out/GRAPH_REPORT.md#community-74---fun_080414ba)
   - [Community 75 - "can_bus.cpp"](graphify-out/GRAPH_REPORT.md#community-75---can_buscpp)
   - [Community 76 - "FUN_080248f2"](graphify-out/GRAPH_REPORT.md#community-76---fun_080248f2)
@@ -1023,10 +1028,10 @@ Graph Report - estyma_re  (2026-12-21) — 775 linii
   - [Community 90 - "RE: Kaskada, Magazyn, Info (linie 2-3), Bufor T1-T3 (uzupelnienie 2026-12-08)"](graphify-out/GRAPH_REPORT.md#community-90---re-kaskada-magazyn-info-linie-2-3-bufor-t1-t3-uzupelnienie-2026-12-08)
   - [Community 91 - "2. Wszystkie pliki (katalog → plik → adnotacja)"](graphify-out/GRAPH_REPORT.md#community-91---2-wszystkie-pliki-katalog--plik--adnotacja)
   - [Community 92 - "FUN_08046ff2"](graphify-out/GRAPH_REPORT.md#community-92---fun_08046ff2)
-  - [Community 93 - "FUN_08050fc2"](graphify-out/GRAPH_REPORT.md#community-93---fun_08050fc2)
-  - [Community 94 - "FUN_08057c1a"](graphify-out/GRAPH_REPORT.md#community-94---fun_08057c1a)
+  - [Community 93 - "pokrycie.py"](graphify-out/GRAPH_REPORT.md#community-93---pokryciepy)
+  - [Community 94 - "FUN_0804ec18"](graphify-out/GRAPH_REPORT.md#community-94---fun_0804ec18)
   - [Community 95 - "Sprzęt panelu igneoTOUCH (z RE FW2213TK) — wyświetlacz, dotyk, pamięć, zegary"](graphify-out/GRAPH_REPORT.md#community-95---sprzęt-panelu-igneotouch-z-re-fw2213tk--wyświetlacz-dotyk-pamięć-zegary)
-  - [Community 97 - "Audyt spójności dokumentacji (runda 89, 2026-12-16)"](graphify-out/GRAPH_REPORT.md#community-97---audyt-spójności-dokumentacji-runda-89-2026-12-16)
+  - [Community 97 - "FUN_0801dd22"](graphify-out/GRAPH_REPORT.md#community-97---fun_0801dd22)
   - [Community 98 - "FUN_0802534c"](graphify-out/GRAPH_REPORT.md#community-98---fun_0802534c)
   - [Community 99 - "param_setter"](graphify-out/GRAPH_REPORT.md#community-99---param_setter)
   - [Community 100 - "FUN_08026384"](graphify-out/GRAPH_REPORT.md#community-100---fun_08026384)
@@ -1042,23 +1047,23 @@ Graph Report - estyma_re  (2026-12-21) — 775 linii
   - [Community 112 - "static_access.py"](graphify-out/GRAPH_REPORT.md#community-112---static_accesspy)
   - [Community 113 - "`./`"](graphify-out/GRAPH_REPORT.md#community-113---)
   - [Community 114 - "FUN_08010e34"](graphify-out/GRAPH_REPORT.md#community-114---fun_08010e34)
-  - [Community 115 - "FUN_080455a0"](graphify-out/GRAPH_REPORT.md#community-115---fun_080455a0)
   - [Community 116 - "Dane z prawdziwego kotła: zrzut z HA i projekt TeklaPelletCANv2"](graphify-out/GRAPH_REPORT.md#community-116---dane-z-prawdziwego-kotła-zrzut-z-ha-i-projekt-teklapelletcanv2)
-  - [Community 117 - "FUN_08051564"](graphify-out/GRAPH_REPORT.md#community-117---fun_08051564)
-  - [Community 118 - "TOC – pełny spis treści repozytorium ESTYMA_RE (z adnotacjami)"](graphify-out/GRAPH_REPORT.md#community-118---toc--pełny-spis-treści-repozytorium-estyma_re-z-adnotacjami)
+  - [Community 117 - "FUN_0803ea1e"](graphify-out/GRAPH_REPORT.md#community-117---fun_0803ea1e)
+  - [Community 118 - "FUN_08046dae"](graphify-out/GRAPH_REPORT.md#community-118---fun_08046dae)
   - [Community 119 - "Macierz pokrycia RE (runda 89; liczona: `python3 tools/coverage_matrix.py`)"](graphify-out/GRAPH_REPORT.md#community-119---macierz-pokrycia-re-runda-89-liczona-python3-toolscoverage_matrixpy)
   - [Community 120 - "FUN_0804dda2"](graphify-out/GRAPH_REPORT.md#community-120---fun_0804dda2)
-  - [Community 121 - "FUN_0804dcc6"](graphify-out/GRAPH_REPORT.md#community-121---fun_0804dcc6)
+  - [Community 121 - "FUN_08072b22"](graphify-out/GRAPH_REPORT.md#community-121---fun_08072b22)
   - [Community 122 - "FUN_08021748"](graphify-out/GRAPH_REPORT.md#community-122---fun_08021748)
   - [Community 123 - "FUN_0805c392"](graphify-out/GRAPH_REPORT.md#community-123---fun_0805c392)
   - [Community 124 - "FUN_08067a74"](graphify-out/GRAPH_REPORT.md#community-124---fun_08067a74)
   - [Community 125 - "Typ kotła i presety modeli (23 zestawy) – dane od użytkownika (źródło: jego analiza tabeli 23)"](graphify-out/GRAPH_REPORT.md#community-125---typ-kotła-i-presety-modeli-23-zestawy--dane-od-użytkownika-źródło-jego-analiza-tabeli-23)
-  - [Community 126 - "FUN_080458d8"](graphify-out/GRAPH_REPORT.md#community-126---fun_080458d8)
-  - [Community 127 - "FUN_0804279c"](graphify-out/GRAPH_REPORT.md#community-127---fun_0804279c)
+  - [Community 126 - "Aktualizacja: naprawa limitu emulatora + zapisy do `obj+0x1C4` (runda 4, cel: logika zastępująca sterownik)"](graphify-out/GRAPH_REPORT.md#community-126---aktualizacja-naprawa-limitu-emulatora--zapisy-do-obj0x1c4-runda-4-cel-logika-zastępująca-sterownik)
+  - [Community 127 - "FUN_0804885c"](graphify-out/GRAPH_REPORT.md#community-127---fun_0804885c)
   - [Community 128 - "FUN_0803fe78"](graphify-out/GRAPH_REPORT.md#community-128---fun_0803fe78)
   - [Community 129 - "FUN_08020530"](graphify-out/GRAPH_REPORT.md#community-129---fun_08020530)
   - [Community 131 - "FUN_08024e6c"](graphify-out/GRAPH_REPORT.md#community-131---fun_08024e6c)
   - [Community 132 - "FUN_08065ddc"](graphify-out/GRAPH_REPORT.md#community-132---fun_08065ddc)
+  - [Community 133 - "Parametry czytane / nieczytane przez logikę (hook odczytu RAM)"](graphify-out/GRAPH_REPORT.md#community-133---parametry-czytane--nieczytane-przez-logikę-hook-odczytu-ram)
   - [Community 134 - "FUN_0801f868"](graphify-out/GRAPH_REPORT.md#community-134---fun_0801f868)
   - [Community 135 - "FUN_080209be"](graphify-out/GRAPH_REPORT.md#community-135---fun_080209be)
   - [Community 136 - "FUN_08020b9c"](graphify-out/GRAPH_REPORT.md#community-136---fun_08020b9c)
@@ -1066,7 +1071,12 @@ Graph Report - estyma_re  (2026-12-21) — 775 linii
   - [Community 139 - "FUN_080667c6"](graphify-out/GRAPH_REPORT.md#community-139---fun_080667c6)
   - [Community 140 - "FUN_0807572c"](graphify-out/GRAPH_REPORT.md#community-140---fun_0807572c)
   - [Community 141 - "FUN_080798c4"](graphify-out/GRAPH_REPORT.md#community-141---fun_080798c4)
+  - [Community 143 - "FUN_08020fc2"](graphify-out/GRAPH_REPORT.md#community-143---fun_08020fc2)
+  - [Community 144 - "FUN_08070fd4"](graphify-out/GRAPH_REPORT.md#community-144---fun_08070fd4)
+  - [Community 145 - "FUN_08063d44"](graphify-out/GRAPH_REPORT.md#community-145---fun_08063d44)
+  - [Community 149 - "FUN_080731aa"](graphify-out/GRAPH_REPORT.md#community-149---fun_080731aa)
   - [Community 164 - "FUN_0801f288"](graphify-out/GRAPH_REPORT.md#community-164---fun_0801f288)
+  - [Community 165 - "FUN_08048e94"](graphify-out/GRAPH_REPORT.md#community-165---fun_08048e94)
 - [Knowledge Gaps](graphify-out/GRAPH_REPORT.md#knowledge-gaps)
 - [Suggested Questions](graphify-out/GRAPH_REPORT.md#suggested-questions)
 
@@ -1220,6 +1230,8 @@ Dla plików danych: **tworzy/czyta** = skrypty w `tools/`, **cytowany w** = doku
 | `tx_callers.json` | kto (funkcja) wywoluje CanSend dla kazdego COB-ID TX (emulacja, tools/tx_callers.py) | flow_graph.py, tx_callers.py | docs/FLOW_GRAF.md |
 | `tx_chains.json` | lancuchy wywolan do CanSend per COB-ID (stan jalowy, skan stosu) | flow_graph.py, tx_callers.py |  |
 | `tx_chains_tests.json` | parametr testowy wyjscia -> zmieniona ramka TX -> nadawca (tools/tx_chains_tests.py) | flow_graph.py, tx_chains_tests.py |  |
+| `tx_taint2_sdo.json` | zapisy SDO (min/max) parametrow -> zmienione ramki TX/bajty (kociol pracuje) |  |  |
+| `tx_taint2_tpdo.json` | zaburzenia slow TPDO 0x56 -> zmienione ramki TX/bajty (kociol pracuje) |  |  |
 
 ### `docs/kociol_real/`
 | plik | adnotacja | tworzy/czyta | cytowany w |
@@ -1322,13 +1334,13 @@ Dla plików danych: **tworzy/czyta** = skrypty w `tools/`, **cytowany w** = doku
 |---|---|---|---|
 | `.graphify_analysis.json` | JSON obiekt, 5 kluczy (np. communities, cohesion, gods, surprises) |  |  |
 | `.graphify_build_state.json` | JSON obiekt, 15 kluczy (np. ambiguous_scale, code_only, epoch, excludes) |  |  |
-| `.graphify_labels.json` | JSON obiekt, 166 kluczy (np. 0, 1, 2, 3) |  |  |
+| `.graphify_labels.json` | JSON obiekt, 169 kluczy (np. 0, 1, 2, 3) |  |  |
 | `.graphify_labels.json.sig` | – |  |  |
-| `.graphify_labels.pending.json` | JSON obiekt, 23 kluczy (np. 10, 30, 41, 43) |  |  |
+| `.graphify_labels.pending.json` | JSON obiekt, 24 kluczy (np. 12, 15, 30, 41) |  |  |
 | `.graphify_root` | – |  |  |
 | `GRAPH_REPORT.md` | Graph Report - estyma_re  (2026-12-21) |  |  |
 | `graph.json` | wynik `flow_graph.py`: generator grafu funkcjonalnego FW (RX->logika->TX) -> docs/FLOW_GRAF.md — JSON obiekt, 7 kluczy (np. directed, multigraph, graph, nodes) | flow_graph.py | docs/FLOW_GRAF.md |
-| `manifest.json` | JSON obiekt, 328 kluczy (np. docs/bitmapy_pokrycie.json, docs/bitmapy_wyzwalacz) |  |  |
+| `manifest.json` | JSON obiekt, 331 kluczy (np. docs/bitmapy_pokrycie.json, docs/bitmapy_wyzwalacz) |  |  |
 
 ### `graphify-out/2026-12-17/`
 | plik | adnotacja | tworzy/czyta | cytowany w |
@@ -1343,10 +1355,10 @@ Dla plików danych: **tworzy/czyta** = skrypty w `tools/`, **cytowany w** = doku
 | plik | adnotacja | tworzy/czyta | cytowany w |
 |---|---|---|---|
 | `.graphify_analysis.json` | JSON obiekt, 5 kluczy (np. communities, cohesion, gods, surprises) |  |  |
-| `.graphify_labels.json` | JSON obiekt, 143 kluczy (np. 0, 1, 2, 3) |  |  |
+| `.graphify_labels.json` | JSON obiekt, 145 kluczy (np. 0, 1, 2, 3) |  |  |
 | `GRAPH_REPORT.md` | Graph Report - estyma_re  (2026-12-21) |  |  |
 | `graph.json` | wynik `flow_graph.py`: generator grafu funkcjonalnego FW (RX->logika->TX) -> docs/FLOW_GRAF.md — JSON obiekt, 7 kluczy (np. directed, multigraph, graph, nodes) | flow_graph.py | docs/FLOW_GRAF.md |
-| `manifest.json` | JSON obiekt, 328 kluczy (np. docs/bitmapy_pokrycie.json, docs/bitmapy_wyzwalacz) |  |  |
+| `manifest.json` | JSON obiekt, 331 kluczy (np. docs/bitmapy_pokrycie.json, docs/bitmapy_wyzwalacz) |  |  |
 
 ### `tools/`
 | plik | adnotacja | tworzy/czyta | cytowany w |
@@ -1510,6 +1522,7 @@ Dla plików danych: **tworzy/czyta** = skrypty w `tools/`, **cytowany w** = doku
 | `tx_chains_tests.py` | emulacja: wymuszenie kazdego wyjscia testowego (=2) i rejestracja zmienionej ramki TX oraz nadawcy |  |  |
 | `tx_profile.py` | Profil okresowych ramek TX panelu: symulacja EstymaTask przez N ms; wynik docs/tx_profile.md |  |  |
 | `tx_profile2.py` | Profil okresowych ramek TX panelu PRZY OBECNOSCI modulow (heartbeat + TPDO1-4 ze wszystkich |  |  |
+| `tx_taint2.py` | emulacja (fork): skazenie roznicowe wejscie (TPDO/SDO) -> ramki TX w scenariuszu pracujacego kotla pellet (stan 5) -> docs/flow/tx_taint2_*.json |  |  |
 | `verify_crc.py` | Weryfikacja trailera: STM32 HW CRC (poly 0x04C11DB7, init 0xFFFFFFFF, slowa LE, bez odbicia) |  |  |
 | `vt_probe.py` | odczyt vtable obiektu palnika (BO+0/4/8) |  |  |
 | `wyciagnij_bitmapy.py` | Eksport bitmap TouchGFX z FW2213TK: tablica BitmapData @0x08064450 (188 wpisow x 20 B): |  |  |

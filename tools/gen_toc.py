@@ -28,6 +28,7 @@ COLLAPSE = {
 GROUP = [(re.compile(r'^docs/bm_\d+\.json$'), 'docs/bm_*.json', 'opis bitmap per ekran (id bitmapy → plik, rozmiar, użycie) – `docs/EKRANY_ZASOBY.md`')]
 
 RECZNE = {
+    'docs/flow/tx_taint2_bufor_all.json': 'jak tx_taint2_*, scenariusz z buforem (modul 0x45 + 0x2107=1): zaburzenia TPDO/SDO -> ramki TX',
     'tools/tx_taint2.py': 'emulacja (fork): skazenie roznicowe wejscie (TPDO/SDO) -> ramki TX w scenariuszu pracujacego kotla pellet (stan 5) -> docs/flow/tx_taint2_*.json',
     'docs/flow/tx_taint2_tpdo.json': 'zaburzenia slow TPDO 0x56 -> zmienione ramki TX/bajty (kociol pracuje)',
     'docs/flow/tx_taint2_sdo.json': 'zapisy SDO (min/max) parametrow -> zmienione ramki TX/bajty (kociol pracuje)',
