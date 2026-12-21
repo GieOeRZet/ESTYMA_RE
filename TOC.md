@@ -351,7 +351,7 @@ macierz pokrycia RE: podsystemy × funkcje/parametry/alarmy, lista luk (generowa
 - [3. Parametry (655)](docs/MACIERZ_POKRYCIA.md#3-parametry-655)
   - [3a. Czytane przez logikę, nieopisane kanonicznie – lista luk](docs/MACIERZ_POKRYCIA.md#3a-czytane-przez-logikę-nieopisane-kanonicznie--lista-luk)
 - [4. Alarmy (tabela zbiorcza `ALARMY.md`)](docs/MACIERZ_POKRYCIA.md#4-alarmy-tabela-zbiorcza-alarmymd)
-- [5. Co zostaje (stan na koniec rundy 89)](docs/MACIERZ_POKRYCIA.md#5-co-zostaje-stan-na-koniec-rundy-89)
+- [5. Co zostaje (stan na rundę 92)](docs/MACIERZ_POKRYCIA.md#5-co-zostaje-stan-na-rundę-92)
 
 ### `docs/MAPA_POL_OBIEKTOW.md`
 mapa pól obiektów (BO+offset → parametr/znaczenie) — 195 linii
@@ -431,6 +431,16 @@ statyczny katalog 1353 funkcji (rozmiar, callees, stringi, peryferia) i mapa per
 
 ### `docs/PINY.md`
 mapa pinów MCU z konfiguracji GPIO (AF, kierunki) — 88 linii
+
+### `docs/PLAN_TESTOW_SPRZET.md`
+plan testów na sprzęcie: fazy A (podsłuch) – D (cykl zamknięty), kryteria, otwarte pytania [Ś]/[N] — 66 linii
+- [0. Wymagania i decyzje (do ustalenia z Tobą)](docs/PLAN_TESTOW_SPRZET.md#0-wymagania-i-decyzje-do-ustalenia-z-tobą)
+- [Faza A – podsłuch pasywny (oryginalny panel steruje, my tylko słuchamy)](docs/PLAN_TESTOW_SPRZET.md#faza-a--podsłuch-pasywny-oryginalny-panel-steruje-my-tylko-słuchamy)
+- [Faza B – odczyt aktywny przez magistralę (po A, tylko SDO *read*, tylko na kotle w stanie 0 lub przy zgodzie)](docs/PLAN_TESTOW_SPRZET.md#faza-b--odczyt-aktywny-przez-magistralę-po-a-tylko-sdo-read-tylko-na-kotle-w-stanie-0-lub-przy-zgodzie)
+- [Faza C – stół z zamiennikiem (dopiero po A/B; bez oryginalnego panelu; kocioł w stanie 0 lub same moduły na stole)](docs/PLAN_TESTOW_SPRZET.md#faza-c--stół-z-zamiennikiem-dopiero-po-ab-bez-oryginalnego-panelu-kocioł-w-stanie-0-lub-same-moduły-na-stole)
+- [Faza D – pełny cykl zamknięty (po C, nadzór człowieka, STB sprawny)](docs/PLAN_TESTOW_SPRZET.md#faza-d--pełny-cykl-zamknięty-po-c-nadzór-człowieka-stb-sprawny)
+- [Kolejność i kryteria przejścia](docs/PLAN_TESTOW_SPRZET.md#kolejność-i-kryteria-przejścia)
+- [Co mogę zrobić bez sprzętu przed testami (przygotowanie)](docs/PLAN_TESTOW_SPRZET.md#co-mogę-zrobić-bez-sprzętu-przed-testami-przygotowanie)
 
 ### `docs/PRESETY_MODELI.md`
 23 presety modeli kotłów (zestawy nastaw), m.in. 180 Draco Bio Compact — 21 linii
@@ -1197,6 +1207,7 @@ Dla plików danych: **tworzy/czyta** = skrypty w `tools/`, **cytowany w** = doku
 | `PARAMETRY_MARTWE.md` | parametry czytane / nieczytane (hooki + analiza statyczna v2, r.88) |  |  |
 | `PERYFERIA.md` | statyczny katalog 1353 funkcji (rozmiar, callees, stringi, peryferia) i mapa peryferiów |  |  |
 | `PINY.md` | mapa pinów MCU z konfiguracji GPIO (AF, kierunki) |  |  |
+| `PLAN_TESTOW_SPRZET.md` | plan testów na sprzęcie: fazy A (podsłuch) – D (cykl zamknięty), kryteria, otwarte pytania [Ś]/[N] |  |  |
 | `PRESETY_MODELI.md` | 23 presety modeli kotłów (zestawy nastaw), m.in. 180 Draco Bio Compact |  |  |
 | `PROMPTY_GUI_PER_EKRAN.md` | osobne prompty dla Gemini na każdy ekran GUI + wspólny wstęp stylu |  |  |
 | `PROTOKOL_CAN.md` | protokół CAN: SDO, PDO, moduły, mapa wejść/wyjść, heartbeat |  |  |
@@ -1291,7 +1302,7 @@ Dla plików danych: **tworzy/czyta** = skrypty w `tools/`, **cytowany w** = doku
 ### `docs/flow/`
 | plik | adnotacja | tworzy/czyta | cytowany w |
 |---|---|---|---|
-| `cascade.json` | wynik tools/cascade.py | cascade.py, flow_graph.py | docs/FLOW_GRAF.md, docs/MAPA_SYSTEMU.md, docs/PSEUDOKOD_STEROWNIKA.md |
+| `cascade.json` | wynik tools/cascade.py | cascade.py, flow_graph.py | docs/FLOW_GRAF.md, docs/MAPA_SYSTEMU.md, docs/PLAN_TESTOW_SPRZET.md, docs/PSEUDOKOD_STEROWNIKA.md |
 | `flow_graph.json` | dane grafu funkcjonalnego (przeplyw podsystemow, RX, TX, testy wyjsc) | flow_graph.py | docs/FLOW_GRAF.md |
 | `mix_solar.json` | wynik tools/mix_solar.py (przebiegi 0x240/0x256/0x445 + sonda parametrów) | flow_graph.py, mix_solar.py | docs/FLOW_GRAF.md |
 | `rx_readers.json` | odczyty adresow zapisanych przez RX per funkcja (normalna praca, 6 s) | flow_graph.py, rx_readers.py |  |

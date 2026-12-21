@@ -179,9 +179,9 @@ for c, t, last in rows:
 L.append('')
 
 # ---------- 6. podsumowanie luk ----------
-L += ['## 5. Co zostaje (stan na koniec rundy 89)', '',
+L += ['## 5. Co zostaje (stan na rundę 92)', '',
       '**Z kodu (bez kotła):** zob. §1 (największe nieopisane funkcje), §2 (parametry czytane w handlerach, nieopisane w §3), §3a (parametry czytane, nieopisane w ogóle). '
       'Otwarte konkretne pytania: `AUDYT_SPOJNOSCI.md` §C (C6, C7).', '',
-      '**Wymaga podsłuchu / sprzętu** (kod tego nie rozstrzyga): które z trzech sterowań dmuchawy jest fizycznie użyte (0x201 / 0x556 / 0x356); rozbieżność odczytu u8 przez SDO (256+v vs 0..255); znaczenie nieudokumentowanych słów PDO modułu IO BIG; heartbeat i okresowy ruch modułów; zachowanie przy utracie modułu na żywym obiegu; przebiegi czasowe na realnym kotle (czas stanów 1/2/7, moc %, dmuchawa) do porównania z modelem.', '']
+      '**Wymaga podsłuchu / sprzętu** (kod tego nie rozstrzyga; procedury: `PLAN_TESTOW_SPRZET.md`): które z trzech sterowań dmuchawy jest fizycznie użyte (0x201 / 0x556 / 0x356); rozbieżność odczytu u8 przez SDO (256+v vs 0..255); znaczenie nieudokumentowanych słów PDO modułu IO BIG; heartbeat i okresowy ruch modułów; zachowanie przy utracie modułu na żywym obiegu; przebiegi czasowe na realnym kotle (czas stanów 1/2/7, moc %, dmuchawa) do porównania z modelem.', '']
 open('docs/MACIERZ_POKRYCIA.md', 'w', encoding='utf-8').write('\n'.join(L) + '\n')
 print('OK', tot, dict(cls), len(rd_nodesc))

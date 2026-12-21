@@ -90,9 +90,9 @@ Wiersze: 32; wg kolumny „pewność”: W kod: 28, Ś: 3, inne: 1. Alarmy z ozn
 - 150 Magazyn paliwa: brak paliwa / czujnik ma — pewność: W (runda 86: 5 cykli → 260 s)
 - 201 Uszkodzenie dmuchawy palnika — pewność: W (runda 87, pellet: HALL=1, 0 obr./min w stanie 7
 
-## 5. Co zostaje (stan na koniec rundy 89)
+## 5. Co zostaje (stan na rundę 92)
 
 **Z kodu (bez kotła):** zob. §1 (największe nieopisane funkcje), §2 (parametry czytane w handlerach, nieopisane w §3), §3a (parametry czytane, nieopisane w ogóle). Otwarte konkretne pytania: `AUDYT_SPOJNOSCI.md` §C (C6, C7).
 
-**Wymaga podsłuchu / sprzętu** (kod tego nie rozstrzyga): które z trzech sterowań dmuchawy jest fizycznie użyte (0x201 / 0x556 / 0x356); rozbieżność odczytu u8 przez SDO (256+v vs 0..255); znaczenie nieudokumentowanych słów PDO modułu IO BIG; heartbeat i okresowy ruch modułów; zachowanie przy utracie modułu na żywym obiegu; przebiegi czasowe na realnym kotle (czas stanów 1/2/7, moc %, dmuchawa) do porównania z modelem.
+**Wymaga podsłuchu / sprzętu** (kod tego nie rozstrzyga; procedury: `PLAN_TESTOW_SPRZET.md`): które z trzech sterowań dmuchawy jest fizycznie użyte (0x201 / 0x556 / 0x356); rozbieżność odczytu u8 przez SDO (256+v vs 0..255); znaczenie nieudokumentowanych słów PDO modułu IO BIG; heartbeat i okresowy ruch modułów; zachowanie przy utracie modułu na żywym obiegu; przebiegi czasowe na realnym kotle (czas stanów 1/2/7, moc %, dmuchawa) do porównania z modelem.
 
