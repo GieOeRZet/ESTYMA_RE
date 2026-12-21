@@ -57,8 +57,8 @@ flowchart LR
   nBufor -->|1| nPalnik
   nPodajniki_paliwo -->|1| nPalnik
   nBufor -->|1| nPodajniki_paliwo
-  nCWU -->|1| nKocioł
   nAutokonfig_wyj_wykonawcze -->|1| nKocioł
+  nCWU -->|1| nKocioł
   nRTC___czas___pomocnicze -->|1| nAutokonfig_wyj_wykonawcze
   nCAN_RX_dekodery -->|1| nHAL_RTC
   nHAL_RTC -->|1| nCWU
@@ -264,7 +264,7 @@ Zmiana jednego słowa TPDO (500 → 1500) w rozgrzanej symulacji i porównanie w
 
 ## 7. Strona wyjść: zaburzenie wejścia → ramka TX/bajt → wyjście fizyczne (kocioł pellet pracujący, stan 5) [W, emulacja]
 
-Scenariusz bazowy: pellet, stan 5 (modulacja), płomień, kocioł 65 °C, IO BIG 0x56 obecny (`tools/tx_taint2.py`; rozgrzewka jak `pellet_cycle.py`). `fork()` na dzieci, każde stosuje **jedno** zaburzenie (słowo TPDO 0x2D6/0x3D6/0x4D6 albo zapis SDO min/max parametru) i pracuje 6 s; porównuję ładunki wszystkich ramek TX z dzieckiem-bazą. Scenariusz „bufor” dodaje moduł 0x45 (bufor T1/góra/dół, solar) i `0x2107` = 1; wiersze tego scenariusza pokazuję **tylko gdy różnią się** od pellet-bazy. **Wynik: ramki bazowe obu scenariuszy są identyczne** (pompa bufora dzieli bit 0x256 B0 0x10 z pompą CWU; bufor działa na zapotrzebowanie `0x2211` = 85 i żądanie mocy, nie na osobne wyjście). Scenariusz „CO1–4”: `0x2105`=4, `0x3502`=1, programy CO 0x2064–0x2067 = 3, węzeł 0x40 z temperaturami 30 °C; **ramki bazowe się różnią**: pompa CO2 = 0x256 B1 0x04, pompa CO3 = 0x340 B2 0x01, pompa CO4 = 0x440 B0 0x01 (włączone). Mapa parametrów per obwód: program CO2/3/4 (`0x2065`/`0x2066`/`0x2067`) → 0x256 B1 / 0x340 B2 / 0x440 B0; „Min CH temp for pump” (`0x22ea`/`0x22eb`/`0x22ec`) → te same pompy; typ czujnika pokojowego (`0x22a2`/`0x22a3`) → CO2/CO3. Mieszacze CO3/4 (0x240 B0) w tej bazie nie ruszają (temperatura zasilania blisko zadanej). Solar nadal tylko z testu §4 i TPDO 0x3C5 [Ś].
+Scenariusz bazowy: pellet, stan 5 (modulacja), płomień, kocioł 65 °C, IO BIG 0x56 obecny (`tools/tx_taint2.py`; rozgrzewka jak `pellet_cycle.py`). `fork()` na dzieci, każde stosuje **jedno** zaburzenie (słowo TPDO 0x2D6/0x3D6/0x4D6 albo zapis SDO min/max parametru) i pracuje 6 s; porównuję ładunki wszystkich ramek TX z dzieckiem-bazą. Scenariusz „bufor” dodaje moduł 0x45 (bufor T1/góra/dół, solar) i `0x2107` = 1; wiersze tego scenariusza pokazuję **tylko gdy różnią się** od pellet-bazy. **Wynik: ramki bazowe obu scenariuszy są identyczne** (pompa bufora dzieli bit 0x256 B0 0x10 z pompą CWU; bufor działa na zapotrzebowanie `0x2211` = 85 i żądanie mocy, nie na osobne wyjście). Scenariusz „CO1–4”: `0x2105`=4, `0x3502`=1, programy CO 0x2064–0x2067 = 3, węzeł 0x40 z temperaturami 30 °C; **ramki bazowe się różnią**: pompa CO2 = 0x256 B1 0x04, pompa CO3 = 0x340 B2 0x01, pompa CO4 = 0x440 B0 0x01 (włączone). Mapa parametrów per obwód: program CO2/3/4 (`0x2065`/`0x2066`/`0x2067`) → 0x256 B1 / 0x340 B2 / 0x440 B0; „Min CH temp for pump” (`0x22ea`/`0x22eb`/`0x22ec`) → te same pompy; typ czujnika pokojowego (`0x22a2`/`0x22a3`) → CO2/CO3. Mieszacze CO3/4 (0x240 B0) w tej bazie stoją w kierunku A (zasilanie zimne); dynamika mieszaczy i solara: §7b.
 
 | scenariusz | zaburzenie | zmienione ramki → bajty | wyjście (PSEUDOKOD §15) |
 |---|---|---|---|
@@ -341,11 +341,39 @@ Scenariusz bazowy: pellet, stan 5 (modulacja), płomień, kocioł 65 °C, IO BIG
 | pellet stan 5 | TPDO `0x3d6` słowo 0x3 = 896 | 0x256: B1 | mieszacz CO2, pompa CO2, ruszt, zapalarka (B1 0x02..0x20) |
 | pellet stan 5 | TPDO `0x3d6` słowo 0x3 = 4000 | 0x256: B1 | mieszacz CO2, pompa CO2, ruszt, zapalarka (B1 0x02..0x20) |
 
+## 7b. Mieszacze CO1–4 i solar: temperatura wejściowa → impulsy/bity wyjść [W, emulacja]
+
+Scenariusz: pellet stan 5 + CO1–4 (`0x2105`=4, `0x3502`=1, programy 3) + bufor/solar (`0x2107`=`0x2108`=1) + czujniki zasilania mieszaczy `0x22A5..A8`=1; węzły 0x40, 0x45, 0x56 z heartbeatem (`tools/mix_solar.py`, `docs/flow/mix_solar.json`; próbka co 1 s, widoczne tylko zmiany).
+
+**Mieszacze** – wejście: temperatura zasilania obiegu (parametr `0x4001..4004`; słowa: CO1 `0x2D6` w1, CO2 `0x3D6` w3, CO3/CO4 węzeł 0x40 `0x2C0..0x4C0`). Wyjście: dwa bity kierunku na mieszacz.
+
+| obieg | kierunek A (zasilanie za zimne → „otwieraj”) | kierunek B (za gorące → „zamykaj”) |
+|---|---|---|
+| CO1 | 0x256 B0 0x04 | 0x256 B0 0x08 |
+| CO2 | 0x256 B0 0x40 | 0x256 B1 0x02 |
+| CO3 | 0x240 B0 0x08 | 0x240 B0 0x10 |
+| CO4 | 0x240 B0 0x20 | 0x240 B0 0x40 |
+
+Zasilanie 11,7 °C (zimne, poniżej celu 60 °C): wszystkie kierunki A włączone **ciągle** (0x240 B0 = 0x28, 0x256 B0 = 0x76), brak impulsów B. Zasilanie 59,4 °C (blisko/ponad celem): A wyłączone, **impulsy kierunku B** co **31 s** (starty w s 19, 50, 80), czas impulsu zależny od odchyłki (8 s → 16 s) – zgodnie z §7 PSEUDOKOD (impuls = |dT|·czas_otwarcia/1000, okres 31 s); w czasie impulsu 0x240 B0 = 0x50, 0x256 B0 = 0x3A, B1 = 0x06.
+
+**Solar** – wejście: węzeł 0x45 TPDO3 `0x3C5`: w1 = T1 kolektor (`0x2109`), w2 = T2 zasobnik (`0x2102`), w3 = T3 (`0x2103`). Wyjście: 0x445 B2 0x01 = pompa solarna (B6 0x01 stałe w tym scenariuszu [N]).
+
+| test | T1 / T2 [°C] | 0x445 | status `0x3120` | moc `0x2101` |
+|---|---|---|---|---|
+| baza | T1 73,3 / T2 28,2 | s0:B2=1 | 1 | 9383 |
+| solar_T1>T2 | T1 73,3 / T2 28,2 (kolektor gorętszy) | s0:B2=1 | 1 | 9383 |
+| solar_T1<T2 | T1 17,1 / T2 37,3 | s0:B2=1 → s7:B2=0 | 0 | 0 |
+| solar_zasobnik>80_T1<T2 | T1 55,5 / T2 65,8 | s0:B2=1 → s12:B2=0 | 0 | 0 |
+| solar_mroz | T1 −30,3 / T2 28,2 | s0:B2=1 → s5:B2=0 → s43:B2=1 | 3 | 0 |
+
+Wnioski: (1) T1 > T2 + 10·`0x3116` → pompa ON, status 1, moc `0x2101` ≈ 9383 [W]; (2) T1 < T2 → pompa OFF po ~7–12 s (filtr/opóźnienie), status 0, moc 0 [W]; (3) mróz (T1 ≈ −30 °C, próg `0x311B`+5) → status 3, pompa ON po ~43 s [W]; (4) statusy 5/7 (T2 > `0x3119` ≥ 70 °C) i 4 (T1 > `0x311A`−10) **nieosiągalne w emulacji**: tablica NTC wejścia obcina odczyt (maks. ≈ 76 °C kolektor, ≈ 66 °C zasobnik) – tylko z kodu (PSEUDOKOD §10) [Ś].
+
+
 ## 6. Ograniczenia i luki grafu
 
 - Przepływ RAM statyczny: rozwiązano 2117 z 10084 dostępów `argN+off` (obiekt znany tylko dla wywołań z `r0=stała` / wejść obiektów; `mov r0,r8` itp. gubi bazę) [Ś].
 - §5b (dynamika zapisów/odczytów) kończy się na polach kanału; skok kanał → parametr domyka §5c (skażenie różnicowe). Hook zapisu RAM na 0x20020000–0x20025000 destabilizuje emulator (Unicorn, derailment ~t=3000 ms), więc **funkcji pośredniczącej** (kto kopiuje pole kanału do parametru) nie znamy z adresu — [N]; znamy tylko zależność wartości [W].
-- §7 (wyjścia) = zależność wartości, nie ścieżka wywołań; niepokryte: bufor/solar/CO2–4/kaskada w scenariuszu bazowym (brak modułów w konfiguracji bazy), więc ich wyjścia znamy tylko z testów §4.
+- §7 (wyjścia) = zależność wartości, nie ścieżka wywołań; bufor, CO2–4, mieszacze i solar pokryte w §7/§7b; **niepokryta: kaskada** oraz statusy solara 4/5/7 (nieosiągalne w emulacji, tylko z kodu).
 - Wywołania wirtualne (`blx rN`, vtable obiektów wyjść `0x08028D68`→`[vtbl+8]`) i kolejka zadań nie są w grafie wywołań; łącznik logika → wyjście idzie przez pole obiektu wyjścia (+6/+8). W zamian §4 daje mapę dynamiczną parametr/wyjście → ramka.
 - Wnioski robocze: (a) wartości z modułów trafiają do pól kanału (`0x2002132x`, `0x20023f7x`…), są czytane przez `0x0801E508` (getter kanału) i publikowane przez `param_push 0x080215F6`; (b) lambda: `0x08073E10` zapisuje `0x371F`, czyta go regulator lambda `0x08073D38`/palnik (PSEUDOKOD „Regulacja lambda”).
 - Następny krok: zapis kanał → parametr przez śledzenie *instrukcji* (hook CODE tylko w oknie jednego ticku) albo statyczne rozwiązanie wskaźnika kanału w `0x0801E508`.

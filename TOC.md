@@ -206,7 +206,7 @@ Emulacja interfejsu (TouchGFX) w Unicorn — 26 linii
 - [Ograniczenia](docs/EMULACJA_GUI.md#ograniczenia)
 
 ### `docs/FLOW_GRAF.md`
-graf funkcjonalny CAN RX -> logika -> TX (Mermaid, tabele, ograniczenia); generowany `tools/flow_graph.py` — 351 linii
+graf funkcjonalny CAN RX -> logika -> TX (Mermaid, tabele, ograniczenia); generowany `tools/flow_graph.py` — 379 linii
 - [1. Podsystemy: przepływ danych (RAM) i wywołań](docs/FLOW_GRAF.md#1-podsystemy-przepływ-danych-ram-i-wywołań)
 - [2. Wejścia CAN → handler → zasięg](docs/FLOW_GRAF.md#2-wejścia-can--handler--zasięg)
 - [3. Wyjścia TX → nadawca → podsystemy powyżej (≤4 poziomy wywołań wstecz)](docs/FLOW_GRAF.md#3-wyjścia-tx--nadawca--podsystemy-powyżej-4-poziomy-wywołań-wstecz)
@@ -215,6 +215,7 @@ graf funkcjonalny CAN RX -> logika -> TX (Mermaid, tabele, ograniczenia); genero
 - [5b. RX → zapis RAM → konsument (dynamicznie, emulacja) [W]](docs/FLOW_GRAF.md#5b-rx--zapis-ram--konsument-dynamicznie-emulacja-w)
 - [5c. Słowo ramki RX → parametr → logika (skażenie różnicowe, emulacja) [W]](docs/FLOW_GRAF.md#5c-słowo-ramki-rx--parametr--logika-skażenie-różnicowe-emulacja-w)
 - [7. Strona wyjść: zaburzenie wejścia → ramka TX/bajt → wyjście fizyczne (kocioł pellet pracujący, stan 5) [W, emulacja]](docs/FLOW_GRAF.md#7-strona-wyjść-zaburzenie-wejścia--ramka-txbajt--wyjście-fizyczne-kocioł-pellet-pracujący-stan-5-w-emulacja)
+- [7b. Mieszacze CO1–4 i solar: temperatura wejściowa → impulsy/bity wyjść [W, emulacja]](docs/FLOW_GRAF.md#7b-mieszacze-co14-i-solar-temperatura-wejściowa--impulsybity-wyjść-w-emulacja)
 - [6. Ograniczenia i luki grafu](docs/FLOW_GRAF.md#6-ograniczenia-i-luki-grafu)
 
 ### `docs/FUNKCJE.md`
