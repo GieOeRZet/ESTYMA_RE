@@ -176,6 +176,66 @@ for cob, d in CH.items():
         sb = S(int(f, 16))
         if sb and sb not in SKIP_SUBS and int(f, 16) != 0x08072c94: txsub[txgrp(cob)][sb] += 1
 G['tx_podsystemy'] = {k: dict(v) for k, v in txsub.items()}; G['tx_testy'] = CT
+# --- RX dynamicznie: COB -> zapis RAM (rx_writes) -> odczyt (rx_readers)
+RW = json.load(open('docs/flow/rx_writes.json')); RRd = json.load(open('docs/flow/rx_readers.json'))
+def rxclass(cob):
+    v = int(cob, 16); n = v & 0x7f if v >= 0x580 else v & 0xff
+    if v >= 0x700: return 'heartbeat 0x70x'
+    if v >= 0x580: return 'obecność 0x58x'
+    if 0x240 <= v < 0x258: return 'obecność panelu 0x24x'
+    n &= 0x7f if n >= 0xC0 else 0xff
+    n = {0xC0: 0, 0xD0: 0}.get(n, n)
+    n = (v & 0xff) - 0x80 if (v & 0xff) >= 0xC0 else (v & 0xff)
+    if 0x40 <= n <= 0x47: return f'CAN IO {n-0x40}'
+    if 0x48 <= n <= 0x4C: return 'czujniki radiowe 0x48-4C'
+    if n == 0x50: return 'moduł lambda 0x50'
+    if n in (0x54, 0x55): return 'przepływomierze 0x54/55'
+    if n in (0x56, 0x57): return 'IO BIG 0x56/57'
+    if n == 0x5b: return 'radio gateway 0x5B'
+    if 0x64 <= n <= 0x67: return 'VIDE ROOM 0x64-67'
+    if n in (0x6f, 0x70, 0x71): return 'SLAVE 0x6F-71'
+    if n in (0x78,) or 0x7a <= n <= 0x7f: return 'CAN IO Mini 0x78,7A-7F'
+    return f'inne {cob}'
+RXD = collections.defaultdict(lambda: {'cob': set(), 'writers': collections.Counter(), 'addr': {}})
+for cob, d in RW.items():
+    c = rxclass(cob)
+    for a, e in d.items():
+        if int(a, 16) < 0x20014000: continue
+        r = RXD[c]; r['cob'].add(cob)
+        for f in e['fn']: r['writers'][f] += 1
+        r['addr'][a] = e['size']
+RXUP = {}; DERIVED = {}
+RXFLOW = collections.defaultdict(collections.Counter)   # klasa -> podsystem czytajacy -> adresy
+RXREAD = {}
+for c, r in RXD.items():
+    wr = set(r['writers']); consumers = collections.defaultdict(set)
+    for a, sz in r['addr'].items():
+        for k in range(sz):
+            for f, n in RRd.get(f'0x{int(a,16)+k:08x}', {}).items():
+                if f in wr or int(f, 16) in (0x08073b80, 0x08025328): continue   # sam handler/dyspozytor
+                consumers[f].add(a)
+    for f, ads in consumers.items():
+        sb = S(int(f, 16))
+        if sb and sb not in SKIP_SUBS: RXFLOW[c][sb] += len(ads)
+    UPS = collections.Counter()
+    for f in consumers:
+        if int(f, 16) in (0x080215f6,): continue
+        for u in up(int(f, 16), 2) - {int(f, 16)}:
+            sb = S(u)
+            if sb and sb not in SKIP_SUBS and sb != 'Kanały CAN IO' and sb != 'CAN RX dekodery': UPS[sb] += 1
+    # hop 2: konsument zapisuje parametr (static_param_access W) -> kto go czyta (R) = logika za polem pochodnym [Ś]
+    DER = collections.Counter(); DP = set()
+    for f in consumers:
+        fa = f'0x{int(f,16):08X}'
+        for pid, v in SPA.items():
+            if any(x[0].upper() == fa and x[3] == 'W' for x in v):
+                DP.add(pid)
+                for sb in PR.get(pid, ()):
+                    if sb not in SKIP_SUBS: DER[sb] += 1
+    DERIVED[c] = {'pid': sorted(DP)[:12], 'podsystemy': dict(DER.most_common(6))}
+    RXUP[c] = dict(UPS.most_common(6))
+    RXREAD[c] = {f: len(a) for f, a in sorted(consumers.items(), key=lambda x: -len(x[1]))[:6]}
+G['rx_dynamic'] = {c: {'cob': sorted(r['cob']), 'handlery': dict(r['writers']), 'adresy': len(r['addr']), 'konsumenci_podsystemy': dict(RXFLOW[c]), 'konsumenci_funkcje': RXREAD[c], 'logika_za_konsumentem': RXUP[c], 'pochodne': DERIVED[c]} for c, r in RXD.items()}
 json.dump(G, open('docs/flow/flow_graph.json', 'w'), indent=1, ensure_ascii=False)
 L += ['', '## 4. Wyjścia fizyczne: parametr testowy → ramka TX → nadawca [W, emulacja]', '',
       'Wymuszenie „… test” = 2 (ON) w emulatorze; kolumna „zmieniona ramka” to COB-ID, którego zawartość się zmieniła względem bazy (`tools/tx_chains_tests.py`). Zgodne z PSEUDOKOD §15. Brak zmian = wyjście nie reaguje w spoczynku/bez wymaganej konfiguracji.', '',
@@ -185,10 +245,21 @@ for t, d in CT.items():
 L += ['', '## 5. Podsystemy logiki → grupy TX (stos wywołań w CanSend, stan jałowy) [W]', '', '```mermaid', 'flowchart LR']
 for g, v in sorted(txsub.items()):
     for sb, n in v.items(): L.append(f'  {mid(sb)}["{sb}"] --> {mid(g)}["{g}"]')
+L += ['```', '', '## 5b. RX → zapis RAM → konsument (dynamicznie, emulacja) [W]', '',
+      'Handler zapisuje pola RAM (hook zapisu podczas obslugi ramki; wartosci rozne od poprzednich), a konsument to funkcja czytajaca te adresy w normalnej pracy (hook odczytu 6 s, `tools/rx_trace.py`, `tools/rx_readers.py`). Pominieto samego handlera i dyspozytor. Konsument = *odczyt* adresu — nie dowodzi wplywu na sterowanie, ale wskazuje, gdzie sygnal jest uzywany.', '',
+      '| klasa RX | COB-ID | handler (pisze) | zapisanych slow | podsystemy-konsumenci (adresow) | top konsumenci (fn: adresow) | logika wołająca konsumentów (≤2 wywołania wstecz) | parametry zapisane przez konsumentów → czytający podsystemy [Ś] |', '|---|---|---|---|---|---|---|---|']
+for c, v in sorted(G['rx_dynamic'].items()):
+    cb = v['cob']; cs = f'{cb[0]}..{cb[-1]} ({len(cb)})' if len(cb) > 2 else ', '.join(cb)
+    L.append(f"| {c} | {cs} | {', '.join(f'`{h}`' for h in list(v['handlery'])[:2])} | {v['adresy']} | {', '.join(f'{k} ({n})' for k, n in sorted(v['konsumenci_podsystemy'].items(), key=lambda x: -x[1])[:5]) or '—'} | {', '.join(f'`{f}`:{n}' for f, n in list(v['konsumenci_funkcje'].items())[:3])} | {', '.join(f'{k} ({n})' for k, n in v['logika_za_konsumentem'].items()) or '—'} | {', '.join(v['pochodne']['pid'][:5])} → {', '.join(f'{k} ({n})' for k, n in v['pochodne']['podsystemy'].items()) or '—'} |")
+L += ['', '```mermaid', 'flowchart LR']
+for c, v in sorted(G['rx_dynamic'].items()):
+    for sb, n in sorted(v['konsumenci_podsystemy'].items(), key=lambda x: -x[1])[:4]:
+        L.append(f'  {mid("RX "+c)}["RX {c}"] -->|{n}| {mid(sb)}["{sb}"]')
 L += ['```', '', '## 6. Ograniczenia i luki grafu', '',
-      f'- Przepływ RAM: rozwiązano {NOBJ} z {sum(1 for a in acc if a[3]=="a0")} dostępów `argN+off` (obiekt znany tylko dla wywołań z `r0=stała` / wejść obiektów; `mov r0,r8` itp. gubi bazę) — **większość krawędzi dane-wewnątrz-obiektu brakuje** [Ś].',
-      '- Wywołania wirtualne (`blx rN`, vtable obiektów wyjść `0x08028D68`→`[vtbl+8]`) i kolejka zadań nie są w grafie wywołań; łącznik logika → wyjście idzie przez pole obiektu wyjścia (+6/+8), którego statyka nie śledzi. W zamian §4 daje mapę dynamiczną parametr/wyjście → ramka.',
-      '- Handlery RX: zasięg liczony tylko po bezpośrednich `bl` (≤3), bez dekoderów wołanych przez tablicę; kolumna „PID zapisane” pusta, bo zapisy są przez wskaźnik po obiekcie węzła.',
-      '- Następny krok (jeśli zgoda): śledzenie dynamiczne wskaźników (hook na każdy `str` do RAM obiektów w teście ramki) zamiast statyki — daje pełny RX → pole RAM → konsument.']
+      f'- Przepływ RAM statyczny: rozwiązano {NOBJ} z {sum(1 for a in acc if a[3]=="a0")} dostępów `argN+off` (obiekt znany tylko dla wywołań z `r0=stała` / wejść obiektów; `mov r0,r8` itp. gubi bazę) [Ś].',
+      '- §5b (dynamika) łączy ramkę RX z polami kanału modułu i ich czytelnikami, ale **nie dochodzi do logiki sterującej**: kolejny skok (getter kanału `0x0801E508` → zapis parametru typu `0x2001` Boiler temp → odczyt przez kocioł `0x08068A68`) idzie zapisem przez wskaźnik; statyka go nie widzi (`0x2001` ma tylko odczyty), a hook zapisu RAM na obszarze parametrów **destabilizuje emulator** (Unicorn: derailment ~t=3000 ms przy jakimkolwiek hooku MEM_WRITE w 0x20020000–0x20025000, także pustym). Łącznik kanał → parametr jest więc luką [N].',
+      '- Wywołania wirtualne (`blx rN`, vtable obiektów wyjść `0x08028D68`→`[vtbl+8]`) i kolejka zadań nie są w grafie wywołań; łącznik logika → wyjście idzie przez pole obiektu wyjścia (+6/+8). W zamian §4 daje mapę dynamiczną parametr/wyjście → ramka.',
+      '- Wnioski robocze: (a) wartości z modułów trafiają do pól kanału (`0x2002132x`, `0x20023f7x`…), są czytane przez `0x0801E508` (getter kanału) i publikowane przez `param_push 0x080215F6`; (b) lambda: `0x08073E10` zapisuje `0x371F`, czyta go regulator lambda `0x08073D38`/palnik (PSEUDOKOD „Regulacja lambda”).',
+      '- Następny krok: zapis kanał → parametr przez śledzenie *instrukcji* (hook CODE tylko w oknie jednego ticku) albo statyczne rozwiązanie wskaźnika kanału w `0x0801E508`.']
 open('docs/FLOW_GRAF.md', 'w', encoding='utf-8').write('\n'.join(L) + '\n')
 print('a0 rozwiazane', NOBJ, '/', sum(1 for a in acc if a[3]=='a0')); print('flow', len(flow), 'call', len(cflow), 'rx', sum(1 for r in RX if r['handler']), 'txgrp', len(txrows))

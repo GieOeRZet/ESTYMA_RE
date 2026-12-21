@@ -52,8 +52,8 @@ flowchart LR
   nAlarmy -->|1| nKocioł
   nDmuchawa_PID -->|1| nKanały_CAN_IO
   nWyjścia_dwustanowe -->|1| nCWU
-  nWyjścia_dwustanowe -->|1| nPodajniki_paliwo
   nPodajniki_paliwo -->|1| nPalnik
+  nWyjścia_dwustanowe -->|1| nPodajniki_paliwo
   nCWU -->|1| nKocioł
   nAutokonfig_wyj_wykonawcze -->|1| nKocioł
   nRTC___czas___pomocnicze -->|1| nAutokonfig_wyj_wykonawcze
@@ -61,8 +61,8 @@ flowchart LR
   nHAL_RTC -->|1| nCWU
   nReszta_0x0807x -->|1| nHAL_RTC
   nMagazyn_zewn__wymiennik["Magazyn zewn./wymiennik"]
-  nCWU -->|1| nMagazyn_zewn__wymiennik
   nMagazyn_zewn__wymiennik -->|1| nCWU
+  nCWU -->|1| nMagazyn_zewn__wymiennik
   nCWU -->|1| nAutokonfig_wyj_wykonawcze
   nCAN_RX_dekodery -->|1| nReszta_0x0807x
   nReszta_0x0807x -->|1| nMagazyn_zewn__wymiennik
@@ -150,9 +150,54 @@ flowchart LR
   nKanały_CAN_IO["Kanały CAN IO"] --> ninne_0x6xx["inne 0x6xx"]
 ```
 
+## 5b. RX → zapis RAM → konsument (dynamicznie, emulacja) [W]
+
+Handler zapisuje pola RAM (hook zapisu podczas obslugi ramki; wartosci rozne od poprzednich), a konsument to funkcja czytajaca te adresy w normalnej pracy (hook odczytu 6 s, `tools/rx_trace.py`, `tools/rx_readers.py`). Pominieto samego handlera i dyspozytor. Konsument = *odczyt* adresu — nie dowodzi wplywu na sterowanie, ale wskazuje, gdzie sygnal jest uzywany.
+
+| klasa RX | COB-ID | handler (pisze) | zapisanych slow | podsystemy-konsumenci (adresow) | top konsumenci (fn: adresow) | logika wołająca konsumentów (≤2 wywołania wstecz) | parametry zapisane przez konsumentów → czytający podsystemy [Ś] |
+|---|---|---|---|---|---|---|---|
+| CAN IO 0 | 0x1c0..0x4c0 (4) | `0x0801e2d2`, `0x08025328` | 42 | Kanały CAN IO (7) | `0x0801e508`:6, `0x080215f6`:2, `0x0801e878`:1 | — |  → — |
+| CAN IO 1 | 0x1c1..0x4c1 (4) | `0x0801e2d2`, `0x08025328` | 42 | Kanały CAN IO (1) | `0x080215f6`:2, `0x0801e878`:1 | — |  → — |
+| CAN IO 2 | 0x1c2..0x4c2 (4) | `0x0801e2d2`, `0x08025328` | 42 | Kanały CAN IO (1) | `0x080215f6`:2, `0x0801e878`:1 | — |  → — |
+| CAN IO 3 | 0x1c3..0x4c3 (4) | `0x0801e2d2`, `0x08025328` | 42 | Kanały CAN IO (1) | `0x080215f6`:2, `0x0801e878`:1 | — |  → — |
+| CAN IO 4 | 0x1c4..0x4c4 (4) | `0x0801e2d2`, `0x08025328` | 42 | Kanały CAN IO (1) | `0x080215f6`:2, `0x0801e878`:1 | — |  → — |
+| CAN IO 5 | 0x1c5..0x4c5 (4) | `0x0801e2d2`, `0x08025328` | 42 | Kanały CAN IO (11) | `0x0801e508`:10, `0x080215f6`:2, `0x0801e878`:1 | — |  → — |
+| CAN IO 6 | 0x1c6..0x4c6 (4) | `0x0801e2d2`, `0x08025328` | 42 | Kanały CAN IO (14) | `0x0801e508`:13, `0x080215f6`:2, `0x0801e878`:1 | — |  → — |
+| CAN IO 7 | 0x1c7..0x4c7 (4) | `0x0801e2d2`, `0x08025328` | 42 | Kanały CAN IO (1) | `0x080215f6`:2, `0x0801e878`:1 | — |  → — |
+| CAN IO Mini 0x78,7A-7F | 0x1f8, 0x2f8 | `0x0801dfc6` | 8 | Kanały CAN IO (5) | `0x080215f6`:3, `0x0801e0d0`:3, `0x0801de44`:1 | — |  → — |
+| IO BIG 0x56/57 | 0x1d6..0x4d6 (6) | `0x0801e2d2`, `0x08025328` | 58 | Kanały CAN IO (18) | `0x0801e508`:17, `0x080215f6`:2, `0x0801e878`:1 | — |  → — |
+| SLAVE 0x6F-71 | 0x1ef..0x1f1 (3) | `0x0807369e` | 9 | CWU (6) | `0x08073592`:3, `0x080215f6`:3, `0x08073738`:3 | CWU (1) |  → — |
+| VIDE ROOM 0x64-67 | 0x1e4..0x1e7 (3) | `0x0801feb4` | 12 | Kanały CAN IO (3) | `0x080215f6`:3, `0x0801fea4`:3 | — |  → — |
+| czujniki radiowe 0x48-4C | 0x1c8 | `0x0801f0d0` | 4 | — | `0x080215f6`:3 | — |  → — |
+| moduł lambda 0x50 | 0x1d0, 0x2d0 | `0x08073e10` | 10 | CAN RX dekodery (4) | `0x08073d38`:3, `0x080215f6`:3, `0x08073eaa`:1 | — |  → — |
+| obecność panelu 0x24x | 0x240 | `0x08072a90` | 2 | CWU (1) | `0x080729fc`:1 | — |  → — |
+| przepływomierze 0x54/55 | 0x1d4, 0x2d4 | `0x08073f30` | 7 | CAN RX dekodery (2) | `0x080215f6`:2, `0x08073ecc`:2 | — |  → — |
+| radio gateway 0x5B | 0x1db, 0x2db | `0x08074008` | 7 | CAN RX dekodery (1) | `0x080215f6`:6, `0x08073fd0`:1 | — |  → — |
+
+```mermaid
+flowchart LR
+  nRX_CAN_IO_0["RX CAN IO 0"] -->|7| nKanały_CAN_IO["Kanały CAN IO"]
+  nRX_CAN_IO_1["RX CAN IO 1"] -->|1| nKanały_CAN_IO["Kanały CAN IO"]
+  nRX_CAN_IO_2["RX CAN IO 2"] -->|1| nKanały_CAN_IO["Kanały CAN IO"]
+  nRX_CAN_IO_3["RX CAN IO 3"] -->|1| nKanały_CAN_IO["Kanały CAN IO"]
+  nRX_CAN_IO_4["RX CAN IO 4"] -->|1| nKanały_CAN_IO["Kanały CAN IO"]
+  nRX_CAN_IO_5["RX CAN IO 5"] -->|11| nKanały_CAN_IO["Kanały CAN IO"]
+  nRX_CAN_IO_6["RX CAN IO 6"] -->|14| nKanały_CAN_IO["Kanały CAN IO"]
+  nRX_CAN_IO_7["RX CAN IO 7"] -->|1| nKanały_CAN_IO["Kanały CAN IO"]
+  nRX_CAN_IO_Mini_0x78_7A_7F["RX CAN IO Mini 0x78,7A-7F"] -->|5| nKanały_CAN_IO["Kanały CAN IO"]
+  nRX_IO_BIG_0x56_57["RX IO BIG 0x56/57"] -->|18| nKanały_CAN_IO["Kanały CAN IO"]
+  nRX_SLAVE_0x6F_71["RX SLAVE 0x6F-71"] -->|6| nCWU["CWU"]
+  nRX_VIDE_ROOM_0x64_67["RX VIDE ROOM 0x64-67"] -->|3| nKanały_CAN_IO["Kanały CAN IO"]
+  nRX_moduł_lambda_0x50["RX moduł lambda 0x50"] -->|4| nCAN_RX_dekodery["CAN RX dekodery"]
+  nRX_obecność_panelu_0x24x["RX obecność panelu 0x24x"] -->|1| nCWU["CWU"]
+  nRX_przepływomierze_0x54_55["RX przepływomierze 0x54/55"] -->|2| nCAN_RX_dekodery["CAN RX dekodery"]
+  nRX_radio_gateway_0x5B["RX radio gateway 0x5B"] -->|1| nCAN_RX_dekodery["CAN RX dekodery"]
+```
+
 ## 6. Ograniczenia i luki grafu
 
-- Przepływ RAM: rozwiązano 2117 z 10084 dostępów `argN+off` (obiekt znany tylko dla wywołań z `r0=stała` / wejść obiektów; `mov r0,r8` itp. gubi bazę) — **większość krawędzi dane-wewnątrz-obiektu brakuje** [Ś].
-- Wywołania wirtualne (`blx rN`, vtable obiektów wyjść `0x08028D68`→`[vtbl+8]`) i kolejka zadań nie są w grafie wywołań; łącznik logika → wyjście idzie przez pole obiektu wyjścia (+6/+8), którego statyka nie śledzi. W zamian §4 daje mapę dynamiczną parametr/wyjście → ramka.
-- Handlery RX: zasięg liczony tylko po bezpośrednich `bl` (≤3), bez dekoderów wołanych przez tablicę; kolumna „PID zapisane” pusta, bo zapisy są przez wskaźnik po obiekcie węzła.
-- Następny krok (jeśli zgoda): śledzenie dynamiczne wskaźników (hook na każdy `str` do RAM obiektów w teście ramki) zamiast statyki — daje pełny RX → pole RAM → konsument.
+- Przepływ RAM statyczny: rozwiązano 2117 z 10084 dostępów `argN+off` (obiekt znany tylko dla wywołań z `r0=stała` / wejść obiektów; `mov r0,r8` itp. gubi bazę) [Ś].
+- §5b (dynamika) łączy ramkę RX z polami kanału modułu i ich czytelnikami, ale **nie dochodzi do logiki sterującej**: kolejny skok (getter kanału `0x0801E508` → zapis parametru typu `0x2001` Boiler temp → odczyt przez kocioł `0x08068A68`) idzie zapisem przez wskaźnik; statyka go nie widzi (`0x2001` ma tylko odczyty), a hook zapisu RAM na obszarze parametrów **destabilizuje emulator** (Unicorn: derailment ~t=3000 ms przy jakimkolwiek hooku MEM_WRITE w 0x20020000–0x20025000, także pustym). Łącznik kanał → parametr jest więc luką [N].
+- Wywołania wirtualne (`blx rN`, vtable obiektów wyjść `0x08028D68`→`[vtbl+8]`) i kolejka zadań nie są w grafie wywołań; łącznik logika → wyjście idzie przez pole obiektu wyjścia (+6/+8). W zamian §4 daje mapę dynamiczną parametr/wyjście → ramka.
+- Wnioski robocze: (a) wartości z modułów trafiają do pól kanału (`0x2002132x`, `0x20023f7x`…), są czytane przez `0x0801E508` (getter kanału) i publikowane przez `param_push 0x080215F6`; (b) lambda: `0x08073E10` zapisuje `0x371F`, czyta go regulator lambda `0x08073D38`/palnik (PSEUDOKOD „Regulacja lambda”).
+- Następny krok: zapis kanał → parametr przez śledzenie *instrukcji* (hook CODE tylko w oknie jednego ticku) albo statyczne rozwiązanie wskaźnika kanału w `0x0801E508`.

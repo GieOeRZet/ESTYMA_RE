@@ -521,13 +521,13 @@
    1
   ],
   [
-   "Wyjścia dwustanowe",
    "Podajniki/paliwo",
+   "Palnik",
    1
   ],
   [
+   "Wyjścia dwustanowe",
    "Podajniki/paliwo",
-   "Palnik",
    1
   ],
   [
@@ -561,13 +561,13 @@
    1
   ],
   [
-   "CWU",
    "Magazyn zewn./wymiennik",
+   "CWU",
    1
   ],
   [
-   "Magazyn zewn./wymiennik",
    "CWU",
+   "Magazyn zewn./wymiennik",
    1
   ],
   [
@@ -619,10 +619,10 @@
   "Autokonfig/wyj.wykonawcze -> Przed palnikiem": [
    "0x0005"
   ],
-  "Autokonfig/wyj.wykonawcze -> CWU": [
+  "Autokonfig/wyj.wykonawcze -> Reszta 0x0807x": [
    "0x0005"
   ],
-  "Autokonfig/wyj.wykonawcze -> Reszta 0x0807x": [
+  "Autokonfig/wyj.wykonawcze -> CWU": [
    "0x0005"
   ]
  },
@@ -1163,6 +1163,417 @@
    "0x27e": {
     "0x0801df64": 1,
     "0x08072c94": 1
+   }
+  }
+ },
+ "rx_dynamic": {
+  "CAN IO 0": {
+   "cob": [
+    "0x1c0",
+    "0x2c0",
+    "0x3c0",
+    "0x4c0"
+   ],
+   "handlery": {
+    "0x0801e2d2": 3,
+    "0x08025328": 39
+   },
+   "adresy": 42,
+   "konsumenci_podsystemy": {
+    "Kanały CAN IO": 7
+   },
+   "konsumenci_funkcje": {
+    "0x0801e508": 6,
+    "0x080215f6": 2,
+    "0x0801e878": 1
+   },
+   "logika_za_konsumentem": {},
+   "pochodne": {
+    "pid": [],
+    "podsystemy": {}
+   }
+  },
+  "CAN IO 1": {
+   "cob": [
+    "0x1c1",
+    "0x2c1",
+    "0x3c1",
+    "0x4c1"
+   ],
+   "handlery": {
+    "0x0801e2d2": 3,
+    "0x08025328": 39
+   },
+   "adresy": 42,
+   "konsumenci_podsystemy": {
+    "Kanały CAN IO": 1
+   },
+   "konsumenci_funkcje": {
+    "0x080215f6": 2,
+    "0x0801e878": 1
+   },
+   "logika_za_konsumentem": {},
+   "pochodne": {
+    "pid": [],
+    "podsystemy": {}
+   }
+  },
+  "CAN IO 2": {
+   "cob": [
+    "0x1c2",
+    "0x2c2",
+    "0x3c2",
+    "0x4c2"
+   ],
+   "handlery": {
+    "0x0801e2d2": 3,
+    "0x08025328": 39
+   },
+   "adresy": 42,
+   "konsumenci_podsystemy": {
+    "Kanały CAN IO": 1
+   },
+   "konsumenci_funkcje": {
+    "0x080215f6": 2,
+    "0x0801e878": 1
+   },
+   "logika_za_konsumentem": {},
+   "pochodne": {
+    "pid": [],
+    "podsystemy": {}
+   }
+  },
+  "CAN IO 3": {
+   "cob": [
+    "0x1c3",
+    "0x2c3",
+    "0x3c3",
+    "0x4c3"
+   ],
+   "handlery": {
+    "0x0801e2d2": 3,
+    "0x08025328": 39
+   },
+   "adresy": 42,
+   "konsumenci_podsystemy": {
+    "Kanały CAN IO": 1
+   },
+   "konsumenci_funkcje": {
+    "0x080215f6": 2,
+    "0x0801e878": 1
+   },
+   "logika_za_konsumentem": {},
+   "pochodne": {
+    "pid": [],
+    "podsystemy": {}
+   }
+  },
+  "CAN IO 4": {
+   "cob": [
+    "0x1c4",
+    "0x2c4",
+    "0x3c4",
+    "0x4c4"
+   ],
+   "handlery": {
+    "0x0801e2d2": 3,
+    "0x08025328": 39
+   },
+   "adresy": 42,
+   "konsumenci_podsystemy": {
+    "Kanały CAN IO": 1
+   },
+   "konsumenci_funkcje": {
+    "0x080215f6": 2,
+    "0x0801e878": 1
+   },
+   "logika_za_konsumentem": {},
+   "pochodne": {
+    "pid": [],
+    "podsystemy": {}
+   }
+  },
+  "CAN IO 5": {
+   "cob": [
+    "0x1c5",
+    "0x2c5",
+    "0x3c5",
+    "0x4c5"
+   ],
+   "handlery": {
+    "0x0801e2d2": 3,
+    "0x08025328": 39
+   },
+   "adresy": 42,
+   "konsumenci_podsystemy": {
+    "Kanały CAN IO": 11
+   },
+   "konsumenci_funkcje": {
+    "0x0801e508": 10,
+    "0x080215f6": 2,
+    "0x0801e878": 1
+   },
+   "logika_za_konsumentem": {},
+   "pochodne": {
+    "pid": [],
+    "podsystemy": {}
+   }
+  },
+  "CAN IO 6": {
+   "cob": [
+    "0x1c6",
+    "0x2c6",
+    "0x3c6",
+    "0x4c6"
+   ],
+   "handlery": {
+    "0x0801e2d2": 3,
+    "0x08025328": 39
+   },
+   "adresy": 42,
+   "konsumenci_podsystemy": {
+    "Kanały CAN IO": 14
+   },
+   "konsumenci_funkcje": {
+    "0x0801e508": 13,
+    "0x080215f6": 2,
+    "0x0801e878": 1
+   },
+   "logika_za_konsumentem": {},
+   "pochodne": {
+    "pid": [],
+    "podsystemy": {}
+   }
+  },
+  "CAN IO 7": {
+   "cob": [
+    "0x1c7",
+    "0x2c7",
+    "0x3c7",
+    "0x4c7"
+   ],
+   "handlery": {
+    "0x0801e2d2": 3,
+    "0x08025328": 39
+   },
+   "adresy": 42,
+   "konsumenci_podsystemy": {
+    "Kanały CAN IO": 1
+   },
+   "konsumenci_funkcje": {
+    "0x080215f6": 2,
+    "0x0801e878": 1
+   },
+   "logika_za_konsumentem": {},
+   "pochodne": {
+    "pid": [],
+    "podsystemy": {}
+   }
+  },
+  "czujniki radiowe 0x48-4C": {
+   "cob": [
+    "0x1c8"
+   ],
+   "handlery": {
+    "0x0801f0d0": 4
+   },
+   "adresy": 4,
+   "konsumenci_podsystemy": {},
+   "konsumenci_funkcje": {
+    "0x080215f6": 3
+   },
+   "logika_za_konsumentem": {},
+   "pochodne": {
+    "pid": [],
+    "podsystemy": {}
+   }
+  },
+  "moduł lambda 0x50": {
+   "cob": [
+    "0x1d0",
+    "0x2d0"
+   ],
+   "handlery": {
+    "0x08073e10": 10
+   },
+   "adresy": 10,
+   "konsumenci_podsystemy": {
+    "CAN RX dekodery": 4
+   },
+   "konsumenci_funkcje": {
+    "0x08073d38": 3,
+    "0x080215f6": 3,
+    "0x08073eaa": 1
+   },
+   "logika_za_konsumentem": {},
+   "pochodne": {
+    "pid": [],
+    "podsystemy": {}
+   }
+  },
+  "przepływomierze 0x54/55": {
+   "cob": [
+    "0x1d4",
+    "0x2d4"
+   ],
+   "handlery": {
+    "0x08073f30": 7
+   },
+   "adresy": 7,
+   "konsumenci_podsystemy": {
+    "CAN RX dekodery": 2
+   },
+   "konsumenci_funkcje": {
+    "0x080215f6": 2,
+    "0x08073ecc": 2
+   },
+   "logika_za_konsumentem": {},
+   "pochodne": {
+    "pid": [],
+    "podsystemy": {}
+   }
+  },
+  "IO BIG 0x56/57": {
+   "cob": [
+    "0x1d6",
+    "0x1d7",
+    "0x2d6",
+    "0x2d7",
+    "0x3d6",
+    "0x4d6"
+   ],
+   "handlery": {
+    "0x0801e2d2": 3,
+    "0x08025328": 55
+   },
+   "adresy": 58,
+   "konsumenci_podsystemy": {
+    "Kanały CAN IO": 18
+   },
+   "konsumenci_funkcje": {
+    "0x0801e508": 17,
+    "0x080215f6": 2,
+    "0x0801e878": 1
+   },
+   "logika_za_konsumentem": {},
+   "pochodne": {
+    "pid": [],
+    "podsystemy": {}
+   }
+  },
+  "radio gateway 0x5B": {
+   "cob": [
+    "0x1db",
+    "0x2db"
+   ],
+   "handlery": {
+    "0x08074008": 7
+   },
+   "adresy": 7,
+   "konsumenci_podsystemy": {
+    "CAN RX dekodery": 1
+   },
+   "konsumenci_funkcje": {
+    "0x080215f6": 6,
+    "0x08073fd0": 1
+   },
+   "logika_za_konsumentem": {},
+   "pochodne": {
+    "pid": [],
+    "podsystemy": {}
+   }
+  },
+  "VIDE ROOM 0x64-67": {
+   "cob": [
+    "0x1e4",
+    "0x1e6",
+    "0x1e7"
+   ],
+   "handlery": {
+    "0x0801feb4": 12
+   },
+   "adresy": 12,
+   "konsumenci_podsystemy": {
+    "Kanały CAN IO": 3
+   },
+   "konsumenci_funkcje": {
+    "0x080215f6": 3,
+    "0x0801fea4": 3
+   },
+   "logika_za_konsumentem": {},
+   "pochodne": {
+    "pid": [],
+    "podsystemy": {}
+   }
+  },
+  "SLAVE 0x6F-71": {
+   "cob": [
+    "0x1ef",
+    "0x1f0",
+    "0x1f1"
+   ],
+   "handlery": {
+    "0x0807369e": 9
+   },
+   "adresy": 9,
+   "konsumenci_podsystemy": {
+    "CWU": 6
+   },
+   "konsumenci_funkcje": {
+    "0x08073592": 3,
+    "0x080215f6": 3,
+    "0x08073738": 3
+   },
+   "logika_za_konsumentem": {
+    "CWU": 1
+   },
+   "pochodne": {
+    "pid": [],
+    "podsystemy": {}
+   }
+  },
+  "CAN IO Mini 0x78,7A-7F": {
+   "cob": [
+    "0x1f8",
+    "0x2f8"
+   ],
+   "handlery": {
+    "0x0801dfc6": 8
+   },
+   "adresy": 8,
+   "konsumenci_podsystemy": {
+    "Kanały CAN IO": 5
+   },
+   "konsumenci_funkcje": {
+    "0x080215f6": 3,
+    "0x0801e0d0": 3,
+    "0x0801de44": 1,
+    "0x0801e07a": 1
+   },
+   "logika_za_konsumentem": {},
+   "pochodne": {
+    "pid": [],
+    "podsystemy": {}
+   }
+  },
+  "obecność panelu 0x24x": {
+   "cob": [
+    "0x240"
+   ],
+   "handlery": {
+    "0x08072a90": 2
+   },
+   "adresy": 2,
+   "konsumenci_podsystemy": {
+    "CWU": 1
+   },
+   "konsumenci_funkcje": {
+    "0x080729fc": 1
+   },
+   "logika_za_konsumentem": {},
+   "pochodne": {
+    "pid": [],
+    "podsystemy": {}
    }
   }
  }

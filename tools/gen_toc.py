@@ -28,6 +28,10 @@ COLLAPSE = {
 GROUP = [(re.compile(r'^docs/bm_\d+\.json$'), 'docs/bm_*.json', 'opis bitmap per ekran (id bitmapy → plik, rozmiar, użycie) – `docs/EKRANY_ZASOBY.md`')]
 
 RECZNE = {
+    'tools/rx_trace.py': 'emulacja: zapisy RAM przy obsludze kazdej ramki RX (hook MEM_WRITE w inject) -> docs/flow/rx_writes.json',
+    'tools/rx_readers.py': 'emulacja: kto czyta adresy RAM zapisane przez handlery RX -> docs/flow/rx_readers.json',
+    'docs/flow/rx_writes.json': 'zapisy RAM per COB-ID RX (funkcja, adres, stara/nowa wartosc)',
+    'docs/flow/rx_readers.json': 'odczyty adresow zapisanych przez RX per funkcja (normalna praca, 6 s)',
     'docs/FLOW_GRAF.md': 'graf funkcjonalny CAN RX -> logika -> TX (Mermaid, tabele, ograniczenia); generowany `tools/flow_graph.py`',
     'docs/flow/flow_graph.json': 'dane grafu funkcjonalnego (przeplyw podsystemow, RX, TX, testy wyjsc)',
     'docs/flow/tx_callers.json': 'kto (funkcja) wywoluje CanSend dla kazdego COB-ID TX (emulacja, tools/tx_callers.py)',
