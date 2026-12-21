@@ -285,7 +285,7 @@ OUTD = {('0x256', 0): 'pompy: CO1 / CWU(bufora) / kotła + mieszacz CO1 (B0 0x02
         ('0x445', 2): 'pompa solarna', ('0x27e', 0): 'czyszczenie wymiennika / cyrkulacja CWU', ('0x27f', 0): 'magazyn zewn., silnik 1', ('0x245', 0): 'mieszacz powrotu', ('0x27d', 0): 'moduł Mini (powrót)'}
 PNAME = {int(q['id']): q['name'] for q in PAR}
 L += ['', '## 7. Strona wyjść: zaburzenie wejścia → ramka TX/bajt → wyjście fizyczne (kocioł pellet pracujący, stan 5) [W, emulacja]', '',
-      'Scenariusz bazowy: pellet, stan 5 (modulacja), płomień, kocioł 65 °C, IO BIG 0x56 obecny (`tools/tx_taint2.py`; rozgrzewka jak `pellet_cycle.py`). `fork()` na dzieci, każde stosuje **jedno** zaburzenie (słowo TPDO 0x2D6/0x3D6/0x4D6 albo zapis SDO min/max parametru) i pracuje 6 s; porównuję ładunki wszystkich ramek TX z dzieckiem-bazą. Scenariusz „bufor” dodaje moduł 0x45 (bufor T1/góra/dół, solar) i `0x2107` = 1; wiersze tego scenariusza pokazuję **tylko gdy różnią się** od pellet-bazy. **Wynik: ramki bazowe obu scenariuszy są identyczne** (pompa bufora dzieli bit 0x256 B0 0x10 z pompą CWU; bufor działa na zapotrzebowanie `0x2211` = 85 i żądanie mocy, nie na osobne wyjście). Poza tym: brak CO2–4 poza testami [Ś].', '',
+      'Scenariusz bazowy: pellet, stan 5 (modulacja), płomień, kocioł 65 °C, IO BIG 0x56 obecny (`tools/tx_taint2.py`; rozgrzewka jak `pellet_cycle.py`). `fork()` na dzieci, każde stosuje **jedno** zaburzenie (słowo TPDO 0x2D6/0x3D6/0x4D6 albo zapis SDO min/max parametru) i pracuje 6 s; porównuję ładunki wszystkich ramek TX z dzieckiem-bazą. Scenariusz „bufor” dodaje moduł 0x45 (bufor T1/góra/dół, solar) i `0x2107` = 1; wiersze tego scenariusza pokazuję **tylko gdy różnią się** od pellet-bazy. **Wynik: ramki bazowe obu scenariuszy są identyczne** (pompa bufora dzieli bit 0x256 B0 0x10 z pompą CWU; bufor działa na zapotrzebowanie `0x2211` = 85 i żądanie mocy, nie na osobne wyjście). Scenariusz „CO1–4”: `0x2105`=4, `0x3502`=1, programy CO 0x2064–0x2067 = 3, węzeł 0x40 z temperaturami 30 °C; **ramki bazowe się różnią**: pompa CO2 = 0x256 B1 0x04, pompa CO3 = 0x340 B2 0x01, pompa CO4 = 0x440 B0 0x01 (włączone). Mapa parametrów per obwód: program CO2/3/4 (`0x2065`/`0x2066`/`0x2067`) → 0x256 B1 / 0x340 B2 / 0x440 B0; „Min CH temp for pump” (`0x22ea`/`0x22eb`/`0x22ec`) → te same pompy; typ czujnika pokojowego (`0x22a2`/`0x22a3`) → CO2/CO3. Mieszacze CO3/4 (0x240 B0) w tej bazie nie ruszają (temperatura zasilania blisko zadanej). Solar nadal tylko z testu §4 i TPDO 0x3C5 [Ś].', '',
       '| scenariusz | zaburzenie | zmienione ramki → bajty | wyjście (PSEUDOKOD §15) |', '|---|---|---|---|']
 G['tx_taint'] = {}
 for kind, d in TT.items():
@@ -296,12 +296,12 @@ for kind, d in TT.items():
         fr = '; '.join(f"{c}: B{','.join(map(str, x['bajty']))}" for c, x in v.items())
         outs = sorted({OUTD.get((c, b), '') for c, x in v.items() for b in x['bajty']} - {''})
         G['tx_taint'][kind + '/' + k] = {'zaburzenie': nm, 'ramki': {c: x['bajty'] for c, x in v.items()}}
-        if kind.startswith('bufor'):
+        if kind.startswith(('bufor', 'co4')):
             ref = {}
             for kk in ('tpdo', 'sdo'):
                 if kk in TT: ref.update(TT[kk]['zaburzenia'])
             if k in ref and {c: x['bajty'] for c, x in ref[k].items()} == {c: x['bajty'] for c, x in v.items()}: continue   # bez zmian wzgledem scenariusza pellet
-        scn = 'bufor (+0x45, 0x2107=1)' if kind.startswith('bufor') else 'pellet stan 5'
+        scn = 'bufor (+0x45, 0x2107=1)' if kind.startswith('bufor') else ('CO1–4 (0x2105=4, 0x3502=1, programy 3, +węzeł 0x40)' if kind.startswith('co4') else 'pellet stan 5')
         if kind.startswith('bufor') and k in TT.get(kind.split('_')[-1], {}).get('zaburzenia', {}) and False: pass
         L.append(f"| {scn} | {nm} | {fr} | {'; '.join(outs)} |")
 json.dump(G, open('docs/flow/flow_graph.json', 'w'), indent=1, ensure_ascii=False)

@@ -203,7 +203,7 @@ Emulacja interfejsu (TouchGFX) w Unicorn — 26 linii
 - [Ograniczenia](docs/EMULACJA_GUI.md#ograniczenia)
 
 ### `docs/FLOW_GRAF.md`
-graf funkcjonalny CAN RX -> logika -> TX (Mermaid, tabele, ograniczenia); generowany `tools/flow_graph.py` — 338 linii
+graf funkcjonalny CAN RX -> logika -> TX (Mermaid, tabele, ograniczenia); generowany `tools/flow_graph.py` — 351 linii
 - [1. Podsystemy: przepływ danych (RAM) i wywołań](docs/FLOW_GRAF.md#1-podsystemy-przepływ-danych-ram-i-wywołań)
 - [2. Wejścia CAN → handler → zasięg](docs/FLOW_GRAF.md#2-wejścia-can--handler--zasięg)
 - [3. Wyjścia TX → nadawca → podsystemy powyżej (≤4 poziomy wywołań wstecz)](docs/FLOW_GRAF.md#3-wyjścia-tx--nadawca--podsystemy-powyżej-4-poziomy-wywołań-wstecz)
@@ -1230,6 +1230,7 @@ Dla plików danych: **tworzy/czyta** = skrypty w `tools/`, **cytowany w** = doku
 | `tx_callers.json` | kto (funkcja) wywoluje CanSend dla kazdego COB-ID TX (emulacja, tools/tx_callers.py) | flow_graph.py, tx_callers.py | docs/FLOW_GRAF.md |
 | `tx_chains.json` | lancuchy wywolan do CanSend per COB-ID (stan jalowy, skan stosu) | flow_graph.py, tx_callers.py |  |
 | `tx_chains_tests.json` | parametr testowy wyjscia -> zmieniona ramka TX -> nadawca (tools/tx_chains_tests.py) | flow_graph.py, tx_chains_tests.py |  |
+| `tx_taint2_bufor_all.json` | jak tx_taint2_*, scenariusz z buforem (modul 0x45 + 0x2107=1): zaburzenia TPDO/SDO -> ramki TX |  |  |
 | `tx_taint2_sdo.json` | zapisy SDO (min/max) parametrow -> zmienione ramki TX/bajty (kociol pracuje) |  |  |
 | `tx_taint2_tpdo.json` | zaburzenia slow TPDO 0x56 -> zmienione ramki TX/bajty (kociol pracuje) |  |  |
 

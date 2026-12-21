@@ -54,18 +54,18 @@ flowchart LR
   nBufor["Bufor"]
   nWyjścia_dwustanowe -->|1| nBufor
   nWyjścia_dwustanowe -->|1| nCWU
-  nBufor -->|1| nPodajniki_paliwo
-  nPodajniki_paliwo -->|1| nPalnik
   nBufor -->|1| nPalnik
-  nAutokonfig_wyj_wykonawcze -->|1| nKocioł
+  nPodajniki_paliwo -->|1| nPalnik
+  nBufor -->|1| nPodajniki_paliwo
   nCWU -->|1| nKocioł
+  nAutokonfig_wyj_wykonawcze -->|1| nKocioł
   nRTC___czas___pomocnicze -->|1| nAutokonfig_wyj_wykonawcze
   nCAN_RX_dekodery -->|1| nHAL_RTC
   nHAL_RTC -->|1| nCWU
   nReszta_0x0807x -->|1| nHAL_RTC
   nMagazyn_zewn__wymiennik["Magazyn zewn./wymiennik"]
-  nMagazyn_zewn__wymiennik -->|1| nCWU
   nCWU -->|1| nMagazyn_zewn__wymiennik
+  nMagazyn_zewn__wymiennik -->|1| nCWU
   nCWU -->|1| nAutokonfig_wyj_wykonawcze
   nCAN_RX_dekodery -->|1| nReszta_0x0807x
   nReszta_0x0807x -->|1| nMagazyn_zewn__wymiennik
@@ -264,7 +264,7 @@ Zmiana jednego słowa TPDO (500 → 1500) w rozgrzanej symulacji i porównanie w
 
 ## 7. Strona wyjść: zaburzenie wejścia → ramka TX/bajt → wyjście fizyczne (kocioł pellet pracujący, stan 5) [W, emulacja]
 
-Scenariusz bazowy: pellet, stan 5 (modulacja), płomień, kocioł 65 °C, IO BIG 0x56 obecny (`tools/tx_taint2.py`; rozgrzewka jak `pellet_cycle.py`). `fork()` na dzieci, każde stosuje **jedno** zaburzenie (słowo TPDO 0x2D6/0x3D6/0x4D6 albo zapis SDO min/max parametru) i pracuje 6 s; porównuję ładunki wszystkich ramek TX z dzieckiem-bazą. Scenariusz „bufor” dodaje moduł 0x45 (bufor T1/góra/dół, solar) i `0x2107` = 1; wiersze tego scenariusza pokazuję **tylko gdy różnią się** od pellet-bazy. **Wynik: ramki bazowe obu scenariuszy są identyczne** (pompa bufora dzieli bit 0x256 B0 0x10 z pompą CWU; bufor działa na zapotrzebowanie `0x2211` = 85 i żądanie mocy, nie na osobne wyjście). Poza tym: brak CO2–4 poza testami [Ś].
+Scenariusz bazowy: pellet, stan 5 (modulacja), płomień, kocioł 65 °C, IO BIG 0x56 obecny (`tools/tx_taint2.py`; rozgrzewka jak `pellet_cycle.py`). `fork()` na dzieci, każde stosuje **jedno** zaburzenie (słowo TPDO 0x2D6/0x3D6/0x4D6 albo zapis SDO min/max parametru) i pracuje 6 s; porównuję ładunki wszystkich ramek TX z dzieckiem-bazą. Scenariusz „bufor” dodaje moduł 0x45 (bufor T1/góra/dół, solar) i `0x2107` = 1; wiersze tego scenariusza pokazuję **tylko gdy różnią się** od pellet-bazy. **Wynik: ramki bazowe obu scenariuszy są identyczne** (pompa bufora dzieli bit 0x256 B0 0x10 z pompą CWU; bufor działa na zapotrzebowanie `0x2211` = 85 i żądanie mocy, nie na osobne wyjście). Scenariusz „CO1–4”: `0x2105`=4, `0x3502`=1, programy CO 0x2064–0x2067 = 3, węzeł 0x40 z temperaturami 30 °C; **ramki bazowe się różnią**: pompa CO2 = 0x256 B1 0x04, pompa CO3 = 0x340 B2 0x01, pompa CO4 = 0x440 B0 0x01 (włączone). Mapa parametrów per obwód: program CO2/3/4 (`0x2065`/`0x2066`/`0x2067`) → 0x256 B1 / 0x340 B2 / 0x440 B0; „Min CH temp for pump” (`0x22ea`/`0x22eb`/`0x22ec`) → te same pompy; typ czujnika pokojowego (`0x22a2`/`0x22a3`) → CO2/CO3. Mieszacze CO3/4 (0x240 B0) w tej bazie nie ruszają (temperatura zasilania blisko zadanej). Solar nadal tylko z testu §4 i TPDO 0x3C5 [Ś].
 
 | scenariusz | zaburzenie | zmienione ramki → bajty | wyjście (PSEUDOKOD §15) |
 |---|---|---|---|
@@ -274,6 +274,19 @@ Scenariusz bazowy: pellet, stan 5 (modulacja), płomień, kocioł 65 °C, IO BIG
 | bufor (+0x45, 0x2107=1) | TPDO `0x3c5` słowo 0x2 = 3328 | 0x445: B2 | pompa solarna |
 | bufor (+0x45, 0x2107=1) | TPDO `0x3c5` słowo 0x2 = 896 | 0x445: B2 | pompa solarna |
 | bufor (+0x45, 0x2107=1) | TPDO `0x3c5` słowo 0x2 = 4000 | 0x445: B2 | pompa solarna |
+| CO1–4 (0x2105=4, 0x3502=1, programy 3, +węzeł 0x40) | TPDO `0x2d6` słowo 0x0 = 3328 | 0x440: B0; 0x340: B2; 0x256: B0,1 | mieszacz CO2, pompa CO2, ruszt, zapalarka (B1 0x02..0x20); pompa CO3; pompa CO4; pompy: CO1 / CWU(bufora) / kotła + mieszacz CO1 (B0 0x02,0x04,0x08,0x10,0x20,0x40) |
+| CO1–4 (0x2105=4, 0x3502=1, programy 3, +węzeł 0x40) | TPDO `0x2d6` słowo 0x0 = 4000 | 0x440: B0; 0x340: B2; 0x256: B0,1 | mieszacz CO2, pompa CO2, ruszt, zapalarka (B1 0x02..0x20); pompa CO3; pompa CO4; pompy: CO1 / CWU(bufora) / kotła + mieszacz CO1 (B0 0x02,0x04,0x08,0x10,0x20,0x40) |
+| CO1–4 (0x2105=4, 0x3502=1, programy 3, +węzeł 0x40) | SDO `0x2065` CH program = 0 | 0x256: B1 | mieszacz CO2, pompa CO2, ruszt, zapalarka (B1 0x02..0x20) |
+| CO1–4 (0x2105=4, 0x3502=1, programy 3, +węzeł 0x40) | SDO `0x2066` CH program = 0 | 0x340: B2 | pompa CO3 |
+| CO1–4 (0x2105=4, 0x3502=1, programy 3, +węzeł 0x40) | SDO `0x2067` CH program = 0 | 0x440: B0 | pompa CO4 |
+| CO1–4 (0x2105=4, 0x3502=1, programy 3, +węzeł 0x40) | SDO `0x2105` Heating configuration = 65280 | 0x440: B0; 0x340: B2; 0x256: B0,1 | mieszacz CO2, pompa CO2, ruszt, zapalarka (B1 0x02..0x20); pompa CO3; pompa CO4; pompy: CO1 / CWU(bufora) / kotła + mieszacz CO1 (B0 0x02,0x04,0x08,0x10,0x20,0x40) |
+| CO1–4 (0x2105=4, 0x3502=1, programy 3, +węzeł 0x40) | SDO `0x2207` Boiler minimal pump temperature = 70 | 0x440: B0; 0x340: B2; 0x256: B0,1 | mieszacz CO2, pompa CO2, ruszt, zapalarka (B1 0x02..0x20); pompa CO3; pompa CO4; pompy: CO1 / CWU(bufora) / kotła + mieszacz CO1 (B0 0x02,0x04,0x08,0x10,0x20,0x40) |
+| CO1–4 (0x2105=4, 0x3502=1, programy 3, +węzeł 0x40) | SDO `0x22a2` Room temp sensor type = 5 | 0x256: B1 | mieszacz CO2, pompa CO2, ruszt, zapalarka (B1 0x02..0x20) |
+| CO1–4 (0x2105=4, 0x3502=1, programy 3, +węzeł 0x40) | SDO `0x22a3` Room temp sensor type = 5 | 0x340: B2 | pompa CO3 |
+| CO1–4 (0x2105=4, 0x3502=1, programy 3, +węzeł 0x40) | SDO `0x22ea` Min CH temp for pump [C] = 60 | 0x256: B1 | mieszacz CO2, pompa CO2, ruszt, zapalarka (B1 0x02..0x20) |
+| CO1–4 (0x2105=4, 0x3502=1, programy 3, +węzeł 0x40) | SDO `0x22eb` Min CH temp for pump [C] = 60 | 0x340: B2 | pompa CO3 |
+| CO1–4 (0x2105=4, 0x3502=1, programy 3, +węzeł 0x40) | SDO `0x22ec` Min CH temp for pump [C] = 60 | 0x440: B0 | pompa CO4 |
+| CO1–4 (0x2105=4, 0x3502=1, programy 3, +węzeł 0x40) | SDO `0x300d` Hot water priority = 1 | 0x440: B0; 0x340: B2; 0x256: B0,1 | mieszacz CO2, pompa CO2, ruszt, zapalarka (B1 0x02..0x20); pompa CO3; pompa CO4; pompy: CO1 / CWU(bufora) / kotła + mieszacz CO1 (B0 0x02,0x04,0x08,0x10,0x20,0x40) |
 | pellet stan 5 | SDO `0x2002` Boiler program = 0 | 0x556: B0,1; 0x356: B0,2; 0x456: B2; 0x201: B2,3 | PWM dmuchawy (hi); PWM dmuchawy (lo); dmuchawa %·36 (hi); dmuchawa %·36 (lo); podajnik palnika (B2 0x01); triak dmuchawy / podajnik palnika; wentylator spalin (triak) |
 | pellet stan 5 | SDO `0x2005` Boiler on/off = 0 | 0x556: B0,1; 0x356: B0,2; 0x456: B2; 0x201: B2,3 | PWM dmuchawy (hi); PWM dmuchawy (lo); dmuchawa %·36 (hi); dmuchawa %·36 (lo); podajnik palnika (B2 0x01); triak dmuchawy / podajnik palnika; wentylator spalin (triak) |
 | pellet stan 5 | SDO `0x2014` Hot water 1 program = 537001984 | 0x256: B0 | pompy: CO1 / CWU(bufora) / kotła + mieszacz CO1 (B0 0x02,0x04,0x08,0x10,0x20,0x40) |

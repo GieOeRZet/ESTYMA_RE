@@ -527,7 +527,7 @@
   ],
   [
    "Bufor",
-   "Podajniki/paliwo",
+   "Palnik",
    1
   ],
   [
@@ -537,16 +537,16 @@
   ],
   [
    "Bufor",
-   "Palnik",
-   1
-  ],
-  [
-   "Autokonfig/wyj.wykonawcze",
-   "Kocioł",
+   "Podajniki/paliwo",
    1
   ],
   [
    "CWU",
+   "Kocioł",
+   1
+  ],
+  [
+   "Autokonfig/wyj.wykonawcze",
    "Kocioł",
    1
   ],
@@ -571,13 +571,13 @@
    1
   ],
   [
-   "Magazyn zewn./wymiennik",
    "CWU",
+   "Magazyn zewn./wymiennik",
    1
   ],
   [
-   "CWU",
    "Magazyn zewn./wymiennik",
+   "CWU",
    1
   ],
   [
@@ -607,12 +607,12 @@
   ]
  ],
  "flow_pid": {
-  "Autokonfig/wyj.wykonawcze -> Tabela parametrów": [
-   "0x0004"
-  ],
   "Autokonfig/wyj.wykonawcze -> HAL/RTC": [
    "0x0004",
    "0x0005"
+  ],
+  "Autokonfig/wyj.wykonawcze -> Tabela parametrów": [
+   "0x0004"
   ],
   "Kocioł -> Dmuchawa/PID": [
    "0x228C"
@@ -626,13 +626,13 @@
   "Wyjścia dwustanowe -> Palnik": [
    "0x371D"
   ],
-  "Autokonfig/wyj.wykonawcze -> Przed palnikiem": [
-   "0x0005"
-  ],
   "Autokonfig/wyj.wykonawcze -> CWU": [
    "0x0005"
   ],
   "Autokonfig/wyj.wykonawcze -> Reszta 0x0807x": [
+   "0x0005"
+  ],
+  "Autokonfig/wyj.wykonawcze -> Przed palnikiem": [
    "0x0005"
   ]
  },
@@ -2910,6 +2910,595 @@
    }
   },
   "bufor_all/sdo:0x374a:0x2": {
+   "zaburzenie": "SDO `0x374a` HW1 circular pump test = 2",
+   "ramki": {
+    "0x27e": [
+     0
+    ]
+   }
+  },
+  "co4_all/tpdo:0x2d6:0x0:0x0": {
+   "zaburzenie": "TPDO `0x2d6` słowo 0x0 = 0",
+   "ramki": {
+    "0x456": [
+     2
+    ],
+    "0x201": [
+     2,
+     3
+    ],
+    "0x356": [
+     0,
+     2
+    ],
+    "0x556": [
+     0,
+     1
+    ]
+   }
+  },
+  "co4_all/tpdo:0x2d6:0x0:0xd00": {
+   "zaburzenie": "TPDO `0x2d6` słowo 0x0 = 3328",
+   "ramki": {
+    "0x440": [
+     0
+    ],
+    "0x340": [
+     2
+    ],
+    "0x256": [
+     0,
+     1
+    ]
+   }
+  },
+  "co4_all/tpdo:0x2d6:0x0:0xfa0": {
+   "zaburzenie": "TPDO `0x2d6` słowo 0x0 = 4000",
+   "ramki": {
+    "0x440": [
+     0
+    ],
+    "0x340": [
+     2
+    ],
+    "0x256": [
+     0,
+     1
+    ]
+   }
+  },
+  "co4_all/tpdo:0x3d6:0x0:0x380": {
+   "zaburzenie": "TPDO `0x3d6` słowo 0x0 = 896",
+   "ramki": {
+    "0x256": [
+     0
+    ]
+   }
+  },
+  "co4_all/tpdo:0x3d6:0x0:0x0": {
+   "zaburzenie": "TPDO `0x3d6` słowo 0x0 = 0",
+   "ramki": {
+    "0x256": [
+     0
+    ]
+   }
+  },
+  "co4_all/sdo:0x2002:0x0": {
+   "zaburzenie": "SDO `0x2002` Boiler program = 0",
+   "ramki": {
+    "0x456": [
+     2
+    ],
+    "0x201": [
+     2,
+     3
+    ],
+    "0x356": [
+     0,
+     2
+    ],
+    "0x556": [
+     0,
+     1
+    ]
+   }
+  },
+  "co4_all/sdo:0x2005:0x0": {
+   "zaburzenie": "SDO `0x2005` Boiler on/off = 0",
+   "ramki": {
+    "0x456": [
+     2
+    ],
+    "0x201": [
+     2,
+     3
+    ],
+    "0x356": [
+     0,
+     2
+    ],
+    "0x556": [
+     0,
+     1
+    ]
+   }
+  },
+  "co4_all/sdo:0x2014:0x20020000": {
+   "zaburzenie": "SDO `0x2014` Hot water 1 program = 537001984",
+   "ramki": {
+    "0x256": [
+     0
+    ]
+   }
+  },
+  "co4_all/sdo:0x2065:0x0": {
+   "zaburzenie": "SDO `0x2065` CH program = 0",
+   "ramki": {
+    "0x256": [
+     1
+    ]
+   }
+  },
+  "co4_all/sdo:0x2064:0x20020000": {
+   "zaburzenie": "SDO `0x2064` CH program = 537001984",
+   "ramki": {
+    "0x256": [
+     0
+    ]
+   }
+  },
+  "co4_all/sdo:0x2066:0x0": {
+   "zaburzenie": "SDO `0x2066` CH program = 0",
+   "ramki": {
+    "0x340": [
+     2
+    ]
+   }
+  },
+  "co4_all/sdo:0x2067:0x0": {
+   "zaburzenie": "SDO `0x2067` CH program = 0",
+   "ramki": {
+    "0x440": [
+     0
+    ]
+   }
+  },
+  "co4_all/sdo:0x2105:0xff00": {
+   "zaburzenie": "SDO `0x2105` Heating configuration = 65280",
+   "ramki": {
+    "0x440": [
+     0
+    ],
+    "0x340": [
+     2
+    ],
+    "0x256": [
+     0,
+     1
+    ]
+   }
+  },
+  "co4_all/sdo:0x2106:0xff00": {
+   "zaburzenie": "SDO `0x2106` Hot water configuration = 65280",
+   "ramki": {
+    "0x256": [
+     0
+    ]
+   }
+  },
+  "co4_all/sdo:0x214a:0x2": {
+   "zaburzenie": "SDO `0x214a` CH mixer test = 2",
+   "ramki": {
+    "0x256": [
+     0
+    ]
+   }
+  },
+  "co4_all/sdo:0x214b:0x2": {
+   "zaburzenie": "SDO `0x214b` CH mixer test = 2",
+   "ramki": {
+    "0x256": [
+     0
+    ]
+   }
+  },
+  "co4_all/sdo:0x214c:0x2": {
+   "zaburzenie": "SDO `0x214c` CH mixer test = 2",
+   "ramki": {
+    "0x240": [
+     0
+    ]
+   }
+  },
+  "co4_all/sdo:0x214d:0x2": {
+   "zaburzenie": "SDO `0x214d` CH mixer test = 2",
+   "ramki": {
+    "0x240": [
+     0
+    ]
+   }
+  },
+  "co4_all/sdo:0x216d:0x2": {
+   "zaburzenie": "SDO `0x216d` Boiler return mixer test = 2",
+   "ramki": {
+    "0x245": [
+     0
+    ],
+    "0x27d": [
+     0
+    ]
+   }
+  },
+  "co4_all/sdo:0x2207:0x46": {
+   "zaburzenie": "SDO `0x2207` Boiler minimal pump temperature = 70",
+   "ramki": {
+    "0x440": [
+     0
+    ],
+    "0x340": [
+     2
+    ],
+    "0x256": [
+     0,
+     1
+    ]
+   }
+  },
+  "co4_all/sdo:0x2259:0x2": {
+   "zaburzenie": "SDO `0x2259` Burner storage feeder test = 2",
+   "ramki": {
+    "0x456": [
+     0,
+     2
+    ]
+   }
+  },
+  "co4_all/sdo:0x2261:0x0": {
+   "zaburzenie": "SDO `0x2261` blower char. 1 = 0",
+   "ramki": {
+    "0x201": [
+     2,
+     3
+    ],
+    "0x356": [
+     0
+    ],
+    "0x556": [
+     0,
+     1
+    ]
+   }
+  },
+  "co4_all/sdo:0x2262:0x0": {
+   "zaburzenie": "SDO `0x2262` blower char. 2 = 0",
+   "ramki": {
+    "0x201": [
+     2,
+     3
+    ],
+    "0x356": [
+     0
+    ],
+    "0x556": [
+     0,
+     1
+    ]
+   }
+  },
+  "co4_all/sdo:0x2261:0x64": {
+   "zaburzenie": "SDO `0x2261` blower char. 1 = 100",
+   "ramki": {
+    "0x201": [
+     2,
+     3
+    ],
+    "0x356": [
+     0
+    ],
+    "0x556": [
+     0,
+     1
+    ]
+   }
+  },
+  "co4_all/sdo:0x2262:0x64": {
+   "zaburzenie": "SDO `0x2262` blower char. 2 = 100",
+   "ramki": {
+    "0x201": [
+     2,
+     3
+    ],
+    "0x356": [
+     0
+    ],
+    "0x556": [
+     0,
+     1
+    ]
+   }
+  },
+  "co4_all/sdo:0x2266:0x1": {
+   "zaburzenie": "SDO `0x2266` Refueling need request = 1",
+   "ramki": {
+    "0x456": [
+     0,
+     2
+    ]
+   }
+  },
+  "co4_all/sdo:0x2268:0x0": {
+   "zaburzenie": "SDO `0x2268` exh. fan char. 1 = 0",
+   "ramki": {
+    "0x456": [
+     2,
+     3
+    ]
+   }
+  },
+  "co4_all/sdo:0x2268:0x64": {
+   "zaburzenie": "SDO `0x2268` exh. fan char. 1 = 100",
+   "ramki": {
+    "0x456": [
+     2
+    ]
+   }
+  },
+  "co4_all/sdo:0x226e:0x0": {
+   "zaburzenie": "SDO `0x226e` exh. fan char. 2 = 0",
+   "ramki": {
+    "0x456": [
+     2,
+     3
+    ]
+   }
+  },
+  "co4_all/sdo:0x226e:0x64": {
+   "zaburzenie": "SDO `0x226e` exh. fan char. 2 = 100",
+   "ramki": {
+    "0x456": [
+     2
+    ]
+   }
+  },
+  "co4_all/sdo:0x2273:0x28": {
+   "zaburzenie": "SDO `0x2273` Burner blower corretion = 40",
+   "ramki": {
+    "0x201": [
+     2,
+     3
+    ],
+    "0x356": [
+     0
+    ],
+    "0x556": [
+     0,
+     1
+    ]
+   }
+  },
+  "co4_all/sdo:0x2273:0xfff6": {
+   "zaburzenie": "SDO `0x2273` Burner blower corretion = 65526",
+   "ramki": {
+    "0x201": [
+     2,
+     3
+    ],
+    "0x356": [
+     0
+    ],
+    "0x556": [
+     0,
+     1
+    ]
+   }
+  },
+  "co4_all/sdo:0x2279:0x2": {
+   "zaburzenie": "SDO `0x2279` Burner grate test = 2",
+   "ramki": {
+    "0x256": [
+     1
+    ]
+   }
+  },
+  "co4_all/sdo:0x2283:0x2": {
+   "zaburzenie": "SDO `0x2283` Blower test = 2",
+   "ramki": {
+    "0x201": [
+     2,
+     3
+    ],
+    "0x356": [
+     0,
+     1
+    ],
+    "0x556": [
+     0,
+     1
+    ]
+   }
+  },
+  "co4_all/sdo:0x2284:0x2": {
+   "zaburzenie": "SDO `0x2284` Igniter test = 2",
+   "ramki": {
+    "0x256": [
+     1
+    ]
+   }
+  },
+  "co4_all/sdo:0x2285:0x2": {
+   "zaburzenie": "SDO `0x2285` Exchanger cleaner test = 2",
+   "ramki": {
+    "0x27e": [
+     0
+    ]
+   }
+  },
+  "co4_all/sdo:0x2293:0x2": {
+   "zaburzenie": "SDO `0x2293` Exhaust fan test = 2",
+   "ramki": {
+    "0x456": [
+     2,
+     3
+    ]
+   }
+  },
+  "co4_all/sdo:0x2295:0x2": {
+   "zaburzenie": "SDO `0x2295` Burner feeder test = 2",
+   "ramki": {
+    "0x356": [
+     0,
+     2
+    ]
+   }
+  },
+  "co4_all/sdo:0x22a1:0x5": {
+   "zaburzenie": "SDO `0x22a1` Room temp sensor type = 5",
+   "ramki": {
+    "0x256": [
+     0
+    ]
+   }
+  },
+  "co4_all/sdo:0x22a2:0x5": {
+   "zaburzenie": "SDO `0x22a2` Room temp sensor type = 5",
+   "ramki": {
+    "0x256": [
+     1
+    ]
+   }
+  },
+  "co4_all/sdo:0x22a3:0x5": {
+   "zaburzenie": "SDO `0x22a3` Room temp sensor type = 5",
+   "ramki": {
+    "0x340": [
+     2
+    ]
+   }
+  },
+  "co4_all/sdo:0x22e9:0x3c": {
+   "zaburzenie": "SDO `0x22e9` Min CH temp for pump [C] = 60",
+   "ramki": {
+    "0x256": [
+     0
+    ]
+   }
+  },
+  "co4_all/sdo:0x22ea:0x3c": {
+   "zaburzenie": "SDO `0x22ea` Min CH temp for pump [C] = 60",
+   "ramki": {
+    "0x256": [
+     1
+    ]
+   }
+  },
+  "co4_all/sdo:0x22eb:0x3c": {
+   "zaburzenie": "SDO `0x22eb` Min CH temp for pump [C] = 60",
+   "ramki": {
+    "0x340": [
+     2
+    ]
+   }
+  },
+  "co4_all/sdo:0x22ec:0x3c": {
+   "zaburzenie": "SDO `0x22ec` Min CH temp for pump [C] = 60",
+   "ramki": {
+    "0x440": [
+     0
+    ]
+   }
+  },
+  "co4_all/sdo:0x299d:0x1": {
+   "zaburzenie": "SDO `0x299d` HALL Activated = 1",
+   "ramki": {
+    "0x356": [
+     0
+    ]
+   }
+  },
+  "co4_all/sdo:0x299e:0x2": {
+   "zaburzenie": "SDO `0x299e` Boiler pump work mode = 2",
+   "ramki": {
+    "0x256": [
+     0
+    ]
+   }
+  },
+  "co4_all/sdo:0x299f:0x2": {
+   "zaburzenie": "SDO `0x299f` Burning type = 2",
+   "ramki": {
+    "0x456": [
+     2
+    ],
+    "0x201": [
+     2,
+     3
+    ],
+    "0x356": [
+     0,
+     2
+    ],
+    "0x556": [
+     0,
+     1
+    ]
+   }
+  },
+  "co4_all/sdo:0x300d:0x1": {
+   "zaburzenie": "SDO `0x300d` Hot water priority = 1",
+   "ramki": {
+    "0x440": [
+     0
+    ],
+    "0x340": [
+     2
+    ],
+    "0x256": [
+     0,
+     1
+    ]
+   }
+  },
+  "co4_all/sdo:0x311b:0x0": {
+   "zaburzenie": "SDO `0x311b` Solar temperature alarm min[C] = 0",
+   "ramki": {
+    "0x445": [
+     2
+    ]
+   }
+  },
+  "co4_all/sdo:0x311f:0x2": {
+   "zaburzenie": "SDO `0x311f` Solar pump test = 2",
+   "ramki": {
+    "0x445": [
+     2
+    ]
+   }
+  },
+  "co4_all/sdo:0x351e:0x2": {
+   "zaburzenie": "SDO `0x351e` External fuel storage motor 1 test = 2",
+   "ramki": {
+    "0x27f": [
+     0
+    ]
+   }
+  },
+  "co4_all/sdo:0x351f:0x2": {
+   "zaburzenie": "SDO `0x351f` External fuel storage motor 2 test = 2",
+   "ramki": {
+    "0x27f": [
+     0
+    ]
+   }
+  },
+  "co4_all/sdo:0x360a:0x1": {
+   "zaburzenie": "SDO `0x360a` State on closing actuator out in stop = 1",
+   "ramki": {
+    "0x256": [
+     1
+    ]
+   }
+  },
+  "co4_all/sdo:0x374a:0x2": {
    "zaburzenie": "SDO `0x374a` HW1 circular pump test = 2",
    "ramki": {
     "0x27e": [
