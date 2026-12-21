@@ -27,8 +27,6 @@ flowchart LR
   nHAL_RTC -->|4| nCAN_RX_dekodery
   nHAL_RTC -->|4| nReszta_0x0807x
   nKanały_CAN_IO -->|3| nPalnik
-  nWyjścia_dwustanowe["Wyjścia dwustanowe"]
-  nWyjścia_dwustanowe -->|3| nPalnik
   nCWU["CWU"]
   nAutokonfig_wyj_wykonawcze -->|3| nCWU
   nCAN_RX_dekodery -->|3| nAutokonfig_wyj_wykonawcze
@@ -41,6 +39,8 @@ flowchart LR
   nAlarmy["Alarmy"]
   nAgregator_ciepła["Agregator ciepła"]
   nAlarmy -->|2| nAgregator_ciepła
+  nWyjścia_dwustanowe["Wyjścia dwustanowe"]
+  nWyjścia_dwustanowe -->|2| nPalnik
   nKocioł -->|2| nCWU
   nAutokonfig_wyj_wykonawcze -->|2| nPrzed_palnikiem
   nAutokonfig_wyj_wykonawcze -->|2| nReszta_0x0807x
@@ -51,9 +51,12 @@ flowchart LR
   nKanały_CAN_IO -->|1| nHAL_RTC
   nAlarmy -->|1| nKocioł
   nDmuchawa_PID -->|1| nKanały_CAN_IO
+  nBufor["Bufor"]
+  nWyjścia_dwustanowe -->|1| nBufor
   nWyjścia_dwustanowe -->|1| nCWU
+  nBufor -->|1| nPalnik
   nPodajniki_paliwo -->|1| nPalnik
-  nWyjścia_dwustanowe -->|1| nPodajniki_paliwo
+  nBufor -->|1| nPodajniki_paliwo
   nCWU -->|1| nKocioł
   nAutokonfig_wyj_wykonawcze -->|1| nKocioł
   nRTC___czas___pomocnicze -->|1| nAutokonfig_wyj_wykonawcze
@@ -70,7 +73,7 @@ flowchart LR
   nPalnik -->|1| nDmuchawa_PID
 ```
 
-Pokazano 46 z 46 par (liczba = adresów RAM wspólnych: zapis→odczyt). Pełne dane: `docs/flow/flow_graph.json`.
+Pokazano 48 z 48 par (liczba = adresów RAM wspólnych: zapis→odczyt). Pełne dane: `docs/flow/flow_graph.json`.
 
 ## 2. Wejścia CAN → handler → zasięg
 
@@ -136,16 +139,16 @@ Wymuszenie „… test” = 2 (ON) w emulatorze; kolumna „zmieniona ramka” t
 
 ```mermaid
 flowchart LR
-  nWyjścia_dwustanowe["Wyjścia dwustanowe"] --> nRPDO_IO_BIG_0x256["RPDO IO BIG 0x256"]
+  nBufor["Bufor"] --> nRPDO_IO_BIG_0x256["RPDO IO BIG 0x256"]
   nAutokonfig_wyj_wykonawcze["Autokonfig/wyj.wykonawcze"] --> nRPDO_IO_BIG_0x256["RPDO IO BIG 0x256"]
   nKocioł["Kocioł"] --> nRPDO_IO_BIG_0x256["RPDO IO BIG 0x256"]
-  nWyjścia_dwustanowe["Wyjścia dwustanowe"] --> nRPDO_IO_BIG_0x356["RPDO IO BIG 0x356"]
+  nBufor["Bufor"] --> nRPDO_IO_BIG_0x356["RPDO IO BIG 0x356"]
   nDmuchawa_PID["Dmuchawa/PID"] --> nRPDO_IO_BIG_0x356["RPDO IO BIG 0x356"]
-  nWyjścia_dwustanowe["Wyjścia dwustanowe"] --> nRPDO_IO_BIG_0x456["RPDO IO BIG 0x456"]
+  nBufor["Bufor"] --> nRPDO_IO_BIG_0x456["RPDO IO BIG 0x456"]
   nDmuchawa_PID["Dmuchawa/PID"] --> nRPDO_IO_BIG_0x456["RPDO IO BIG 0x456"]
-  nWyjścia_dwustanowe["Wyjścia dwustanowe"] --> nRPDO_IO_BIG_0x556["RPDO IO BIG 0x556"]
+  nBufor["Bufor"] --> nRPDO_IO_BIG_0x556["RPDO IO BIG 0x556"]
   nDmuchawa_PID["Dmuchawa/PID"] --> nRPDO_IO_BIG_0x556["RPDO IO BIG 0x556"]
-  nWyjścia_dwustanowe["Wyjścia dwustanowe"] --> ndmuchawa_węzeł1_0x201["dmuchawa węzeł1 0x201"]
+  nBufor["Bufor"] --> ndmuchawa_węzeł1_0x201["dmuchawa węzeł1 0x201"]
   nDmuchawa_PID["Dmuchawa/PID"] --> ndmuchawa_węzeł1_0x201["dmuchawa węzeł1 0x201"]
   nKanały_CAN_IO["Kanały CAN IO"] --> ninne_0x6xx["inne 0x6xx"]
 ```
@@ -194,10 +197,75 @@ flowchart LR
   nRX_radio_gateway_0x5B["RX radio gateway 0x5B"] -->|1| nCAN_RX_dekodery["CAN RX dekodery"]
 ```
 
+## 5c. Słowo ramki RX → parametr → logika (skażenie różnicowe, emulacja) [W]
+
+Zmiana jednego słowa TPDO (500 → 1500) w rozgrzanej symulacji i porównanie wartości **wszystkich 655 parametrów** po 1,2 s (`tools/rx_taint.py`; wynik `docs/flow/rx_taint_fine.json`). To domyka skok kanał → parametr, którego nie widzi statyka ani hook zapisu. Czytelnicy parametru = statyka v2 (`static_param_access.json`). Węzły bez zależności (0x7A–0x7F, brak odpowiedzi w tej konfiguracji) pominięte.
+
+| węzeł/COB/słowo | zmienione parametry (PID nazwa) | czytają (podsystem: funkcje) |
+|---|---|---|
+| 0x40/0x1c0/w3 | `0x3630` CAN IO 0 sw. ver. before dot; `0x3638` CAN IO 0 sw. ver. after dot | — (brak odczytu statycznego) |
+| 0x41/0x1c1/w3 | `0x3631` CAN IO 1 sw. ver. before dot; `0x3639` CAN IO 1 sw. ver. after dot | — (brak odczytu statycznego) |
+| 0x42/0x1c2/w3 | `0x3632` CAN IO 2 sw. ver. before dot; `0x363a` CAN IO 2 sw. ver. after dot | — (brak odczytu statycznego) |
+| 0x43/0x1c3/w3 | `0x3633` CAN IO 3 sw. ver. before dot; `0x363b` CAN IO 3 sw. ver. after dot | — (brak odczytu statycznego) |
+| 0x44/0x1c4/w3 | `0x3634` CAN IO 4 sw. ver. before dot; `0x363c` CAN IO 4 sw. ver. after dot | — (brak odczytu statycznego) |
+| 0x45/0x1c5/w3 | `0x3635` CAN IO 5 sw. ver. before dot; `0x363d` CAN IO 5 sw. ver. after dot | — (brak odczytu statycznego) |
+| 0x45/0x2c5/w0 | `0x3171` Buffer T1 measured temperature | Bufor: 1 |
+| 0x45/0x2c5/w1 | `0x2112` Buffer top measured temperature | Bufor: 2 |
+| 0x45/0x2c5/w2 | `0x2113` Buffer bottom measured temperature | Bufor: 2 |
+| 0x45/0x3c5/w0 | `0x3172` Buffer T2 measured temperature | Bufor: 1 |
+| 0x45/0x3c5/w1 | `0x2109` Solar temperature 1 [C]; `0x3120` Solar status | Solar: 1 |
+| 0x45/0x3c5/w2 | `0x2102` Solar temperature 2 [C] | Solar: 1 |
+| 0x45/0x3c5/w3 | `0x2101` Solar power [W]; `0x2103` Solar temperature 3 [C] | Solar: 1 |
+| 0x45/0x4c5/w0 | `0x2104` Solar temperature 4 [C] | — (brak odczytu statycznego) |
+| 0x45/0x4c5/w1 | `0x3173` Buffer T3 measured temperature | Bufor: 1 |
+| 0x46/0x1c6/w3 | `0x3636` CAN IO 6 sw. ver. before dot; `0x363e` CAN IO 6 sw. ver. after dot | — (brak odczytu statycznego) |
+| 0x47/0x1c7/w3 | `0x3637` CAN IO 7 sw. ver. before dot; `0x363f` CAN IO 7 sw. ver. after dot | — (brak odczytu statycznego) |
+| 0x48/0x1c8/w1 | `0x3724` Out temp. radio sensor batt. volt [mV] | — (brak odczytu statycznego) |
+| 0x48/0x1c8/w2 | `0x3724` Out temp. radio sensor batt. volt [mV] | — (brak odczytu statycznego) |
+| 0x48/0x1c8/w3 | `0x372b` Out temp. radio sensor sw. ver. before dot; `0x372c` Out temp. radio sensor sw. ver. after dot | — (brak odczytu statycznego) |
+| 0x49/0x1c9/w1 | `0x2309` Room temp. radio sensor batt. volt [mV] | — (brak odczytu statycznego) |
+| 0x49/0x1c9/w2 | `0x2309` Room temp. radio sensor batt. volt [mV] | — (brak odczytu statycznego) |
+| 0x49/0x1c9/w3 | `0x2319` Room temp. radio sensor soft. ver. before dot; `0x231d` Room temp. radio sensor soft. ver. after dot | — (brak odczytu statycznego) |
+| 0x4a/0x1ca/w1 | `0x230a` Room temp. radio sensor batt. volt [mV] | — (brak odczytu statycznego) |
+| 0x4a/0x1ca/w2 | `0x230a` Room temp. radio sensor batt. volt [mV] | — (brak odczytu statycznego) |
+| 0x4a/0x1ca/w3 | `0x231a` Room temp. radio sensor soft. ver. before dot; `0x231e` Room temp. radio sensor soft. ver. after dot | — (brak odczytu statycznego) |
+| 0x4b/0x1cb/w1 | `0x230b` Room temp. radio sensor batt. volt [mV] | — (brak odczytu statycznego) |
+| 0x4b/0x1cb/w2 | `0x230b` Room temp. radio sensor batt. volt [mV] | — (brak odczytu statycznego) |
+| 0x4b/0x1cb/w3 | `0x231b` Room temp. radio sensor soft. ver. before dot; `0x231f` Room temp. radio sensor soft. ver. after dot | — (brak odczytu statycznego) |
+| 0x4c/0x1cc/w1 | `0x230c` Room temp. radio sensor batt. volt [mV] | — (brak odczytu statycznego) |
+| 0x4c/0x1cc/w2 | `0x230c` Room temp. radio sensor batt. volt [mV] | — (brak odczytu statycznego) |
+| 0x4c/0x1cc/w3 | `0x231c` Room temp. radio sensor soft. ver. before dot; `0x2320` Room temp. radio sensor soft. ver. after dot | — (brak odczytu statycznego) |
+| 0x50/0x1d0/w3 | `0x365a` Lambda module sw. ver. before dot; `0x365b` Lambda module sw. ver. after dot | — (brak odczytu statycznego) |
+| 0x50/0x2d0/w3 | `0x2120` Lambda oxygen [%]; `0x371f` Lambda oxygen averaged [%] | — (brak odczytu statycznego) |
+| 0x54/0x1d4/w0 | `0x3666` Airflowmeter 1 sw. ver. before dot; `0x3667` Airflowmeter 1 sw. ver. after dot | — (brak odczytu statycznego) |
+| 0x54/0x1d4/w3 | `0x371a` Airflowmeter 1 flow | — (brak odczytu statycznego) |
+| 0x55/0x1d5/w3 | `0x371e` Airflowmeter 2 flow | — (brak odczytu statycznego) |
+| 0x56/0x1d6/w3 | `0x3658` CAN IO Big sw. ver. before dot; `0x3659` CAN IO Big sw. ver. after dot | — (brak odczytu statycznego) |
+| 0x56/0x2d6/w0 | `0x2001` Boiler temp[dC]; `0x2122` Compatibility igneo solar pump state; `0x2252` Burner burner feeder; `0x2299` CH pump state… | Kocioł: 3, CWU: 1, Dmuchawa/PID: 1 |
+| 0x56/0x2d6/w3 | `0x215f` Outside temperature; `0x3721` Outside temperature averaged | Temp. zewn.: 2 |
+| 0x56/0x3d6/w0 | `0x2110` Hot water 1 measured temperature | CWU: 3 |
+| 0x56/0x3d6/w2 | `0x226c` Burner feeder temperature [dC]; `0x4012` Alarm register; `0x4026` Alarm date timestamp; `0x403a` Alarm confirm timestamp… | — (brak odczytu statycznego) |
+| 0x57/0x1d7/w3 | `0x3333` Boiler pressure[mbar] | Kocioł: 1 |
+| 0x57/0x2d7/w0 | `0x299c` Burner blower RPM | — (brak odczytu statycznego) |
+| 0x5b/0x1db/w0 | `0x373c` ; `0x3746`  | — (brak odczytu statycznego) |
+| 0x5b/0x2db/w0 | `0x373f` ; `0x3742` ; `0x3743`  | — (brak odczytu statycznego) |
+| 0x5b/0x2db/w1 | `0x373f`  | — (brak odczytu statycznego) |
+| 0x5b/0x2db/w2 | `0x373f` ; `0x3740`  | — (brak odczytu statycznego) |
+| 0x5b/0x2db/w3 | `0x3740`  | — (brak odczytu statycznego) |
+| 0x64/0x1e4/w2 | `0x3660` Vide room 1 sw. ver. after dot | — (brak odczytu statycznego) |
+| 0x65/0x1e5/w2 | `0x3661` Vide room 2 sw. ver. after dot | — (brak odczytu statycznego) |
+| 0x66/0x1e6/w2 | `0x3662` Vide room 3 sw. ver. after dot | — (brak odczytu statycznego) |
+| 0x67/0x1e7/w2 | `0x3663` Vide room 4 sw. ver. after dot | — (brak odczytu statycznego) |
+| 0x6f/0x1ef/w0 | `0x200a` Remote boiler 1 temp[dC] | — (brak odczytu statycznego) |
+| 0x70/0x1f0/w0 | `0x200b` Remote boiler 2 temp[dC] | — (brak odczytu statycznego) |
+| 0x71/0x1f1/w0 | `0x200c` Remote boiler 3 temp[dC] | — (brak odczytu statycznego) |
+| 0x78/0x1f8/w0 | `0x3640` Inside temp [C] CAN IO Mini 0 | — (brak odczytu statycznego) |
+| 0x78/0x1f8/w3 | `0x3648` CAN IO Mini 0 sw. ver. before dot; `0x3650` CAN IO Mini 0 sw. ver. after dot | — (brak odczytu statycznego) |
+
 ## 6. Ograniczenia i luki grafu
 
 - Przepływ RAM statyczny: rozwiązano 2117 z 10084 dostępów `argN+off` (obiekt znany tylko dla wywołań z `r0=stała` / wejść obiektów; `mov r0,r8` itp. gubi bazę) [Ś].
-- §5b (dynamika) łączy ramkę RX z polami kanału modułu i ich czytelnikami, ale **nie dochodzi do logiki sterującej**: kolejny skok (getter kanału `0x0801E508` → zapis parametru typu `0x2001` Boiler temp → odczyt przez kocioł `0x08068A68`) idzie zapisem przez wskaźnik; statyka go nie widzi (`0x2001` ma tylko odczyty), a hook zapisu RAM na obszarze parametrów **destabilizuje emulator** (Unicorn: derailment ~t=3000 ms przy jakimkolwiek hooku MEM_WRITE w 0x20020000–0x20025000, także pustym). Łącznik kanał → parametr jest więc luką [N].
+- §5b (dynamika zapisów/odczytów) kończy się na polach kanału; skok kanał → parametr domyka §5c (skażenie różnicowe). Hook zapisu RAM na 0x20020000–0x20025000 destabilizuje emulator (Unicorn, derailment ~t=3000 ms), więc **funkcji pośredniczącej** (kto kopiuje pole kanału do parametru) nie znamy z adresu — [N]; znamy tylko zależność wartości [W].
 - Wywołania wirtualne (`blx rN`, vtable obiektów wyjść `0x08028D68`→`[vtbl+8]`) i kolejka zadań nie są w grafie wywołań; łącznik logika → wyjście idzie przez pole obiektu wyjścia (+6/+8). W zamian §4 daje mapę dynamiczną parametr/wyjście → ramka.
 - Wnioski robocze: (a) wartości z modułów trafiają do pól kanału (`0x2002132x`, `0x20023f7x`…), są czytane przez `0x0801E508` (getter kanału) i publikowane przez `param_push 0x080215F6`; (b) lambda: `0x08073E10` zapisuje `0x371F`, czyta go regulator lambda `0x08073D38`/palnik (PSEUDOKOD „Regulacja lambda”).
 - Następny krok: zapis kanał → parametr przez śledzenie *instrukcji* (hook CODE tylko w oknie jednego ticku) albo statyczne rozwiązanie wskaźnika kanału w `0x0801E508`.

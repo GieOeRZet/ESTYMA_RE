@@ -28,6 +28,9 @@ COLLAPSE = {
 GROUP = [(re.compile(r'^docs/bm_\d+\.json$'), 'docs/bm_*.json', 'opis bitmap per ekran (id bitmapy → plik, rozmiar, użycie) – `docs/EKRANY_ZASOBY.md`')]
 
 RECZNE = {
+    'tools/rx_taint.py': 'emulacja (fork): skazenie roznicowe - zmiana slowa TPDO i porownanie 655 parametrow -> docs/flow/rx_taint*.json',
+    'docs/flow/rx_taint.json': 'wezel CAN -> parametry zalezne od jego TPDO (skazenie roznicowe)',
+    'docs/flow/rx_taint_fine.json': 'wezel/COB/slowo TPDO -> parametry zmienione (skazenie roznicowe, dokladnosc do slowa)',
     'tools/rx_trace.py': 'emulacja: zapisy RAM przy obsludze kazdej ramki RX (hook MEM_WRITE w inject) -> docs/flow/rx_writes.json',
     'tools/rx_readers.py': 'emulacja: kto czyta adresy RAM zapisane przez handlery RX -> docs/flow/rx_readers.json',
     'docs/flow/rx_writes.json': 'zapisy RAM per COB-ID RX (funkcja, adres, stara/nowa wartosc)',

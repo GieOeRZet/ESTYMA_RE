@@ -421,11 +421,6 @@
    3
   ],
   [
-   "Wyjścia dwustanowe",
-   "Palnik",
-   3
-  ],
-  [
    "Autokonfig/wyj.wykonawcze",
    "CWU",
    3
@@ -463,6 +458,11 @@
   [
    "Alarmy",
    "Agregator ciepła",
+   2
+  ],
+  [
+   "Wyjścia dwustanowe",
+   "Palnik",
    2
   ],
   [
@@ -517,7 +517,17 @@
   ],
   [
    "Wyjścia dwustanowe",
+   "Bufor",
+   1
+  ],
+  [
+   "Wyjścia dwustanowe",
    "CWU",
+   1
+  ],
+  [
+   "Bufor",
+   "Palnik",
    1
   ],
   [
@@ -526,7 +536,7 @@
    1
   ],
   [
-   "Wyjścia dwustanowe",
+   "Bufor",
    "Podajniki/paliwo",
    1
   ],
@@ -619,18 +629,18 @@
   "Autokonfig/wyj.wykonawcze -> Przed palnikiem": [
    "0x0005"
   ],
-  "Autokonfig/wyj.wykonawcze -> Reszta 0x0807x": [
+  "Autokonfig/wyj.wykonawcze -> CWU": [
    "0x0005"
   ],
-  "Autokonfig/wyj.wykonawcze -> CWU": [
+  "Autokonfig/wyj.wykonawcze -> Reszta 0x0807x": [
    "0x0005"
   ]
  },
  "flow_call": [
   [
-   "Wyjścia dwustanowe",
+   "Bufor",
    "Autokonfig/wyj.wykonawcze",
-   73
+   67
   ],
   [
    "Kanały CAN IO",
@@ -704,7 +714,7 @@
   ],
   [
    "Autokonfig/wyj.wykonawcze",
-   "Wyjścia dwustanowe",
+   "Bufor",
    12
   ],
   [
@@ -734,7 +744,7 @@
   ],
   [
    "Kocioł",
-   "Wyjścia dwustanowe",
+   "Bufor",
    9
   ],
   [
@@ -743,7 +753,7 @@
    8
   ],
   [
-   "Wyjścia dwustanowe",
+   "Bufor",
    "Agregator ciepła",
    8
   ],
@@ -751,16 +761,6 @@
    "Palnik",
    "Zapalarka/płomień",
    8
-  ],
-  [
-   "Wyjścia dwustanowe",
-   "Alarmy",
-   7
-  ],
-  [
-   "Palnik",
-   "Wyjścia dwustanowe",
-   7
   ],
   [
    "Palnik",
@@ -779,12 +779,22 @@
   ],
   [
    "Dmuchawa/PID",
+   "Bufor",
+   6
+  ],
+  [
    "Wyjścia dwustanowe",
+   "Autokonfig/wyj.wykonawcze",
+   6
+  ],
+  [
+   "Bufor",
+   "Alarmy",
    6
   ],
   [
    "HAL/RTC",
-   "Wyjścia dwustanowe",
+   "Bufor",
    6
   ],
   [
@@ -799,7 +809,7 @@
   ],
   [
    "Zapalarka/płomień",
-   "Wyjścia dwustanowe",
+   "Bufor",
    5
   ],
   [
@@ -815,6 +825,11 @@
   [
    "RTC / czas / pomocnicze",
    "Alarmy",
+   4
+  ],
+  [
+   "Palnik",
+   "Bufor",
    4
   ],
   [
@@ -835,6 +850,11 @@
   [
    "Kanały CAN IO",
    "Dmuchawa/PID",
+   3
+  ],
+  [
+   "Palnik",
+   "Wyjścia dwustanowe",
    3
   ],
   [
@@ -864,7 +884,7 @@
   ],
   [
    "Kaskada",
-   "Wyjścia dwustanowe",
+   "Bufor",
    2
   ],
   [
@@ -929,7 +949,12 @@
   ],
   [
    "Alarmy",
+   "Bufor",
+   1
+  ],
+  [
    "Wyjścia dwustanowe",
+   "Alarmy",
    1
   ],
   [
@@ -944,7 +969,7 @@
   ],
   [
    "Przed palnikiem",
-   "Wyjścia dwustanowe",
+   "Bufor",
    1
   ],
   [
@@ -1020,24 +1045,24 @@
  ],
  "tx_podsystemy": {
   "dmuchawa węzeł1 0x201": {
-   "Wyjścia dwustanowe": 1,
+   "Bufor": 1,
    "Dmuchawa/PID": 1
   },
   "RPDO IO BIG 0x256": {
-   "Wyjścia dwustanowe": 1,
+   "Bufor": 1,
    "Autokonfig/wyj.wykonawcze": 1,
    "Kocioł": 1
   },
   "RPDO IO BIG 0x356": {
-   "Wyjścia dwustanowe": 1,
+   "Bufor": 1,
    "Dmuchawa/PID": 1
   },
   "RPDO IO BIG 0x456": {
-   "Wyjścia dwustanowe": 1,
+   "Bufor": 1,
    "Dmuchawa/PID": 1
   },
   "RPDO IO BIG 0x556": {
-   "Wyjścia dwustanowe": 1,
+   "Bufor": 1,
    "Dmuchawa/PID": 1
   },
   "inne 0x6xx": {
@@ -1574,6 +1599,742 @@
    "pochodne": {
     "pid": [],
     "podsystemy": {}
+   }
+  }
+ },
+ "rx_taint": {
+  "0x40/0x1c0/w3": {
+   "0x3630": {
+    "nazwa": "CAN IO 0 sw. ver. before dot",
+    "czytaja": {}
+   },
+   "0x3638": {
+    "nazwa": "CAN IO 0 sw. ver. after dot",
+    "czytaja": {}
+   }
+  },
+  "0x41/0x1c1/w3": {
+   "0x3631": {
+    "nazwa": "CAN IO 1 sw. ver. before dot",
+    "czytaja": {}
+   },
+   "0x3639": {
+    "nazwa": "CAN IO 1 sw. ver. after dot",
+    "czytaja": {}
+   }
+  },
+  "0x42/0x1c2/w3": {
+   "0x3632": {
+    "nazwa": "CAN IO 2 sw. ver. before dot",
+    "czytaja": {}
+   },
+   "0x363a": {
+    "nazwa": "CAN IO 2 sw. ver. after dot",
+    "czytaja": {}
+   }
+  },
+  "0x43/0x1c3/w3": {
+   "0x3633": {
+    "nazwa": "CAN IO 3 sw. ver. before dot",
+    "czytaja": {}
+   },
+   "0x363b": {
+    "nazwa": "CAN IO 3 sw. ver. after dot",
+    "czytaja": {}
+   }
+  },
+  "0x44/0x1c4/w3": {
+   "0x3634": {
+    "nazwa": "CAN IO 4 sw. ver. before dot",
+    "czytaja": {}
+   },
+   "0x363c": {
+    "nazwa": "CAN IO 4 sw. ver. after dot",
+    "czytaja": {}
+   }
+  },
+  "0x45/0x1c5/w3": {
+   "0x3635": {
+    "nazwa": "CAN IO 5 sw. ver. before dot",
+    "czytaja": {}
+   },
+   "0x363d": {
+    "nazwa": "CAN IO 5 sw. ver. after dot",
+    "czytaja": {}
+   }
+  },
+  "0x45/0x2c5/w0": {
+   "0x3171": {
+    "nazwa": "Buffer T1 measured temperature",
+    "czytaja": {
+     "Bufor": [
+      "0x080267c6"
+     ]
+    }
+   }
+  },
+  "0x45/0x2c5/w1": {
+   "0x2112": {
+    "nazwa": "Buffer top measured temperature",
+    "czytaja": {
+     "Bufor": [
+      "0x080264f4",
+      "0x080267c6"
+     ]
+    }
+   }
+  },
+  "0x45/0x2c5/w2": {
+   "0x2113": {
+    "nazwa": "Buffer bottom measured temperature",
+    "czytaja": {
+     "Bufor": [
+      "0x080264f4",
+      "0x080267c6"
+     ]
+    }
+   }
+  },
+  "0x45/0x3c5/w0": {
+   "0x3172": {
+    "nazwa": "Buffer T2 measured temperature",
+    "czytaja": {
+     "Bufor": [
+      "0x080267c6"
+     ]
+    }
+   }
+  },
+  "0x45/0x3c5/w1": {
+   "0x2109": {
+    "nazwa": "Solar temperature 1 [C]",
+    "czytaja": {
+     "Solar": [
+      "0x08073798"
+     ]
+    }
+   },
+   "0x3120": {
+    "nazwa": "Solar status",
+    "czytaja": {
+     "Solar": [
+      "0x08073798"
+     ]
+    }
+   }
+  },
+  "0x45/0x3c5/w2": {
+   "0x2102": {
+    "nazwa": "Solar temperature 2 [C]",
+    "czytaja": {
+     "Solar": [
+      "0x08073798"
+     ]
+    }
+   }
+  },
+  "0x45/0x3c5/w3": {
+   "0x2101": {
+    "nazwa": "Solar power [W]",
+    "czytaja": {
+     "Solar": [
+      "0x08073798"
+     ]
+    }
+   },
+   "0x2103": {
+    "nazwa": "Solar temperature 3 [C]",
+    "czytaja": {
+     "Solar": [
+      "0x08073798"
+     ]
+    }
+   }
+  },
+  "0x45/0x4c5/w0": {
+   "0x2104": {
+    "nazwa": "Solar temperature 4 [C]",
+    "czytaja": {}
+   }
+  },
+  "0x45/0x4c5/w1": {
+   "0x3173": {
+    "nazwa": "Buffer T3 measured temperature",
+    "czytaja": {
+     "Bufor": [
+      "0x080267c6"
+     ]
+    }
+   }
+  },
+  "0x46/0x1c6/w3": {
+   "0x3636": {
+    "nazwa": "CAN IO 6 sw. ver. before dot",
+    "czytaja": {}
+   },
+   "0x363e": {
+    "nazwa": "CAN IO 6 sw. ver. after dot",
+    "czytaja": {}
+   }
+  },
+  "0x47/0x1c7/w3": {
+   "0x3637": {
+    "nazwa": "CAN IO 7 sw. ver. before dot",
+    "czytaja": {}
+   },
+   "0x363f": {
+    "nazwa": "CAN IO 7 sw. ver. after dot",
+    "czytaja": {}
+   }
+  },
+  "0x48/0x1c8/w1": {
+   "0x3724": {
+    "nazwa": "Out temp. radio sensor batt. volt [mV]",
+    "czytaja": {}
+   }
+  },
+  "0x48/0x1c8/w2": {
+   "0x3724": {
+    "nazwa": "Out temp. radio sensor batt. volt [mV]",
+    "czytaja": {}
+   }
+  },
+  "0x48/0x1c8/w3": {
+   "0x372b": {
+    "nazwa": "Out temp. radio sensor sw. ver. before dot",
+    "czytaja": {}
+   },
+   "0x372c": {
+    "nazwa": "Out temp. radio sensor sw. ver. after dot",
+    "czytaja": {}
+   }
+  },
+  "0x49/0x1c9/w1": {
+   "0x2309": {
+    "nazwa": "Room temp. radio sensor batt. volt [mV]",
+    "czytaja": {}
+   }
+  },
+  "0x49/0x1c9/w2": {
+   "0x2309": {
+    "nazwa": "Room temp. radio sensor batt. volt [mV]",
+    "czytaja": {}
+   }
+  },
+  "0x49/0x1c9/w3": {
+   "0x2319": {
+    "nazwa": "Room temp. radio sensor soft. ver. before dot",
+    "czytaja": {}
+   },
+   "0x231d": {
+    "nazwa": "Room temp. radio sensor soft. ver. after dot",
+    "czytaja": {}
+   }
+  },
+  "0x4a/0x1ca/w1": {
+   "0x230a": {
+    "nazwa": "Room temp. radio sensor batt. volt [mV]",
+    "czytaja": {}
+   }
+  },
+  "0x4a/0x1ca/w2": {
+   "0x230a": {
+    "nazwa": "Room temp. radio sensor batt. volt [mV]",
+    "czytaja": {}
+   }
+  },
+  "0x4a/0x1ca/w3": {
+   "0x231a": {
+    "nazwa": "Room temp. radio sensor soft. ver. before dot",
+    "czytaja": {}
+   },
+   "0x231e": {
+    "nazwa": "Room temp. radio sensor soft. ver. after dot",
+    "czytaja": {}
+   }
+  },
+  "0x4b/0x1cb/w1": {
+   "0x230b": {
+    "nazwa": "Room temp. radio sensor batt. volt [mV]",
+    "czytaja": {}
+   }
+  },
+  "0x4b/0x1cb/w2": {
+   "0x230b": {
+    "nazwa": "Room temp. radio sensor batt. volt [mV]",
+    "czytaja": {}
+   }
+  },
+  "0x4b/0x1cb/w3": {
+   "0x231b": {
+    "nazwa": "Room temp. radio sensor soft. ver. before dot",
+    "czytaja": {}
+   },
+   "0x231f": {
+    "nazwa": "Room temp. radio sensor soft. ver. after dot",
+    "czytaja": {}
+   }
+  },
+  "0x4c/0x1cc/w1": {
+   "0x230c": {
+    "nazwa": "Room temp. radio sensor batt. volt [mV]",
+    "czytaja": {}
+   }
+  },
+  "0x4c/0x1cc/w2": {
+   "0x230c": {
+    "nazwa": "Room temp. radio sensor batt. volt [mV]",
+    "czytaja": {}
+   }
+  },
+  "0x4c/0x1cc/w3": {
+   "0x231c": {
+    "nazwa": "Room temp. radio sensor soft. ver. before dot",
+    "czytaja": {}
+   },
+   "0x2320": {
+    "nazwa": "Room temp. radio sensor soft. ver. after dot",
+    "czytaja": {}
+   }
+  },
+  "0x50/0x1d0/w3": {
+   "0x365a": {
+    "nazwa": "Lambda module sw. ver. before dot",
+    "czytaja": {}
+   },
+   "0x365b": {
+    "nazwa": "Lambda module sw. ver. after dot",
+    "czytaja": {}
+   }
+  },
+  "0x50/0x2d0/w3": {
+   "0x2120": {
+    "nazwa": "Lambda oxygen [%]",
+    "czytaja": {}
+   },
+   "0x371f": {
+    "nazwa": "Lambda oxygen averaged [%]",
+    "czytaja": {}
+   }
+  },
+  "0x54/0x1d4/w0": {
+   "0x3666": {
+    "nazwa": "Airflowmeter 1 sw. ver. before dot",
+    "czytaja": {}
+   },
+   "0x3667": {
+    "nazwa": "Airflowmeter 1 sw. ver. after dot",
+    "czytaja": {}
+   }
+  },
+  "0x54/0x1d4/w3": {
+   "0x371a": {
+    "nazwa": "Airflowmeter 1 flow",
+    "czytaja": {}
+   }
+  },
+  "0x55/0x1d5/w3": {
+   "0x371e": {
+    "nazwa": "Airflowmeter 2 flow",
+    "czytaja": {}
+   }
+  },
+  "0x56/0x1d6/w3": {
+   "0x3658": {
+    "nazwa": "CAN IO Big sw. ver. before dot",
+    "czytaja": {}
+   },
+   "0x3659": {
+    "nazwa": "CAN IO Big sw. ver. after dot",
+    "czytaja": {}
+   }
+  },
+  "0x56/0x2d6/w0": {
+   "0x2001": {
+    "nazwa": "Boiler temp[dC]",
+    "czytaja": {
+     "Kocioł": [
+      "0x08068a68",
+      "0x080691aa",
+      "0x0806967c"
+     ],
+     "CWU": [
+      "0x08072638"
+     ],
+     "Dmuchawa/PID": [
+      "0x080258d8"
+     ]
+    }
+   },
+   "0x2122": {
+    "nazwa": "Compatibility igneo solar pump state",
+    "czytaja": {
+     "Kocioł": [
+      "0x08068a68",
+      "0x080691aa",
+      "0x0806967c"
+     ],
+     "CWU": [
+      "0x08072638"
+     ],
+     "Dmuchawa/PID": [
+      "0x080258d8"
+     ]
+    }
+   },
+   "0x2252": {
+    "nazwa": "Burner burner feeder",
+    "czytaja": {
+     "Kocioł": [
+      "0x08068a68",
+      "0x080691aa",
+      "0x0806967c"
+     ],
+     "CWU": [
+      "0x08072638"
+     ],
+     "Dmuchawa/PID": [
+      "0x080258d8"
+     ]
+    }
+   },
+   "0x2299": {
+    "nazwa": "CH pump state",
+    "czytaja": {
+     "Kocioł": [
+      "0x08068a68",
+      "0x080691aa",
+      "0x0806967c"
+     ],
+     "CWU": [
+      "0x08072638"
+     ],
+     "Dmuchawa/PID": [
+      "0x080258d8"
+     ]
+    }
+   },
+   "0x22ad": {
+    "nazwa": "CH temp calc",
+    "czytaja": {
+     "Kocioł": [
+      "0x08068a68",
+      "0x080691aa",
+      "0x0806967c"
+     ],
+     "CWU": [
+      "0x08072638"
+     ],
+     "Dmuchawa/PID": [
+      "0x080258d8"
+     ]
+    }
+   },
+   "0x22fd": {
+    "nazwa": "CH status",
+    "czytaja": {
+     "Kocioł": [
+      "0x08068a68",
+      "0x080691aa",
+      "0x0806967c"
+     ],
+     "CWU": [
+      "0x08072638"
+     ],
+     "Dmuchawa/PID": [
+      "0x080258d8"
+     ]
+    }
+   },
+   "0x4007": {
+    "nazwa": "Blower power [%]",
+    "czytaja": {
+     "Kocioł": [
+      "0x08068a68",
+      "0x080691aa",
+      "0x0806967c"
+     ],
+     "CWU": [
+      "0x08072638"
+     ],
+     "Dmuchawa/PID": [
+      "0x080258d8"
+     ]
+    }
+   },
+   "0x4011": {
+    "nazwa": "Alarm register",
+    "czytaja": {
+     "Kocioł": [
+      "0x08068a68",
+      "0x080691aa",
+      "0x0806967c"
+     ],
+     "CWU": [
+      "0x08072638"
+     ],
+     "Dmuchawa/PID": [
+      "0x080258d8"
+     ]
+    }
+   },
+   "0x4012": {
+    "nazwa": "Alarm register",
+    "czytaja": {
+     "Kocioł": [
+      "0x08068a68",
+      "0x080691aa",
+      "0x0806967c"
+     ],
+     "CWU": [
+      "0x08072638"
+     ],
+     "Dmuchawa/PID": [
+      "0x080258d8"
+     ]
+    }
+   },
+   "0x4026": {
+    "nazwa": "Alarm date timestamp",
+    "czytaja": {
+     "Kocioł": [
+      "0x08068a68",
+      "0x080691aa",
+      "0x0806967c"
+     ],
+     "CWU": [
+      "0x08072638"
+     ],
+     "Dmuchawa/PID": [
+      "0x080258d8"
+     ]
+    }
+   },
+   "0x403a": {
+    "nazwa": "Alarm confirm timestamp",
+    "czytaja": {
+     "Kocioł": [
+      "0x08068a68",
+      "0x080691aa",
+      "0x0806967c"
+     ],
+     "CWU": [
+      "0x08072638"
+     ],
+     "Dmuchawa/PID": [
+      "0x080258d8"
+     ]
+    }
+   },
+   "0x404c": {
+    "nazwa": "Alarm next index",
+    "czytaja": {
+     "Kocioł": [
+      "0x08068a68",
+      "0x080691aa",
+      "0x0806967c"
+     ],
+     "CWU": [
+      "0x08072638"
+     ],
+     "Dmuchawa/PID": [
+      "0x080258d8"
+     ]
+    }
+   },
+   "0x404d": {
+    "nazwa": "Number of alarms",
+    "czytaja": {
+     "Kocioł": [
+      "0x08068a68",
+      "0x080691aa",
+      "0x0806967c"
+     ],
+     "CWU": [
+      "0x08072638"
+     ],
+     "Dmuchawa/PID": [
+      "0x080258d8"
+     ]
+    }
+   }
+  },
+  "0x56/0x2d6/w3": {
+   "0x215f": {
+    "nazwa": "Outside temperature",
+    "czytaja": {
+     "Temp. zewn.": [
+      "0x0806ea96",
+      "0x0806eac8"
+     ]
+    }
+   },
+   "0x3721": {
+    "nazwa": "Outside temperature averaged",
+    "czytaja": {
+     "Temp. zewn.": [
+      "0x0806ea96",
+      "0x0806eac8"
+     ]
+    }
+   }
+  },
+  "0x56/0x3d6/w0": {
+   "0x2110": {
+    "nazwa": "Hot water 1 measured temperature",
+    "czytaja": {
+     "CWU": [
+      "0x08071e76",
+      "0x08071eec",
+      "0x08072004"
+     ]
+    }
+   }
+  },
+  "0x56/0x3d6/w2": {
+   "0x226c": {
+    "nazwa": "Burner feeder temperature [dC]",
+    "czytaja": {}
+   },
+   "0x4012": {
+    "nazwa": "Alarm register",
+    "czytaja": {}
+   },
+   "0x4026": {
+    "nazwa": "Alarm date timestamp",
+    "czytaja": {}
+   },
+   "0x403a": {
+    "nazwa": "Alarm confirm timestamp",
+    "czytaja": {}
+   },
+   "0x404c": {
+    "nazwa": "Alarm next index",
+    "czytaja": {}
+   },
+   "0x404d": {
+    "nazwa": "Number of alarms",
+    "czytaja": {}
+   }
+  },
+  "0x57/0x1d7/w3": {
+   "0x3333": {
+    "nazwa": "Boiler pressure[mbar]",
+    "czytaja": {
+     "Kocioł": [
+      "0x08068a68"
+     ]
+    }
+   }
+  },
+  "0x57/0x2d7/w0": {
+   "0x299c": {
+    "nazwa": "Burner blower RPM",
+    "czytaja": {}
+   }
+  },
+  "0x5b/0x1db/w0": {
+   "0x373c": {
+    "nazwa": "",
+    "czytaja": {}
+   },
+   "0x3746": {
+    "nazwa": "",
+    "czytaja": {}
+   }
+  },
+  "0x5b/0x2db/w0": {
+   "0x373f": {
+    "nazwa": "",
+    "czytaja": {}
+   },
+   "0x3742": {
+    "nazwa": "",
+    "czytaja": {}
+   },
+   "0x3743": {
+    "nazwa": "",
+    "czytaja": {}
+   }
+  },
+  "0x5b/0x2db/w1": {
+   "0x373f": {
+    "nazwa": "",
+    "czytaja": {}
+   }
+  },
+  "0x5b/0x2db/w2": {
+   "0x373f": {
+    "nazwa": "",
+    "czytaja": {}
+   },
+   "0x3740": {
+    "nazwa": "",
+    "czytaja": {}
+   }
+  },
+  "0x5b/0x2db/w3": {
+   "0x3740": {
+    "nazwa": "",
+    "czytaja": {}
+   }
+  },
+  "0x64/0x1e4/w2": {
+   "0x3660": {
+    "nazwa": "Vide room 1 sw. ver. after dot",
+    "czytaja": {}
+   }
+  },
+  "0x65/0x1e5/w2": {
+   "0x3661": {
+    "nazwa": "Vide room 2 sw. ver. after dot",
+    "czytaja": {}
+   }
+  },
+  "0x66/0x1e6/w2": {
+   "0x3662": {
+    "nazwa": "Vide room 3 sw. ver. after dot",
+    "czytaja": {}
+   }
+  },
+  "0x67/0x1e7/w2": {
+   "0x3663": {
+    "nazwa": "Vide room 4 sw. ver. after dot",
+    "czytaja": {}
+   }
+  },
+  "0x6f/0x1ef/w0": {
+   "0x200a": {
+    "nazwa": "Remote boiler 1 temp[dC]",
+    "czytaja": {}
+   }
+  },
+  "0x70/0x1f0/w0": {
+   "0x200b": {
+    "nazwa": "Remote boiler 2 temp[dC]",
+    "czytaja": {}
+   }
+  },
+  "0x71/0x1f1/w0": {
+   "0x200c": {
+    "nazwa": "Remote boiler 3 temp[dC]",
+    "czytaja": {}
+   }
+  },
+  "0x78/0x1f8/w0": {
+   "0x3640": {
+    "nazwa": "Inside temp [C] CAN IO Mini 0",
+    "czytaja": {}
+   }
+  },
+  "0x78/0x1f8/w3": {
+   "0x3648": {
+    "nazwa": "CAN IO Mini 0 sw. ver. before dot",
+    "czytaja": {}
+   },
+   "0x3650": {
+    "nazwa": "CAN IO Mini 0 sw. ver. after dot",
+    "czytaja": {}
    }
   }
  }

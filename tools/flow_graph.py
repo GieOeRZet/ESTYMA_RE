@@ -11,7 +11,7 @@ import static_access as sa
 ASM = sys.argv[1] if len(sys.argv) > 1 else '/tmp/claude-0/s/997974345281/scratchpad/all.asm'
 src = open('tools/coverage_matrix.py', encoding='utf-8').read()
 i = src.index('ANCH = ['); ns = {}; exec(src[i:src.index(']\n', i) + 2], ns); ANCH = ns['ANCH']
-AA = [a for a, _ in ANCH]
+ANCH = sorted(ANCH, key=lambda x: x[0]); AA = [a for a, _ in ANCH]
 def sub(addr):
     k = bisect.bisect_right(AA, addr) - 1
     return ANCH[k][1] if 0 <= k < len(ANCH) and ANCH[k][1] else None
@@ -255,9 +255,27 @@ L += ['', '```mermaid', 'flowchart LR']
 for c, v in sorted(G['rx_dynamic'].items()):
     for sb, n in sorted(v['konsumenci_podsystemy'].items(), key=lambda x: -x[1])[:4]:
         L.append(f'  {mid("RX "+c)}["RX {c}"] -->|{n}| {mid(sb)}["{sb}"]')
-L += ['```', '', '## 6. Ograniczenia i luki grafu', '',
+# --- 5c: skazenie roznicowe: slowo ramki RX -> parametr -> czytajacy podsystem
+TF = json.load(open('docs/flow/rx_taint_fine.json')); PN = {p['id_hex']: p['name'] for p in PAR}
+PRF = collections.defaultdict(set)
+for pid, v in SPA.items():
+    for f, a, mn, rw in v:
+        if rw == 'R': PRF[pid].add(f)
+L += ['```', '', '## 5c. Słowo ramki RX → parametr → logika (skażenie różnicowe, emulacja) [W]', '',
+      'Zmiana jednego słowa TPDO (500 → 1500) w rozgrzanej symulacji i porównanie wartości **wszystkich 655 parametrów** po 1,2 s (`tools/rx_taint.py`; wynik `docs/flow/rx_taint_fine.json`). To domyka skok kanał → parametr, którego nie widzi statyka ani hook zapisu. Czytelnicy parametru = statyka v2 (`static_param_access.json`). Węzły bez zależności (0x7A–0x7F, brak odpowiedzi w tej konfiguracji) pominięte.', '',
+      '| węzeł/COB/słowo | zmienione parametry (PID nazwa) | czytają (podsystem: funkcje) |', '|---|---|---|']
+G['rx_taint'] = {}
+for k, d in TF.items():
+    pids = list(d)
+    rd = collections.defaultdict(set)
+    for q in pids:
+        for f in PRF.get(q, ()): rd[S(int(f, 16)) or '?'].add(f.lower())
+    G['rx_taint'][k] = {q: {'nazwa': PN.get(q), 'czytaja': {a: sorted(b) for a, b in rd.items()}} for q in pids}
+    L.append(f"| {k} | {'; '.join(f'`{q}` {PN.get(q,'')}' for q in pids[:4])}{'…' if len(pids)>4 else ''} | {', '.join(f'{a}: {len(b)}' for a, b in sorted(rd.items(), key=lambda x: -len(x[1]))[:4]) or '— (brak odczytu statycznego)'} |")
+json.dump(G, open('docs/flow/flow_graph.json', 'w'), indent=1, ensure_ascii=False)
+L += ['', '## 6. Ograniczenia i luki grafu', '',
       f'- Przepływ RAM statyczny: rozwiązano {NOBJ} z {sum(1 for a in acc if a[3]=="a0")} dostępów `argN+off` (obiekt znany tylko dla wywołań z `r0=stała` / wejść obiektów; `mov r0,r8` itp. gubi bazę) [Ś].',
-      '- §5b (dynamika) łączy ramkę RX z polami kanału modułu i ich czytelnikami, ale **nie dochodzi do logiki sterującej**: kolejny skok (getter kanału `0x0801E508` → zapis parametru typu `0x2001` Boiler temp → odczyt przez kocioł `0x08068A68`) idzie zapisem przez wskaźnik; statyka go nie widzi (`0x2001` ma tylko odczyty), a hook zapisu RAM na obszarze parametrów **destabilizuje emulator** (Unicorn: derailment ~t=3000 ms przy jakimkolwiek hooku MEM_WRITE w 0x20020000–0x20025000, także pustym). Łącznik kanał → parametr jest więc luką [N].',
+      '- §5b (dynamika zapisów/odczytów) kończy się na polach kanału; skok kanał → parametr domyka §5c (skażenie różnicowe). Hook zapisu RAM na 0x20020000–0x20025000 destabilizuje emulator (Unicorn, derailment ~t=3000 ms), więc **funkcji pośredniczącej** (kto kopiuje pole kanału do parametru) nie znamy z adresu — [N]; znamy tylko zależność wartości [W].',
       '- Wywołania wirtualne (`blx rN`, vtable obiektów wyjść `0x08028D68`→`[vtbl+8]`) i kolejka zadań nie są w grafie wywołań; łącznik logika → wyjście idzie przez pole obiektu wyjścia (+6/+8). W zamian §4 daje mapę dynamiczną parametr/wyjście → ramka.',
       '- Wnioski robocze: (a) wartości z modułów trafiają do pól kanału (`0x2002132x`, `0x20023f7x`…), są czytane przez `0x0801E508` (getter kanału) i publikowane przez `param_push 0x080215F6`; (b) lambda: `0x08073E10` zapisuje `0x371F`, czyta go regulator lambda `0x08073D38`/palnik (PSEUDOKOD „Regulacja lambda”).',
       '- Następny krok: zapis kanał → parametr przez śledzenie *instrukcji* (hook CODE tylko w oknie jednego ticku) albo statyczne rozwiązanie wskaźnika kanału w `0x0801E508`.']
