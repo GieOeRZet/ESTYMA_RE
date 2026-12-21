@@ -273,9 +273,35 @@ for k, d in TF.items():
     G['rx_taint'][k] = {q: {'nazwa': PN.get(q), 'czytaja': {a: sorted(b) for a, b in rd.items()}} for q in pids}
     L.append(f"| {k} | {'; '.join(f'`{q}` {PN.get(q,'')}' for q in pids[:4])}{'…' if len(pids)>4 else ''} | {', '.join(f'{a}: {len(b)}' for a, b in sorted(rd.items(), key=lambda x: -len(x[1]))[:4]) or '— (brak odczytu statycznego)'} |")
 json.dump(G, open('docs/flow/flow_graph.json', 'w'), indent=1, ensure_ascii=False)
+# --- 7: strona wyjsc: zaburzenie wejscia -> ramka TX -> wyjscie fizyczne (scenariusz pracujacego kotla, stan 5)
+TT = {}
+for fn_ in ('tpdo', 'sdo'):
+    try: TT[fn_] = json.load(open(f'docs/flow/tx_taint2_{fn_}.json'))
+    except Exception: pass
+OUTD = {('0x256', 0): 'pompy: CO1 / CWU(bufora) / kotła + mieszacz CO1 (B0 0x02,0x04,0x08,0x10,0x20,0x40)', ('0x256', 1): 'mieszacz CO2, pompa CO2, ruszt, zapalarka (B1 0x02..0x20)',
+        ('0x356', 0): 'triak dmuchawy / podajnik palnika', ('0x356', 1): 'triak dmuchawy (opóźnienie)', ('0x356', 2): 'podajnik palnika (B2 0x01)',
+        ('0x456', 0): 'podajnik zasobnika', ('0x456', 2): 'wentylator spalin (triak)', ('0x456', 3): 'wentylator spalin (triak)', ('0x556', 0): 'PWM dmuchawy (lo)', ('0x556', 1): 'PWM dmuchawy (hi)',
+        ('0x201', 2): 'dmuchawa %·36 (lo)', ('0x201', 3): 'dmuchawa %·36 (hi)', ('0x240', 0): 'mieszacz CO3/CO4', ('0x340', 2): 'pompa CO3', ('0x440', 0): 'pompa CO4',
+        ('0x445', 2): 'pompa solarna', ('0x27e', 0): 'czyszczenie wymiennika / cyrkulacja CWU', ('0x27f', 0): 'magazyn zewn., silnik 1', ('0x245', 0): 'mieszacz powrotu', ('0x27d', 0): 'moduł Mini (powrót)'}
+PNAME = {int(q['id']): q['name'] for q in PAR}
+L += ['', '## 7. Strona wyjść: zaburzenie wejścia → ramka TX/bajt → wyjście fizyczne (kocioł pellet pracujący, stan 5) [W, emulacja]', '',
+      'Scenariusz bazowy: pellet, stan 5 (modulacja), płomień, kocioł 65 °C, IO BIG 0x56 obecny (`tools/tx_taint2.py`; rozgrzewka jak `pellet_cycle.py`). `fork()` na dzieci, każde stosuje **jedno** zaburzenie (słowo TPDO 0x2D6/0x3D6/0x4D6 albo zapis SDO min/max parametru) i pracuje 6 s; porównuję ładunki wszystkich ramek TX z dzieckiem-bazą. Obejmuje tylko konfigurację bazy (brak bufora, solara, CO2–4 poza testami) [Ś].', '',
+      '| zaburzenie | zmienione ramki → bajty | wyjście (PSEUDOKOD §15) |', '|---|---|---|']
+G['tx_taint'] = {}
+for kind, d in TT.items():
+    for k, v in d['zaburzenia'].items():
+        a = k.split(':')
+        if a[0] == 'sdo': pid = int(a[1], 16); nm = f"SDO `{pid:#06x}` {PNAME.get(pid, '')} = {int(a[2], 16)}"
+        else: nm = f"TPDO `{a[1]}` słowo {a[2]} = {int(a[3], 16)}"
+        fr = '; '.join(f"{c}: B{','.join(map(str, x['bajty']))}" for c, x in v.items())
+        outs = sorted({OUTD.get((c, b), '') for c, x in v.items() for b in x['bajty']} - {''})
+        G['tx_taint'][k] = {'zaburzenie': nm, 'ramki': {c: x['bajty'] for c, x in v.items()}}
+        L.append(f"| {nm} | {fr} | {'; '.join(outs)} |")
+json.dump(G, open('docs/flow/flow_graph.json', 'w'), indent=1, ensure_ascii=False)
 L += ['', '## 6. Ograniczenia i luki grafu', '',
       f'- Przepływ RAM statyczny: rozwiązano {NOBJ} z {sum(1 for a in acc if a[3]=="a0")} dostępów `argN+off` (obiekt znany tylko dla wywołań z `r0=stała` / wejść obiektów; `mov r0,r8` itp. gubi bazę) [Ś].',
       '- §5b (dynamika zapisów/odczytów) kończy się na polach kanału; skok kanał → parametr domyka §5c (skażenie różnicowe). Hook zapisu RAM na 0x20020000–0x20025000 destabilizuje emulator (Unicorn, derailment ~t=3000 ms), więc **funkcji pośredniczącej** (kto kopiuje pole kanału do parametru) nie znamy z adresu — [N]; znamy tylko zależność wartości [W].',
+      '- §7 (wyjścia) = zależność wartości, nie ścieżka wywołań; niepokryte: bufor/solar/CO2–4/kaskada w scenariuszu bazowym (brak modułów w konfiguracji bazy), więc ich wyjścia znamy tylko z testów §4.',
       '- Wywołania wirtualne (`blx rN`, vtable obiektów wyjść `0x08028D68`→`[vtbl+8]`) i kolejka zadań nie są w grafie wywołań; łącznik logika → wyjście idzie przez pole obiektu wyjścia (+6/+8). W zamian §4 daje mapę dynamiczną parametr/wyjście → ramka.',
       '- Wnioski robocze: (a) wartości z modułów trafiają do pól kanału (`0x2002132x`, `0x20023f7x`…), są czytane przez `0x0801E508` (getter kanału) i publikowane przez `param_push 0x080215F6`; (b) lambda: `0x08073E10` zapisuje `0x371F`, czyta go regulator lambda `0x08073D38`/palnik (PSEUDOKOD „Regulacja lambda”).',
       '- Następny krok: zapis kanał → parametr przez śledzenie *instrukcji* (hook CODE tylko w oknie jednego ticku) albo statyczne rozwiązanie wskaźnika kanału w `0x0801E508`.']
