@@ -28,6 +28,14 @@ COLLAPSE = {
 GROUP = [(re.compile(r'^docs/bm_\d+\.json$'), 'docs/bm_*.json', 'opis bitmap per ekran (id bitmapy → plik, rozmiar, użycie) – `docs/EKRANY_ZASOBY.md`')]
 
 RECZNE = {
+    'docs/FLOW_GRAF.md': 'graf funkcjonalny CAN RX -> logika -> TX (Mermaid, tabele, ograniczenia); generowany `tools/flow_graph.py`',
+    'docs/flow/flow_graph.json': 'dane grafu funkcjonalnego (przeplyw podsystemow, RX, TX, testy wyjsc)',
+    'docs/flow/tx_callers.json': 'kto (funkcja) wywoluje CanSend dla kazdego COB-ID TX (emulacja, tools/tx_callers.py)',
+    'docs/flow/tx_chains.json': 'lancuchy wywolan do CanSend per COB-ID (stan jalowy, skan stosu)',
+    'docs/flow/tx_chains_tests.json': 'parametr testowy wyjscia -> zmieniona ramka TX -> nadawca (tools/tx_chains_tests.py)',
+    'tools/flow_graph.py': 'generator grafu funkcjonalnego FW (RX->logika->TX) -> docs/FLOW_GRAF.md',
+    'tools/tx_callers.py': 'emulacja: hook CanSend, LR i lancuch stosu per COB-ID -> docs/flow/tx_callers.json, tx_chains.json',
+    'tools/tx_chains_tests.py': 'emulacja: wymuszenie kazdego wyjscia testowego (=2) i rejestracja zmienionej ramki TX oraz nadawcy',
     'docs/MACIERZ_POKRYCIA.md': 'macierz pokrycia RE: podsystemy × funkcje/parametry/alarmy, lista luk (generowana: `tools/coverage_matrix.py`)',
     'tools/coverage_matrix.py': 'generator `docs/MACIERZ_POKRYCIA.md` (funkcje logiki vs opis w dokumentach, parametry czytane vs opisane, luki)',
     'README.md': 'opis repozytorium',

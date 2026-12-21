@@ -1,0 +1,1169 @@
+{
+ "nodes": {},
+ "edges": [],
+ "rx": [
+  {
+   "klasa": "CAN IO 0–7",
+   "handler": 134341330,
+   "node": "0x40–0x47",
+   "cob": "0x1C0..0x1C7 (TPDO1), 0x2C0.., 0x3C0.., 0x4C0..",
+   "reach_subs": {
+    "Alarmy": 3,
+    "Kanały CAN IO": 1
+   },
+   "pid_zapis": []
+  },
+  {
+   "klasa": "Czujniki radiowe temp.",
+   "handler": 134344912,
+   "node": "0x48 (zewn.), 0x49–0x4C (pokój CH1–4)",
+   "cob": "0x1C8..0x1CC",
+   "reach_subs": {
+    "Kanały CAN IO": 1
+   },
+   "pid_zapis": []
+  },
+  {
+   "klasa": "Moduł lambda",
+   "handler": 134692368,
+   "node": "0x50",
+   "cob": "0x1D0, 0x2D0",
+   "reach_subs": {
+    "CAN RX dekodery": 1
+   },
+   "pid_zapis": []
+  },
+  {
+   "klasa": "Airflowmeter 1/2",
+   "handler": 134692656,
+   "node": "0x54, 0x55",
+   "cob": "0x1D4/0x2D4, 0x1D5/0x2D5",
+   "reach_subs": {
+    "CAN RX dekodery": 1
+   },
+   "pid_zapis": []
+  },
+  {
+   "klasa": "CAN IO BIG",
+   "handler": 134341330,
+   "node": "0x56 (+0x57)",
+   "cob": "0x1D6/0x2D6/0x3D6/0x4D6, 0x1D7/0x2D7",
+   "reach_subs": {
+    "Alarmy": 3,
+    "Kanały CAN IO": 1
+   },
+   "pid_zapis": []
+  },
+  {
+   "klasa": "Radio gateway",
+   "handler": 134692872,
+   "node": "0x5B",
+   "cob": "0x1DB, 0x2DB",
+   "reach_subs": {
+    "CAN RX dekodery": 1
+   },
+   "pid_zapis": []
+  },
+  {
+   "klasa": "VIDE ROOM 1–4",
+   "handler": 134348468,
+   "node": "0x64–0x67",
+   "cob": "0x1E4..0x1E7",
+   "reach_subs": {
+    "Kanały CAN IO": 1
+   },
+   "pid_zapis": []
+  },
+  {
+   "klasa": "SLAVE 1–3",
+   "handler": 134690462,
+   "node": "0x6F, 0x70, 0x71",
+   "cob": "0x1EF, 0x1F0, 0x1F1",
+   "reach_subs": {
+    "Alarmy": 2,
+    "CWU": 1
+   },
+   "pid_zapis": []
+  },
+  {
+   "klasa": "Handler  (dawniej „CAN GATEWAY”",
+   "handler": 134340550,
+   "node": "0x78, 0x7A–0x7F",
+   "cob": "0x1F8, 0x1FA–0x1FF, 0x2F8, 0x2FA–0x2FF",
+   "reach_subs": {
+    "Kanały CAN IO": 1
+   },
+   "pid_zapis": []
+  },
+  {
+   "klasa": "Heartbeat / obecność",
+   "handler": null,
+   "node": "1..0x7F",
+   "cob": "0x701..0x77F (data ignorowane) i 0x581..0x5FF"
+  },
+  {
+   "klasa": "Obecność panelu głównego",
+   "handler": null,
+   "node": "0x40–0x57",
+   "cob": "0x240..0x257"
+  }
+ ],
+ "tx": {
+  "dmuchawa węzeł1 0x201": {
+   "cob": [
+    "0x201"
+   ],
+   "senders": {
+    "0x0801f246": 4,
+    "0x0801f224": 30
+   },
+   "up_subs": {
+    "Kanały CAN IO": 2
+   }
+  },
+  "RPDO CAN IO 0x40-47": {
+   "cob": [
+    "0x240",
+    "0x241",
+    "0x242",
+    "0x243",
+    "0x244",
+    "0x245",
+    "0x246",
+    "0x247",
+    "0x340",
+    "0x341",
+    "0x342",
+    "0x343",
+    "0x344",
+    "0x345",
+    "0x346",
+    "0x347",
+    "0x440",
+    "0x441",
+    "0x442",
+    "0x443",
+    "0x444",
+    "0x445",
+    "0x446",
+    "0x447",
+    "0x540",
+    "0x541",
+    "0x542",
+    "0x543",
+    "0x544",
+    "0x545",
+    "0x546",
+    "0x547"
+   ],
+   "senders": {
+    "0x0801e85a": 53,
+    "0x0801e878": 140
+   },
+   "up_subs": {
+    "Kanały CAN IO": 3
+   }
+  },
+  "RPDO lambda/przepł. 0x250/254/255": {
+   "cob": [
+    "0x250",
+    "0x254",
+    "0x255"
+   ],
+   "senders": {
+    "0x08073d38": 159,
+    "0x08073ecc": 64
+   },
+   "up_subs": {
+    "CAN RX dekodery": 2
+   }
+  },
+  "RPDO IO BIG 0x256": {
+   "cob": [
+    "0x256"
+   ],
+   "senders": {
+    "0x0801e85a": 9
+   },
+   "up_subs": {
+    "Kanały CAN IO": 3
+   }
+  },
+  "RPDO SLAVE 0x26F-271": {
+   "cob": [
+    "0x26f",
+    "0x270",
+    "0x271"
+   ],
+   "senders": {
+    "0x080247c8": 96
+   },
+   "up_subs": {
+    "CWU": 1,
+    "Kanały CAN IO": 1
+   }
+  },
+  "RPDO Mini 0x78,7A-7F": {
+   "cob": [
+    "0x278",
+    "0x27a",
+    "0x27b",
+    "0x27c",
+    "0x27d",
+    "0x27e",
+    "0x27f",
+    "0x378",
+    "0x37a",
+    "0x37b",
+    "0x37c",
+    "0x37d",
+    "0x37e",
+    "0x37f"
+   ],
+   "senders": {
+    "0x0801df64": 84
+   },
+   "up_subs": {
+    "Kanały CAN IO": 2
+   }
+  },
+  "RPDO IO BIG 0x356": {
+   "cob": [
+    "0x356"
+   ],
+   "senders": {
+    "0x0801e85a": 6,
+    "0x0801e878": 5
+   },
+   "up_subs": {
+    "Kanały CAN IO": 3
+   }
+  },
+  "RPDO IO BIG 0x456": {
+   "cob": [
+    "0x456"
+   ],
+   "senders": {
+    "0x0801e85a": 4,
+    "0x0801e878": 5
+   },
+   "up_subs": {
+    "Kanały CAN IO": 3
+   }
+  },
+  "RPDO IO BIG 0x556": {
+   "cob": [
+    "0x556"
+   ],
+   "senders": {
+    "0x0801e85a": 4,
+    "0x0801e878": 5
+   },
+   "up_subs": {
+    "Kanały CAN IO": 3
+   }
+  },
+  "SDO push 0x584": {
+   "cob": [
+    "0x584"
+   ],
+   "senders": {
+    "0x0802117c": 573,
+    "0x080212a6": 1
+   },
+   "up_subs": {}
+  },
+  "inne 0x6xx": {
+   "cob": [
+    "0x601",
+    "0x602",
+    "0x603",
+    "0x604",
+    "0x605",
+    "0x606",
+    "0x607",
+    "0x608",
+    "0x609",
+    "0x60a",
+    "0x60b",
+    "0x60c",
+    "0x60d",
+    "0x60e",
+    "0x60f",
+    "0x610",
+    "0x611",
+    "0x612",
+    "0x613",
+    "0x614",
+    "0x615",
+    "0x616",
+    "0x617",
+    "0x618",
+    "0x619",
+    "0x61a",
+    "0x61b",
+    "0x61c",
+    "0x61d",
+    "0x61e",
+    "0x61f",
+    "0x620",
+    "0x621",
+    "0x622",
+    "0x623",
+    "0x624",
+    "0x625",
+    "0x626",
+    "0x627",
+    "0x628",
+    "0x629",
+    "0x62a",
+    "0x62b",
+    "0x62c",
+    "0x62d",
+    "0x62e",
+    "0x62f",
+    "0x630",
+    "0x631",
+    "0x632",
+    "0x633",
+    "0x634",
+    "0x635",
+    "0x636",
+    "0x637",
+    "0x638",
+    "0x639",
+    "0x63a",
+    "0x63b",
+    "0x63c",
+    "0x63d",
+    "0x63e",
+    "0x63f",
+    "0x640",
+    "0x641",
+    "0x642"
+   ],
+   "senders": {
+    "0x0801f8ca": 66,
+    "0x08073592": 192
+   },
+   "up_subs": {
+    "Kanały CAN IO": 2,
+    "CWU": 1
+   }
+  },
+  "heartbeat 0x704": {
+   "cob": [
+    "0x704"
+   ],
+   "senders": {
+    "0x080247c8": 32
+   },
+   "up_subs": {
+    "CWU": 1,
+    "Kanały CAN IO": 1
+   }
+  }
+ },
+ "flow_ram": [
+  [
+   "Dmuchawa/PID",
+   "Palnik",
+   10
+  ],
+  [
+   "HAL/RTC",
+   "Przed palnikiem",
+   6
+  ],
+  [
+   "Kanały CAN IO",
+   "Kocioł",
+   5
+  ],
+  [
+   "Reszta 0x0807x",
+   "Przed palnikiem",
+   5
+  ],
+  [
+   "Kanały CAN IO",
+   "Autokonfig/wyj.wykonawcze",
+   4
+  ],
+  [
+   "Autokonfig/wyj.wykonawcze",
+   "HAL/RTC",
+   4
+  ],
+  [
+   "Kanały CAN IO",
+   "CAN RX dekodery",
+   4
+  ],
+  [
+   "Palnik",
+   "Podajniki/paliwo",
+   4
+  ],
+  [
+   "HAL/RTC",
+   "CAN RX dekodery",
+   4
+  ],
+  [
+   "HAL/RTC",
+   "Reszta 0x0807x",
+   4
+  ],
+  [
+   "Kanały CAN IO",
+   "Palnik",
+   3
+  ],
+  [
+   "Wyjścia dwustanowe",
+   "Palnik",
+   3
+  ],
+  [
+   "Autokonfig/wyj.wykonawcze",
+   "CWU",
+   3
+  ],
+  [
+   "CAN RX dekodery",
+   "Autokonfig/wyj.wykonawcze",
+   3
+  ],
+  [
+   "Autokonfig/wyj.wykonawcze",
+   "RTC / czas / pomocnicze",
+   3
+  ],
+  [
+   "HAL/RTC",
+   "Autokonfig/wyj.wykonawcze",
+   3
+  ],
+  [
+   "HAL/RTC",
+   "Podajniki/paliwo",
+   3
+  ],
+  [
+   "Reszta 0x0807x",
+   "Podajniki/paliwo",
+   3
+  ],
+  [
+   "Autokonfig/wyj.wykonawcze",
+   "Kanały CAN IO",
+   2
+  ],
+  [
+   "Alarmy",
+   "Agregator ciepła",
+   2
+  ],
+  [
+   "Kocioł",
+   "CWU",
+   2
+  ],
+  [
+   "Autokonfig/wyj.wykonawcze",
+   "Przed palnikiem",
+   2
+  ],
+  [
+   "Autokonfig/wyj.wykonawcze",
+   "Reszta 0x0807x",
+   2
+  ],
+  [
+   "Palnik",
+   "Wyjścia dwustanowe",
+   2
+  ],
+  [
+   "CWU",
+   "Reszta 0x0807x",
+   2
+  ],
+  [
+   "CWU",
+   "HAL/RTC",
+   2
+  ],
+  [
+   "CWU",
+   "Przed palnikiem",
+   2
+  ],
+  [
+   "Kanały CAN IO",
+   "HAL/RTC",
+   1
+  ],
+  [
+   "Alarmy",
+   "Kocioł",
+   1
+  ],
+  [
+   "Dmuchawa/PID",
+   "Kanały CAN IO",
+   1
+  ],
+  [
+   "Wyjścia dwustanowe",
+   "CWU",
+   1
+  ],
+  [
+   "Wyjścia dwustanowe",
+   "Podajniki/paliwo",
+   1
+  ],
+  [
+   "Podajniki/paliwo",
+   "Palnik",
+   1
+  ],
+  [
+   "CWU",
+   "Kocioł",
+   1
+  ],
+  [
+   "Autokonfig/wyj.wykonawcze",
+   "Kocioł",
+   1
+  ],
+  [
+   "RTC / czas / pomocnicze",
+   "Autokonfig/wyj.wykonawcze",
+   1
+  ],
+  [
+   "CAN RX dekodery",
+   "HAL/RTC",
+   1
+  ],
+  [
+   "HAL/RTC",
+   "CWU",
+   1
+  ],
+  [
+   "Reszta 0x0807x",
+   "HAL/RTC",
+   1
+  ],
+  [
+   "CWU",
+   "Magazyn zewn./wymiennik",
+   1
+  ],
+  [
+   "Magazyn zewn./wymiennik",
+   "CWU",
+   1
+  ],
+  [
+   "CWU",
+   "Autokonfig/wyj.wykonawcze",
+   1
+  ],
+  [
+   "CAN RX dekodery",
+   "Reszta 0x0807x",
+   1
+  ],
+  [
+   "Reszta 0x0807x",
+   "Magazyn zewn./wymiennik",
+   1
+  ],
+  [
+   "Kocioł",
+   "Dmuchawa/PID",
+   1
+  ],
+  [
+   "Palnik",
+   "Dmuchawa/PID",
+   1
+  ]
+ ],
+ "flow_pid": {
+  "Autokonfig/wyj.wykonawcze -> Tabela parametrów": [
+   "0x0004"
+  ],
+  "Autokonfig/wyj.wykonawcze -> HAL/RTC": [
+   "0x0004",
+   "0x0005"
+  ],
+  "Kocioł -> Dmuchawa/PID": [
+   "0x228C"
+  ],
+  "Palnik -> Podajniki/paliwo": [
+   "0x226D"
+  ],
+  "Palnik -> Dmuchawa/PID": [
+   "0x4007"
+  ],
+  "Wyjścia dwustanowe -> Palnik": [
+   "0x371D"
+  ],
+  "Autokonfig/wyj.wykonawcze -> Przed palnikiem": [
+   "0x0005"
+  ],
+  "Autokonfig/wyj.wykonawcze -> CWU": [
+   "0x0005"
+  ],
+  "Autokonfig/wyj.wykonawcze -> Reszta 0x0807x": [
+   "0x0005"
+  ]
+ },
+ "flow_call": [
+  [
+   "Wyjścia dwustanowe",
+   "Autokonfig/wyj.wykonawcze",
+   73
+  ],
+  [
+   "Kanały CAN IO",
+   "Alarmy",
+   46
+  ],
+  [
+   "HAL/RTC",
+   "Autokonfig/wyj.wykonawcze",
+   40
+  ],
+  [
+   "Palnik",
+   "Alarmy",
+   34
+  ],
+  [
+   "CAN RX dekodery",
+   "Kanały CAN IO",
+   29
+  ],
+  [
+   "Reszta 0x0807x",
+   "Kanały CAN IO",
+   23
+  ],
+  [
+   "Przed palnikiem",
+   "Alarmy",
+   21
+  ],
+  [
+   "Kocioł",
+   "Alarmy",
+   21
+  ],
+  [
+   "Kocioł",
+   "Agregator ciepła",
+   16
+  ],
+  [
+   "Obiegi CO 1–4",
+   "Alarmy",
+   16
+  ],
+  [
+   "Autokonfig/wyj.wykonawcze",
+   "RTC / czas / pomocnicze",
+   15
+  ],
+  [
+   "Obiegi CO 1–4",
+   "Kocioł",
+   15
+  ],
+  [
+   "CWU",
+   "Autokonfig/wyj.wykonawcze",
+   15
+  ],
+  [
+   "Podajniki/paliwo",
+   "Autokonfig/wyj.wykonawcze",
+   14
+  ],
+  [
+   "CAN RX dekodery",
+   "Alarmy",
+   14
+  ],
+  [
+   "Autokonfig/wyj.wykonawcze",
+   "Wyjścia dwustanowe",
+   12
+  ],
+  [
+   "Podajniki/paliwo",
+   "Alarmy",
+   12
+  ],
+  [
+   "CWU",
+   "HAL/RTC",
+   10
+  ],
+  [
+   "Solar",
+   "Alarmy",
+   10
+  ],
+  [
+   "Autokonfig/wyj.wykonawcze",
+   "Alarmy",
+   9
+  ],
+  [
+   "Podajniki/paliwo",
+   "Przed palnikiem",
+   9
+  ],
+  [
+   "Kocioł",
+   "Wyjścia dwustanowe",
+   9
+  ],
+  [
+   "Kanały CAN IO",
+   "Wyjścia dwustanowe",
+   8
+  ],
+  [
+   "Wyjścia dwustanowe",
+   "Agregator ciepła",
+   8
+  ],
+  [
+   "Palnik",
+   "Zapalarka/płomień",
+   8
+  ],
+  [
+   "Wyjścia dwustanowe",
+   "Alarmy",
+   7
+  ],
+  [
+   "Palnik",
+   "Wyjścia dwustanowe",
+   7
+  ],
+  [
+   "Palnik",
+   "Podajniki/paliwo",
+   7
+  ],
+  [
+   "HAL/RTC",
+   "Kanały CAN IO",
+   7
+  ],
+  [
+   "CWU",
+   "Alarmy",
+   7
+  ],
+  [
+   "Dmuchawa/PID",
+   "Wyjścia dwustanowe",
+   6
+  ],
+  [
+   "HAL/RTC",
+   "Wyjścia dwustanowe",
+   6
+  ],
+  [
+   "CWU",
+   "Kocioł",
+   6
+  ],
+  [
+   "Magazyn zewn./wymiennik",
+   "CWU",
+   6
+  ],
+  [
+   "Zapalarka/płomień",
+   "Wyjścia dwustanowe",
+   5
+  ],
+  [
+   "RTC / czas / pomocnicze",
+   "Autokonfig/wyj.wykonawcze",
+   5
+  ],
+  [
+   "Dmuchawa/PID",
+   "Alarmy",
+   4
+  ],
+  [
+   "RTC / czas / pomocnicze",
+   "Alarmy",
+   4
+  ],
+  [
+   "Kocioł",
+   "Dmuchawa/PID",
+   4
+  ],
+  [
+   "CWU",
+   "RTC / czas / pomocnicze",
+   4
+  ],
+  [
+   "CAN RX dekodery",
+   "CWU",
+   4
+  ],
+  [
+   "Kanały CAN IO",
+   "Dmuchawa/PID",
+   3
+  ],
+  [
+   "Obiegi CO 1–4",
+   "Temp. zewn.",
+   3
+  ],
+  [
+   "Magazyn zewn./wymiennik",
+   "Kanały CAN IO",
+   3
+  ],
+  [
+   "Reszta 0x0807x",
+   "Autokonfig/wyj.wykonawcze",
+   3
+  ],
+  [
+   "Reszta 0x0807x",
+   "Podajniki/paliwo",
+   3
+  ],
+  [
+   "Reszta 0x0807x",
+   "Alarmy",
+   3
+  ],
+  [
+   "Kaskada",
+   "Wyjścia dwustanowe",
+   2
+  ],
+  [
+   "Zapalarka/płomień",
+   "Alarmy",
+   2
+  ],
+  [
+   "Alarmy",
+   "Dmuchawa/PID",
+   2
+  ],
+  [
+   "Kocioł",
+   "RTC / czas / pomocnicze",
+   2
+  ],
+  [
+   "Obiegi CO 1–4",
+   "Autokonfig/wyj.wykonawcze",
+   2
+  ],
+  [
+   "HAL/RTC",
+   "Podajniki/paliwo",
+   2
+  ],
+  [
+   "CWU",
+   "Kanały CAN IO",
+   2
+  ],
+  [
+   "Solar",
+   "Kocioł",
+   2
+  ],
+  [
+   "Reszta 0x0807x",
+   "CAN RX dekodery",
+   2
+  ],
+  [
+   "Kanały CAN IO",
+   "Zapalarka/płomień",
+   1
+  ],
+  [
+   "Kanały CAN IO",
+   "Agregator ciepła",
+   1
+  ],
+  [
+   "Agregator ciepła",
+   "Alarmy",
+   1
+  ],
+  [
+   "Alarmy",
+   "Kanały CAN IO",
+   1
+  ],
+  [
+   "Alarmy",
+   "Wyjścia dwustanowe",
+   1
+  ],
+  [
+   "Autokonfig/wyj.wykonawcze",
+   "Zapalarka/płomień",
+   1
+  ],
+  [
+   "RTC / czas / pomocnicze",
+   "Zapalarka/płomień",
+   1
+  ],
+  [
+   "Przed palnikiem",
+   "Wyjścia dwustanowe",
+   1
+  ],
+  [
+   "Palnik",
+   "Dmuchawa/PID",
+   1
+  ],
+  [
+   "Palnik",
+   "Autokonfig/wyj.wykonawcze",
+   1
+  ],
+  [
+   "Podajniki/paliwo",
+   "Kanały CAN IO",
+   1
+  ],
+  [
+   "Podajniki/paliwo",
+   "Zapalarka/płomień",
+   1
+  ],
+  [
+   "Kocioł",
+   "Autokonfig/wyj.wykonawcze",
+   1
+  ],
+  [
+   "Kocioł",
+   "Zapalarka/płomień",
+   1
+  ],
+  [
+   "Obiegi CO 1–4",
+   "Kanały CAN IO",
+   1
+  ],
+  [
+   "HAL/RTC",
+   "RTC / czas / pomocnicze",
+   1
+  ],
+  [
+   "CWU",
+   "Temp. zewn.",
+   1
+  ],
+  [
+   "CWU",
+   "Agregator ciepła",
+   1
+  ],
+  [
+   "CAN RX dekodery",
+   "HAL/RTC",
+   1
+  ],
+  [
+   "Magazyn zewn./wymiennik",
+   "Zapalarka/płomień",
+   1
+  ],
+  [
+   "Reszta 0x0807x",
+   "Przed palnikiem",
+   1
+  ],
+  [
+   "Reszta 0x0807x",
+   "HAL/RTC",
+   1
+  ]
+ ],
+ "tx_podsystemy": {
+  "dmuchawa węzeł1 0x201": {
+   "Wyjścia dwustanowe": 1,
+   "Dmuchawa/PID": 1
+  },
+  "RPDO IO BIG 0x256": {
+   "Wyjścia dwustanowe": 1,
+   "Autokonfig/wyj.wykonawcze": 1,
+   "Kocioł": 1
+  },
+  "RPDO IO BIG 0x356": {
+   "Wyjścia dwustanowe": 1,
+   "Dmuchawa/PID": 1
+  },
+  "RPDO IO BIG 0x456": {
+   "Wyjścia dwustanowe": 1,
+   "Dmuchawa/PID": 1
+  },
+  "RPDO IO BIG 0x556": {
+   "Wyjścia dwustanowe": 1,
+   "Dmuchawa/PID": 1
+  },
+  "inne 0x6xx": {
+   "Kanały CAN IO": 66
+  }
+ },
+ "tx_testy": {
+  "CH mixer test (0x214a)": {
+   "0x256": {
+    "0x0801e85a": 1,
+    "0x08072c94": 1
+   }
+  },
+  "CH mixer test (0x214b)": {
+   "0x256": {
+    "0x0801e85a": 1,
+    "0x08072c94": 1
+   }
+  },
+  "CH mixer test (0x214c)": {
+   "0x240": {
+    "0x0801e85a": 1,
+    "0x08072c94": 1
+   }
+  },
+  "CH mixer test (0x214d)": {
+   "0x240": {
+    "0x0801e85a": 1,
+    "0x08072c94": 1
+   }
+  },
+  "Boiler return mixer test (0x216d)": {
+   "0x27d": {
+    "0x0801df64": 1,
+    "0x08072c94": 1
+   },
+   "0x245": {
+    "0x0801e85a": 1,
+    "0x08072c94": 1
+   }
+  },
+  "Burner storage feeder test (0x2259)": {},
+  "Burner grate test (0x2279)": {
+   "0x256": {
+    "0x0801e85a": 1,
+    "0x08072c94": 1
+   }
+  },
+  "Blower test (0x2283)": {
+   "0x201": {
+    "0x0801f224": 4,
+    "0x08072c94": 4
+   },
+   "0x356": {
+    "0x0801e878": 1,
+    "0x08072c94": 1
+   }
+  },
+  "Igniter test (0x2284)": {
+   "0x256": {
+    "0x0801e85a": 1,
+    "0x08072c94": 1
+   }
+  },
+  "Exchanger cleaner test (0x2285)": {
+   "0x27e": {
+    "0x0801df64": 1,
+    "0x08072c94": 1
+   }
+  },
+  "Boiler pump test (0x2286)": {},
+  "Exhaust fan test (0x2293)": {
+   "0x456": {
+    "0x0801e878": 1,
+    "0x08072c94": 1
+   }
+  },
+  "Burner feeder test (0x2295)": {},
+  "HW1 pump test (0x2296)": {
+   "0x256": {
+    "0x0801e85a": 1,
+    "0x08072c94": 1
+   }
+  },
+  "CH pump test (0x229d)": {},
+  "CH pump test (0x229e)": {
+   "0x256": {
+    "0x0801e85a": 1,
+    "0x08072c94": 1
+   }
+  },
+  "CH pump test (0x229f)": {
+   "0x340": {
+    "0x0801e878": 1,
+    "0x08072c94": 1
+   }
+  },
+  "CH pump test (0x22a0)": {
+   "0x440": {
+    "0x0801e878": 1,
+    "0x08072c94": 1
+   }
+  },
+  "Solar pump test (0x311f)": {
+   "0x445": {
+    "0x0801e878": 1,
+    "0x08072c94": 1
+   }
+  },
+  "External fuel storage motor 1 test (0x351e)": {
+   "0x27f": {
+    "0x0801df64": 1,
+    "0x08072c94": 1
+   }
+  },
+  "External fuel storage motor 2 test (0x351f)": {
+   "0x27f": {
+    "0x0801df64": 1,
+    "0x08072c94": 1
+   }
+  },
+  "HW1 circular pump test (0x374a)": {
+   "0x27e": {
+    "0x0801df64": 1,
+    "0x08072c94": 1
+   }
+  }
+ }
+}

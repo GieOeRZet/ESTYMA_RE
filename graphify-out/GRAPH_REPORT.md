@@ -1,15 +1,15 @@
-# Graph Report - estyma_re  (2026-12-17)
+# Graph Report - estyma_re  (2026-12-21)
 
 ## Corpus Check
 - cluster-only mode — file stats not available
 
 ## Summary
-- 3977 nodes · 11798 edges · 168 communities (138 shown, 30 thin omitted)
-- Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 194 edges (avg confidence: 0.91)
+- 4009 nodes · 11857 edges · 159 communities (129 shown, 30 thin omitted)
+- Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 196 edges (avg confidence: 0.91)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `ef99bd58`
+- Built from commit: `829e6589`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -25,39 +25,40 @@
 - FUN_08024824
 - re
 - FUN_08025260
-- collections
+- emu.py
 - FUN_080407bc
 - FUN_0806fd78
 - csv
-- FUN_08057604
+- sys
+- FUN_08072638
 - FUN_080413a4
 - FUN_0801dcfc
 - longlong
 - FUN_0803df08
 - Logika palnika / kotła – ustalenia z emulacji (stan: w toku)
 - byte
-- FUN_0802880e
+- FUN_08028840
 - FUN_080414ba
 - Analiza funkcji (pseudokod odtworzony z dezasemblacji)
 - FUN_08047212
 - alarm_clear
 - burner_state_action
-- EstymaTask
-- FUN_0803eade
+- FUN_080281ec
+- FUN_08046ff2
 - 1. Dokumenty – spis sekcji
 - 3b. Wyniki sondowania emulatorem (przebiegi 1–10, `tools/ekrany_skok.py`, `ekrany_stany.py`, `ekrany_popupy.py`, `ekrany_edycje.py`, `ekrany_scroll.py`, `ekrany_menu_koniec.py`)
 - Protokół CAN panelu igneoTOUCH (FW2213TK) — wyniki RE
-- schedule_active
+- ch_circuit_control
 - Runda 52–53 – ruch rusztu w modulacji (Grate move in modulation) [W kod + emulacja]
 - Probe
 - FUN_0803dd4c
 - Mapa systemu sterowania (stan po rundach RE – aktualizowana na bieżąco)
 - Parametry a konfiguracje – które czyta logika (hook odczytu RAM, `tools/param_reads.py`)
-- sched
-- FUN_080464d0
-- FUN_0805272c
-- FUN_0803e716
-- FUN_080470c0
+- collections
+- FUN_0803ddca
+- FUN_0804279c
+- Graf funkcjonalny FW2213TK (CAN RX → logika → TX)
+- FUN_08099540
 - Pseudokod całego sterownika (FW2213TK) – opis spójny (runda 84, audyt runda 89: `AUDYT_SPOJNOSCI.md`)
 - Specyfikacja algorytmów do zamiennika sterownika (FW2213TK, igneoTOUCH) – wersja zbiorcza
 - Gui
@@ -73,22 +74,22 @@
 - Drzewo ustawień i powiązanie ekranów z parametrami (PID)
 - sdo_proto.h
 - ushort
-- FUN_0802927a
+- Aktualizacja: naprawa limitu emulatora + zapisy do `obj+0x1C4` (runda 4, cel: logika zastępująca sterownik)
 - FUN_08049090
 - sdo_client.cpp
 - FUN_0801dd22
 - FUN_08041ccc
-- FUN_08028a66
+- Specyfikacja sterowania kotła (do wymiany sterownika) – indeks i stan RE
 - Drzewo parametrów wg funkcji (wszystkie PID-y)
 - Regulatory (PID) i charakterystyki wentylatora – wykaz parametrów
-- FUN_08045786
+- FUN_08043070
 - FUN_08070afc
 - main.cpp
 - can_bus.h
-- FUN_080248f2
-- FUN_080615e0
+- FUN_08052328
+- FUN_08051564
 - can_bus.cpp
-- FUN_08043a7e
+- FUN_0803d044
 - FUN_0806ffd8
 - ulonglong
 - FUN_0804193a
@@ -97,15 +98,15 @@
 - RE: edytory tekstu, progi i reguly (uzupelnienie 2026-12-08)
 - probe_base.py
 - undefined1
-- FUN_080423be
+- FUN_080458d8
 - Result
 - alarm_test
-- FUN_08046ff2
+- FUN_0804e714
 - Sterowanie zdalne / zastąpienie panelu — specyfikacja dla ESP32 (z RE FW2213TK)
 - RE: Kaskada, Magazyn, Info (linie 2-3), Bufor T1-T3 (uzupelnienie 2026-12-08)
 - 2. Wszystkie pliki (katalog → plik → adnotacja)
 - FUN_08046dae
-- FUN_08028840
+- FUN_08050fc2
 - FUN_08057c1a
 - Sprzęt panelu igneoTOUCH (z RE FW2213TK) — wyświetlacz, dotyk, pamięć, zegary
 - Panel
@@ -114,33 +115,27 @@
 - FUN_08072b22
 - FUN_08026384
 - FUN_080280ac
-- FUN_08072166
+- FUN_08045248
 - FUN_08066818
 - FUN_080661f4
 - FUN_08070790
 - Kociol uzytkownika: realne nastawy vs domyslne vs preset 180
 - Parametry czytane / nieczytane przez logikę (hook odczytu RAM)
-- Drzewo menu (z crawla emulatora)
 - Drzewo menu (szkielet, PASS 65)
 - LogEntry
 - static_access.py
 - `./`
 - FUN_08010e34
-- FUN_080415c8
 - param_setter
-- FUN_0807089e
-- FUN_0806fbb2
+- FUN_080250c8
+- TOC – pełny spis treści repozytorium ESTYMA_RE (z adnotacjami)
 - Macierz pokrycia RE (runda 89; liczona: `python3 tools/coverage_matrix.py`)
 - FUN_0804dda2
 - FUN_0804dcc6
-- FUN_0806252c
 - FUN_0805c392
 - FUN_08067a74
 - Typ kotła i presety modeli (23 zestawy) – dane od użytkownika (źródło: jego analiza tabeli 23)
-- FUN_080455a0
-- FUN_080711cc
 - FUN_08020530
-- FUN_0804d37c
 - FUN_08024e6c
 - FUN_08065ddc
 - FUN_0804c550
@@ -148,10 +143,8 @@
 - FUN_080209be
 - FUN_08020b9c
 - FUN_0803d2f4
-- FUN_0805dda4
 - FUN_080667c6
 - FUN_0807572c
-- FUN_0801d9ee
 - FUN_080208a4
 - FUN_080691aa
 - FUN_08020e7c
@@ -173,10 +166,7 @@
 - estyma_gateway/README.md
 - ghidra/README.md
 - FUN_0802617c
-- FUN_0807f6b4
 - FUN_0804cb2c
-- FUN_0803fe78
-- FUN_080798c4
 
 ## God Nodes (most connected - your core abstractions)
 1. `FUN_08042316()` - 223 edges
@@ -205,15 +195,15 @@
 ## Import Cycles
 - None detected.
 
-## Communities (168 total, 30 thin omitted)
+## Communities (159 total, 30 thin omitted)
 
 ### Community 1 - "FUN_08041134"
-Cohesion: 0.05
-Nodes (94): FUN_0803e358(), FUN_0803ec58(), FUN_0803ec84(), FUN_0803f3a0(), FUN_0803fb86(), FUN_0803fbd4(), FUN_0803fdb2(), FUN_08040156() (+86 more)
+Cohesion: 0.04
+Nodes (100): FUN_0803e358(), FUN_0803ec58(), FUN_0803ec84(), FUN_0803f3a0(), FUN_0803fb86(), FUN_0803fbd4(), FUN_0803fd2e(), FUN_0803fd62() (+92 more)
 
 ### Community 2 - "undefined4"
 Cohesion: 0.01
-Nodes (183): FUN_0801d93a(), FUN_0801e7d0(), FUN_0801ec6e(), FUN_0801ed86(), FUN_0801ee12(), FUN_0801f13e(), FUN_0801f1ca(), FUN_08020ad6() (+175 more)
+Nodes (180): FUN_0801d93a(), FUN_0801e7d0(), FUN_0801ec6e(), FUN_0801ed86(), FUN_0801ee12(), FUN_0801f13e(), FUN_0801f1ca(), FUN_08020ad6() (+172 more)
 
 ### Community 3 - "uint"
 Cohesion: 0.02
@@ -225,83 +215,83 @@ Nodes (5): full_cycle(), tick(), run(), run(), run()
 
 ### Community 5 - "undefined8"
 Cohesion: 0.08
-Nodes (101): FUN_0801ecb8(), FUN_0801ed10(), FUN_0801ee60(), FUN_0801eec8(), FUN_08020b10(), FUN_08040640(), FUN_08041c9c(), FUN_08043f84() (+93 more)
+Nodes (99): FUN_0801ecb8(), FUN_0801ed10(), FUN_0801ee60(), FUN_0801eec8(), FUN_08020b10(), FUN_08040640(), FUN_08041c9c(), FUN_08043f84() (+91 more)
 
 ### Community 6 - "struct"
 Cohesion: 0.04
-Nodes (30): job(), run(), run(), run(), job(), job(), job(), raw_for() (+22 more)
+Nodes (31): job(), run(), run(), run(), job(), job(), job(), raw_for() (+23 more)
 
 ### Community 7 - "FUN_08068160"
 Cohesion: 0.05
 Nodes (84): CAN_FilterInit(), CAN_Receive(), CAN_Transmit(), CanRxTask(), CanTxTask(), FUN_080287d4(), FUN_080661d4(), FUN_08066a04() (+76 more)
 
 ### Community 8 - "FUN_080414ba"
-Cohesion: 0.10
-Nodes (41): FUN_0803e99e(), FUN_08040380(), FUN_08047e52(), FUN_080505b6(), FUN_08050c4e(), FUN_0805119c(), FUN_08052160(), FUN_080527c0() (+33 more)
+Cohesion: 0.09
+Nodes (66): FUN_0803ffec(), FUN_0804008c(), FUN_08040380(), FUN_0804079a(), FUN_080407ae(), FUN_080411d6(), FUN_08041bd4(), FUN_08047e52() (+58 more)
 
 ### Community 9 - "FUN_08024824"
 Cohesion: 0.10
-Nodes (39): FUN_080101ac(), FUN_0801d9ac(), FUN_0801dc44(), FUN_0801dc9c(), FUN_0801dd2c(), FUN_0801dd4c(), FUN_0801dd6c(), FUN_0801dd98() (+31 more)
+Nodes (40): FUN_080101ac(), FUN_0801d9ac(), FUN_0801dc44(), FUN_0801dc9c(), FUN_0801dd2c(), FUN_0801dd4c(), FUN_0801dd6c(), FUN_0801dd98() (+32 more)
 
 ### Community 10 - "re"
-Cohesion: 0.05
-Nodes (20): scan(), doc_cov(), pids(), sub_of(), unit_scale(), anchor(), annot(), data_shape() (+12 more)
+Cohesion: 0.04
+Nodes (24): scan(), doc_cov(), pids(), sub_of(), unit_scale(), anchor(), annot(), data_shape() (+16 more)
 
 ### Community 11 - "FUN_08025260"
-Cohesion: 0.09
-Nodes (28): FUN_0801df64(), FUN_0801e152(), FUN_08025260(), FUN_080404e6(), FUN_080408ac(), FUN_08041bf6(), FUN_080422c2(), FUN_08044438() (+20 more)
+Cohesion: 0.06
+Nodes (52): FUN_0801df64(), FUN_0801e152(), FUN_08025260(), FUN_080404e6(), FUN_080408ac(), FUN_08041478(), FUN_0804147a(), FUN_08041500() (+44 more)
 
-### Community 12 - "collections"
-Cohesion: 0.14
-Nodes (13): job(), h(), build(), job(), h(), job(), h(), build() (+5 more)
+### Community 12 - "emu.py"
+Cohesion: 0.09
+Nodes (5): rows(), sg(), E2, hk_af(), hk_init()
 
 ### Community 13 - "FUN_080407bc"
 Cohesion: 0.20
-Nodes (45): FUN_08040354(), FUN_08040358(), FUN_080407bc(), FUN_080447dc(), FUN_08047dec(), FUN_080493b2(), FUN_08049424(), FUN_08049474() (+37 more)
+Nodes (47): FUN_08040354(), FUN_08040358(), FUN_080407bc(), FUN_080447dc(), FUN_080451f4(), FUN_08047dec(), FUN_080493b2(), FUN_08049424() (+39 more)
 
 ### Community 14 - "FUN_0806fd78"
-Cohesion: 0.13
-Nodes (15): FUN_08028a78(), FUN_0804bb24(), FUN_0804bb2a(), FUN_0804bb30(), FUN_0806fd78(), FUN_080702cc(), FUN_0807069c(), FUN_0807075e() (+7 more)
+Cohesion: 0.06
+Nodes (58): CAN_Init(), FUN_08028998(), FUN_080289a8(), FUN_080289b4(), FUN_08028a5c(), FUN_08028a66(), FUN_08028a78(), FUN_08028a9c() (+50 more)
 
 ### Community 15 - "csv"
 Cohesion: 0.04
 Nodes (12): run(), attach(), inject(), restore(), snapshot(), load(), render(), title() (+4 more)
 
-### Community 17 - "FUN_08057604"
-Cohesion: 0.09
-Nodes (28): FUN_0803dd74(), FUN_0803df80(), FUN_0803e620(), FUN_0803ea1e(), FUN_080418b4(), FUN_08042bda(), FUN_080447a8(), FUN_08048c8c() (+20 more)
+### Community 17 - "FUN_08072638"
+Cohesion: 0.26
+Nodes (13): FUN_08028f18(), FUN_08028ff8(), FUN_080472f6(), FUN_08047372(), FUN_080473a6(), FUN_08049250(), FUN_0804925e(), FUN_08049270() (+5 more)
 
 ### Community 18 - "FUN_080413a4"
-Cohesion: 0.10
-Nodes (48): FUN_0803d81e(), FUN_0803da54(), FUN_0803ddca(), FUN_0803e484(), FUN_0803e652(), FUN_0803f104(), FUN_0803f160(), FUN_0803f9fc() (+40 more)
+Cohesion: 0.12
+Nodes (43): FUN_0803c294(), FUN_0803d81e(), FUN_0803da54(), FUN_0803e484(), FUN_0803e99e(), FUN_0803f9fc(), FUN_0803fc40(), FUN_0803fdb2() (+35 more)
 
 ### Community 19 - "FUN_0801dcfc"
-Cohesion: 0.10
-Nodes (21): FUN_0801dcfc(), FUN_08079cb4(), FUN_08084508(), FUN_0808454c(), FUN_080865f4(), FUN_08086634(), FUN_0808fa40(), FUN_08092068() (+13 more)
+Cohesion: 0.06
+Nodes (45): FUN_0801dcfc(), FUN_08042748(), FUN_08042b94(), FUN_08043432(), FUN_080434cc(), FUN_080455a0(), FUN_0804882a(), FUN_080615c6() (+37 more)
 
 ### Community 20 - "longlong"
-Cohesion: 0.08
-Nodes (31): FUN_0801db30(), FUN_0801db78(), FUN_08024dd0(), FUN_08026848(), FUN_080408ec(), FUN_08040912(), FUN_08040980(), FUN_080409c4() (+23 more)
+Cohesion: 0.06
+Nodes (45): FUN_0801db08(), FUN_0801db30(), FUN_0801db78(), FUN_08024870(), FUN_08024888(), FUN_080248f2(), FUN_080249ca(), FUN_08024a02() (+37 more)
 
 ### Community 21 - "FUN_0803df08"
-Cohesion: 0.16
-Nodes (52): FUN_0801dcd4(), FUN_0803dbf4(), FUN_0803df08(), FUN_0803fc10(), FUN_0803fecc(), FUN_080401f4(), FUN_080439dc(), FUN_08043fe0() (+44 more)
+Cohesion: 0.11
+Nodes (67): FUN_0801dcd4(), FUN_0803dbf4(), FUN_0803df08(), FUN_0803df80(), FUN_0803fc10(), FUN_0803fecc(), FUN_080401f4(), FUN_080439dc() (+59 more)
 
 ### Community 22 - "Logika palnika / kotła – ustalenia z emulacji (stan: w toku)"
 Cohesion: 0.05
-Nodes (40): Cykl 0→1→2→5→8→0 – stan wiedzy po porównaniu z opisem zewnętrznym (runda 10), Czyszczenie rusztu siedzi W stanie 1 (Rozpalanie), nie jako osobny stan 7 (runda 14) [Ś], Detektor płomienia i rozpalanie [W = emulacja/kod; Ś = interpretacja], KOREKTA NAZW STANÓW + mechanizm alarmu „max continuous work time” (runda 5), KOREKTA (runda 8): alarm po długim biegu to 140, nie „max continuous work time”; źródło zewnętrzne [Ś], Logika palnika / kotła – ustalenia z emulacji (stan: w toku), Maszyna stanów palnika – wyniki eksperymentów z wymuszaniem flag (`tools/flag_sweep.py`, `flag_sweep2.py`, `state_graph.py`; surowe: `flag_sweep*_raw.json`, `state_graph_raw.json`) [W: zachowanie w emulatorze; Ś: nazwy], Mechanizm alarmu (stan 10) – ZNALEZIONY [W] (+32 more)
+Nodes (41): Cykl 0→1→2→5→8→0 – stan wiedzy po porównaniu z opisem zewnętrznym (runda 10), Czyszczenie rusztu siedzi W stanie 1 (Rozpalanie), nie jako osobny stan 7 (runda 14) [Ś], Detektor płomienia i rozpalanie [W = emulacja/kod; Ś = interpretacja], KOREKTA NAZW STANÓW + mechanizm alarmu „max continuous work time” (runda 5), KOREKTA (runda 8): alarm po długim biegu to 140, nie „max continuous work time”; źródło zewnętrzne [Ś], Logika palnika / kotła – ustalenia z emulacji (stan: w toku), Maszyna stanów palnika – wyniki eksperymentów z wymuszaniem flag (`tools/flag_sweep.py`, `flag_sweep2.py`, `state_graph.py`; surowe: `flag_sweep*_raw.json`, `state_graph_raw.json`) [W: zachowanie w emulatorze; Ś: nazwy], Mechanizm alarmu (stan 10) – ZNALEZIONY [W] (+33 more)
 
 ### Community 23 - "byte"
-Cohesion: 0.08
-Nodes (36): FUN_0801e178(), FUN_0801e5fc(), FUN_0801e6d4(), FUN_0801e85a(), FUN_08025310(), FUN_08028e16(), FUN_08028e4c(), FUN_08028e94() (+28 more)
+Cohesion: 0.06
+Nodes (47): EstymaTask(), FUN_0801e178(), FUN_0801e5fc(), FUN_0801e6d4(), FUN_0801e85a(), FUN_08025310(), FUN_08029238(), FUN_08046d7e() (+39 more)
 
-### Community 24 - "FUN_0802880e"
-Cohesion: 0.14
-Nodes (21): FUN_08024e06(), FUN_080268c4(), FUN_080268e0(), FUN_08026912(), FUN_08026946(), FUN_08026cb8(), FUN_0802704c(), FUN_080273cc() (+13 more)
+### Community 24 - "FUN_08028840"
+Cohesion: 0.07
+Nodes (47): FUN_0802478c(), FUN_08024e06(), FUN_080268c4(), FUN_080268e0(), FUN_08026912(), FUN_08026946(), FUN_08026cb8(), FUN_0802704c() (+39 more)
 
 ### Community 25 - "FUN_080414ba"
 Cohesion: 0.05
-Nodes (95): FUN_080244b4(), FUN_08028634(), FUN_0803d696(), FUN_080414ba(), FUN_080420f4(), FUN_08042102(), FUN_08042110(), FUN_0804211e() (+87 more)
+Nodes (88): FUN_0803d696(), FUN_080414ba(), FUN_080420f4(), FUN_08042102(), FUN_08042110(), FUN_0804211e(), FUN_0804212c(), FUN_0804214c() (+80 more)
 
 ### Community 26 - "Analiza funkcji (pseudokod odtworzony z dezasemblacji)"
 Cohesion: 0.06
@@ -309,39 +299,39 @@ Nodes (34): Analiza funkcji (pseudokod odtworzony z dezasemblacji), Biblioteka p
 
 ### Community 27 - "FUN_08047212"
 Cohesion: 0.06
-Nodes (40): FUN_0803d3f2(), FUN_0803d850(), FUN_0803d914(), FUN_0803fa72(), FUN_080408d8(), FUN_080420c2(), FUN_080420c4(), FUN_08042276() (+32 more)
+Nodes (39): FUN_0803d398(), FUN_0803d3f2(), FUN_0803d850(), FUN_0803d914(), FUN_0803ef32(), FUN_0803ef9c(), FUN_0803efea(), FUN_0803fa72() (+31 more)
 
 ### Community 28 - "alarm_clear"
-Cohesion: 0.09
-Nodes (37): Korekta: mechanizm alarmów (pewność: S), alarm_clear(), alarm_set(), burner_tick(), FUN_08011a64(), FUN_0801de44(), FUN_0801e878(), FUN_0801ed7e() (+29 more)
+Cohesion: 0.11
+Nodes (31): Korekta: mechanizm alarmów (pewność: S), alarm_clear(), alarm_set(), burner_tick(), FUN_0801de44(), FUN_0801e878(), FUN_0801ed7e(), FUN_0801ff24() (+23 more)
 
 ### Community 29 - "burner_state_action"
-Cohesion: 0.10
-Nodes (35): burner_fireup(), burner_outputs_reset(), burner_state_action(), burner_state_save_load(), burner_state_transition(), burner_work_cycle(), FUN_08020640(), FUN_0802075e() (+27 more)
+Cohesion: 0.13
+Nodes (27): burner_fireup(), burner_outputs_reset(), burner_state_action(), burner_state_save_load(), burner_state_transition(), burner_work_cycle(), FUN_08020640(), FUN_0802089c() (+19 more)
 
-### Community 30 - "EstymaTask"
-Cohesion: 0.11
-Nodes (20): EstymaTask(), FUN_08046d7e(), FUN_0804921c(), FUN_0804bb36(), FUN_0805ed12(), FUN_0805ed72(), FUN_0806fd2a(), FUN_08070518() (+12 more)
+### Community 30 - "FUN_080281ec"
+Cohesion: 0.22
+Nodes (9): FUN_08011a64(), FUN_08020f4a(), FUN_080281ec(), FUN_080282a4(), FUN_0802837c(), FUN_0802847c(), FUN_08028684(), FUN_080756ee() (+1 more)
 
-### Community 31 - "FUN_0803eade"
+### Community 31 - "FUN_08046ff2"
 Cohesion: 0.08
-Nodes (42): FUN_0803d4dc(), FUN_0803d4de(), FUN_0803d674(), FUN_0803d828(), FUN_0803e9a4(), FUN_0803e9ea(), FUN_0803eade(), FUN_0803ec32() (+34 more)
+Nodes (41): FUN_0803d4dc(), FUN_0803e9ea(), FUN_0803eade(), FUN_0803ec32(), FUN_080403e4(), FUN_08042220(), FUN_080448f8(), FUN_08046ff2() (+33 more)
 
 ### Community 32 - "1. Dokumenty – spis sekcji"
 Cohesion: 0.05
-Nodes (41): 1. Dokumenty – spis sekcji, `docs/ALARMY.md`, `docs/AUDYT_SPOJNOSCI.md`, `docs/DRZEWO_PARAMETROW.md`, `docs/DRZEWO_USTAWIEN.md`, `docs/EKRANY_ZASOBY.md`, `docs/EMULACJA_GUI.md`, `docs/FUNKCJE.md` (+33 more)
+Nodes (42): 1. Dokumenty – spis sekcji, `docs/ALARMY.md`, `docs/AUDYT_SPOJNOSCI.md`, `docs/DRZEWO_PARAMETROW.md`, `docs/DRZEWO_USTAWIEN.md`, `docs/EKRANY_ZASOBY.md`, `docs/EMULACJA_GUI.md`, `docs/FUNKCJE.md` (+34 more)
 
 ### Community 33 - "3b. Wyniki sondowania emulatorem (przebiegi 1–10, `tools/ekrany_skok.py`, `ekrany_stany.py`, `ekrany_popupy.py`, `ekrany_edycje.py`, `ekrany_scroll.py`, `ekrany_menu_koniec.py`)"
-Cohesion: 0.10
-Nodes (19): 1. Widoki (18), 2. Warunki widoczności (sweepy; reszta konfiguracji bez wpływu na te widoki), 3b. Wyniki sondowania emulatorem (przebiegi 1–10, `tools/ekrany_skok.py`, `ekrany_stany.py`, `ekrany_popupy.py`, `ekrany_edycje.py`, `ekrany_scroll.py`, `ekrany_menu_koniec.py`), 3c. Pokrycie bitmap (przebieg GUI-1: `tools/ekrany_bitmapy.py`), 4. Niewiadome (jawnie), Aktualizacja pokrycia bitmap (dalsze sondy, `tools/ekrany_sciezki.py`), Katalog ekranów FW2213TK (HMI igneoTOUCH), Kody alarmow (rejestr 16400+ -> tekst, widok HISTORIA ALARMOW) (+11 more)
+Cohesion: 0.06
+Nodes (30): 1. Widoki (18), 2. Warunki widoczności (sweepy; reszta konfiguracji bez wpływu na te widoki), 3b. Wyniki sondowania emulatorem (przebiegi 1–10, `tools/ekrany_skok.py`, `ekrany_stany.py`, `ekrany_popupy.py`, `ekrany_edycje.py`, `ekrany_scroll.py`, `ekrany_menu_koniec.py`), 3c. Pokrycie bitmap (przebieg GUI-1: `tools/ekrany_bitmapy.py`), 4. Niewiadome (jawnie), Aktualizacja pokrycia bitmap (dalsze sondy, `tools/ekrany_sciezki.py`), Drzewo menu (z crawla emulatora), Katalog ekranów FW2213TK (HMI igneoTOUCH) (+22 more)
 
 ### Community 34 - "Protokół CAN panelu igneoTOUCH (FW2213TK) — wyniki RE"
 Cohesion: 0.07
 Nodes (30): 10. CAN IO BIG (0x56) z prawdziwego kotła: konfiguracja PDO (skan SDO v1, TeklaPelletCANv2) [W], 1. Warstwa fizyczna / łącza, 2. Panel jako serwer SDO (węzeł 4) — **kluczowe dla ESP32** [W], 3. Ramki odbierane przez panel (fuzz 0x000–0x7FF, `docs/rx_fuzz.json`) [W: reakcja; Ś: znaczenie], 3a. Dodatek – potwierdzone numery węzłów SLAVE 1-3 (kaskada) [W], 3b. Dodatek – VideRoom: mapowanie bajtów TPDO1 (0x1E4-0x1E7) nieudane, wymaga parowania PIN, 3d. Potwierdzenie: węzły 0x54/0x55 to Airflowmeter 1/2 (przepływomierz powietrza spalania) [W], 3e. Węzeł 0x57 (drugi TPDO CAN IO BIG?) – efekty złożone, niejednoznaczne [N] (+22 more)
 
-### Community 35 - "schedule_active"
-Cohesion: 0.18
-Nodes (15): FUN_08028f18(), FUN_08028ff8(), FUN_08049250(), FUN_080492d4(), FUN_080690ba(), FUN_0806eaf0(), FUN_08071d38(), FUN_08071dd4() (+7 more)
+### Community 35 - "ch_circuit_control"
+Cohesion: 0.14
+Nodes (17): ch_circuit_control(), FUN_080281e8(), FUN_080690ba(), FUN_08069554(), FUN_0806955a(), FUN_080696c6(), FUN_0806ea24(), FUN_0806eaf0() (+9 more)
 
 ### Community 36 - "Runda 52–53 – ruch rusztu w modulacji (Grate move in modulation) [W kod + emulacja]"
 Cohesion: 0.06
@@ -352,8 +342,8 @@ Cohesion: 0.09
 Nodes (13): Runda 83 – przegląd i przyspieszenie narzędzi; druga krzywa NTC [W], Dekompilacja Ghidra, ESTYMA_RE – indeks dokumentacji (CZYTAJ NAJPIERW), Jak odtwarzać kluczowe wyniki, Mapa dokumentów, Opis obrazu i zasady od użytkownika (punkt odniesienia), Poza zakresem (nie zlecone), Szybki start dla nowej sesji (+5 more)
 
 ### Community 38 - "FUN_0803dd4c"
-Cohesion: 0.08
-Nodes (50): FUN_0803bdf0(), FUN_0803dd4c(), FUN_0803dd76(), FUN_0803de0c(), FUN_0803e470(), FUN_0803ed08(), FUN_0803f1ac(), FUN_0803f3f0() (+42 more)
+Cohesion: 0.04
+Nodes (91): FUN_0803bdf0(), FUN_0803dd4c(), FUN_0803dd74(), FUN_0803dd76(), FUN_0803e470(), FUN_0803e620(), FUN_0803e652(), FUN_0803e716() (+83 more)
 
 ### Community 39 - "Mapa systemu sterowania (stan po rundach RE – aktualizowana na bieżąco)"
 Cohesion: 0.08
@@ -363,29 +353,29 @@ Nodes (25): 10. Protokół CAN / SDO / parametry, 11. GUI / interfejs, 12. Otwar
 Cohesion: 0.08
 Nodes (25): Czytane tylko w B180 (0), Czytane tylko w C180 (0), Czytane tylko w D180 (18), Czytane tylko w E180 (0), Czytane tylko w F180 (2), Czytane tylko w G1_180 (17), Czytane tylko w G2_180 (4), Czytane tylko w G3_180 (10) (+17 more)
 
-### Community 41 - "sched"
-Cohesion: 0.04
-Nodes (13): probe(), start(), run(), rows(), sg(), E2, hk_af(), hk_init() (+5 more)
+### Community 41 - "collections"
+Cohesion: 0.05
+Nodes (20): start(), job(), h(), build(), job(), h(), job(), h() (+12 more)
 
-### Community 42 - "FUN_080464d0"
-Cohesion: 0.19
-Nodes (19): FUN_08025280(), FUN_08040484(), FUN_0804128c(), FUN_08042374(), FUN_08043c72(), FUN_080464ac(), FUN_080464d0(), FUN_08046518() (+11 more)
+### Community 42 - "FUN_0803ddca"
+Cohesion: 0.11
+Nodes (34): FUN_0803ddca(), FUN_0803de0c(), FUN_0804041a(), FUN_08040422(), FUN_08040516(), FUN_08040828(), FUN_0804128c(), FUN_08041b24() (+26 more)
 
-### Community 43 - "FUN_0805272c"
-Cohesion: 0.22
-Nodes (37): FUN_0803c294(), FUN_0803ffec(), FUN_0804008c(), FUN_0804079a(), FUN_080407ae(), FUN_080411d6(), FUN_080413fe(), FUN_0804142c() (+29 more)
+### Community 43 - "FUN_0804279c"
+Cohesion: 0.36
+Nodes (8): FUN_0804242c(), FUN_0804279c(), FUN_080434ce(), FUN_0804368e(), FUN_080439c8(), FUN_0804885c(), FUN_08048998(), FUN_08048cf4()
 
-### Community 44 - "FUN_0803e716"
-Cohesion: 0.08
-Nodes (27): FUN_0803e716(), FUN_080439de(), FUN_08044866(), FUN_08044868(), FUN_0804490a(), FUN_080449f4(), FUN_08044a2c(), FUN_08044a40() (+19 more)
+### Community 44 - "Graf funkcjonalny FW2213TK (CAN RX → logika → TX)"
+Cohesion: 0.25
+Nodes (7): 1. Podsystemy: przepływ danych (RAM) i wywołań, 2. Wejścia CAN → handler → zasięg, 3. Wyjścia TX → nadawca → podsystemy powyżej (≤4 poziomy wywołań wstecz), 4. Wyjścia fizyczne: parametr testowy → ramka TX → nadawca [W, emulacja], 5. Podsystemy logiki → grupy TX (stos wywołań w CanSend, stan jałowy) [W], 6. Ograniczenia i luki grafu, Graf funkcjonalny FW2213TK (CAN RX → logika → TX)
 
-### Community 45 - "FUN_080470c0"
-Cohesion: 0.39
-Nodes (9): FUN_08042220(), FUN_080470c0(), FUN_0804716e(), FUN_0804cabc(), FUN_0804cc0e(), FUN_0804d516(), FUN_0804d7e6(), FUN_08054570() (+1 more)
+### Community 45 - "FUN_08099540"
+Cohesion: 0.38
+Nodes (7): FUN_0802637c(), FUN_0809951c(), FUN_08099540(), FUN_08099558(), FUN_0809bfd4(), FUN_0809bff4(), FUN_080a4608()
 
 ### Community 46 - "Pseudokod całego sterownika (FW2213TK) – opis spójny (runda 84, audyt runda 89: `AUDYT_SPOJNOSCI.md`)"
-Cohesion: 0.09
-Nodes (22): 0. Architektura czasowa [W], 0a. Kolejność jednego przebiegu [W, emulacja: hak na 0x080247EC, konfiguracja CO2+CWU+bufor+solar], 10. Solar [W] (`0x08073798`, wymaga 0x2108 i modułu 0x45), 11. Bufor [W] (`0x080264F4`, obj 0x20022090, wymaga modułu 0x45), 12. Kaskada, czyszczenie, ciśnienie [W], 13.1 Dodatkowy magazyn paliwa (0x3525 = 1) [W, runda 86], 13. Paliwo [W] (`0x08064104`, obj 0x20022300), 14. Alarmy [W] (`0x08025198` zgłoś, `0x08025104` kasuj, `0x0802516C` test) (+14 more)
+Cohesion: 0.08
+Nodes (23): 0. Architektura czasowa [W], 0a. Kolejność jednego przebiegu [W, emulacja: hak na 0x080247EC, konfiguracja CO2+CWU+bufor+solar], 10. Solar [W] (`0x08073798`, wymaga 0x2108 i modułu 0x45), 11. Bufor [W] (`0x080264F4`, obj 0x20022090, wymaga modułu 0x45), 12. Kaskada, czyszczenie, ciśnienie [W], 13.1 Dodatkowy magazyn paliwa (0x3525 = 1) [W, runda 86], 13. Paliwo [W] (`0x08064104`, obj 0x20022300), 14. Alarmy [W] (`0x08025198` zgłoś, `0x08025104` kasuj, `0x0802516C` test) (+15 more)
 
 ### Community 47 - "Specyfikacja algorytmów do zamiennika sterownika (FW2213TK, igneoTOUCH) – wersja zbiorcza"
 Cohesion: 0.09
@@ -396,16 +386,16 @@ Cohesion: 0.06
 Nodes (11): Pass Ghidra #2 – Próba dynamicznego namierzenia instancji obiektu "historii" (vtable 0x80a43dc): negatyw, Co to daje, Emulacja interfejsu (TouchGFX) w Unicorn, Narzędzia, Ograniczenia, Zasada działania, Gui, Crawl (+3 more)
 
 ### Community 49 - "boiler_main_tick"
-Cohesion: 0.06
-Nodes (50): Doprecyzowanie semantyki tablicy `obiekt+0x8` ("multi-source/door"), Pass Ghidra #2 – agregator źródeł/kaskady `boiler+0x8` (pewność: S), Pass Ghidra #2 – klasyfikacja alarmów `FUN_0802503C` (pewność: S), Pass Ghidra #2 – regulacja obwodu bufora (zasobnika ciepła) `FUN_080264f4`/`FUN_080266b8` (pewność: S), boiler_main_tick(), ch_circuit_control(), FUN_08020cd2(), FUN_08020d50() (+42 more)
+Cohesion: 0.10
+Nodes (32): Doprecyzowanie semantyki tablicy `obiekt+0x8` ("multi-source/door"), Pass Ghidra #2 – agregator źródeł/kaskady `boiler+0x8` (pewność: S), Pass Ghidra #2 – klasyfikacja alarmów `FUN_0802503C` (pewność: S), Pass Ghidra #2 – regulacja obwodu bufora (zasobnika ciepła) `FUN_080264f4`/`FUN_080266b8` (pewność: S), boiler_main_tick(), FUN_08020cd2(), FUN_08020d50(), FUN_08020d74() (+24 more)
 
 ### Community 50 - "FUN_08024728"
 Cohesion: 0.20
-Nodes (23): FUN_08011c00(), FUN_0801ff70(), FUN_080200d0(), FUN_08020fc2(), FUN_08020fce(), FUN_0802100c(), FUN_08021368(), FUN_08024728() (+15 more)
+Nodes (24): FUN_08011ae4(), FUN_08011c00(), FUN_0801ff70(), FUN_080200d0(), FUN_08020fc2(), FUN_08020fce(), FUN_0802100c(), FUN_08021368() (+16 more)
 
 ### Community 51 - "undefined2"
-Cohesion: 0.07
-Nodes (29): FUN_0801eba0(), FUN_0801ebb2(), FUN_0801edd0(), FUN_0801ef3e(), FUN_0801f042(), FUN_0801f04e(), FUN_0801f056(), FUN_0802417c() (+21 more)
+Cohesion: 0.06
+Nodes (32): FUN_0801d9ee(), FUN_0801eba0(), FUN_0801ebb2(), FUN_0801edd0(), FUN_0801ef3e(), FUN_0801f042(), FUN_0801f04e(), FUN_0801f056() (+24 more)
 
 ### Community 52 - "FUN_08027f10"
 Cohesion: 0.18
@@ -424,8 +414,8 @@ Cohesion: 0.07
 Nodes (8): boot(), Emu, Dodane po indeksie (rundy 86–87), Narzędzia (tools/) – indeks, Pozostałe skrypty, Rdzeń emulatora i bazy, Zmienne środowiska emulatora (runda 83), delay_hook()
 
 ### Community 57 - "FUN_08040708"
-Cohesion: 0.16
-Nodes (17): FUN_08040708(), FUN_08040762(), FUN_080472f6(), FUN_0804d744(), FUN_0804e148(), FUN_0805283c(), FUN_08054950(), FUN_08054dac() (+9 more)
+Cohesion: 0.08
+Nodes (31): FUN_08040708(), FUN_08040762(), FUN_0804d37c(), FUN_0804d744(), FUN_0804e148(), FUN_0804e2e8(), FUN_0805283c(), FUN_080544d2() (+23 more)
 
 ### Community 58 - "Drzewo ustawień i powiązanie ekranów z parametrami (PID)"
 Cohesion: 0.10
@@ -436,12 +426,12 @@ Cohesion: 0.18
 Nodes (13): checkWrite(), find(), Frame, d, dlc, id, indexOf(), inRange() (+5 more)
 
 ### Community 60 - "ushort"
-Cohesion: 0.12
-Nodes (22): can_rx_dispatch(), CanSend(), FUN_0801dfc6(), FUN_0801e2d2(), FUN_0801f0d0(), FUN_0801f894(), FUN_0801feb4(), FUN_0802167a() (+14 more)
+Cohesion: 0.13
+Nodes (19): can_rx_dispatch(), CanSend(), FUN_0801dfc6(), FUN_0801e2d2(), FUN_0801f0d0(), FUN_0801f894(), FUN_0801feb4(), FUN_08021748() (+11 more)
 
-### Community 61 - "FUN_0802927a"
-Cohesion: 0.20
-Nodes (16): FUN_080208c4(), FUN_080290fc(), FUN_08029120(), FUN_08029194(), FUN_0802926e(), FUN_0802927a(), FUN_080292ec(), FUN_080293c4() (+8 more)
+### Community 61 - "Aktualizacja: naprawa limitu emulatora + zapisy do `obj+0x1C4` (runda 4, cel: logika zastępująca sterownik)"
+Cohesion: 0.29
+Nodes (6): Aktualizacja: naprawa limitu emulatora + zapisy do `obj+0x1C4` (runda 4, cel: logika zastępująca sterownik), DOMKNIĘCIE: pełny cykl 0→1→2→5 potwierdzony, sterowany WYŁĄCZNIE zewnętrznym żądaniem [W], Korekta ważna: `0x40024154`/`0x40024174` to tylko LUSTRO (persystencja), nie źródło [W], POTWIERDZENIE EKSPERYMENTALNE [W] – `sm.sdo_write(10655, 1)` RZECZYWIŚCIE ustawia `BO+0x1C4`, Powtórzenie `tools/ignite_run.py` z naprawionym `maxins` (60000 ticków zamiast ucinanych na 22500) [W], SUKCES: naturalny start palnika z symulacją modułu CAN (`tools/burner_natural_start.py`) [W]
 
 ### Community 62 - "FUN_08049090"
 Cohesion: 0.25
@@ -456,12 +446,12 @@ Cohesion: 0.07
 Nodes (38): FUN_0801d92c(), FUN_0801dd22(), FUN_08024764(), FUN_080247c8(), FUN_08027dc4(), FUN_08046d60(), FUN_080473e6(), FUN_08047ca4() (+30 more)
 
 ### Community 65 - "FUN_08041ccc"
-Cohesion: 0.06
-Nodes (31): FUN_0803d18c(), FUN_0803d238(), FUN_0803d29c(), FUN_0803d2c0(), FUN_0803d2e4(), FUN_0803d344(), FUN_0803d3bc(), FUN_0803d3ce() (+23 more)
+Cohesion: 0.07
+Nodes (28): FUN_0803d18c(), FUN_0803d238(), FUN_0803d29c(), FUN_0803d2c0(), FUN_0803d2e4(), FUN_0803d344(), FUN_0803d440(), FUN_0803d48a() (+20 more)
 
-### Community 66 - "FUN_08028a66"
-Cohesion: 0.32
-Nodes (12): CAN_Init(), FUN_08028a66(), FUN_08066b0c(), FUN_0806fbd0(), FUN_08070332(), FUN_08070a14(), FUN_08070a60(), FUN_08070b6c() (+4 more)
+### Community 66 - "Specyfikacja sterowania kotła (do wymiany sterownika) – indeks i stan RE"
+Cohesion: 0.29
+Nodes (6): Aktualizacja (rundy 21–24), Aktualizacja (rundy 25–38), Aktualizacja (rundy 39–44): model spalania pellet vs drewno [W emulacja], Najbliższe kroki, Specyfikacja sterowania kotła (do wymiany sterownika) – indeks i stan RE, Uzgodnienia między źródłami
 
 ### Community 67 - "Drzewo parametrów wg funkcji (wszystkie PID-y)"
 Cohesion: 0.12
@@ -471,13 +461,13 @@ Nodes (16): Alarmy (24 PID, w tym RW: 22), Bufor (14 PID, w tym RW: 6), CO/obieg
 Cohesion: 0.12
 Nodes (16): Charakterystyki dmuchawy i wentylatora spalin (moc % → obroty %), Dmuchawa w fazach palnika (runda 30, `tools/blower_probe.py`) [W – drewno], Dokładny wzór regulatora (runda 29: biblioteka PID `0x080262B6` / `0x08026310`, stała `0x08069420 = 10000.0f`) [W], Dozowanie paliwa, Jak wyjście PID trafia do palnika (`boiler_main_tick`, `0x08068BD8..0x08068C3A`) [W co do przepływu, Ś co do nazw], Odpowiedź PID przy uchybie ujemnym (runda 50) [W emulacja], Odpowiedź regulatora PID na uchyb (`tools/pid_step.py`, zadana 65 °C, stan 5, domyślne nastawy), Regulator mocy palnika („Pwr reg.”) (+8 more)
 
-### Community 69 - "FUN_08045786"
-Cohesion: 0.09
-Nodes (25): FUN_0803d398(), FUN_0803ef32(), FUN_0803ef9c(), FUN_0803efea(), FUN_0803fb04(), FUN_08042eb8(), FUN_080433b8(), FUN_08045248() (+17 more)
+### Community 69 - "FUN_08043070"
+Cohesion: 0.12
+Nodes (28): FUN_0803d3bc(), FUN_0803d3ce(), FUN_0803d3e0(), FUN_0803d4de(), FUN_0803d828(), FUN_0803e9a4(), FUN_0803f2f4(), FUN_0803fa76() (+20 more)
 
 ### Community 70 - "FUN_08070afc"
-Cohesion: 0.22
-Nodes (9): FUN_0801dc10(), FUN_08024d88(), FUN_08024d8e(), FUN_08028980(), FUN_08028a30(), FUN_08028a56(), FUN_08028ae4(), FUN_08028db4() (+1 more)
+Cohesion: 0.15
+Nodes (15): FUN_0801dc10(), FUN_08024d88(), FUN_08024d8e(), FUN_08028980(), FUN_08028a30(), FUN_08028a56(), FUN_08028ae4(), FUN_08028db4() (+7 more)
 
 ### Community 71 - "main.cpp"
 Cohesion: 0.28
@@ -487,33 +477,33 @@ Nodes (10): authed(), cli(), fmtVal(), jsonParam(), line(), loop(), resolve(), s
 Cohesion: 0.14
 Nodes (11): Seen, count, d, dlc, ms, WriteLog, id, ms (+3 more)
 
-### Community 73 - "FUN_080248f2"
-Cohesion: 0.32
-Nodes (12): FUN_0801db08(), FUN_08024870(), FUN_08024888(), FUN_080248f2(), FUN_080249ca(), FUN_08024a02(), FUN_08024a70(), FUN_08024bba() (+4 more)
+### Community 73 - "FUN_08052328"
+Cohesion: 0.40
+Nodes (6): FUN_080244b4(), FUN_08028634(), FUN_08047e74(), FUN_0804c21c(), FUN_08052024(), FUN_08052328()
 
-### Community 74 - "FUN_080615e0"
-Cohesion: 0.50
-Nodes (5): FUN_080615e0(), FUN_08061e82(), FUN_08061ed4(), FUN_0806241c(), FUN_08062598()
+### Community 74 - "FUN_08051564"
+Cohesion: 0.33
+Nodes (6): FUN_0805135e(), FUN_080513da(), FUN_080513e8(), FUN_08051454(), FUN_0805148a(), FUN_08051564()
 
 ### Community 75 - "can_bus.cpp"
 Cohesion: 0.16
 Nodes (3): logPush(), rxTask(), send()
 
-### Community 76 - "FUN_08043a7e"
-Cohesion: 0.21
-Nodes (12): FUN_0804041a(), FUN_08040422(), FUN_08040516(), FUN_08043a32(), FUN_08043a5c(), FUN_08043a7e(), FUN_08045cd8(), FUN_08046c04() (+4 more)
+### Community 76 - "FUN_0803d044"
+Cohesion: 0.40
+Nodes (5): FUN_0803d044(), FUN_0803d336(), FUN_0803d674(), FUN_08041c28(), FUN_080421cc()
 
 ### Community 77 - "FUN_0806ffd8"
 Cohesion: 0.23
 Nodes (13): FUN_08028aae(), FUN_0806ffbe(), FUN_0806ffd8(), FUN_08070174(), FUN_08070ddc(), FUN_08070df6(), FUN_08070e92(), FUN_08070e9e() (+5 more)
 
 ### Community 78 - "ulonglong"
-Cohesion: 0.09
-Nodes (26): FUN_0801ede0(), FUN_0801ef4e(), FUN_0801f06a(), FUN_0801f3dc(), FUN_0801f424(), FUN_0801f556(), FUN_0801f5e2(), FUN_0801f648() (+18 more)
+Cohesion: 0.07
+Nodes (34): FUN_0801ede0(), FUN_0801ef4e(), FUN_0801f06a(), FUN_0801f3dc(), FUN_0801f424(), FUN_0801f556(), FUN_0801f5e2(), FUN_0801f648() (+26 more)
 
 ### Community 79 - "FUN_0804193a"
-Cohesion: 0.18
-Nodes (12): FUN_0804193a(), FUN_0804371c(), FUN_080437cc(), FUN_08043862(), FUN_080448cc(), FUN_08079794(), FUN_0807982c(), FUN_08079a54() (+4 more)
+Cohesion: 0.12
+Nodes (19): FUN_08025280(), FUN_08040484(), FUN_0804193a(), FUN_0804371c(), FUN_080437cc(), FUN_08043862(), FUN_08043c72(), FUN_080448cc() (+11 more)
 
 ### Community 80 - "RE: warunki wyzwalania alarmów (z kodu binarki FW2213TK)"
 Cohesion: 0.17
@@ -532,12 +522,12 @@ Cohesion: 0.43
 Nodes (3): _inv(), raw2(), raw_b()
 
 ### Community 84 - "undefined1"
-Cohesion: 0.09
-Nodes (23): FUN_0801ee7e(), FUN_08020966(), FUN_08020a44(), FUN_08020b6a(), FUN_08020bce(), FUN_080268ae(), FUN_080268be(), FUN_080280be() (+15 more)
+Cohesion: 0.10
+Nodes (20): FUN_0801ee7e(), FUN_08020966(), FUN_08020a44(), FUN_08020b6a(), FUN_08020bce(), FUN_080268ae(), FUN_080268be(), FUN_080280be() (+12 more)
 
-### Community 85 - "FUN_080423be"
-Cohesion: 0.31
-Nodes (9): FUN_080423be(), FUN_0805752c(), FUN_08059fd0(), FUN_0805ebc2(), FUN_08075a90(), FUN_08075b40(), FUN_08075bf0(), FUN_08075ca0() (+1 more)
+### Community 85 - "FUN_080458d8"
+Cohesion: 0.60
+Nodes (5): FUN_08045798(), FUN_08045814(), FUN_08045886(), FUN_080458d8(), FUN_080459c6()
 
 ### Community 86 - "Result"
 Cohesion: 0.20
@@ -547,9 +537,9 @@ Nodes (10): Result, ABORT, BAD_PARAM, DANGER_BLOCKED, LISTEN_ONLY, NO_BUS, OK, R
 Cohesion: 0.13
 Nodes (12): Alarmy 150, 151 (magazyn paliwa) i 115, 123 (moduły) – runda 22, Alarmy 50 „Rezerwa paliwa” i 51 „Brak paliwa” (`0x08064162`, `0x08064146`) – runda 21, Alarmy czujników: 36 (temp. zewnętrzna), 250, 40–43 (solary) – analiza statyczna (runda 21), ALARMY – mapa miejsc zgłaszania/kasowania (FW2213TK), Tabela zbiorcza wszystkich alarmów (runda 82), Weryfikacja dynamiczna alarmów (`tools/alarm_dyn.py`, runda 21), Weryfikacja progów w kodzie (runda 9) – [W] = zgodne z kodem, Dynamiczne ID (nie-literałowe) — `FUN_0806e834` (+4 more)
 
-### Community 88 - "FUN_08046ff2"
-Cohesion: 0.08
-Nodes (27): FUN_0803d044(), FUN_0803d336(), FUN_08041c28(), FUN_080421cc(), FUN_08046ff2(), FUN_0804c25c(), FUN_0804da48(), FUN_0804e2e8() (+19 more)
+### Community 88 - "FUN_0804e714"
+Cohesion: 0.40
+Nodes (5): FUN_0804e714(), FUN_0804eb4a(), FUN_0805842c(), FUN_0805844c(), FUN_0805e774()
 
 ### Community 89 - "Sterowanie zdalne / zastąpienie panelu — specyfikacja dla ESP32 (z RE FW2213TK)"
 Cohesion: 0.22
@@ -560,20 +550,20 @@ Cohesion: 0.22
 Nodes (8): 1. INFO (Informacje o programie) - widok vptr 0x0808F638, konstruktor RUNTIME 0x0806F458, 2. BUFOR (wiersz 8, widok 0x0808EDB0, ctor 0x08055A8C, update 0x0804DF78), 3. KASKADA (wiersz 9, widok 0x0808EE18), 4. MAGAZYN (wiersz 10, widok 0x0808EB74), 5. Propozycja zmian (opis, bez edycji plikow produktowych), 6. Weryfikacja na emulatorze / zrzucie oryginalu, 7. Co dalej OPEN (z powodem), RE: Kaskada, Magazyn, Info (linie 2-3), Bufor T1-T3 (uzupelnienie 2026-12-08)
 
 ### Community 91 - "2. Wszystkie pliki (katalog → plik → adnotacja)"
-Cohesion: 0.08
-Nodes (26): 0. Od czego zacząć, 2. Wszystkie pliki (katalog → plik → adnotacja), 3. Graphify (graf kodu), `analiza/`, `docs/`, `docs/dekompilacja/`, `docs/kociol_real/`, `docs/menu_shots/` (+18 more)
+Cohesion: 0.09
+Nodes (23): 2. Wszystkie pliki (katalog → plik → adnotacja), `analiza/`, `docs/`, `docs/dekompilacja/`, `docs/kociol_real/`, `docs/menu_shots/`, `docs/param_reads/`, `docs/zewnetrzne_teklapellet/` (+15 more)
 
 ### Community 92 - "FUN_08046dae"
 Cohesion: 0.29
 Nodes (8): FUN_0801f958(), FUN_0801f9b2(), FUN_08046d84(), FUN_08046dae(), FUN_08046fdc(), FUN_08049238(), FUN_0805173c(), FUN_0805b746()
 
-### Community 93 - "FUN_08028840"
-Cohesion: 0.29
-Nodes (11): FUN_0802478c(), FUN_08027dce(), FUN_08027dd8(), FUN_08027de8(), FUN_08027df6(), FUN_08028840(), FUN_080290c4(), FUN_080290e4() (+3 more)
+### Community 93 - "FUN_08050fc2"
+Cohesion: 0.40
+Nodes (5): FUN_08050e2a(), FUN_08050e46(), FUN_08050fc2(), FUN_08052db2(), FUN_08053b3a()
 
 ### Community 94 - "FUN_08057c1a"
-Cohesion: 0.24
-Nodes (11): FUN_08057ba6(), FUN_08057c1a(), FUN_08057d64(), FUN_08057d80(), FUN_0805de80(), FUN_0805e354(), FUN_0805e410(), FUN_0805e454() (+3 more)
+Cohesion: 0.21
+Nodes (12): FUN_08057a8a(), FUN_08057ba6(), FUN_08057c1a(), FUN_08057d64(), FUN_08057d80(), FUN_0805de80(), FUN_0805e354(), FUN_0805e410() (+4 more)
 
 ### Community 95 - "Sprzęt panelu igneoTOUCH (z RE FW2213TK) — wyświetlacz, dotyk, pamięć, zegary"
 Cohesion: 0.25
@@ -588,8 +578,8 @@ Cohesion: 0.38
 Nodes (7): FUN_0801ebc4(), FUN_0802534c(), FUN_08025358(), FUN_0802536a(), FUN_08025374(), FUN_08025704(), FUN_0807369e()
 
 ### Community 99 - "FUN_08072b22"
-Cohesion: 0.29
-Nodes (7): FUN_08021a20(), FUN_08024700(), FUN_08024708(), FUN_08024710(), FUN_08024718(), FUN_08024720(), FUN_08072b22()
+Cohesion: 0.25
+Nodes (8): FUN_08021a20(), FUN_08024700(), FUN_08024708(), FUN_08024710(), FUN_08024718(), FUN_08024720(), FUN_08072b22(), sdo_client_handler()
 
 ### Community 100 - "FUN_08026384"
 Cohesion: 0.38
@@ -599,9 +589,9 @@ Nodes (7): FUN_08026384(), FUN_08028130(), FUN_08028138(), FUN_0802813c(), FUN_0
 Cohesion: 0.15
 Nodes (13): blower_output_ramp(), FUN_08025a0a(), FUN_080262b6(), FUN_08026310(), FUN_08026376(), FUN_080280ac(), FUN_080280fc(), FUN_08028148() (+5 more)
 
-### Community 102 - "FUN_08072166"
-Cohesion: 0.24
-Nodes (11): FUN_080289b4(), FUN_08028a9c(), FUN_08028ac0(), FUN_08067de2(), FUN_08071550(), FUN_08072114(), FUN_08072166(), FUN_080723d2() (+3 more)
+### Community 102 - "FUN_08045248"
+Cohesion: 0.50
+Nodes (4): FUN_08045248(), FUN_08045294(), FUN_08045392(), FUN_080453ce()
 
 ### Community 103 - "FUN_08066818"
 Cohesion: 0.29
@@ -623,10 +613,6 @@ Nodes (5): Kociol uzytkownika: realne nastawy vs domyslne vs preset 180, Niepoda
 Cohesion: 0.29
 Nodes (6): Bez odczytu (dynamicznie i statycznie), Czytane przez logikę, Czytane statycznie (funkcja @ instrukcja), Parametry czytane / nieczytane przez logikę (hook odczytu RAM), Runda 88 – klasyfikacja listy „zapisywalne nieczytane” po analizie statycznej v2 (`tools/static_access.py` CFG, `tools/static_this.py`), Zapisywalne, nieczytane w testowanych scenariuszach
 
-### Community 108 - "Drzewo menu (z crawla emulatora)"
-Cohesion: 0.18
-Nodes (11): Drzewo menu (z crawla emulatora), Konfiguracja `bufcasc`: 8455 (Buffer configuration)=1, 13580 (Is this device cascade master)=1, 13594 (Cascade slaves number)=2, Konfiguracja `buffer`: 8455 (Buffer configuration)=1, Konfiguracja `cascade`: 8453 (Heating configuration)=1, 13580 (Is this device cascade master)=1, 13594 (Cascade slaves number)=3, Konfiguracja `ch2`: 8453 (Heating configuration)=1, 8293 (CH program)=2, Konfiguracja `ch2b`: 8453 (Heating configuration)=2, Konfiguracja domyslna, Konfiguracja `in17`: 13830 (Input IN17 config)=1 (+3 more)
-
 ### Community 109 - "Drzewo menu (szkielet, PASS 65)"
 Cohesion: 0.29
 Nodes (6): Drzewo menu (szkielet, PASS 65), HOME, Krawedzie zmierzone (poziom 0), Listy NASTAWY: liczba pozycji wg poziomu 0/1/2/3, MENU (21 wierszy), OPEN
@@ -636,32 +622,28 @@ Cohesion: 0.29
 Nodes (7): logCopy(), LogEntry, d, dlc, id, ms, tx
 
 ### Community 112 - "static_access.py"
-Cohesion: 0.20
-Nodes (13): analyse(), taken_state(), cond_branch(), imm(), is_return(), jump_table(), load(), main() (+5 more)
+Cohesion: 0.11
+Nodes (17): add(), mid(), S(), sub(), analyse(), taken_state(), cond_branch(), imm() (+9 more)
 
 ### Community 113 - "`./`"
-Cohesion: 0.08
-Nodes (16): 1. Źródła, 2. Ustalenia [W = pomiar na prawdziwym kotle], 3. CAN IO BIG (węzeł 86 = 0x56): konfiguracja PDO z prawdziwego modułu [W], 4. Rozbieżność do wyjaśnienia na magistrali [N], Dane z prawdziwego kotła: zrzut z HA i projekt TeklaPelletCANv2, Mapa pól obiektów: palnik (BO) i kocioł → parametry (PID), Obiekt kotła (baza 0x20020ED4), Obiekt palnika BO (baza 0x20020C4C) (+8 more)
+Cohesion: 0.11
+Nodes (10): 1. Źródła, 2. Ustalenia [W = pomiar na prawdziwym kotle], 3. CAN IO BIG (węzeł 86 = 0x56): konfiguracja PDO z prawdziwego modułu [W], 4. Rozbieżność do wyjaśnienia na magistrali [N], Dane z prawdziwego kotła: zrzut z HA i projekt TeklaPelletCANv2, Mapa pól obiektów: palnik (BO) i kocioł → parametry (PID), Obiekt kotła (baza 0x20020ED4), Obiekt palnika BO (baza 0x20020C4C) (+2 more)
 
 ### Community 114 - "FUN_08010e34"
 Cohesion: 0.26
-Nodes (13): FUN_08010e34(), FUN_08010e38(), FUN_08011ae4(), FUN_0801f1dc(), FUN_0802066c(), FUN_08020690(), FUN_080208e8(), FUN_08020974() (+5 more)
-
-### Community 115 - "FUN_080415c8"
-Cohesion: 0.22
-Nodes (10): FUN_08041478(), FUN_0804147a(), FUN_08041500(), FUN_080415c8(), FUN_0804196a(), FUN_08041980(), FUN_08046b2c(), FUN_08046b48() (+2 more)
+Nodes (13): FUN_08010e34(), FUN_08010e38(), FUN_0801f1dc(), FUN_0802066c(), FUN_08020690(), FUN_080208c4(), FUN_080208e8(), FUN_08020974() (+5 more)
 
 ### Community 116 - "param_setter"
 Cohesion: 0.25
 Nodes (9): FUN_0802113a(), FUN_0802155a(), FUN_080215bc(), FUN_0802443e(), FUN_08024494(), FUN_08047416(), FUN_080508ac(), FUN_08050ad0() (+1 more)
 
-### Community 117 - "FUN_0807089e"
-Cohesion: 0.31
-Nodes (9): FUN_08067dea(), FUN_0807089e(), FUN_08070960(), FUN_080712bc(), FUN_080712d0(), FUN_08071412(), FUN_0807144a(), FUN_08071454() (+1 more)
+### Community 117 - "FUN_080250c8"
+Cohesion: 0.67
+Nodes (3): FUN_08025018(), FUN_080250c8(), FUN_080472b0()
 
-### Community 118 - "FUN_0806fbb2"
-Cohesion: 0.25
-Nodes (8): FUN_08028998(), FUN_080289a8(), FUN_08028a5c(), FUN_08067de6(), FUN_0806fbb2(), FUN_08070604(), FUN_080706b2(), FUN_080706c8()
+### Community 118 - "TOC – pełny spis treści repozytorium ESTYMA_RE (z adnotacjami)"
+Cohesion: 0.67
+Nodes (3): 0. Od czego zacząć, 3. Graphify (graf kodu), TOC – pełny spis treści repozytorium ESTYMA_RE (z adnotacjami)
 
 ### Community 119 - "Macierz pokrycia RE (runda 89; liczona: `python3 tools/coverage_matrix.py`)"
 Cohesion: 0.25
@@ -675,10 +657,6 @@ Nodes (5): FUN_0804dda2(), FUN_080a03b0(), FUN_080a03c8(), FUN_080a03e0(), FUN_0
 Cohesion: 0.29
 Nodes (7): FUN_0804dcc6(), FUN_08055792(), FUN_080557b2(), FUN_080557d0(), FUN_0805581e(), FUN_08055836(), FUN_08055870()
 
-### Community 122 - "FUN_0806252c"
-Cohesion: 0.53
-Nodes (6): FUN_0806252c(), FUN_08062552(), FUN_0806558c(), FUN_0806570e(), FUN_080658da(), FUN_08065c7c()
-
 ### Community 123 - "FUN_0805c392"
 Cohesion: 0.40
 Nodes (5): FUN_0805c2c8(), FUN_0805c392(), FUN_080843ac(), FUN_080843f2(), FUN_08084438()
@@ -691,21 +669,9 @@ Nodes (5): FUN_08066acc(), FUN_08067a5e(), FUN_08067a74(), FUN_08068118(), FUN_0
 Cohesion: 0.33
 Nodes (5): Modele (numer zestawu; nazwa; moc nominalna kW), Presety – pełna tabela, Typ kotła, Typ kotła i presety modeli (23 zestawy) – dane od użytkownika (źródło: jego analiza tabeli 23), Wnioski dla RE i zamiennika [Ś]
 
-### Community 127 - "FUN_080455a0"
-Cohesion: 0.20
-Nodes (12): FUN_08042748(), FUN_08042b94(), FUN_08043432(), FUN_080434cc(), FUN_080455a0(), FUN_0804882a(), FUN_08075730(), FUN_080757ec() (+4 more)
-
-### Community 128 - "FUN_080711cc"
-Cohesion: 0.67
-Nodes (3): FUN_08028ad2(), FUN_08070cb0(), FUN_080711cc()
-
 ### Community 129 - "FUN_08020530"
 Cohesion: 0.50
 Nodes (4): FUN_080204a4(), FUN_08020530(), FUN_08020604(), FUN_08026836()
-
-### Community 130 - "FUN_0804d37c"
-Cohesion: 0.17
-Nodes (12): FUN_0804d37c(), FUN_080544d2(), FUN_0805454e(), FUN_080545de(), FUN_0805462a(), FUN_08054690(), FUN_080546f8(), FUN_0805474e() (+4 more)
 
 ### Community 131 - "FUN_08024e6c"
 Cohesion: 0.50
@@ -740,44 +706,32 @@ Cohesion: 0.67
 Nodes (3): FUN_08075630(), FUN_080756d4(), FUN_0807572c()
 
 ### Community 164 - "FUN_0802617c"
-Cohesion: 0.16
-Nodes (17): FUN_0801f288(), FUN_0801f310(), FUN_0801f36c(), FUN_0801fd98(), FUN_0801fde8(), FUN_0802578a(), FUN_080257a0(), FUN_080257b8() (+9 more)
-
-### Community 165 - "FUN_0807f6b4"
-Cohesion: 0.22
-Nodes (9): FUN_0807f654(), FUN_0807f6b4(), FUN_0807f6e0(), FUN_08097658(), FUN_08097680(), FUN_0809769c(), FUN_080976c4(), FUN_080976ec() (+1 more)
+Cohesion: 0.17
+Nodes (16): FUN_0801f288(), FUN_0801f310(), FUN_0801fd98(), FUN_0801fde8(), FUN_0802578a(), FUN_080257a0(), FUN_080257b8(), FUN_080257d8() (+8 more)
 
 ### Community 166 - "FUN_0804cb2c"
 Cohesion: 0.25
 Nodes (8): FUN_0804c8d2(), FUN_0804c8e4(), FUN_0804c924(), FUN_0804c980(), FUN_0804c9ce(), FUN_0804ca14(), FUN_0804cacc(), FUN_0804cb2c()
 
-### Community 175 - "FUN_0803fe78"
-Cohesion: 0.67
-Nodes (3): FUN_0803fd2e(), FUN_0803fd62(), FUN_0803fe78()
-
-### Community 176 - "FUN_080798c4"
-Cohesion: 0.67
-Nodes (3): FUN_080615c6(), FUN_080798c4(), FUN_0807995c()
-
 ## Knowledge Gaps
 - **29 isolated node(s):** `d`, `dlc`, `id`, `ms`, `tx` (+24 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1308 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1324 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **30 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `boiler_main_tick()` connect `boiler_main_tick` to `FW2213TK_ghidra.c`, `schedule_active`, `Runda 52–53 – ruch rusztu w modulacji (Grate move in modulation) [W kod + emulacja]`, `Regulatory (PID) i charakterystyki wentylatora – wykaz parametrów`, `ulonglong`, `FUN_080691aa`, `Pseudokod całego sterownika (FW2213TK) – opis spójny (runda 84, audyt runda 89: `AUDYT_SPOJNOSCI.md`)`, `Logika palnika / kotła – ustalenia z emulacji (stan: w toku)`, `alarm_test`, `alarm_clear`, `burner_state_action`?**
-  _High betweenness centrality (0.234) - this node is a cross-community bridge._
+- **Why does `boiler_main_tick()` connect `boiler_main_tick` to `FW2213TK_ghidra.c`, `ch_circuit_control`, `Runda 52–53 – ruch rusztu w modulacji (Grate move in modulation) [W kod + emulacja]`, `Regulatory (PID) i charakterystyki wentylatora – wykaz parametrów`, `ulonglong`, `FUN_080691aa`, `Pseudokod całego sterownika (FW2213TK) – opis spójny (runda 84, audyt runda 89: `AUDYT_SPOJNOSCI.md`)`, `Aktualizacja: naprawa limitu emulatora + zapisy do `obj+0x1C4` (runda 4, cel: logika zastępująca sterownik)`, `Logika palnika / kotła – ustalenia z emulacji (stan: w toku)`, `alarm_test`, `alarm_clear`, `burner_state_action`?**
+  _High betweenness centrality (0.235) - this node is a cross-community bridge._
 - **What connects `d`, `dlc`, `id` to the rest of the system?**
   _29 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `FW2213TK_ghidra.c` be split into smaller, more focused modules?**
   _Cohesion score 0.004651162790697674 - nodes in this community are weakly interconnected._
-- **Why does `Sim` connect `struct` to `burner_full_cycle.py`, `sched`, `collections`, `csv`, `Gui`, `boiler_main_tick`, `fwlib.py`, `alarm_test`, `Emu`?**
-  _High betweenness centrality (0.153) - this node is a cross-community bridge._
+- **Why does `Sim` connect `struct` to `burner_full_cycle.py`, `collections`, `re`, `emu.py`, `csv`, `Gui`, `fwlib.py`, `alarm_test`, `Emu`, `Aktualizacja: naprawa limitu emulatora + zapisy do `obj+0x1C4` (runda 4, cel: logika zastępująca sterownik)`?**
+  _High betweenness centrality (0.166) - this node is a cross-community bridge._
 - **Should `FUN_08041134` be split into smaller, more focused modules?**
-  _Cohesion score 0.04735758407687028 - nodes in this community are weakly interconnected._
-- **Why does `SUKCES: naturalny start palnika z symulacją modułu CAN (`tools/burner_natural_start.py`) [W]` connect `boiler_main_tick` to `struct`?**
-  _High betweenness centrality (0.150) - this node is a cross-community bridge._
+  _Cohesion score 0.04424242424242424 - nodes in this community are weakly interconnected._
+- **Why does `SUKCES: naturalny start palnika z symulacją modułu CAN (`tools/burner_natural_start.py`) [W]` connect `Aktualizacja: naprawa limitu emulatora + zapisy do `obj+0x1C4` (runda 4, cel: logika zastępująca sterownik)` to `boiler_main_tick`, `struct`?**
+  _High betweenness centrality (0.162) - this node is a cross-community bridge._
 - **Should `undefined4` be split into smaller, more focused modules?**
-  _Cohesion score 0.011760513186029936 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.012338858195211787 - nodes in this community are weakly interconnected._
