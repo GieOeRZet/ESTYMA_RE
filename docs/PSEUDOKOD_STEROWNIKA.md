@@ -231,7 +231,14 @@ Luki z `MACIERZ_POKRYCIA.md` §3a domknięte czytaniem kodu:
 | `0x4008` Burning type active | typ faktycznie pracujący: 0 = pellet; 1 = drewno gdy `[r4+0xC]` = 0 (palnik nie ma płomienia/stanu pracy) po wyborze typu 1/2; przy typie 2 (drewno→pellet) i warunku `[r7+0x1A]` = 1 wraca do 0 (pellet) | `0x08062B84..BC6` |
 | `0x299E` Boiler pump work mode | 0 = pompa po `0x?`·600 tików opóźnienia (`[sl]`·600) po `[obj+0x11E]` = 0 i `0x08020E20` (zezwolenie); 1 = ochrona powrotu `0x08069158` (T powrotu `BO`… `0x4000` < `0x204`−10 °C i brak alarmu 3); 2 = histereza temperatur (`0x0802683C`) [Ś szczegóły trybów] | `0x08068CCC..D6A`, `0x08069158` |
 | `0x2268` / `0x226E` / `0x226F` / `0x2275` / `0x227A` | krzywa wentylatora spalin: punkty przy mocy 20/40/60/80/100 %, poniżej 20 % = `0x2268`, interpolacja liniowa (`0x080252D6`) → `0x228C` Exhaust fan power; test `0x2293`=2 wymusza `0x2298` | `0x080691DE` |
-Pozostaje otwarte: `0x2006` (zezwolenie zewnętrzne: zapis `0x08069084`, odczyt `0x08068F90`), `0x4006` (regulator mocy: odczyt `0x08068AF0`/`C24`, zapis `0x0806941A`), `0x226D`, `0x216A` (`0x08075DD6`), dokładne tryby `0x299E`.
+Domknięte w drugiej części rundy 91:
+| PID | znaczenie | dowód |
+|---|---|---|
+| `0x2006` Burner external permission | wynik czytania wejścia zewnętrznego zezwolenia (`0x08068FE4`: `= 1`, gdy obiekt wejścia nie istnieje albo `[obj+6]` = 0; zapis `0x08069084`). W decyzji `mode` (`0x08068F88..9C`) **mode := 1 (wygaszanie)**, gdy `0x2006` = 0 (blokada zewnętrzna), albo flaga odbioru `[fp+1]` = 0, albo zadana Z = 7 (brak zapotrzebowania). Przy `0x2006` = 1 reszta logiki §2 pozostaje bez zmian [Ś dla `[fp+1]`] | `0x08068F88`, `0x08068FE4` |
+| `0x4006` Power regulator [%] | wyjście regulatora mocy `[+0x16]` (PID, `0x0806926C`, co 600 tików) — pełny opis w `REGULATORY_PID.md`; kocioł obcina je do [Min power, Max power] (`0x08068BEA/BFE/C24/C32`) | `REGULATORY_PID.md` §struktura |
+| `0x226D` Burner storage feeding time [dS] | piszą go stany 1/2/5/8 (czas dawki zasobnika); `0x080640DE` liczy wypełnienie ‰ = 1000·on/(on+off) z liczników `[obj+0xA]`, `[obj+0xE]`, zero gdy `[obj+0x1A]` = 0 i `[obj+7]` = 0 | `0x080640DE` |
+| `0x216A` Exchanger cleaning request | `0x08075DD6`: jeśli `+7` ≠ 1 → `+7` = 1 (żądanie), wywołanie `0x080208A4` (start), timer `+0x16` = 10·`0x3121` (czas czyszczenia [s], tiki 0,1 s); koniec zdejmuje żądanie (`LOGIKA_PALNIKA.md` §obiekt 0x20024650) | `0x08075DD6` |
+| `0x299E` tryby pompy kotła (`0x08068CC4..D6A`) [Ś] | tryb 0: pompa ON, gdy palnik pracuje (`[obj+0x11E]` ≠ 0); po wygaszeniu dobieg `600·[sl]` tików, potem pompa = zezwolenie odbioru `0x08020E20`. Tryb 1: ochrona powrotu `0x08069158` (palnik pracuje, brak alarmu 3, `T_powrotu/10 < [obj+0x204]−10` i `0x08020E20`) → ON. Tryb 2: histereza po T kotła względem progu `0x2207` (ON ≥ próg przez `0x0802683C`, OFF < próg − 1) | `0x08068CC4..D6A`, `0x08069158` |
 
 ## 7. Pompy i mieszacze – sterowniki generyczne [W]
 

@@ -6,7 +6,7 @@
 
 ## 1. Funkcje logiki aplikacji vs dokumentacja
 
-Zakres: funkcje sklasyfikowane jako logika aplikacji (`klasyfikacja_funkcji_v4.tsv`, klasy APP_LOGIKA, APP_LOGIKA?, INNE?) w obszarach logiki (0x08010000–0x0802A000 i 0x08061000–0x08080000; obszar 0x0802A–0x08061 to GUI/TouchGFX, poza zakresem). **Razem 569 funkcji, 120352 B; opisanych 161 funkcji (28 %), 89138 B (74 % bajtów).** Klasyfikator ma szum (klasa „?”), a podział na podsystemy to przedziały adresów od kotwic z PSEUDOKOD §0a – wiersz = obszar, nie dowód przynależności [Ś].
+Zakres: funkcje sklasyfikowane jako logika aplikacji (`klasyfikacja_funkcji_v4.tsv`, klasy APP_LOGIKA, APP_LOGIKA?, INNE?) w obszarach logiki (0x08010000–0x0802A000 i 0x08061000–0x08080000; obszar 0x0802A–0x08061 to GUI/TouchGFX, poza zakresem). **Razem 569 funkcji, 120352 B; opisanych 163 funkcji (28 %), 89184 B (74 % bajtów).** Klasyfikator ma szum (klasa „?”), a podział na podsystemy to przedziały adresów od kotwic z PSEUDOKOD §0a – wiersz = obszar, nie dowód przynależności [Ś].
 
 | obszar (od adresu) | podsystem | funkcji | opisanych | bajtów | opisanych B | pokrycie | PID czytane statycznie | największe nieopisane (rozmiar@adres) | opis behawioralny (poza adresami) |
 |---|---|---|---|---|---|---|---|---|---|
@@ -14,7 +14,7 @@ Zakres: funkcje sklasyfikowane jako logika aplikacji (`klasyfikacja_funkcji_v4.t
 | `0x0801d92c` | Kanały I/O modułów CAN, nadzór węzłów, timery programowe | 121 | 27 | 8842 | 3110 | 35 % | 7 | 506@0x0801e2d2, 408@0x0801f9b2, 328@0x0801f424 |  |
 | `0x080200d0` | SDO serwer (0x604/0x584) | 6 | 0 | 966 | 0 | 0 % | 0 | 774@0x080200d0 | serwer SDO opisany **behawioralnie** (bez adresów funkcji): PROTOKOL_CAN §2 [W], `sdo_scan.csv`, emulacja – do zamiennika wystarcza |
 | `0x080204a4` | Kaskada | 3 | 1 | 400 | 128 | 32 % | 13 | 212@0x08020530 |  |
-| `0x08020640` | Zapalarka, detektor płomienia, filtr temperatury kotła/spalin | 33 | 8 | 1594 | 546 | 34 % | 2 | 182@0x080207e6, 122@0x08020690 |  |
+| `0x08020640` | Zapalarka, detektor płomienia, filtr temperatury kotła/spalin | 33 | 9 | 1594 | 554 | 34 % | 2 | 182@0x080207e6, 122@0x08020690 |  |
 | `0x08020cd2` | Agregator odbiorników ciepła | 15 | 5 | 764 | 308 | 40 % | 1 | 134@0x08020eaa, 120@0x08020f4a |  |
 | `0x08020fce` | Rozsyłanie zmienionych parametrów (param_push) | 10 | 3 | 1700 | 492 | 28 % | 0 | 302@0x0802100c, 286@0x0802143c, 204@0x08021368 |  |
 | `0x08021748` | Tabela parametrów: odczyt/zapis/EEPROM | 32 | 4 | 12746 | 10732 | 84 % | 1 | 610@0x0802417c, 330@0x08024a70, 176@0x08024cc0 |  |
@@ -25,7 +25,7 @@ Zakres: funkcje sklasyfikowane jako logika aplikacji (`klasyfikacja_funkcji_v4.t
 | `0x0802906e` | RTC / czas / pomocnicze | 19 | 0 | 894 | 0 | 0 % | 0 | 194@0x080292ec | RTC: akcesory czasu/daty `0x08028F18`/`0x08028FF8` opisane w ANALIZA_FUNKCJI (leżą w obszarze 0x080280FC); reszta obszaru bez opisu [Ś] |
 | `0x08061518` | Obszar przed palnikiem (nierozpoznany) | 20 | 1 | 2334 | 522 | 22 % | 0 | 512@0x080621d4, 364@0x0806291a, 134@0x08062a86 |  |
 | `0x08062b0c` | Palnik: tik, selektor stanów, handlery stanów | 32 | 29 | 5542 | 5372 | 96 % | 46 | 120@0x08063e5c |  |
-| `0x080640de` | Podajniki, paliwo (księgowanie, alarmy 50/51) | 12 | 9 | 880 | 832 | 94 % | 9 |  |  |
+| `0x080640de` | Podajniki, paliwo (księgowanie, alarmy 50/51) | 12 | 10 | 880 | 870 | 98 % | 9 |  |  |
 | `0x080666ee` | Warstwa dostępu do parametrów dla GUI (BOOT+GUI) | 45 | 0 | 3348 | 0 | 0 % | 0 | 408@0x08067630, 276@0x080673b4, 262@0x08067224 | warstwa GUI (BOOT+GUI): zachowanie w DRZEWO_USTAWIEN / EKRANY_ZASOBY; nie wpływa na sterowanie – niski priorytet |
 | `0x08068a68` | Kocioł: mode, pompa kotła, regulator mocy, mieszacz powrotu | 21 | 16 | 3156 | 2832 | 89 % | 60 | 286@0x0806955e |  |
 | `0x0806e3c4` | Obiegi CO 1–4 | 3 | 2 | 1690 | 1628 | 96 % | 108 |  |  |

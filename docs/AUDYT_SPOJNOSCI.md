@@ -66,3 +66,5 @@ Nadal otwarte (kod nie rozstrzyga bez dalszej pracy):
 - Pompa kotła ON ≥ 0x2207 − 10, OFF < 0x2207 − 12 (wygląda dziwnie, ale tak jest w kodzie: `0x08068CAC sub #0xa`, `0x08068CB8 subs #0xc`).
 - PID (SPEC §4 = PSEUDO §4 = REGULATORY_PID r.28–31), dozowanie (§5 = r.49), dmuchawa (§6 = r.48), mode (§2 = r.45), stan 6 (r.87), stan 8 pellet (r.87), alarm 203 (ALARMY = PSEUDO: tlen < 5,0 %, 9001 tików ≈ 15 min).
 - Wartości parametrów w SPEC/PSEUDO kontra `parametry.csv` i presety: `tools/doc_consistency.py` (r.87), bez rozbieżności.
+
+- r.91: luki palnika/kotła (`0x2153`, `0x2272`/`0x2292`, `0x2253`, `0x374D`, `0x3123`–`0x3126`, `0x3602`, `0x3606`, `0x4008`, `0x2006`, `0x4006`, `0x226D`, `0x216A`, `0x299E`, krzywa spalin) opisane w PSEUDOKOD „Uzupełnienia palnika/kotła”; tryby `0x299E` i `[fp+1]` w `0x2006` [Ś].
