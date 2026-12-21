@@ -46,7 +46,7 @@ Graf kodu i dekompilacji: `graphify-out/` (patrz „Graphify” na końcu).
 - [11. Wartości zestawu 180 dla funkcji dodatkowych](docs/SPECYFIKACJA_ZAMIENNIKA.md#11-wartości-zestawu-180-dla-funkcji-dodatkowych)
 
 ### `docs/PSEUDOKOD_STEROWNIKA.md`
-**ŹRÓDŁO PRAWDY nr 2** – pseudokod całości w kolejności pętli 10 Hz — 413 linii
+**ŹRÓDŁO PRAWDY nr 2** – pseudokod całości w kolejności pętli 10 Hz — 440 linii
 - [0. Architektura czasowa [W]](docs/PSEUDOKOD_STEROWNIKA.md#0-architektura-czasowa-w)
   - [0a. Kolejność jednego przebiegu [W, emulacja: hak na 0x080247EC, konfiguracja CO2+CWU+bufor+solar]](docs/PSEUDOKOD_STEROWNIKA.md#0a-kolejność-jednego-przebiegu-w-emulacja-hak-na-0x080247ec-konfiguracja-co2cwubuforsolar)
 - [1. Wejścia [W]](docs/PSEUDOKOD_STEROWNIKA.md#1-wejścia-w)
@@ -70,13 +70,15 @@ Graf kodu i dekompilacji: `graphify-out/` (patrz „Graphify” na końcu).
 - [14. Alarmy [W] (`0x08025198` zgłoś, `0x08025104` kasuj, `0x0802516C` test)](docs/PSEUDOKOD_STEROWNIKA.md#14-alarmy-w-0x08025198-zgłoś-0x08025104-kasuj-0x0802516c-test)
 - [15. Wyjścia [W] (RPDO do modułów; moduł IO BIG to „głupie” I/O)](docs/PSEUDOKOD_STEROWNIKA.md#15-wyjścia-w-rpdo-do-modułów-moduł-io-big-to-głupie-io)
 - [16. Szkielet zamiennika (kolejność wywołań co 100 ms)](docs/PSEUDOKOD_STEROWNIKA.md#16-szkielet-zamiennika-kolejność-wywołań-co-100-ms)
+- [17. Uzupełnienia luk parametrów (runda 92)](docs/PSEUDOKOD_STEROWNIKA.md#17-uzupełnienia-luk-parametrów-runda-92)
 
 ### `docs/AUDYT_SPOJNOSCI.md`
-**audyt sprzeczności (r.89)**: rozstrzygnięcia, tezy obalone w LOGIKA, otwarte — 70 linii
+**audyt sprzeczności (r.89)**: rozstrzygnięcia, tezy obalone w LOGIKA, otwarte — 73 linii
 - [A. Sprzeczności rozstrzygnięte i poprawione w SPEC/PSEUDO](docs/AUDYT_SPOJNOSCI.md#a-sprzeczności-rozstrzygnięte-i-poprawione-w-specpseudo)
 - [B. Tezy obalone w LOGIKA (dziennik), nie korzystać](docs/AUDYT_SPOJNOSCI.md#b-tezy-obalone-w-logika-dziennik-nie-korzystać)
 - [C. Otwarte kwestie z pierwszego audytu – domknięte kodem (runda 89b)](docs/AUDYT_SPOJNOSCI.md#c-otwarte-kwestie-z-pierwszego-audytu--domknięte-kodem-runda-89b)
 - [D. Sprawdzone, bez sprzeczności](docs/AUDYT_SPOJNOSCI.md#d-sprawdzone-bez-sprzeczności)
+- [Runda 92 – luki parametrów](docs/AUDYT_SPOJNOSCI.md#runda-92--luki-parametrów)
 
 ### `docs/ALARMY.md`
 alarmy: tabela zbiorcza 72 kodów (warunek, czas, kasowanie, reakcja, adres) — 172 linii
@@ -341,7 +343,7 @@ dziennik dochodzenia rund 1–89 (dowody, adresy); tezy obalone: AUDYT §B — 8
   - [Runda 87 – spójność dokumentacji, statyczna mapa dostępów, korekta „martwych” parametrów [W]](docs/LOGIKA_PALNIKA.md#runda-87--spójność-dokumentacji-statyczna-mapa-dostępów-korekta-martwych-parametrów-w)
 
 ### `docs/MACIERZ_POKRYCIA.md`
-macierz pokrycia RE: podsystemy × funkcje/parametry/alarmy, lista luk (generowana: `tools/coverage_matrix.py`) — 163 linii
+macierz pokrycia RE: podsystemy × funkcje/parametry/alarmy, lista luk (generowana: `tools/coverage_matrix.py`) — 98 linii
 - [1. Funkcje logiki aplikacji vs dokumentacja](docs/MACIERZ_POKRYCIA.md#1-funkcje-logiki-aplikacji-vs-dokumentacja)
 - [2. Handlery palnika: parametry czytane vs opis w SPEC §3 / PSEUDOKOD §3](docs/MACIERZ_POKRYCIA.md#2-handlery-palnika-parametry-czytane-vs-opis-w-spec-3--pseudokod-3)
 - [3. Parametry (655)](docs/MACIERZ_POKRYCIA.md#3-parametry-655)
@@ -434,6 +436,30 @@ mapa pinów MCU z konfiguracji GPIO (AF, kierunki) — 88 linii
 - [Modele (numer zestawu; nazwa; moc nominalna kW)](docs/PRESETY_MODELI.md#modele-numer-zestawu-nazwa-moc-nominalna-kw)
 - [Presety – pełna tabela](docs/PRESETY_MODELI.md#presety--pełna-tabela)
 - [Wnioski dla RE i zamiennika [Ś]](docs/PRESETY_MODELI.md#wnioski-dla-re-i-zamiennika-ś)
+
+### `docs/PROMPTY_GUI_PER_EKRAN.md`
+osobne prompty dla Gemini na każdy ekran GUI + wspólny wstęp stylu — 129 linii
+- [Wspólny wstęp (wklej przed każdym promptem)](docs/PROMPTY_GUI_PER_EKRAN.md#wspólny-wstęp-wklej-przed-każdym-promptem)
+- [01_glowny – Główny](docs/PROMPTY_GUI_PER_EKRAN.md#01_glowny--główny)
+- [02_menu – MENU](docs/PROMPTY_GUI_PER_EKRAN.md#02_menu--menu)
+- [03_kociol – KOCIOŁ](docs/PROMPTY_GUI_PER_EKRAN.md#03_kociol--kocioł)
+- [04_palnik – PALNIK](docs/PROMPTY_GUI_PER_EKRAN.md#04_palnik--palnik)
+- [05_palnik_serwis – PALNIK – serwis](docs/PROMPTY_GUI_PER_EKRAN.md#05_palnik_serwis--palnik--serwis)
+- [06_paliwo – Paliwo](docs/PROMPTY_GUI_PER_EKRAN.md#06_paliwo--paliwo)
+- [07_ogrzewanie – OGRZEWANIE 1](docs/PROMPTY_GUI_PER_EKRAN.md#07_ogrzewanie--ogrzewanie-1)
+- [08_cwu – CWU](docs/PROMPTY_GUI_PER_EKRAN.md#08_cwu--cwu)
+- [09_bufor – BUFOR](docs/PROMPTY_GUI_PER_EKRAN.md#09_bufor--bufor)
+- [10_solary – SOLARY](docs/PROMPTY_GUI_PER_EKRAN.md#10_solary--solary)
+- [11_magazyn – MAGAZYN PALIWA](docs/PROMPTY_GUI_PER_EKRAN.md#11_magazyn--magazyn-paliwa)
+- [12_kaskada – KASKADA](docs/PROMPTY_GUI_PER_EKRAN.md#12_kaskada--kaskada)
+- [13_alarmy – HISTORIA ALARMÓW](docs/PROMPTY_GUI_PER_EKRAN.md#13_alarmy--historia-alarmów)
+- [14_info – INFORMACJE O PROGRAMIE](docs/PROMPTY_GUI_PER_EKRAN.md#14_info--informacje-o-programie)
+- [15_internet – INTERNET](docs/PROMPTY_GUI_PER_EKRAN.md#15_internet--internet)
+- [16_test – TEST WYJŚĆ](docs/PROMPTY_GUI_PER_EKRAN.md#16_test--test-wyjść)
+- [17_program – PROGRAM](docs/PROMPTY_GUI_PER_EKRAN.md#17_program--program)
+- [18_edycja – Edycja parametru (modal)](docs/PROMPTY_GUI_PER_EKRAN.md#18_edycja--edycja-parametru-modal)
+- [19_alarm – Baner alarmu](docs/PROMPTY_GUI_PER_EKRAN.md#19_alarm--baner-alarmu)
+- [20_arkusz – Arkusz ikon i kolorów](docs/PROMPTY_GUI_PER_EKRAN.md#20_arkusz--arkusz-ikon-i-kolorów)
 
 ### `docs/PROTOKOL_CAN.md`
 protokół CAN: SDO, PDO, moduły, mapa wejść/wyjść, heartbeat — 382 linii
@@ -1170,6 +1196,7 @@ Dla plików danych: **tworzy/czyta** = skrypty w `tools/`, **cytowany w** = doku
 | `PERYFERIA.md` | statyczny katalog 1353 funkcji (rozmiar, callees, stringi, peryferia) i mapa peryferiów |  |  |
 | `PINY.md` | mapa pinów MCU z konfiguracji GPIO (AF, kierunki) |  |  |
 | `PRESETY_MODELI.md` | 23 presety modeli kotłów (zestawy nastaw), m.in. 180 Draco Bio Compact |  |  |
+| `PROMPTY_GUI_PER_EKRAN.md` | osobne prompty dla Gemini na każdy ekran GUI + wspólny wstęp stylu |  |  |
 | `PROTOKOL_CAN.md` | protokół CAN: SDO, PDO, moduły, mapa wejść/wyjść, heartbeat |  |  |
 | `PSEUDOKOD_STEROWNIKA.md` | **ŹRÓDŁO PRAWDY nr 2** – pseudokod całości w kolejności pętli 10 Hz |  |  |
 | `RAPORT_FW2213TK.md` | wstępny raport: baza, wektory, zegary, zadania RTOS, stringi, CRC |  |  |
@@ -1489,6 +1516,7 @@ Dla plików danych: **tworzy/czyta** = skrypty w `tools/`, **cytowany w** = doku
 | `fwlib.py` | Wspolna biblioteka: wczytanie obrazu (baza 0x08000000), wyszukiwanie wskaznikow, disasm. |  |  |
 | `gen_esp32_params.py` | Generuje esp32/estyma_gateway/src/params_gen.h z docs/parametry.csv (655 parametrow z rejestru firmware). |  |  |
 | `gen_funkcje.py` | Generuje docs/FUNKCJE.md z docs/func_param_xref.json (funkcje firmware i parametry ktore czytaja/zapisuja; zrodlo: emulacja, tools/func_xref.py). |  |  |
+| `gen_gui_prompts.py` | generator docs/PROMPTY_GUI_PER_EKRAN.md |  |  |
 | `gen_gui_spec.py` | generator docs/SPEC_GUI_DLA_GEMINI.md (źródło: DRZEWO_USTAWIEN.md, tools/gui_spec_head.md, gui_spec_tail.md) |  |  |
 | `gen_konf.py` | generator PARAMETRY_KONFIGURACJE.md z docs/param_reads/*.json |  |  |
 | `gen_martwe.py` | generator PARAMETRY_MARTWE.md (część dynamiczna) |  |  |

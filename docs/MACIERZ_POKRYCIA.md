@@ -6,28 +6,28 @@
 
 ## 1. Funkcje logiki aplikacji vs dokumentacja
 
-Zakres: funkcje sklasyfikowane jako logika aplikacji (`klasyfikacja_funkcji_v4.tsv`, klasy APP_LOGIKA, APP_LOGIKA?, INNE?) w obszarach logiki (0x08010000–0x0802A000 i 0x08061000–0x08080000; obszar 0x0802A–0x08061 to GUI/TouchGFX, poza zakresem). **Razem 569 funkcji, 120352 B; opisanych 163 funkcji (28 %), 89184 B (74 % bajtów).** Klasyfikator ma szum (klasa „?”), a podział na podsystemy to przedziały adresów od kotwic z PSEUDOKOD §0a – wiersz = obszar, nie dowód przynależności [Ś].
+Zakres: funkcje sklasyfikowane jako logika aplikacji (`klasyfikacja_funkcji_v4.tsv`, klasy APP_LOGIKA, APP_LOGIKA?, INNE?) w obszarach logiki (0x08010000–0x0802A000 i 0x08061000–0x08080000; obszar 0x0802A–0x08061 to GUI/TouchGFX, poza zakresem). **Razem 569 funkcji, 120352 B; opisanych 170 funkcji (29 %), 90432 B (75 % bajtów).** Klasyfikator ma szum (klasa „?”), a podział na podsystemy to przedziały adresów od kotwic z PSEUDOKOD §0a – wiersz = obszar, nie dowód przynależności [Ś].
 
 | obszar (od adresu) | podsystem | funkcji | opisanych | bajtów | opisanych B | pokrycie | PID czytane statycznie | największe nieopisane (rozmiar@adres) | opis behawioralny (poza adresami) |
 |---|---|---|---|---|---|---|---|---|---|
 | `0x080101ac` | Start systemu, konstruktory, tabela rejestracji parametrów | 9 | 3 | 54918 | 54270 | 98 % | 0 | 284@0x08011ae4, 192@0x08011c28 |  |
 | `0x0801d92c` | Kanały I/O modułów CAN, nadzór węzłów, timery programowe | 121 | 27 | 8842 | 3110 | 35 % | 7 | 506@0x0801e2d2, 408@0x0801f9b2, 328@0x0801f424 |  |
 | `0x080200d0` | SDO serwer (0x604/0x584) | 6 | 0 | 966 | 0 | 0 % | 0 | 774@0x080200d0 | serwer SDO opisany **behawioralnie** (bez adresów funkcji): PROTOKOL_CAN §2 [W], `sdo_scan.csv`, emulacja – do zamiennika wystarcza |
-| `0x080204a4` | Kaskada | 3 | 1 | 400 | 128 | 32 % | 13 | 212@0x08020530 |  |
+| `0x080204a4` | Kaskada | 3 | 2 | 400 | 340 | 85 % | 13 |  |  |
 | `0x08020640` | Zapalarka, detektor płomienia, filtr temperatury kotła/spalin | 33 | 9 | 1594 | 554 | 34 % | 2 | 182@0x080207e6, 122@0x08020690 |  |
 | `0x08020cd2` | Agregator odbiorników ciepła | 15 | 5 | 764 | 308 | 40 % | 1 | 134@0x08020eaa, 120@0x08020f4a |  |
 | `0x08020fce` | Rozsyłanie zmienionych parametrów (param_push) | 10 | 3 | 1700 | 492 | 28 % | 0 | 302@0x0802100c, 286@0x0802143c, 204@0x08021368 |  |
 | `0x08021748` | Tabela parametrów: odczyt/zapis/EEPROM | 32 | 4 | 12746 | 10732 | 84 % | 1 | 610@0x0802417c, 330@0x08024a70, 176@0x08024cc0 |  |
-| `0x08024e6c` | Menedżer alarmów | 22 | 9 | 2346 | 936 | 39 % | 3 | 784@0x080253f4, 128@0x08025374, 124@0x08025704 |  |
+| `0x08024e6c` | Menedżer alarmów | 22 | 10 | 2346 | 1016 | 43 % | 3 | 784@0x080253f4, 128@0x08025374, 124@0x08025704 |  |
 | `0x080258d8` | Dmuchawa/wentylator spalin, biblioteka PID | 9 | 6 | 870 | 772 | 88 % | 11 |  |  |
 | `0x08026384` | Wyjścia dwustanowe, tryby testowe | 33 | 8 | 4786 | 1166 | 24 % | 16 | 1302@0x0802789a, 904@0x08026cb8, 694@0x080275e0 |  |
-| `0x080280fc` | Autokonfiguracja modułów, wyjścia wykonawcze | 27 | 7 | 2226 | 876 | 39 % | 13 | 318@0x08028840, 304@0x0802847c, 216@0x080282a4 |  |
+| `0x080280fc` | Autokonfiguracja modułów, wyjścia wykonawcze | 27 | 11 | 2226 | 1546 | 69 % | 13 | 318@0x08028840, 152@0x08028148 |  |
 | `0x0802906e` | RTC / czas / pomocnicze | 19 | 0 | 894 | 0 | 0 % | 0 | 194@0x080292ec | RTC: akcesory czasu/daty `0x08028F18`/`0x08028FF8` opisane w ANALIZA_FUNKCJI (leżą w obszarze 0x080280FC); reszta obszaru bez opisu [Ś] |
 | `0x08061518` | Obszar przed palnikiem (nierozpoznany) | 20 | 1 | 2334 | 522 | 22 % | 0 | 512@0x080621d4, 364@0x0806291a, 134@0x08062a86 |  |
 | `0x08062b0c` | Palnik: tik, selektor stanów, handlery stanów | 32 | 29 | 5542 | 5372 | 96 % | 46 | 120@0x08063e5c |  |
 | `0x080640de` | Podajniki, paliwo (księgowanie, alarmy 50/51) | 12 | 10 | 880 | 870 | 98 % | 9 |  |  |
 | `0x080666ee` | Warstwa dostępu do parametrów dla GUI (BOOT+GUI) | 45 | 0 | 3348 | 0 | 0 % | 0 | 408@0x08067630, 276@0x080673b4, 262@0x08067224 | warstwa GUI (BOOT+GUI): zachowanie w DRZEWO_USTAWIEN / EKRANY_ZASOBY; nie wpływa na sterowanie – niski priorytet |
-| `0x08068a68` | Kocioł: mode, pompa kotła, regulator mocy, mieszacz powrotu | 21 | 16 | 3156 | 2832 | 89 % | 60 | 286@0x0806955e |  |
+| `0x08068a68` | Kocioł: mode, pompa kotła, regulator mocy, mieszacz powrotu | 21 | 17 | 3156 | 3118 | 98 % | 60 |  |  |
 | `0x0806e3c4` | Obiegi CO 1–4 | 3 | 2 | 1690 | 1628 | 96 % | 108 |  |  |
 | `0x0806ea62` | Temperatura zewnętrzna, lato/zima | 3 | 2 | 174 | 134 | 77 % | 5 |  |  |
 | `0x0806fb68` | HAL / RTC / pomocnicze (0x0806F–0x08071) | 40 | 1 | 3214 | 412 | 12 % | 0 | 222@0x08071584, 212@0x08070518, 198@0x0806fd78 |  |
@@ -68,80 +68,15 @@ Kolumna „nieopisane” to parametry, które funkcja **czyta** (statyka v2), a 
 
 | | opisany w SPEC/PSEUDO/ALARMY/PROTOKOL | nieopisany tam |
 |---|---|---|
-| **czytany przez logikę** (statyka v2) | 287 (w tym 67 instancji o tej samej nazwie, np. CO2–CO4) | **65** (luka specyfikacji) |
+| **czytany przez logikę** (statyka v2) | 352 (w tym 67 instancji o tej samej nazwie, np. CO2–CO4) | **0** (luka specyfikacji) |
 | **nieczytany** w statyce | 68 (RO/wyjścia/CAN lub tablice poza trackerem) | 235 (głównie GUI, harmonogramy, Wi-Fi, liczniki – `PARAMETRY_MARTWE.md`) |
 
-Dowolny dokument (także LOGIKA/MAPA/KONFIGURACJE) wymienia 462 z 655 parametrów.
+Dowolny dokument (także LOGIKA/MAPA/KONFIGURACJE) wymienia 497 z 655 parametrów.
 
 ### 3a. Czytane przez logikę, nieopisane kanonicznie – lista luk
 
 Najpierw te czytane w funkcjach palnika/kotła (priorytet dla zamiennika), potem reszta. Format: PID nazwa – funkcje czytające.
 
-- `0x216f` CH mixer state – 0x0806955e
-- `0x2278` Hot water pump state – 0x0806967c
-- `0x22b9` CH mixer state – 0x0806955e
-- `0x22ba` CH mixer state – 0x0806955e
-- `0x22bb` CH mixer state – 0x0806955e
-- `0x22bc` CH mixer state – 0x0806955e
-- `0x311c` Solar pump state – 0x0806967c
-- `0x3749` Hot water circular pump state – 0x0806967c
-- `0x0005` Default settings request – 0x08028684, 0x08041c28, 0x0805a114, 0x0805a7b4 …
-- `0x2016` Room measured temp – 0x0806e3c4
-- `0x2017` Room measured temp – 0x0806e3c4
-- `0x2018` Room measured temp – 0x0806e3c4
-- `0x2019` Room measured temp – 0x0806e3c4
-- `0x2164` Weather validity left time [min] – 0x0806ea62
-- `0x2166` CH res [dC] – 0x0806e3c4
-- `0x2167` CH res [dC] – 0x0806e3c4
-- `0x2168` CH res [dC] – 0x0806e3c4
-- `0x2169` CH res [dC] – 0x0806e3c4
-- `0x2214` Hot water 1 source – 0x08010de8, 0x08071eec
-- `0x2254` Burner blower – 0x080258d8, 0x08025a0a
-- `0x2288` Blower test power – 0x080258d8
-- `0x22a1` Room temp sensor type – 0x0806e3c4, 0x0806e834
-- `0x22a2` Room temp sensor type – 0x0806e3c4, 0x0806e834
-- `0x22a3` Room temp sensor type – 0x0806e3c4, 0x0806e834
-- `0x22a4` Room temp sensor type – 0x0806e3c4, 0x0806e834
-- `0x22c1` Room sensor cal [C] – 0x0806e834
-- `0x22c2` Room sensor cal [C] – 0x0806e834
-- `0x22c3` Room sensor cal [C] – 0x0806e834
-- `0x22c4` Room sensor cal [C] – 0x0806e834
-- `0x22d1` CH source – 0x08010de8
-- `0x22d2` CH source – 0x08010de8
-- `0x22d3` CH source – 0x08010de8
-- `0x22d4` CH source – 0x08010de8
-- `0x2301` CH thermostat state – 0x0806e3c4
-- `0x2302` CH thermostat state – 0x0806e3c4
-- `0x2303` CH thermostat state – 0x0806e3c4
-- `0x2304` CH thermostat state – 0x0806e3c4
-- `0x3001` Start burning wood – 0x080282a4
-- `0x300d` Hot water priority – 0x08071d38
-- `0x3120` Solar status – 0x08073798
-- `0x3500` Main module type – 0x08010de8, 0x0802847c
-- `0x3502` CH expansion module type – 0x0802847c
-- `0x350b` Profile number – 0x08010de8, 0x0802847c
-- `0x3519` Cascade current power lvel – 0x080204a4, 0x08020530
-- `0x351b` Cascade timer to inc power lvel [s] – 0x08020530
-- `0x351c` Cascade timer to dec power lvel [s] – 0x08020530
-- `0x3522` External fuel storage motor 1 state – 0x080756ee
-- `0x3529` Ext. fuel storage reserve sensor – 0x0807423c
-- `0x352a` Ext. fuel stor. reserve sens. state – 0x0807423c
-- `0x3629` Energy meter type – 0x08010de8
-- `0x3718` Next service date timestamp – 0x08028768
-- `0x3719` Confirm. service date timestamp – 0x08028768
-- `0x3720` Outside temp. averaging period [h] – 0x080282a4
-- `0x3747` Outside calibration [dC] – 0x0806ea96
-- `0x4001` CH temp measured – 0x0806e834
-- `0x4002` CH temp measured – 0x0806e834
-- `0x4003` CH temp measured – 0x0806e834
-- `0x4004` CH temp measured – 0x0806e834
-- `0x400c` CH temp for -10C [C] – 0x0806e3c4
-- `0x400d` CH temp for -10C [C] – 0x0806e3c4
-- `0x400e` CH temp for -10C [C] – 0x0806e3c4
-- `0x400f` CH temp for -10C [C] – 0x0806e3c4
-- `0x404c` Alarm next index – 0x08024fbe
-- `0x404d` Number of alarms – 0x08024fbe
-- `0x404e` Request reset alarm memory – 0x08024e6c
 
 ## 4. Alarmy (tabela zbiorcza `ALARMY.md`)
 

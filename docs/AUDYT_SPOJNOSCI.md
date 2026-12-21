@@ -68,3 +68,6 @@ Nadal otwarte (kod nie rozstrzyga bez dalszej pracy):
 - Wartości parametrów w SPEC/PSEUDO kontra `parametry.csv` i presety: `tools/doc_consistency.py` (r.87), bez rozbieżności.
 
 - r.91: luki palnika/kotła (`0x2153`, `0x2272`/`0x2292`, `0x2253`, `0x374D`, `0x3123`–`0x3126`, `0x3602`, `0x3606`, `0x4008`, `0x2006`, `0x4006`, `0x226D`, `0x216A`, `0x299E`, krzywa spalin) opisane w PSEUDOKOD „Uzupełnienia palnika/kotła”; tryby `0x299E` i `[fp+1]` w `0x2006` [Ś].
+
+## Runda 92 – luki parametrów
+65 parametrów czytanych a nieopisanych dopisano w `PSEUDOKOD_STEROWNIKA.md` §17 (instancje obiegów CO, stany pomp/mieszaczy, kaskada, sterownik dmuchawy, przegląd/alarm 52, pamięć alarmów). Macierz: luk 0. **Pewność:** część wpisów to [Ś]/[N] (znaczenie pól kaskady, jednostka liczników, `0x3001`, `0x3120`, `0x3629`, `0x22D1`) – to „opisane”, nie „zweryfikowane”; do potwierdzenia ze sprzętem.

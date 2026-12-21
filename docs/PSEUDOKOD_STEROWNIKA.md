@@ -411,3 +411,30 @@ loop co 100 ms:
     outputs_send()                       # sec. 15 (RPDO), param_push
 ```
 Otwarte punkty: `SPECYFIKACJA_ZAMIENNIKA.md` §10 (m.in. które z trzech sterowań dmuchawy jest fizycznie użyte w 180).
+
+---
+
+## 17. Uzupełnienia luk parametrów (runda 92)
+
+Parametry czytane przez logikę, których nie było w SPEC/PSEUDO. Większość to **instancje** już opisanych obiegów (indeks n = 0..3). Pewność: [W] kod, [Ś] wniosek, [N] niepewne.
+
+| PID | Rola | Opis |
+|---|---|---|
+| `0x2016–2019`, `0x22A1–22A4`, `0x22C1–22C4`, `0x2301–2304`, `0x2166–2169`, `0x4001–4004`, `0x400C–400F` | wejścia/stany obiegu CO n (`0x0806E3C4`/`0x0806E834`) [W] | `0x2016+n` temperatura pokojowa (czujnik), `0x22A1+n` typ czujnika pokojowego, `0x22C1+n` kalibracja czujnika [°C], `0x2301+n` stan termostatu (§8), `0x2166+n` wynik temperatury obiegu (res), `0x4001+n` zmierzona temperatura zasilania obiegu, `0x400C+n` temperatura zasilania przy −10 °C (punkt krzywej §8). Logika identyczna dla n=0..3 (§8). |
+| `0x216F`, `0x22B9–22BC` | stan mieszacza CO (`0x0806955E`) [W/Ś] | wyjście sterownika mieszacza (§7): `0x216F` = obwód 1, `0x22B9..22BC` = kolejne instancje; wartość = kierunek/stan impulsu. |
+| `0x2278`, `0x311C`, `0x3749` | stany pomp CWU / solar / cyrkulacja (`0x0806967C`) [W] | te same sterowniki pomp co §7 (tryb wymuszenia +0x0C, dobieg, ćwiczenie 5 dni); `0x2278` pompa CWU, `0x311C` pompa solarna, `0x3749` pompa cyrkulacji CWU. |
+| `0x22D1–22D4`, `0x2214`, `0x350B` | źródło ciepła obiegu / CWU, numer profilu (`0x08010DE8`) [Ś] | wybór źródła (kocioł / bufor) dla obiegu n i CWU, ustawiany w rejestracji konfiguracji; `0x350B` = numer profilu (preset, `PRESETY_MODELI.md`). |
+| `0x3500`, `0x3502` | typ modułu głównego / rozszerzenia CO (`0x0802847C`) [W] | tylko decyzja o instalacji kanałów I/O (moduł 0x56/0x40), **bez** zmiany logiki palnika; w GUI bez zmiany struktury widoków. |
+| `0x3519`, `0x351B`, `0x351C` | kaskada – stopień mocy (`0x08020530`) [W kod, znaczenie pól Ś] | `0x3519` = bieżący stopień (min 1, max = liczba stopni); stopień rośnie, gdy wskazanie A poniżej progu `+0x17` lub zmierzona < zadana·0,1-krok i kocioł włączony; licznik narasta, a po 60·`0x351B` jednostek stopień +1 i licznik 0. Zmniejszenie, gdy A powyżej progu `+0x18` i zmierzona ≥ zadana; po 60·`0x351C` stopień −1 (min 1). Kocioł wyłączony → stopień 0. Jednostka licznika [N]. |
+| `0x2254`, `0x2288` | sterownik dmuchawy (`0x080258D8`/`0x08025A0A`) [Ś] | rozruch: przy starcie z 0 wyjście 100 % przez 20 tików, potem żądana moc; tryb testu (stan 1/2, licznik 3000 tików = 5 min) → wyjście = `0x2288` (Blower test power); flaga blokady (alarm dmuchawy) → 0; wynik mapowany tablicą charakterystyki (`0x2261–2265`, §6) lub liniowo; `0x2254` = wartość wyjściowa kanału. |
+| `0x3522`, `0x3529`, `0x352A` | dodatkowy magazyn paliwa (`0x080756EE`/`0x0807423C`) [W, §13.1] | `0x3522` stan silnika podajnika magazynu (sterownik jak §7), `0x3529` czujnik rezerwy, `0x352A` jego stan; alarm 150 po 5 cyklach bez paliwa. |
+| `0x3718`, `0x3719` | termin przeglądu (`0x08028768`) [W] | `0x3718` = następna data przeglądu (znacznik czasu), `0x3719` = potwierdzenie przeglądu. Alarm **52** (przegląd) zgłaszany, gdy termin minął **i** od potwierdzenia minęło > 14 dni (1 209 600 s); termin = 0 kasuje alarm. Potwierdzenie zapisuje bieżący czas. |
+| `0x404C`, `0x404D`, `0x404E` | pamięć alarmów (`0x08024E6C`, `0x08024FBE`) [Ś] | rejestr 20 rekordów po 12 B (kod w młodszych 16 bitach); `0x404D` = liczba rekordów z niezerowym znacznikiem czasu, `0x404C` = indeks następnego wpisu (pierścień 0..19), `0x404E` = żądanie wyzerowania pamięci; wyszukiwanie wolnego wpisu co 10 wywołań. |
+| `0x3720` | uśrednianie temperatury zewnętrznej [h] (`0x080282A4`, §8.1) [Ś] | okres średniej dla lata/zimy (domyślnie 12 h). |
+| `0x3747` | kalibracja czujnika zewnętrznego [dC] (`0x0806EA96`) [W] | dodawana do odczytu T_zewn przed uśrednianiem (§8.1). |
+| `0x2164` | czas ważności pogody [min] (`0x0806EA62`) [Ś] | licznik odliczany od ostatniej poprawnej ramki czujnika radiowego; po zerze alarm 36/250 (§8.1). |
+| `0x300D` | priorytet CWU (`0x08071D38`) [W] | gdy 1, ładowanie CWU wyłącza pompy obiegów CO (§9). |
+| `0x3120` | status solara (`0x08073798`) [Ś] | stan automatu solar (§10). |
+| `0x3629` | typ licznika energii (`0x08010DE8`) [Ś] | wybór sposobu liczenia energii (konfiguracja). |
+| `0x3001` | start spalania drewna (`0x080282A4`) [N] | żądanie startu w trybie drewna (`0x4008`), kasowane po wykonaniu. |
+| `0x0005` | żądanie ustawień domyślnych [W] | zapis 1 → reset konfiguracji (obsługa GUI, `0x08028684`). |
