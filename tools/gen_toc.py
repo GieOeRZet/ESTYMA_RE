@@ -28,6 +28,7 @@ COLLAPSE = {
 GROUP = [(re.compile(r'^docs/bm_\d+\.json$'), 'docs/bm_*.json', 'opis bitmap per ekran (id bitmapy → plik, rozmiar, użycie) – `docs/EKRANY_ZASOBY.md`')]
 
 RECZNE = {
+    'docs/PLAN_TESTOW_SPRZET.md': 'plan testów na sprzęcie: fazy A (podsłuch) – D (cykl zamknięty), kryteria, otwarte pytania [Ś]/[N]',
     'tools/cascade.py': 'kaskada master: energia bufora → stopień 0x3519 → zapisy SDO 0x3004:01 do slave (fork) → docs/flow/cascade.json',
     'docs/flow/cascade.json': 'wynik tools/cascade.py',
     'tools/mix_solar.py': 'dynamika mieszaczy CO1-4 i solara: temperatura wejściowa → bity TX (fork z rozgrzanego kotła) → docs/flow/mix_solar.json',

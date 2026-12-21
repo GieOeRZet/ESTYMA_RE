@@ -1291,6 +1291,7 @@ Dla plików danych: **tworzy/czyta** = skrypty w `tools/`, **cytowany w** = doku
 ### `docs/flow/`
 | plik | adnotacja | tworzy/czyta | cytowany w |
 |---|---|---|---|
+| `cascade.json` | wynik tools/cascade.py | cascade.py, flow_graph.py | docs/FLOW_GRAF.md, docs/MAPA_SYSTEMU.md, docs/PSEUDOKOD_STEROWNIKA.md |
 | `flow_graph.json` | dane grafu funkcjonalnego (przeplyw podsystemow, RX, TX, testy wyjsc) | flow_graph.py | docs/FLOW_GRAF.md |
 | `mix_solar.json` | wynik tools/mix_solar.py (przebiegi 0x240/0x256/0x445 + sonda parametrów) | flow_graph.py, mix_solar.py | docs/FLOW_GRAF.md |
 | `rx_readers.json` | odczyty adresow zapisanych przez RX per funkcja (normalna praca, 6 s) | flow_graph.py, rx_readers.py |  |
@@ -1470,6 +1471,7 @@ Dla plików danych: **tworzy/czyta** = skrypty w `tools/`, **cytowany w** = doku
 | `burntype_probe.py` | Pelny cykl palnika: log co 20 s: stan, dmuchawa % (0x4007), RPM (0x299c), PID % (0x4006), moc BO+0xF0, zapalarka/podajnik (BO), plus czytniki tabeli b |  |  |
 | `canlog.py` | Podsluch ramek CAN w emulatorze: hak na CanSend (0x0807e59c): r1 = {u16 id; u8 dlc; u8 data[8]}. |  |  |
 | `cap_probe.py` | Argumenty SetPower (0x08063E48) w stanie 5: r1=PID, r2=Min, r3=pulap; odbiornik wirtualny 0x300F = argv[1]. Log rozkladu wywolan i BO+0x276. |  |  |
+| `cascade.py` | kaskada master: energia bufora → stopień 0x3519 → zapisy SDO 0x3004:01 do slave (fork) → docs/flow/cascade.json |  |  |
 | `catalog.py` | Katalog funkcji firmware (statyczny): granice funkcji (push ... lr), rozmiar, wywolywane funkcje (bl), liczba wywolujacych, |  |  |
 | `cg.py` | Graf wywolan: linearny disasm (skipdata) calego zakresu kodu 0x08010000-0x080A6000. bl/b.w + literal-pool xref. |  |  |
 | `ch_curve.py` | Weryfikacja krzywej grzewczej CO w emulatorze: zmienia temp. zewnetrzna (TPDO2 w3 CAN IO BIG) i czyta 0x22AD/0x22F5/0x2166. 4 procesy po zakresie. |  |  |
