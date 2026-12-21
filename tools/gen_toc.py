@@ -28,6 +28,10 @@ COLLAPSE = {
 GROUP = [(re.compile(r'^docs/bm_\d+\.json$'), 'docs/bm_*.json', 'opis bitmap per ekran (id bitmapy → plik, rozmiar, użycie) – `docs/EKRANY_ZASOBY.md`')]
 
 RECZNE = {
+    'docs/SPEC_GUI_DLA_GEMINI.md': 'brief GUI dla Gemini: ekran→widget→warunek→parametry, wytyczne wizualne, gotowy prompt',
+    'tools/gen_gui_spec.py': 'generator docs/SPEC_GUI_DLA_GEMINI.md (źródło: DRZEWO_USTAWIEN.md, tools/gui_spec_head.md, gui_spec_tail.md)',
+    'tools/gui_spec_head.md': 'część ręczna briefu GUI (wytyczne, ekrany)',
+    'tools/gui_spec_tail.md': 'prompt dla Gemini (część ręczna)',
     'docs/flow/tx_taint2_co4_all.json': 'jak tx_taint2_*, scenariusz CO1-4 (0x2105=4, 0x3502=1, programy=3): zaburzenia TPDO/SDO -> ramki TX',
     'docs/flow/tx_taint2_bufor_all.json': 'jak tx_taint2_*, scenariusz z buforem (modul 0x45 + 0x2107=1): zaburzenia TPDO/SDO -> ramki TX',
     'tools/tx_taint2.py': 'emulacja (fork): skazenie roznicowe wejscie (TPDO/SDO) -> ramki TX w scenariuszu pracujacego kotla pellet (stan 5) -> docs/flow/tx_taint2_*.json',
