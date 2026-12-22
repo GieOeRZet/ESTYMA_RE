@@ -49,7 +49,7 @@ Jak drewno; przy fladze błędu spalania (np. alarm 140) typ jest trwale zmienia
 - Nastawy: e ≥ 100 → zestaw 1 ×5; 1 ≤ e < 100 → zestaw 1 (Kp 0x227B=60, Ki 0x227C=8, Kd 0x227D=400); e ≤ 0 → zestaw 2 (Kp2 0x228A=150, Ki2 0x227E=40, Kd2 0x227F=1400). Skalowanie `gain = param · speed / 10000` (speed 0x225A=10; nachylenie proporcjonalne do speed).
 - Forma przyrostowa: `u += a0·e + a1·e₁ + a2·e₂`, a0=Kp+Ki+Kd, a1=−Kp−2Kd, a2=Kd; obcięcie do [Min 0x2270 (50), Max 0x2271 (100)] = anty-windup.
 - Zachowanie: przy dużym uchybie +4 %/min; przy uchybie ujemnym −3…−4 %/min (z przejściowym skokiem pochodnej).
-- Zadana mocy `= clamp(PID, Min, Max)`; limiter przyrostu co 10 tików: moc ≤ poprzednia+30; gdy moc−zadana ≥ 21 → 0.
+- Zadana mocy `= clamp(PID, Min, Max)`; limiter przyrostu co 10 tików: moc ≤ zmierzona (0x4005) + 30; gdy zmierzona − zadana ≥ 21 → 0.
 - Moc „zmierzona” 0x4005 = średnia ważona 20 próbek dozowania (w stanach 1/2 = 30 %).
 
 ## 5. Dozowanie paliwa (stan 5) [W]
@@ -60,7 +60,7 @@ Zestaw 180 (MaxFeeding 45): przy mocy 57 % podajnik 10 s z 20 s; przy 100 % 18 s
 Interpolacja liniowa charakterystyki 0x2261–0x2265 na poziomach mocy 20/40/60/80/100 %; **wynik + korekta 0x2273 (s16, −10…+40 pkt, domyślnie 0; kocioł użytkownika +18) + korekta chwilowa BO+0x156 (zerowana przy wejściu w stan), obcięty do 1…100 %** [W kod `0x08063F24`; korekta chwilowa – źródło `0x08026430` [N]]. Zestaw 180: **50/55/60/67/75 %** (zestaw 10: 30/35/40/47/55). Pomiar 180: moc 30→93 % ⇒ dmuchawa 52→72 %.
 
 ## 7. Pompy [W]
-- Pompa kotła: ON gdy T ≥ Tmin(0x2207=45)−10, OFF < Tmin−12; awaryjnie ON przy 85,1 °C; dobieg 0x3708 (180: 0); tryby 1=OFF, 2=ręczny ON, inne=auto; ćwiczenie co ~5 dni przez 51 s.
+- Pompa kotła: przy pracującym palniku ON gdy T ≥ Tmin(0x2207=45)−10, OFF < Tmin−12; przy stojącym palniku tylko gdy odbiornik pobiera, a odbiorniki wolno zasilać od T ≥ Tmin do T < Tmin−1 [W emulacja, r.96]; awaryjnie ON przy 85,1 °C; dobieg 0x3708 (180: 0); tryby 1=OFF, 2=ręczny ON, inne=auto; ćwiczenie po 12 h postoju przez 5,1 s [W emulacja, r.96].
 - Zabezpieczenie przegrzania 98,3 °C (kasowanie 89,0 °C).
 - CWU: ON gdy źródło ≥ zasobnik + **0x2218** (5 °C), OFF ≤ zasobnik + 0x2218 − 1; limit górny 0x201C (70); zrzut ciepła przy przegrzaniu kotła maks. 18000 tików (30 min) z dobiegiem 1800 tików (3 min). **Korekta (runda 84):** wcześniej wpisany 0x2216 to delta zapotrzebowania (wynikowa + 5, `0x08071E76`), nie próg pompy – kod `0x08071F04` czyta obj+0x62 = 0x2218 (runda 80).
 - Obwód CO: histereza 1 °C, dobieg 10 tików; pompa ON gdy calc > „Min CH temp for pump” lub „Permanent pump”.
@@ -92,7 +92,7 @@ Temperatura wynikowa 0x201A wg programu CWU (komfort 0x2010=45 / eco 0x2012=30 /
 - **Lato:** uśredniona T zewn. ≥ 0x372A → lato; ≤ 0x372A − 2 → zima.
 - **Czyszczenie wymiennika:** co 0x3122 min pracy palnika (i raz po starcie) przez 0x3121 s, poza oknem ciszy 0x3508–0x3509, gdy 0x216B „Exchanger silence mode” = 1 (przy 0x216B = 0 okno ciszy nie blokuje); wyjście 0x27E B0 0x02.
 - **Mieszacz powrotu (0x350A=1):** co 31 s impuls (ΔT[°C]·0x216E/100) s, martwa strefa ±1 °C wokół 0x216C; pompa kotła OFF → domknięcie.
-- **Ciśnienie (0x350D=1):** poza [0x3129, 0x312A] (180: 0,1–2,0 bar) → licznik, po przekroczeniu progu licznika (300 wywołań, czas [N]) alarm 53 → palnik stop; kasowanie tylko w paśmie [min+0,2; maks−0,2] bar.
+- **Ciśnienie (0x350D=1):** poza [0x3129, 0x312A] (180: 0,1–2,0 bar) → licznik, po przekroczeniu progu licznika (300 wywołań = 30 s [W emulacja, r.96]) alarm 53 → palnik stop; kasowanie tylko w paśmie [min+0,2; maks−0,2] bar.
 - **Przegrzanie:** > 90 °C alarm 2, kasowanie < 88 °C.
 - **Kominiarz (0x3750):** zadana 80 °C, wszystkie pompy ON, rampa mocy +0,1 %/s, koniec po 2 h.
 
@@ -110,7 +110,7 @@ Start napełniania: poziom zasobnika (0x3601/0x3600) < 50 %, albo < 80 % w chwil
 ## 9. Alarmy kluczowe [W]
 139 nieudane rozpalanie (3 próby); 140 brak płomienia/opału (stan 5: 300 s; drewno stan 2: 30 min); 131 błąd wygaszania; 203 niski tlen (moduł lambda, stan 5, 15 min); 110 brak modułu CAN po ~32 s; 100–107 moduły; czujniki: kaskada alarmów 6, 2, 1, 4, 30; przegrzanie i STB; 160/161 serwisowe czyszczenie wymiennika/palnika (kg paliwa). Pełna lista: ALARMY.md.
 
-Pełna tabela 72 kodów (warunek, czas, kasowanie, reakcja): **ALARMY.md, „Tabela zbiorcza” (runda 82)**. Blokada (stan 10): 4, 6, 51, 201 (+200, niezgłaszany w FW2213) z pętli `0x08062C00`; 131, 139, 140 ustawia sam palnik. Stop bez blokady: 1, 2, 5, 53, 110. Obiegi: 20+n czujnik pokojowy, 24+n czujnik zasilania, 80+n T zasilania > maks. + 10 °C przez **20 min** (runda 85), 251+n bateria. 12 kodów z tabeli tekstów nie jest zgłaszanych przez ten firmware.
+Pełna tabela 72 kodów (warunek, czas, kasowanie, reakcja): **ALARMY.md, „Tabela zbiorcza” (runda 82)**. Blokada (stan 10): 4, 6, 51, 201 (+200, niezgłaszany w FW2213) z pętli `0x08062C00`; 131, 139, 140 ustawia sam palnik. Stop (mode 0): 1, 2, 5, 53, 110. **Bez potwierdzenia przez użytkownika nie ruszają: 2, 4, 5, 6, 131, 139, 140, 201; same po ustąpieniu przyczyny: 51, 53, 110** (r.96, PSEUDOKOD §14). Obiegi: 20+n czujnik pokojowy, 24+n czujnik zasilania, 80+n T zasilania > maks. + 10 °C przez **20 min** (runda 85), 251+n bateria. 12 kodów z tabeli tekstów nie jest zgłaszanych przez ten firmware.
 
 ## 9a. Wyjścia fizyczne (CAN IO BIG, węzeł 0x56) [W]
 Panel wysyła stany wyjść ramkami RPDO (moduł CAN IO BIG to „głupie” I/O): 0x256 B0: pompa CO1 0x02, mieszacz CO1 0x04/0x08, pompa CWU 0x10, pompa kotła 0x20, mieszacz CO2 cieplej 0x40; B1: mieszacz CO2 zimniej 0x02, pompa CO2 0x04, ruszt kierunek 2 0x08, ruszt kierunek 1 0x10, zapalarka 0x20; 0x356 B2 0x01 podajnik palnika; 0x456 B0 0x01 podajnik zasobnika, B2–3 wentylator spalin (u16); dmuchawa: 0x201 B2–3 = %·36, 0x556 B0–1 = %·1024/100 (PWM), 0x356 B0–1 = opóźnienie triaka z tabeli typu 0x3712 (`docs/dmuchawa_triak_tabele.csv`, typ 3: 30 %→744, 50 %→719, 100 %→1). Obiegi CO3/4: pompa CO3 0x340 B2 0x01, pompa CO4 0x440 B0 0x01, mieszacze CO3/CO4 0x240 B0 0x08/0x20; solar 0x445 B2 0x01; cyrkulacja 0x27E B0 0x04; czyszczenie wymiennika 0x27E B0 0x02; wentylator spalin 0x456 B2–3 = triak (tabela typ 1); bit 0x256 B0 0x10 = pompa CWU, a bez CWU pompa bufora (runda 71–72). Wejścia: TPDO2 0x2D6 w0 temp. kotła, w3 temp. zewn.; TPDO3 0x3D6 w0 CWU, w2 temp. podajnika; TPDO4 0x4D6 w3 jasność płomienia. Szczegóły: PROTOKOL_CAN.md §7c–§9. Zweryfikowane w normalnym cyklu pellet (§7d).

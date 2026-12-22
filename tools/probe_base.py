@@ -10,7 +10,7 @@ Uzycie:
     print(p.alarms)                                        # [(t,'+'/'-',kod)]
 
 Skale czujnikow [W]:
-  - NTC kotla (docs/ntc_cal.json): kociol 0x2D6 w0, podajnik 0x3D6 w2  -> raw_b()
+  - NTC (jedna krzywa, r.96; ntc_cal.json = ntc2_cal.json): kociol 0x2D6 w0, podajnik 0x3D6 w2  -> raw_b()
   - druga krzywa NTC (docs/ntc2_cal.json, ntc2_cal.py): CWU, bufor, solar, zasilanie CO1/CO2 -> raw2()
   Filtr czujnikow: stala czasowa ~8 s, ustalenie ~40 s (runda 83) - po zmianie temperatury odczekaj >= 40 krokow.
 Zmienne srodowiska emulatora: EMU_EE_FF (1), EMU_COUNT (0), EMU_MMIO (0), EMU_TIMEOUT_S (600) - patrz tools/README.md."""
@@ -29,7 +29,7 @@ def _inv(cal,dc):
     for (r0,v0),(r1,v1) in zip(pts,pts[1:]):
         if min(v0,v1)<=dc<=max(v0,v1) and v0!=v1: return int(round(r0+(dc-v0)*(r1-r0)/(v1-v0)))
     return min(pts,key=lambda p:abs(p[1]-dc))[0]
-def raw_b(c): return _inv([p for p in _c1 if 768<=p[0]<=3968],int(round(c*10)))
+def raw_b(c): return _inv([p for p in _c1 if 128<=p[0]<=3968],int(round(c*10)))
 def raw2(c): return _inv(_c2,int(round(c*10)))
 
 # kanal -> (id ramki TPDO, slowo, skala)   [PROTOKOL_CAN.md 9b, LOGIKA rundy 76/77/81]

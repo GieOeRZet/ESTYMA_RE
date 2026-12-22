@@ -981,7 +981,7 @@ Jedna karta na funkcję logiki. Pochodzenie: statyka z rozwiązanymi wskaźnikam
 - wołana przez: `0x0801DE44`, `0x0801E878`, `0x080266B8` buffer_update_temps, `0x080286AE`, `0x08028768`, `0x08062B0C` burner_tick, `0x08062DB2`, `0x08062E76`, `0x08064162`, `0x08068A68` boiler_main_tick, `0x08068FE4`, `0x0806E834` room_sensor_read, `0x08071DD4`, `0x08073898` … (+2)
 
 ### 0x08025134 FUN_08025134
-56 B; opis: ALARMY, LOGIKA_PALNIKA; scenariusze: start_jalowy, pellet_stan_0, pellet_stan_6, pellet_stan_7, pellet_stan_1, pellet_stan_2, pellet_stan_5, CO1-4_mieszacze, bufor_solar_CWU, kaskada, wylaczenie, drewno, magazyn_cisnienie_przeglad, brak_modulow; C: 11593
+56 B; opis: ALARMY, LOGIKA_PALNIKA, PSEUDOKOD_STEROWNIKA; scenariusze: start_jalowy, pellet_stan_0, pellet_stan_6, pellet_stan_7, pellet_stan_1, pellet_stan_2, pellet_stan_5, CO1-4_mieszacze, bufor_solar_CWU, kaskada, wylaczenie, drewno, magazyn_cisnienie_przeglad, brak_modulow; C: 11593
 - wołana przez: `0x08028768`, `0x08062B0C` burner_tick, `0x08063840`, `0x08068A68` boiler_main_tick, `0x0807423C`
 
 ### 0x0802516C alarm_test

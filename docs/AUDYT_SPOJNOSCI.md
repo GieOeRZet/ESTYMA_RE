@@ -80,3 +80,23 @@ Runda 92 oznaczyła część wpisów §17 jako [W] bez przeczytania kodu. Po spr
 
 ## Runda 95 – domknięcie spisu funkcji
 Opisane pozostałe 240 funkcji (start, sterowniki, GUI, stałe). Poprawione stare opisy planisty: `0x0801D9EE` = brzęczyk, `0x0801DC6C` = heartbeat panelu 0x704, `0x0801DABA` ×61 = wyjścia dwustanowe z trybem testu (nie timery). Nowe: watchdog ok. 8 s.
+
+## Runda 96 – sprawdzenie treści opisów w emulatorze
+Narzędzie `tools/verify_dyn.py`, wyniki `docs/WERYFIKACJA_EMULACJA.md`. Poprawione błędy:
+
+| Było | Jest |
+|---|---|
+| kocioł i podajnik mają osobną krzywą NTC (`ntc_cal.json`) | jedna krzywa dla wszystkich czujników (`ntc2_cal.json`); stara zawyżała nawet o 18 °C, bo mierzono przed ustaleniem filtra |
+| alarmy 2 i 5: kocioł wraca sam po ostygnięciu | czeka na potwierdzenie użytkownika (alarm 2 zmierzony, 5 z kodu) |
+| alarm 51 wymaga potwierdzenia | palnik rusza sam po uzupełnieniu paliwa |
+| pompa kotła zawsze ON od 35 °C | 35/33 °C tylko przy pracującym palniku; przy stojącym 45/44 °C i tylko gdy odbiornik pobiera |
+| pompa CWU: tylko różnica 5 °C | dodatkowo kocioł ≥ `0x2207` (45 °C), OFF < 44 °C |
+| ćwiczenie pomp co 5 dni przez 51 s | po 12 h postoju przez 5,1 s |
+| kocioł liczy co 10 przebiegów, alarm 53 z nieokreślonym czasem | kocioł liczy co 100 ms, alarm 53 po 30 s |
+| korekta lambda co 3 s | co 30 s; dopisane trzy warunki ważności pomiaru |
+| lambda bez ważnego pomiaru: zachowanie nieznane | korekta rośnie do +15 (błąd oryginału, nie powielać) |
+| krzywa dmuchawy z mocy zadanej | z mocy zmierzonej `0x4005` |
+| alarm 110 kasowany po ok. 10 s | do 1 s |
+| po powrocie modułu IO BIG stan 6 | przy żądaniu 7; do 6 tylko gdy jest płomień |
+
+Starsze skrypty używały `ntc_cal.json` do zadawania temperatury kotła. Progi odczytywane z `0x2001` pozostają ważne; temperatury podane jako „zadane” w tych próbach były w rzeczywistości niższe.

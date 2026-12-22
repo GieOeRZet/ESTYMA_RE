@@ -17,6 +17,7 @@ Wszystko z analizy statycznej + emulacji Unicorn (bez sprzętu). Pewność: Ś =
 2. Samo wymuszenie `+0x1C4` nie wystarcza (stan 6 blokuje, bo flaga `+0x1C5` nigdy się nie ustawia); po ręcznym wyzerowaniu stanu palnik wchodzi w stan 0 i wyłącza wyjścia [W].
 3. Brakuje jeszcze: źródła „żądania pracy” (zapisy do `obj+0x1C4` nie pojawiły się w 12 000 ticków – ustawiane prawdopodobnie przez logikę zapotrzebowania kotła w 0x08068A68 po spełnieniu warunków: harmonogram czasu RTC, `0x2208` histereza, `0x2003` temperatura zadana) – **kolejny krok**.
 ## Skalowanie NTC (`tools/ntc_cal.py`, `docs/ntc_cal.json`)
+**[OBALONE w r.96]** Wartości niżej mierzono po 0,3 s, przed ustaleniem filtra czujnika. Są zawyżone nawet o 18 °C. Obowiązuje jedna krzywa: `ntc2_cal.json`.
 Surowe u16 w TPDO2 w0 CAN IO BIG → 0x2001 [dC]: raw<768 → 0 (zwarcie/brak), 768→1013, 1536→665, 2048→514, 3008→282, 3968→17, ≥4032 → przekroczenie (~65500 = ujemne). Zależność odwrotna, nieliniowa [W]. Wartości po filtrze mogą różnić się o kilkanaście % od odczytu chwilowego.
 
 ## Otwarte (kolejne przebiegi)
@@ -774,7 +775,7 @@ Na prośbę użytkownika przejrzałem narzędzia i dokumentację pod kątem wyda
 - Hak `UC_HOOK_MEM_READ` na peryferiach spowalnia wszystkie odczyty RAM (~3,5× w mikroteście). Wariant `mmio_map` (`EMU_MMIO=1`) daje kolejne ok. 25%, ale **zmienia przebieg** (pętla RCC_BDCR 0x08028AF4) – zostawiony jako opcja, domyślnie wyłączony.
 - Następny największy koszt: `0x0802117C` param_push_changed (49% instrukcji: pętla po 660 parametrach co tik) – to normalna praca firmware, nie artefakt.
 
-**Druga krzywa NTC** (`tools/ntc2_cal.py` → `docs/ntc2_cal.json`): czujniki CWU, bufora, solara i zasilania CO mają inną krzywą niż czujnik kotła (`ntc_cal.json`). Zakres od −30,4 °C (raw 3968) do 150 °C (raw ≤ 128); raw ≥ 4032 = błąd czujnika (odczyt 0). **Filtr czujnika:** stała czasowa ok. 8 s, ustalenie ok. 40 s (zmierzone: skok raw 3000 → 1600 daje 20,0 → 49,9 °C w 40 s). Wcześniej dwa razy pomyliłem skale (runda 80 pkt 6 – poprawione; runda 81 – progi liczone z odczytów, więc poprawne).
+**Krzywa NTC** (`tools/ntc2_cal.py` → `docs/ntc2_cal.json`): [r.96] wspólna dla wszystkich czujników, także kotła i podajnika; „inna krzywa kotła” była błędem pomiaru. Zakres od −30,4 °C (raw 3968) do 150 °C (raw ≤ 128); raw ≥ 4032 = błąd czujnika (odczyt 0). **Filtr czujnika:** stała czasowa ok. 8 s, ustalenie ok. 40 s (zmierzone: skok raw 3000 → 1600 daje 20,0 → 49,9 °C w 40 s). Wcześniej dwa razy pomyliłem skale (runda 80 pkt 6 – poprawione; runda 81 – progi liczone z odczytów, więc poprawne).
 
 **Nowa baza skryptów `tools/probe_base.py`:** klasa `Probe` (start, konfiguracja SDO z zapisem do RAM dla parametrów RO, temperatury w °C z właściwą krzywą dla kanału, heartbeat i TPDO modułów, hak alarmów, stan bitu wyjścia z ostatniej ramki, log tylko zmian). Zastępuje ok. 20 kopiowanych linii w każdym `*_probe.py`. Test: ochrona solara przed mrozem (status 3) – potwierdzona.
 

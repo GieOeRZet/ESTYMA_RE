@@ -72,7 +72,7 @@ Skrypt zaczepia się na funkcjach zgłaszania (`0x08025198`) i kasowania (`0x080
 **Faza B (brak CAN):**
 - **Alarm 110 zgłoszony po ≈32 s** od zaniku ramek (LR `0x0801E9D4`). [W]
 - Sprawdzanie modułów CAN (funkcja okolic `0x0801E8C0..0x0801EA50`): licznik nieodpowiedzi na moduł, próg > 50 (`cmp r0,#0x33`), reakcja co 10 kroków licznika (`licznik mod 10 == 0`), flagi `[r6+4]==1` i `[r6]==1`. Typ modułu `[r6+2]` mapuje się na alarm: **0x40→100, 0x41→101, 0x42→102, 0x43→103, 0x44→104, 0x45→105, 0x46→106, 0x47→107, 0x56→110**. [W]
-- Kasowanie tym samym mechanizmem, gdy moduł znów odpowiada (`[r6+4]==0` i `[r6]==0`, ten sam rytm co 10 kroków) – w teście alarm 110 zniknął po powrocie ramek (t=852 s, ok. 10 s po wznowieniu). [W]
+- Kasowanie tym samym mechanizmem, gdy moduł znów odpowiada (`[r6+4]==0` i `[r6]==0`, ten sam rytm co 10 kroków) – w teście alarm 110 zniknął po powrocie ramek. Dokładny pomiar (r.96): do 1 s po powrocie. [W]
 - W trakcie braku CAN nie pojawiły się alarmy temperaturowe (wartości czujników są po prostu zamrożone). [W]
 
 **Faza C (CAN wraca, czujniki = 0, czyli zwarcie/brak czujnika):**
@@ -119,7 +119,7 @@ Dla sterownika zastępczego wystarczy: licznik zużycia paliwa narastająco z po
 ## Tabela zbiorcza wszystkich alarmów (runda 82)
 
 **Źródło listy:** tabela w firmware **0x0805098C–0x08050A9B** = pary u16 (kod alarmu, id tekstu UI), 72 pozycje; teksty z `TEKSTY_UI.tsv` [W]. **Miejsca zgłoszenia:** przeszukane wszystkie wywołania `alarm_raise` 0x08025198 / `alarm_deactivate` 0x08025104 / `alarm_test` 0x0802516C w całym obrazie (`bl` i `b.w`, kod w r1 jako stała albo indeks + stała) [W kod].
-Tik logiki = 10 Hz (0,1 s); „co 10” = co 1 s. Reakcje: **blokada** = palnik → stan 10 (pętla `0x08062B0C`, kasowanie i restart przez użytkownika); **stop** = mode 0 (palnik wyłączony bez blokady, wraca sam po ustąpieniu); **info** = tylko wpis/ikona (kategoria przypomnień w `0x0802503C`: 50, 52, 160, 161, 250–254).
+Tik logiki = 10 Hz (0,1 s); „co 10” = co 1 s. Reakcje: **blokada** = palnik → stan 10 (pętla `0x08062B0C`, kasowanie i restart przez użytkownika); **stop** = mode 0 (53 wraca samo po ustąpieniu; **2 i 5 dopiero po potwierdzeniu**, r.96); **info** = tylko wpis/ikona (kategoria przypomnień w `0x0802503C`: 50, 52, 160, 161, 250–254).
 
 | kod | tekst (UI) | warunek zgłoszenia | kasowanie | reakcja | pewność |
 |---|---|---|---|---|---|
@@ -141,7 +141,7 @@ Tik logiki = 10 Hz (0,1 s); „co 10” = co 1 s. Reakcje: **blokada** = palnik 
 | 50 | Rezerwa paliwa | zapas 0x3601 < 0x3603 (co 1 s) | zapas ≥ próg | info | W (runda 79) |
 | 51 | Brak paliwa | zapas < 0x3604 (0 = wyłączony) | zapas ≥ próg | **blokada** natychmiast; kategoria krytyczna | W |
 | 52 | Zalecany coroczny przegląd | termin minął i > 14 dni od ostatniego potwierdzenia | termin = 0 | info | W kod |
-| 53 | Ciśnienie kotła | ciśnienie poza 0x3129..0x312A (0,1–2,0 bar) przez licznik 300 | w paśmie [min + 0,2; maks − 0,2] | stop | W (runda 74) |
+| 53 | Ciśnienie kotła | ciśnienie poza 0x3129..0x312A (0,1–2,0 bar) przez 300 tików = 30 s | w paśmie [min + 0,2; maks − 0,2] | stop | W (runda 74) |
 | 80–83 | Przekroczenie temp. maksymalnej CO1–4 | czujnik obiegu używany i sprawny, T zasilania > (maks. obiegu + 10 °C) **przez 1200 s (20 min)** – licznik w bloku wykonywanym co 10 wywołań (`0x0806E96E`, `0x0806E9F4`) [W: T zasilania 95 °C → alarm 80 po 1201 s, runda 85] | T ≤ próg (licznik = 0) | obieg n: jak awaria czujnika (pompa OFF, mieszacz zamykany) [Ś] | W (czas) ; Ś: maks. = 0x22D5+n |
 | 100–107 | Komunikacja z modułem 0–7 (CAN IO 0x40–0x47) | licznik nieodpowiedzi > 50, decyzja co 10 | moduł odpowiada | funkcje modułu nieaktywne | W kod |
 | 110 | Komunikacja z modułem BIG (0x56) | jw.; zmierzone 29–32 s | ok. 10 s po powrocie | palnik **stan 0** od razu (bez wygaszania), pompy ON; po powrocie stan 6 | W (runda 78) |
@@ -167,6 +167,6 @@ Tik logiki = 10 Hz (0,1 s); „co 10” = co 1 s. Reakcje: **blokada** = palnik 
 
 **Wnioski dla zamiennika:**
 1. Alarmy obiegów i modułów mają kod = baza + indeks (20+n, 24+n, 80+n, 251+n, 100+n).
-2. Blokada (stan 10, wymaga potwierdzenia) tylko dla: 4, 6, 51, 131, 139, 140, 201 (oraz 200, którego ten firmware nie zgłasza). Stop bez blokady: 2, 5, 53 (test w `boiler_main_tick` 0x08068EEA/0x08068EFA/0x08068F38) [W], 1 [Ś], 110 (natychmiastowy stan 0).
+2. Blokada (stan 10): 4, 6, 51, 131, 139, 140, 201 (oraz 200, którego ten firmware nie zgłasza); potwierdzenia wymagają wszystkie poza 51, który puszcza sam po uzupełnieniu paliwa [W emulacja, r.96]. Stop (mode 0): 2 i 5 (też czekają na potwierdzenie), 53 (wraca sam) (test w `boiler_main_tick` 0x08068EEA/0x08068EFA/0x08068F38) [W], 1 [Ś], 110 (natychmiastowy stan 0).
 3. Dwanaście kodów (7, 8, 43, 116–120, 124, 130, 200, 202, 204–206) ma tekst, ale **ten firmware ich nie zgłasza** – są dla innych wersji osprzętu (przepływomierz, drzwi, spaliny). Zamiennik może je pominąć albo zaimplementować według własnego osprzętu.
 4. Czujnik w zwarciu (raw 0) najpierw daje alarm „przegrzania” (2/6), po 20–30 s alarm czujnika (1/4/30) – patrz runda 78.

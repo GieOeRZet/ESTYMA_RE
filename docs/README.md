@@ -8,7 +8,7 @@ Cel projektu: **pełny reverse engineering** firmware `FW2213TK` (panel/sterowni
 1. Plik: `docs/FW2213TK.bin` (sha256 `1d679d68…c5071`), surowy obraz Cortex-M4/Thumb-2, **baza 0x08010000** (offset pliku + 0x08010000). Bootloader (0x08000000–0xFFFF) poza plikiem.
 2. Narzędzia: **`tools/README.md`** (indeks 146 skryptów). Rdzeń: `fwlib.py` (BASE, dis, func_start), `emu.py`/`boot.py`/`sched.py` (emulator Unicorn: `Sim().run_estyma(ticków)`, `inject`, `sdo_read/sdo_write`, ramki TX w `sm.frames`). **Nowe skrypty pisać na `tools/probe_base.py`** (klasa `Probe`: konfiguracja, temperatury w °C z właściwą krzywą NTC, heartbeat modułów, alarmy, wyjścia).
 3. Emulacja: 1000 tików ≈ 1 s, logika 10 Hz, krok ≈ 0,14 s czasu rzeczywistego (runda 83). Przed `inject` zawsze `run_estyma(2000+)`. Haki pamięci Unicorn: **tylko wąskie zakresy** (szeroki zakres 0x20023F6A–0x200246CA i bloki IT psują emulację – runda 65); domyślnie hak kodu. Moduły CAN muszą nadawać heartbeat, inaczej logika nie czyta swoich parametrów.
-4. Czujniki: kocioł/podajnik – `ntc_cal.json`; CWU/bufor/solar/CO – `ntc2_cal.json`; filtr czujnika ok. 40 s do ustalenia.
+4. Czujniki: wszystkie mają jedną krzywą NTC – `ntc2_cal.json` (`ntc_cal.json` poprawiony w r.96, ma te same wartości); filtr czujnika ok. 40 s do ustalenia.
 5. Eksperymenty na maks. 3–4 procesach (`multiprocessing.Pool`), zawsze sprawdzać, czy proces naprawdę liczy.
 
 ## Opis obrazu i zasady od użytkownika (punkt odniesienia)

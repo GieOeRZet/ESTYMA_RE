@@ -208,7 +208,7 @@ Mapowanie `BO+offset → RAM parametru` (BO = `0x20020C4C`, `parametry.csv`):
 | `+0x276` | – (zadana moc po `SetPower`) | – | |
 
 Zatem „kalibracja podajnika” z rund 7/33/34 to **parametr użytkownika 0x2257 „Max Feeding”**, a nie `Feeder rate` (0x2272, który służy do przeliczeń zużycia kg/h; zmiana 130 → 300 nie wpłynęła na czasy – test rundy 34). 
-Skutek: **dozowanie jest w pełni parametryczne**: `ON_palnik = P% · 0x2257 / 100`, `ON_magazyn = ON_palnik · 0x370B / 100`, okres = 0x3700. W trybie pelletu przy 100 % mocy: 30 jednostek (3 s) co 20 s – dla stanu 1/2 wartości wynikają z innych parametrów (np. „Pellet predose” 0x2256 = 15 s, „Fireup…”).
+Skutek: **dozowanie jest w pełni parametryczne**: `ON_zasobnik = P% · 0x2257 / 100`, `ON_palnik = ON_zasobnik · 0x370B / 100` (nazwy poprawione w r.96, zmierzone 15 i 60 tików), okres = 0x3700. W trybie pelletu przy 100 % mocy: 30 jednostek (3 s) co 20 s – dla stanu 1/2 wartości wynikają z innych parametrów (np. „Pellet predose” 0x2256 = 15 s, „Fireup…”).
 
 ## Odpowiedź PID przy uchybie ujemnym (runda 50) [W emulacja]
 Test `HOFF=20 TMAX=90 TSTEP=100 tools/pellet_cycle.py 450 900 2000` (zestaw 10; histereza wył. 0x2291=20, żeby palnik nie gasił; w t=900 skok PV do ≈70 °C, zadana 65 → e<0, gałąź zestawu 2):

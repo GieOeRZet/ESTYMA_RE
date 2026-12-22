@@ -4,7 +4,7 @@ def job(vals):
     from sched import Sim
     sm=Sim();sm.run_estyma(2000);out={}
     for v in vals:
-        for _ in range(3):
+        for _ in range(420):      # filtr czujnika ustala sie ok. 40 s; 3 przebiegi (do r.95) dawaly wartosci zawyzone nawet o 18 C
             sm.inject(0x756,b'\x05',1);sm.inject(0x2d6,struct.pack('<4H',v,0,0,0));sm.run_estyma(100)
         out[v]=sm.sdo_read(0x2001)
     return out

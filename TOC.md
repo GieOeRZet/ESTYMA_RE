@@ -46,11 +46,11 @@ Graf kodu i dekompilacji: `graphify-out/` (patrz „Graphify” na końcu).
 - [11. Wartości zestawu 180 dla funkcji dodatkowych](docs/SPECYFIKACJA_ZAMIENNIKA.md#11-wartości-zestawu-180-dla-funkcji-dodatkowych)
 
 ### `docs/PSEUDOKOD_STEROWNIKA.md`
-**ŹRÓDŁO PRAWDY nr 2** – pseudokod całości w kolejności pętli 10 Hz — 441 linii
+**ŹRÓDŁO PRAWDY nr 2** – pseudokod całości w kolejności pętli 10 Hz — 451 linii
 - [0. Architektura czasowa [W]](docs/PSEUDOKOD_STEROWNIKA.md#0-architektura-czasowa-w)
   - [0a. Kolejność jednego przebiegu [W, emulacja: hak na 0x080247EC, konfiguracja CO2+CWU+bufor+solar]](docs/PSEUDOKOD_STEROWNIKA.md#0a-kolejność-jednego-przebiegu-w-emulacja-hak-na-0x080247ec-konfiguracja-co2cwubuforsolar)
 - [1. Wejścia [W]](docs/PSEUDOKOD_STEROWNIKA.md#1-wejścia-w)
-- [2. Kocioł – decyzja `mode` dla palnika [W] (`0x08068A68`, co 10 przebiegów)](docs/PSEUDOKOD_STEROWNIKA.md#2-kocioł--decyzja-mode-dla-palnika-w-0x08068a68-co-10-przebiegów)
+- [2. Kocioł – decyzja `mode` dla palnika [W] (`0x08068A68`, co przebieg = 100 ms [W emulacja, r.96]; czujniki temperatury odświeżają się co 1 s)](docs/PSEUDOKOD_STEROWNIKA.md#2-kocioł--decyzja-mode-dla-palnika-w-0x08068a68-co-przebieg--100-ms-w-emulacja-r96-czujniki-temperatury-odświeżają-się-co-1-s)
   - [2.1 Zadana kotła](docs/PSEUDOKOD_STEROWNIKA.md#21-zadana-kotła)
 - [3. Palnik – maszyna stanów [W] (`0x08062B0C`, BO = 0x20020C4C)](docs/PSEUDOKOD_STEROWNIKA.md#3-palnik--maszyna-stanów-w-0x08062b0c-bo--0x20020c4c)
 - [4. Regulator mocy [W] (`0x0806926C`, co 60 s w stanie 5)](docs/PSEUDOKOD_STEROWNIKA.md#4-regulator-mocy-w-0x0806926c-co-60-s-w-stanie-5)
@@ -73,7 +73,7 @@ Graf kodu i dekompilacji: `graphify-out/` (patrz „Graphify” na końcu).
 - [17. Uzupełnienia luk parametrów (runda 92)](docs/PSEUDOKOD_STEROWNIKA.md#17-uzupełnienia-luk-parametrów-runda-92)
 
 ### `docs/AUDYT_SPOJNOSCI.md`
-**audyt sprzeczności (r.89)**: rozstrzygnięcia, tezy obalone w LOGIKA, otwarte — 82 linii
+**audyt sprzeczności (r.89)**: rozstrzygnięcia, tezy obalone w LOGIKA, otwarte — 102 linii
 - [A. Sprzeczności rozstrzygnięte i poprawione w SPEC/PSEUDO](docs/AUDYT_SPOJNOSCI.md#a-sprzeczności-rozstrzygnięte-i-poprawione-w-specpseudo)
 - [B. Tezy obalone w LOGIKA (dziennik), nie korzystać](docs/AUDYT_SPOJNOSCI.md#b-tezy-obalone-w-logika-dziennik-nie-korzystać)
 - [C. Otwarte kwestie z pierwszego audytu – domknięte kodem (runda 89b)](docs/AUDYT_SPOJNOSCI.md#c-otwarte-kwestie-z-pierwszego-audytu--domknięte-kodem-runda-89b)
@@ -82,6 +82,7 @@ Graf kodu i dekompilacji: `graphify-out/` (patrz „Graphify” na końcu).
 - [Runda 93 – korekta rundy 92](docs/AUDYT_SPOJNOSCI.md#runda-93--korekta-rundy-92)
 - [Runda 94 – automat RE](docs/AUDYT_SPOJNOSCI.md#runda-94--automat-re)
 - [Runda 95 – domknięcie spisu funkcji](docs/AUDYT_SPOJNOSCI.md#runda-95--domknięcie-spisu-funkcji)
+- [Runda 96 – sprawdzenie treści opisów w emulatorze](docs/AUDYT_SPOJNOSCI.md#runda-96--sprawdzenie-treści-opisów-w-emulatorze)
 
 ### `docs/ALARMY.md`
 alarmy: tabela zbiorcza 72 kodów (warunek, czas, kasowanie, reakcja, adres) — 172 linii
@@ -258,7 +259,7 @@ Katalog ekranów FW2213TK (HMI igneoTOUCH) — 379 linii
   - [Aktualizacja pokrycia bitmap (dalsze sondy, `tools/ekrany_sciezki.py`)](docs/KATALOG_EKRANOW.md#aktualizacja-pokrycia-bitmap-dalsze-sondy-toolsekrany_sciezkipy)
 
 ### `docs/LOGIKA_PALNIKA.md`
-dziennik dochodzenia rund 1–89 (dowody, adresy); tezy obalone: AUDYT §B — 810 linii
+dziennik dochodzenia rund 1–89 (dowody, adresy); tezy obalone: AUDYT §B — 811 linii
 - [Obiekty i adresy [W = zweryfikowane w emulatorze]](docs/LOGIKA_PALNIKA.md#obiekty-i-adresy-w--zweryfikowane-w-emulatorze)
 - [Wnioski z przebiegów (`tools/burn_run.py`, `burn_trace.py`, `burn_force.py`; surowe `docs/burn_*_raw.json`)](docs/LOGIKA_PALNIKA.md#wnioski-z-przebiegów-toolsburn_runpy-burn_tracepy-burn_forcepy-surowe-docsburn__rawjson)
 - [Skalowanie NTC (`tools/ntc_cal.py`, `docs/ntc_cal.json`)](docs/LOGIKA_PALNIKA.md#skalowanie-ntc-toolsntc_calpy-docsntc_caljson)
@@ -452,7 +453,7 @@ statyczny katalog 1353 funkcji (rozmiar, callees, stringi, peryferia) i mapa per
 mapa pinów MCU z konfiguracji GPIO (AF, kierunki) — 88 linii
 
 ### `docs/PLAN_TESTOW_SPRZET.md`
-plan testów na sprzęcie: fazy A (podsłuch) – D (cykl zamknięty), kryteria, otwarte pytania [Ś]/[N] — 66 linii
+plan testów na sprzęcie: fazy A (podsłuch) – D (cykl zamknięty), kryteria, otwarte pytania [Ś]/[N] — 68 linii
 - [0. Wymagania i decyzje (do ustalenia z Tobą)](docs/PLAN_TESTOW_SPRZET.md#0-wymagania-i-decyzje-do-ustalenia-z-tobą)
 - [Faza A – podsłuch pasywny (oryginalny panel steruje, my tylko słuchamy)](docs/PLAN_TESTOW_SPRZET.md#faza-a--podsłuch-pasywny-oryginalny-panel-steruje-my-tylko-słuchamy)
 - [Faza B – odczyt aktywny przez magistralę (po A, tylko SDO *read*, tylko na kotle w stanie 0 lub przy zgodzie)](docs/PLAN_TESTOW_SPRZET.md#faza-b--odczyt-aktywny-przez-magistralę-po-a-tylko-sdo-read-tylko-na-kotle-w-stanie-0-lub-przy-zgodzie)
@@ -622,8 +623,11 @@ Sterowanie zdalne / zastąpienie panelu — specyfikacja dla ESP32 (z RE FW2213T
   - [3.2 Wejścia (TPDO → panel) [W/Ś] (§3, §9)](docs/STEROWANIE_ZDALNE.md#32-wejścia-tpdo--panel-wś-3-9)
 - [4. Czego brakuje / ryzyka](docs/STEROWANIE_ZDALNE.md#4-czego-brakuje--ryzyka)
 
+### `docs/WERYFIKACJA_EMULACJA.md`
+sprawdzenie treści opisów w emulatorze (r.96): teza, wartość oczekiwana, zmierzona, wynik — 161 linii
+
 ### `docs/auto/AUDYT_W.md`
-generowane: sprawdzenie wpisów [W] z kodem — 14 linii
+generowane: sprawdzenie wpisów [W] z kodem — 15 linii
 - [Potwierdzone ręcznie (automat ich nie widzi)](docs/auto/AUDYT_W.md#potwierdzone-ręcznie-automat-ich-nie-widzi)
 
 ### `docs/auto/KARTY_FUNKCJI.md`
@@ -2009,6 +2013,7 @@ Dla plików danych: **tworzy/czyta** = skrypty w `tools/`, **cytowany w** = doku
 | `SPRZET_PANELU.md` | Sprzęt panelu igneoTOUCH (z RE FW2213TK) — wyświetlacz, dotyk, pamięć, zegary |  |  |
 | `STEROWANIE_ZDALNE.md` | Sterowanie zdalne / zastąpienie panelu — specyfikacja dla ESP32 (z RE FW2213TK) |  |  |
 | `TEKSTY_UI.tsv` | teksty GUI (id → PL/EN/…) | ekrany_doc.py, tekstyUI.py | docs/ALARMY.md, docs/ANALIZA_FUNKCJI.md, docs/EMULACJA_GUI.md, docs/MAPA_SYSTEMU.md … |
+| `WERYFIKACJA_EMULACJA.md` | sprawdzenie treści opisów w emulatorze (r.96): teza, wartość oczekiwana, zmierzona, wynik |  |  |
 | `alarm_raise_clear_sites.csv` | miejsca zgłoszenia/kasowania alarmów w kodzie: rodzaj, adres, kod, tekst PL (`alarm_scan.py`) |  | docs/ALARMY.md, docs/zewnetrzne_teklapellet/re_docs/RE_ALARMY_WARUNKI_2026-12-14.md |
 | `bitmapy_pokrycie.json` | które bitmapy firmware zostały zobaczone w emulacji GUI, a które nie |  | docs/KATALOG_EKRANOW.md |
 | `bitmapy_wyzwalacze.json` | bitmapa → warunek/parametr, który ją pokazuje (ikony stanu) |  | docs/KATALOG_EKRANOW.md |
@@ -2051,8 +2056,8 @@ Dla plików danych: **tworzy/czyta** = skrypty w `tools/`, **cytowany w** = doku
 | `menu_tree_solar.json` | drzewo menu z crawlera GUI w emulacji dla danej konfiguracji – `docs/EMULACJA_GUI.md`, `docs/DRZEWO_USTAWIEN.md` (JSON obiekt, 13 kluczy (np. (6, 213), (6, 38, 41, 336, 338, 343, 344, 345), (1)) |  | docs/ANALIZA_FUNKCJI.md, docs/MAPA_SYSTEMU.md |
 | `napisy.tsv` | 962 stringi z adresami | gen_strings.py | docs/MAPA_SYSTEMU.md, docs/RAPORT_FW2213TK.md, docs/README.md |
 | `nazwy_funkcji.tsv` | nadane nazwy funkcji (adres → nazwa) – używane w dekompilacji Ghidry | ApplyNames.py, klasyfikuj_funkcje.py, re_auto.py | docs/ANALIZA_FUNKCJI.md, docs/README.md, tools/ghidra/README.md |
-| `ntc2_cal.json` | krzywa NTC czujników CWU/bufora/solara/CO (−30..150 °C) | ntc2_cal.py, probe_base.py | docs/LOGIKA_PALNIKA.md, docs/PSEUDOKOD_STEROWNIKA.md, docs/README.md |
-| `ntc_cal.json` | krzywa NTC czujników kotła/podajnika (raw → °C) | burn_force.py, burn_force2.py, burn_run.py, burn_trace.py … | docs/LOGIKA_PALNIKA.md, docs/PSEUDOKOD_STEROWNIKA.md, docs/README.md, docs/STEROWANIE_ZDALNE.md … |
+| `ntc2_cal.json` | krzywa NTC czujników CWU/bufora/solara/CO (−30..150 °C) | ntc2_cal.py, probe_base.py, verify_dyn.py | docs/AUDYT_SPOJNOSCI.md, docs/LOGIKA_PALNIKA.md, docs/PLAN_TESTOW_SPRZET.md, docs/PSEUDOKOD_STEROWNIKA.md … |
+| `ntc_cal.json` | krzywa NTC czujników kotła/podajnika (raw → °C) | burn_force.py, burn_force2.py, burn_run.py, burn_trace.py … | docs/AUDYT_SPOJNOSCI.md, docs/LOGIKA_PALNIKA.md, docs/PSEUDOKOD_STEROWNIKA.md, docs/README.md … |
 | `outtest_force_on_raw.json` | wynik `outtest_force_on.py`: Test wyjsc z wartoscia 2 (= wymuszone ZAL w 3-stanowym wzorcu 0=auto/1=wyl/2=zal) -- wczesniejsze — JSON obiekt, 22 kluczy (np. CH mixer test (0x214a), CH mixer test (0x214b), CH) | outtest_force_on.py | docs/PROTOKOL_CAN.md |
 | `outtest_gpio_raw.json` | wynik `outtest_gpio.py`: Sledzi zapisy do calej przestrzeni peryferiow APB1/APB2/AHB1/AHB2 (0x40000000-0x50061000) — JSON obiekt, 6 kluczy (np. none, igniter, blower, storage_feeder) | outtest_gpio.py |  |
 | `outtest_idle_raw.json` | wynik `outtest_idle.py`: Odwrotny eksperyment do outtest_working.py: palnik w stanie 0/6 (wylaczony/bezczynny), — JSON obiekt, 2 kluczy (np. 0, 6) | outtest_idle.py |  |
@@ -2093,6 +2098,7 @@ Dla plików danych: **tworzy/czyta** = skrypty w `tools/`, **cytowany w** = doku
 | `karty.json` | dane kart | re_auto.py | docs/auto/KARTY_FUNKCJI.md |
 | `ram.bin.gz` | zrzut RAM z emulatora (Wi-Fi i PIN wyzerowane) |  |  |
 | `stan.json` | liczniki postępu | re_auto.py |  |
+| `weryfikacja_emulacja.json` | surowe wyniki `tools/verify_dyn.py` | verify_dyn.py |  |
 
 ### `docs/dekompilacja/`
 | plik | adnotacja | tworzy/czyta | cytowany w |
@@ -2371,7 +2377,7 @@ Dla plików danych: **tworzy/czyta** = skrypty w `tools/`, **cytowany w** = doku
 | `menucrawl.py` | Crawler menu panelu igneoTouch w emulatorze GUI. DFS po ekranach (snapshot/restore), dla kazdego ekranu: taps na siatce, |  |  |
 | `mix_solar.py` | dynamika mieszaczy CO1-4 i solara: temperatura wejściowa → bity TX (fork z rozgrzanego kotła) → docs/flow/mix_solar.json |  |  |
 | `movwscan.py` | Skan movw/movt: znajduje instrukcje budujace stala z zakresu (lo,hi). Uzycie: movwscan.py lo hi |  |  |
-| `ntc2_cal.py` | Kalibracja drugiej krzywej NTC (czujniki CWU, bufora, solara, obiegow CO; inna niz NTC kotla w ntc_cal.json). |  |  |
+| `ntc2_cal.py` | Kalibracja krzywej NTC, wspolnej dla wszystkich czujnikow (r.96). |  |  |
 | `ntc_cal.py` | Kalibracja: surowe u16 w TPDO2 w0 CAN IO BIG (0x2D6) -> 0x2001 [dC]. |  |  |
 | `objmap.py` | Mapa obiektow urzadzen CAN z dyspozytora 0x08073b80 (adres obiektu, handler, bajty +8..+0x1b po inicjalizacji w emulatorze). |  |  |
 | `out_cycle.py` | Weryfikacja mapy wyjsc CAN (PROTOKOL_CAN §7c) w NORMALNYM cyklu pellet: dekoduje ostatnie RPDO 0x256/0x356/0x456/0x201 i porownuje ze stanem palnika i |  |  |
@@ -2426,6 +2432,7 @@ Dla plików danych: **tworzy/czyta** = skrypty w `tools/`, **cytowany w** = doku
 | `tx_profile2.py` | Profil okresowych ramek TX panelu PRZY OBECNOSCI modulow (heartbeat + TPDO1-4 ze wszystkich |  |  |
 | `tx_taint2.py` | emulacja (fork): skazenie roznicowe wejscie (TPDO/SDO) -> ramki TX w scenariuszu pracujacego kotla pellet (stan 5) -> docs/flow/tx_taint2_*.json |  |  |
 | `verify_crc.py` | Weryfikacja trailera: STM32 HW CRC (poly 0x04C11DB7, init 0xFFFFFFFF, slowa LE, bez odbicia) |  |  |
+| `verify_dyn.py` | sprawdza progi, czasy i warunki z PSEUDOKOD w emulatorze (po 3 procesy, ok. 9 min całość; z nazwą testu szybciej) |  |  |
 | `vt_probe.py` | odczyt vtable obiektu palnika (BO+0/4/8) |  |  |
 | `wyciagnij_bitmapy.py` | Eksport bitmap TouchGFX z FW2213TK: tablica BitmapData @0x08064450 (188 wpisow x 20 B): |  |  |
 | `wyciagnij_fonty.py` | Eksport fontow TouchGFX (ConstFont) z FW2213TK. |  |  |

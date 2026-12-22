@@ -47,6 +47,8 @@ Cel: zamknąć wszystko, czego nie rozstrzygnęły kod i emulacja (`MACIERZ_POKR
 | C4 | Wzorcowe wyjścia z testów | wysłać RPDO z `PROTOKOL_CAN.md` §9 (jedna ramka, jedno wyjście), obserwować przekaźniki | zgodność mapy bit→wyjście fizyczne (pompy, mieszacze, ruszt, zapalarka) |
 | C5 | Dmuchawa: który kanał rzeczywiście steruje | wysłać 0x201 / 0x556 / 0x356 oddzielnie | zgodnie z wynikiem A3 |
 | C6 | Lambda (0x250 / węzeł lambda) | podsłuch + test protokołu sondy | `0x371F` (0,1 % O2) odczytywane poprawnie |
+| C7 | Krzywa NTC (r.96: jedna dla wszystkich czujników) | wzorcowy rezystor lub termometr w 3 punktach na wejściu kotła i CWU | `0x2001` i `0x2110` zgodne z `ntc2_cal.json` ±1 °C |
+| C8 | Potwierdzanie alarmów | wywołać i usunąć alarm 2 (symulator czujnika), potem potwierdzić na panelu | kocioł stoi do potwierdzenia, potem wraca |
 
 ## Faza D – pełny cykl zamknięty (po C, nadzór człowieka, STB sprawny)
 

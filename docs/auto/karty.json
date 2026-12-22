@@ -5941,7 +5941,8 @@
 "rozmiar": 56,
 "opisana": [
 "ALARMY",
-"LOGIKA_PALNIKA"
+"LOGIKA_PALNIKA",
+"PSEUDOKOD_STEROWNIKA"
 ],
 "statycznie": true,
 "scenariusze": [

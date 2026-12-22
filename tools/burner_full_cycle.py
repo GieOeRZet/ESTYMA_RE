@@ -17,7 +17,7 @@ import sys,json,struct;sys.path.insert(0,'/home/user/estyma_re/tools')
 from sched import *
 BO=0x20020c4c
 cal=json.load(open('/home/user/estyma_re/docs/ntc_cal.json'))
-pts=sorted((int(k),v) for k,v in cal.items() if 768<=int(k)<=3968)
+pts=sorted((int(k),v) for k,v in cal.items() if 128<=int(k)<=3968)
 raw=lambda dc:min(pts,key=lambda p:abs(p[1]-dc))[0]
 
 def tick(sm, flame=True, boiler_c=15, cwu_c=10, ticks=2000):

@@ -11,7 +11,7 @@ Wygenerowany automatycznie (opis = pierwsza linia docstringu/komentarza). Pliki 
 | `canlog.py` | Podsluch ramek CAN w emulatorze: hak na CanSend (0x0807e59c): r1 = {u16 id; u8 dlc; u8 data[8]}. |
 | `emu.py` | Emulator Unicorn dla FW2213TK (STM32F4, Cortex-M4). Mapuje flash 0x08010000, RAM, CCM, peryferia jako RAM |
 | `fwlib.py` | Wspolna biblioteka: wczytanie obrazu (baza 0x08000000), wyszukiwanie wskaznikow, disasm. |
-| `ntc2_cal.py` | Kalibracja drugiej krzywej NTC (czujniki CWU, bufora, solara, obiegow CO; inna niz NTC kotla w ntc_cal.json). |
+| `ntc2_cal.py` | Kalibracja krzywej NTC, wspolnej dla wszystkich czujnikow (r.96). |
 | `param_reads.py` | Jeden przebieg: ktore parametry czyta logika (hook odczytu na 6 zakresach RAM parametrow, filtr: pomijamy czytnik tabeli 0x08021600-0x08021700). |
 | `probe_base.py` | Wspolna baza skryptow testowych (runda 83) - zamiast kopiowania tego samego kodu w kazdym *_probe.py. |
 | `sched.py` | Mini-HLE FreeRTOS: uruchamia petle zadania aplikacji (EstymaTask 0x08072C94) w emulatorze. |

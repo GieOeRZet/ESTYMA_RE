@@ -1,0 +1,1582 @@
+[
+{
+"par": "0a",
+"teza": "heartbeat 0x704 co 1 s: ramek w 10 s",
+"oczekiwane": 10,
+"zmierzone": 10,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "brzeczyk"
+},
+{
+"par": "0a",
+"teza": "heartbeat: dana 05, DLC 1",
+"oczekiwane": [
+5,
+1
+],
+"zmierzone": [
+5,
+1
+],
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "brzeczyk"
+},
+{
+"par": "0a",
+"teza": "brzeczyk: brak alarmu -> tryb 0",
+"oczekiwane": 0,
+"zmierzone": 0,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "brzeczyk"
+},
+{
+"par": "0a",
+"teza": "brzeczyk: alarm czujnika kotla (1) -> tryb 4 lub 5",
+"oczekiwane": true,
+"zmierzone": true,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"uwaga": "tryb 4, poziomy [1]",
+"test": "brzeczyk"
+},
+{
+"par": "0a",
+"teza": "brzeczyk: 0x3506 = 0 -> cisza po 10 przebiegach",
+"oczekiwane": 10,
+"zmierzone": 11,
+"tolerancja": 2,
+"metoda": "pomiar",
+"ok": true,
+"test": "brzeczyk"
+},
+{
+"par": "7",
+"teza": "palnik nie pracuje (BO+0x11E = 0)",
+"oczekiwane": 0,
+"zmierzone": 0,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "pompa_kotla"
+},
+{
+"par": "7/8",
+"teza": "pompa kotla przy stojacym palniku: ON od T >= 0x2207 = 45 C",
+"oczekiwane": 450,
+"zmierzone": 450,
+"tolerancja": 2,
+"metoda": "pomiar",
+"ok": true,
+"test": "pompa_kotla"
+},
+{
+"par": "7/8",
+"teza": "pompa CO1 przy stojacym palniku: ON od T >= 0x2207 = 45 C",
+"oczekiwane": 450,
+"zmierzone": 450,
+"tolerancja": 2,
+"metoda": "pomiar",
+"ok": true,
+"test": "pompa_kotla"
+},
+{
+"par": "7/8",
+"teza": "pompa kotla przy stojacym palniku: OFF gdy T < 0x2207 - 1 = 44 C (dobieg do 1 s)",
+"oczekiwane": 439,
+"zmierzone": 439,
+"tolerancja": 3,
+"metoda": "pomiar",
+"ok": true,
+"test": "pompa_kotla"
+},
+{
+"par": "7/8",
+"teza": "pompa CO1 przy stojacym palniku: OFF gdy T < 0x2207 - 1 = 44 C (dobieg do 1 s)",
+"oczekiwane": 439,
+"zmierzone": 439,
+"tolerancja": 3,
+"metoda": "pomiar",
+"ok": true,
+"test": "pompa_kotla"
+},
+{
+"par": "0a/15",
+"teza": "test zapalarki 2 -> 0x256 B1 0x20 = 1",
+"oczekiwane": true,
+"zmierzone": true,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "test_zapalarki"
+},
+{
+"par": "0a",
+"teza": "test wygasa sam po [+0xE] = 3000 przebiegach",
+"oczekiwane": 3000,
+"zmierzone": 3001,
+"tolerancja": 3,
+"metoda": "pomiar",
+"ok": true,
+"test": "test_zapalarki"
+},
+{
+"par": "0a",
+"teza": "po wygasnieciu wyjscie = 0",
+"oczekiwane": 0,
+"zmierzone": 0,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "test_zapalarki"
+},
+{
+"par": "1",
+"teza": "brak IO BIG -> alarm 110 po 29-32 s",
+"oczekiwane": 305,
+"zmierzone": 291,
+"tolerancja": 25,
+"metoda": "pomiar",
+"ok": true,
+"test": "modul_offline"
+},
+{
+"par": "1",
+"teza": "alarm 110 kasowany do 1 s po powrocie (sprawdzenie co 10 przebiegow)",
+"oczekiwane": 10,
+"zmierzone": 10,
+"tolerancja": 10,
+"metoda": "pomiar",
+"ok": true,
+"test": "modul_offline"
+},
+{
+"par": "ALARMY",
+"teza": "przerwa czujnika kotla -> alarm 1",
+"oczekiwane": true,
+"zmierzone": true,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"uwaga": "po 211 tikach",
+"test": "czujniki"
+},
+{
+"par": "ALARMY",
+"teza": "alarm 1 kasowany po powrocie czujnika",
+"oczekiwane": true,
+"zmierzone": true,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"uwaga": "po 10 tikach",
+"test": "czujniki"
+},
+{
+"par": "ALARMY",
+"teza": "przerwa czujnika podajnika -> alarm 4",
+"oczekiwane": true,
+"zmierzone": true,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"uwaga": "po 210 tikach",
+"test": "czujniki"
+},
+{
+"par": "ALARMY",
+"teza": "alarm 4 kasowany po powrocie czujnika",
+"oczekiwane": true,
+"zmierzone": true,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"uwaga": "po 10 tikach",
+"test": "czujniki"
+},
+{
+"par": "3/ALARMY",
+"teza": "alarm 6 gdy T podajnika > 0 + 70 C",
+"oczekiwane": 701,
+"zmierzone": 704,
+"tolerancja": 4,
+"metoda": "pomiar",
+"ok": true,
+"test": "palnik_temperatura"
+},
+{
+"par": "3/ALARMY",
+"teza": "alarm 6 kasowany < 0 + 68 C",
+"oczekiwane": 679,
+"zmierzone": 679,
+"tolerancja": 4,
+"metoda": "pomiar",
+"ok": true,
+"test": "palnik_temperatura"
+},
+{
+"par": "2.1",
+"teza": "alarm 2 gdy T kotla > 90,0 C (rampa 0,25 C/s, sprawdzenie co 1 s)",
+"oczekiwane": 901,
+"zmierzone": 905,
+"tolerancja": 5,
+"metoda": "pomiar",
+"ok": true,
+"test": "kociol_temperatury"
+},
+{
+"par": "2",
+"teza": "mode -> 2 (gas) gdy T >= Z + 0x2291 = 65,0 C",
+"oczekiwane": 650,
+"zmierzone": 651,
+"tolerancja": 3,
+"metoda": "pomiar",
+"ok": true,
+"test": "kociol_temperatury"
+},
+{
+"par": "2.1",
+"teza": "alarm 2 kasowany gdy T < 88,0 C",
+"oczekiwane": 879,
+"zmierzone": 877,
+"tolerancja": 3,
+"metoda": "pomiar",
+"ok": true,
+"test": "kociol_temperatury"
+},
+{
+"par": "2.1",
+"teza": "alarm 2 skasowany, ale NIEPOTWIERDZONY: kociol zostaje w mode 0 mimo T < 55 C",
+"oczekiwane": 0,
+"zmierzone": 0,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "kociol_temperatury"
+},
+{
+"par": "2.1",
+"teza": "po potwierdzeniu alarmu (bit 18 wpisu): mode 3",
+"oczekiwane": 3,
+"zmierzone": 3,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "kociol_temperatury"
+},
+{
+"par": "2",
+"teza": "mode -> 3 (grzej) gdy T < Z - 0x2208 = 55,0 C",
+"oczekiwane": 549,
+"zmierzone": 549,
+"tolerancja": 3,
+"metoda": "pomiar",
+"ok": true,
+"test": "kociol_temperatury"
+},
+{
+"par": "7",
+"teza": "przebieg pompy kotla bez odbiorow (informacyjnie)",
+"oczekiwane": null,
+"zmierzone": [],
+"metoda": "zapis",
+"ok": true,
+"test": "kociol_temperatury"
+},
+{
+"par": "9",
+"teza": "cyrkulacja rusza dopiero przy CWU >= 40,0 C",
+"oczekiwane": 400,
+"zmierzone": 402,
+"tolerancja": 3,
+"metoda": "pomiar",
+"ok": true,
+"test": "cyrkulacja_zimna"
+},
+{
+"par": "13",
+"teza": "zapas 41 kg, prog 40: brak alarmu 50",
+"oczekiwane": false,
+"zmierzone": false,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "paliwo"
+},
+{
+"par": "13",
+"teza": "zapas 40 kg: brak alarmu 50 (warunek <)",
+"oczekiwane": false,
+"zmierzone": false,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "paliwo"
+},
+{
+"par": "13",
+"teza": "zapas 39 kg: alarm 50",
+"oczekiwane": true,
+"zmierzone": true,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "paliwo"
+},
+{
+"par": "13",
+"teza": "zapas 20 = prog 0x3604: brak alarmu 51",
+"oczekiwane": false,
+"zmierzone": false,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "paliwo"
+},
+{
+"par": "13",
+"teza": "zapas 19 < 0x3604: alarm 51",
+"oczekiwane": true,
+"zmierzone": true,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "paliwo"
+},
+{
+"par": "3",
+"teza": "alarm 51 -> palnik w stanie 10",
+"oczekiwane": 10,
+"zmierzone": 10,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "paliwo"
+},
+{
+"par": "13",
+"teza": "po dosypaniu alarmy 50 i 51 skasowane",
+"oczekiwane": false,
+"zmierzone": false,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "paliwo"
+},
+{
+"par": "9",
+"teza": "CWU 50 C przy zadanej 45: zapotrzebowanie 0x2111 = 7",
+"oczekiwane": 7,
+"zmierzone": 7,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "cwu"
+},
+{
+"par": "9",
+"teza": "zadana wynikowa 0x201A = komfort 45",
+"oczekiwane": 45,
+"zmierzone": 45,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "cwu"
+},
+{
+"par": "9",
+"teza": "ladowanie start gdy CWU < 45 - 5 = 40,0 C",
+"oczekiwane": 399,
+"zmierzone": 399,
+"tolerancja": 3,
+"metoda": "pomiar",
+"ok": true,
+"test": "cwu"
+},
+{
+"par": "9",
+"teza": "zapotrzebowanie = 45 + 0x2216 (5) = 50",
+"oczekiwane": 50,
+"zmierzone": 50,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "cwu"
+},
+{
+"par": "9",
+"teza": "pompa CWU (zasobnik 37 C): ON dopiero gdy T kotla >= 0x2207 = 45 C",
+"oczekiwane": 450,
+"zmierzone": 450,
+"tolerancja": 2,
+"metoda": "pomiar",
+"ok": true,
+"test": "cwu"
+},
+{
+"par": "9",
+"teza": "pompa CWU (zasobnik 37 C): OFF gdy T kotla < 0x2207 - 1 = 44 C (dobieg do 1 s)",
+"oczekiwane": 439,
+"zmierzone": 439,
+"tolerancja": 3,
+"metoda": "pomiar",
+"ok": true,
+"test": "cwu"
+},
+{
+"par": "9",
+"teza": "pompa CWU (zasobnik 50 C): ON gdy T kotla >= CWU + 0x2218 (5 C)",
+"oczekiwane": 550,
+"zmierzone": 550,
+"tolerancja": 2,
+"metoda": "pomiar",
+"ok": true,
+"test": "cwu"
+},
+{
+"par": "9",
+"teza": "pompa CWU (zasobnik 50 C): OFF gdy T kotla <= CWU + 4 C (dobieg do 1 s)",
+"oczekiwane": 540,
+"zmierzone": 540,
+"tolerancja": 3,
+"metoda": "pomiar",
+"ok": true,
+"test": "cwu"
+},
+{
+"par": "9",
+"teza": "ladowanie koniec gdy CWU >= 45,0 C",
+"oczekiwane": 450,
+"zmierzone": 450,
+"tolerancja": 3,
+"metoda": "pomiar",
+"ok": true,
+"test": "cwu"
+},
+{
+"par": "9",
+"teza": "przerwa czujnika CWU -> alarm 30",
+"oczekiwane": true,
+"zmierzone": true,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "cwu"
+},
+{
+"par": "12",
+"teza": "cisnienie w pasmie: brak alarmu 53",
+"oczekiwane": false,
+"zmierzone": false,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"uwaga": "1199 mbar",
+"test": "cisnienie"
+},
+{
+"par": "12",
+"teza": "ponizej min -> alarm 53 po 300 przebiegach = 30 s",
+"oczekiwane": 300,
+"zmierzone": 299,
+"tolerancja": 15,
+"metoda": "pomiar",
+"ok": true,
+"test": "cisnienie"
+},
+{
+"par": "12",
+"teza": "alarm 53 -> mode 0",
+"oczekiwane": 0,
+"zmierzone": 0,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "cisnienie"
+},
+{
+"par": "12",
+"teza": "alarm 53 kasowany od min + 0,2 bar (300 mbar)",
+"oczekiwane": 300,
+"zmierzone": 307,
+"tolerancja": 25,
+"metoda": "pomiar",
+"ok": true,
+"test": "cisnienie"
+},
+{
+"par": "12",
+"teza": "po skasowaniu 53 kociol sam wraca do grzania (mode 3)",
+"oczekiwane": 3,
+"zmierzone": 3,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "cisnienie"
+},
+{
+"par": "2.1",
+"teza": "kominiarz: zadana kotla 0x2004 = 80",
+"oczekiwane": 80,
+"zmierzone": 80,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "kominiarz"
+},
+{
+"par": "2.1",
+"teza": "kominiarz: pompa CO1 ON",
+"oczekiwane": 1,
+"zmierzone": 1,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "kominiarz"
+},
+{
+"par": "2.1",
+"teza": "kominiarz: pompa CWU ON",
+"oczekiwane": 1,
+"zmierzone": 1,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "kominiarz"
+},
+{
+"par": "2.1",
+"teza": "kominiarz: pompa kotla ON",
+"oczekiwane": 1,
+"zmierzone": 1,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "kominiarz"
+},
+{
+"par": "7",
+"teza": "licznik postoju pompy kotla: +600 na 60 s",
+"oczekiwane": 600,
+"zmierzone": 600,
+"tolerancja": 2,
+"metoda": "licznik",
+"ok": true,
+"test": "cwiczenie_pompy"
+},
+{
+"par": "7",
+"teza": "cwiczenie co 12 h = 432 000 tikow",
+"oczekiwane": 432000,
+"zmierzone": 432001,
+"tolerancja": 1,
+"metoda": "stala w kodzie",
+"ok": true,
+"test": "cwiczenie_pompy"
+},
+{
+"par": "7",
+"teza": "start cwiczenia po osiagnieciu limitu (50 tikow)",
+"oczekiwane": 50,
+"zmierzone": 51,
+"tolerancja": 4,
+"metoda": "licznik",
+"ok": true,
+"test": "cwiczenie_pompy"
+},
+{
+"par": "7",
+"teza": "cwiczenie trwa 51 przebiegow = 5,1 s",
+"oczekiwane": 51,
+"zmierzone": 50,
+"tolerancja": 5,
+"metoda": "pomiar",
+"ok": true,
+"test": "cwiczenie_pompy"
+},
+{
+"par": "8",
+"teza": "CO reczny, program komfort: 0x22AD = 0x2146 = 50 (kociol 60 C)",
+"oczekiwane": 50,
+"zmierzone": 50,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "co_reczny"
+},
+{
+"par": "8",
+"teza": "zapotrzebowanie = 50 + 0x22B1 (10) = 60",
+"oczekiwane": 60,
+"zmierzone": 60,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "co_reczny"
+},
+{
+"par": "8",
+"teza": "pompa CO1 ON",
+"oczekiwane": 1,
+"zmierzone": 1,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "co_reczny"
+},
+{
+"par": "8",
+"teza": "program 0 -> zapotrzebowanie 7",
+"oczekiwane": 7,
+"zmierzone": 7,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "co_reczny"
+},
+{
+"par": "8",
+"teza": "program 0 -> pompa CO1 OFF",
+"oczekiwane": 0,
+"zmierzone": 0,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "co_reczny"
+},
+{
+"par": "8",
+"teza": "calc obciete do 0x22D5 = 70",
+"oczekiwane": 70,
+"zmierzone": 70,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "co_reczny"
+},
+{
+"par": "8.1",
+"teza": "przerwa czujnika zewn. -> alarm 36",
+"oczekiwane": true,
+"zmierzone": true,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"uwaga": "po 270 tikach",
+"test": "alarm36"
+},
+{
+"par": "9",
+"teza": "cyrkulacja: praca 0x374B = 2 min",
+"oczekiwane": 1200,
+"zmierzone": 1200,
+"tolerancja": 5,
+"metoda": "pomiar",
+"ok": true,
+"test": "cyrkulacja"
+},
+{
+"par": "9",
+"teza": "cyrkulacja: pierwsza praca po pauzie 0x374C = 10 min",
+"oczekiwane": 6000,
+"zmierzone": 6001,
+"tolerancja": 450,
+"metoda": "pomiar",
+"ok": true,
+"test": "cyrkulacja"
+},
+{
+"par": "8",
+"teza": "krzywa CO: T zewn -20 C -> ok. 55 C",
+"oczekiwane": 53.9,
+"zmierzone": 53,
+"tolerancja": 1,
+"metoda": "pomiar",
+"ok": true,
+"uwaga": "odczyt -17.7 C",
+"test": "co_pogodowy"
+},
+{
+"par": "8",
+"teza": "krzywa CO: T zewn -10 C -> ok. 50 C",
+"oczekiwane": 50.0,
+"zmierzone": 49,
+"tolerancja": 1,
+"metoda": "pomiar",
+"ok": true,
+"uwaga": "odczyt -9.9 C",
+"test": "co_pogodowy"
+},
+{
+"par": "8",
+"teza": "krzywa CO: T zewn 0 C -> ok. 45 C",
+"oczekiwane": 45.5,
+"zmierzone": 45,
+"tolerancja": 1,
+"metoda": "pomiar",
+"ok": true,
+"uwaga": "odczyt -1.0 C",
+"test": "co_pogodowy"
+},
+{
+"par": "8",
+"teza": "krzywa CO: T zewn 5 C -> ok. 37 C",
+"oczekiwane": 36.3,
+"zmierzone": 36,
+"tolerancja": 1,
+"metoda": "pomiar",
+"ok": true,
+"uwaga": "odczyt 5.8 C",
+"test": "co_pogodowy"
+},
+{
+"par": "8",
+"teza": "krzywa CO: T zewn 10 C -> ok. 30 C",
+"oczekiwane": 30.4,
+"zmierzone": 30,
+"tolerancja": 1,
+"metoda": "pomiar",
+"ok": true,
+"uwaga": "odczyt 9.7 C",
+"test": "co_pogodowy"
+},
+{
+"par": "8.1",
+"teza": "lato gdy srednia T zewn >= 0x372A = 18,0 C (0x3720 = 0)",
+"oczekiwane": 180,
+"zmierzone": 180,
+"tolerancja": 2,
+"metoda": "pomiar",
+"ok": true,
+"test": "lato"
+},
+{
+"par": "8.1",
+"teza": "zima gdy srednia <= 16,0 C",
+"oczekiwane": 160,
+"zmierzone": 160,
+"tolerancja": 2,
+"metoda": "pomiar",
+"ok": true,
+"test": "lato"
+},
+{
+"par": "3",
+"teza": "stan 1: zapalarka od tiku 5",
+"oczekiwane": 5,
+"zmierzone": 5,
+"tolerancja": 4,
+"metoda": "pomiar",
+"ok": true,
+"test": "stan1_2"
+},
+{
+"par": "3",
+"teza": "stan 1: dawka zasobnika 0x2256*10 = 150 tikow",
+"oczekiwane": 150,
+"zmierzone": 149,
+"tolerancja": 4,
+"metoda": "pomiar",
+"ok": true,
+"test": "stan1_2"
+},
+{
+"par": "3",
+"teza": "stan 1: podajnik palnika od tiku 20",
+"oczekiwane": 20,
+"zmierzone": 20,
+"tolerancja": 4,
+"metoda": "pomiar",
+"ok": true,
+"test": "stan1_2"
+},
+{
+"par": "3",
+"teza": "stan 1: podajnik palnika przez 0x2256*10 + 200 = 350 tikow",
+"oczekiwane": 350,
+"zmierzone": 349,
+"tolerancja": 4,
+"metoda": "pomiar",
+"ok": true,
+"test": "stan1_2"
+},
+{
+"par": "3",
+"teza": "stan 1: dmuchawa od 0x370D*10 = 300 tikow (proba 1)",
+"oczekiwane": 300,
+"zmierzone": 300,
+"tolerancja": 5,
+"metoda": "pomiar",
+"ok": true,
+"test": "stan1_2"
+},
+{
+"par": "3",
+"teza": "stan 1 -> 2 dopiero po 0x370C*600 = 600 tikach mimo plomienia od 30 s",
+"oczekiwane": 600,
+"zmierzone": 602,
+"tolerancja": 12,
+"metoda": "pomiar",
+"ok": true,
+"test": "stan1_2"
+},
+{
+"par": "3",
+"teza": "stan 2 -> 5 po 0x2290*600 = 600 tikach",
+"oczekiwane": 600,
+"zmierzone": 601,
+"tolerancja": 5,
+"metoda": "pomiar",
+"ok": true,
+"test": "stan1_2"
+},
+{
+"par": "6",
+"teza": "stan 5: dmuchawa z krzywej [30, 35, 40, 47, 55] przy mocy sredniej 0x4005 = 29 %",
+"oczekiwane": 32,
+"zmierzone": 32,
+"tolerancja": 1,
+"metoda": "pomiar",
+"ok": true,
+"test": "dmuchawa"
+},
+{
+"par": "6",
+"teza": "korekta 0x2273 = +10 dodaje 10 pkt",
+"oczekiwane": 42,
+"zmierzone": 42,
+"tolerancja": 1,
+"metoda": "pomiar",
+"ok": true,
+"test": "dmuchawa"
+},
+{
+"par": "6/15",
+"teza": "0x556 B0-1 = %*1024/100",
+"oczekiwane": 430,
+"zmierzone": 430,
+"tolerancja": 11,
+"metoda": "pomiar",
+"ok": true,
+"test": "dmuchawa"
+},
+{
+"par": "6/15",
+"teza": "0x201 B2-3 = %*36",
+"oczekiwane": 1512,
+"zmierzone": 1512,
+"tolerancja": 40,
+"metoda": "pomiar",
+"ok": true,
+"test": "dmuchawa"
+},
+{
+"par": "5",
+"teza": "cykl dozowania 0x3700 = 200 tikow",
+"oczekiwane": 200,
+"zmierzone": 199,
+"tolerancja": 1,
+"metoda": "pomiar",
+"ok": true,
+"test": "dozowanie"
+},
+{
+"par": "5",
+"teza": "ON1 = moc BO+0xEE (50 %) * 0x2257 (30) / 100 [tiki]",
+"oczekiwane": 15,
+"zmierzone": 15,
+"tolerancja": 1,
+"metoda": "pomiar",
+"ok": true,
+"uwaga": "regulator 53",
+"test": "dozowanie"
+},
+{
+"par": "5",
+"teza": "ON2 = ON1 * 0x370B (400 %)",
+"oczekiwane": 60,
+"zmierzone": 59,
+"tolerancja": 2,
+"metoda": "pomiar",
+"ok": true,
+"test": "dozowanie"
+},
+{
+"par": "3",
+"teza": "stan 5 bez plomienia: alarm 140 po 51 probkach + 3001 tikach",
+"oczekiwane": 3052,
+"zmierzone": 3051,
+"tolerancja": 15,
+"metoda": "pomiar",
+"ok": true,
+"test": "brak_plomienia"
+},
+{
+"par": "3",
+"teza": "alarm 140 -> stan 10",
+"oczekiwane": 10,
+"zmierzone": 10,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "brak_plomienia"
+},
+{
+"par": "3",
+"teza": "stan 10: podajniki i zapalarka OFF",
+"oczekiwane": [
+0,
+0,
+0
+],
+"zmierzone": [
+0,
+0,
+0
+],
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "brak_plomienia"
+},
+{
+"par": "3",
+"teza": "T >= zadana, 0x3715 = 0: 5 -> 6 (stan 8 przejsciowy)",
+"oczekiwane": true,
+"zmierzone": true,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "wygaszanie"
+},
+{
+"par": "3",
+"teza": "stan 6: dmuchawa 0x300C = 50 %",
+"oczekiwane": 50,
+"zmierzone": 50,
+"tolerancja": 1,
+"metoda": "pomiar",
+"ok": true,
+"test": "wygaszanie"
+},
+{
+"par": "3",
+"teza": "stan 6: podajnik palnika 0x370F = 60 s",
+"oczekiwane": 600,
+"zmierzone": 599,
+"tolerancja": 3,
+"metoda": "pomiar",
+"ok": true,
+"test": "wygaszanie"
+},
+{
+"par": "3",
+"teza": "stan 6 z plomieniem po 150 s: dmuchawa nadal 50 %",
+"oczekiwane": 50,
+"zmierzone": 50,
+"tolerancja": 1,
+"metoda": "pomiar",
+"ok": true,
+"test": "wygaszanie"
+},
+{
+"par": "3",
+"teza": "stan 6: dmuchawa 100 % po 600 tikach od zaniku plomienia",
+"oczekiwane": 600,
+"zmierzone": 602,
+"tolerancja": 5,
+"metoda": "pomiar",
+"ok": true,
+"test": "wygaszanie"
+},
+{
+"par": "3",
+"teza": "stan 6 -> 0 po 0x226B*600 = 1800 tikach od zaniku plomienia",
+"oczekiwane": 1800,
+"zmierzone": 1803,
+"tolerancja": 5,
+"metoda": "pomiar",
+"ok": true,
+"test": "wygaszanie"
+},
+{
+"par": "3",
+"teza": "po stanie 6 bez zadania: stan 0",
+"oczekiwane": 0,
+"zmierzone": 0,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "wygaszanie"
+},
+{
+"par": "7",
+"teza": "BO+0x11E = 1 w stanie 5",
+"oczekiwane": 1,
+"zmierzone": 1,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "pompa_kotla_palnik"
+},
+{
+"par": "7",
+"teza": "pompa kotla przy pracujacym palniku: OFF gdy T < 0x2207 - 12 = 33 C",
+"oczekiwane": 329,
+"zmierzone": 327,
+"tolerancja": 3,
+"metoda": "pomiar",
+"ok": true,
+"test": "pompa_kotla_palnik"
+},
+{
+"par": "7",
+"teza": "pompa kotla przy pracujacym palniku: ON gdy T >= 0x2207 - 10 = 35 C",
+"oczekiwane": 350,
+"zmierzone": 350,
+"tolerancja": 3,
+"metoda": "pomiar",
+"ok": true,
+"test": "pompa_kotla_palnik"
+},
+{
+"par": "3",
+"teza": "licznik = 180 min: jeszcze stan 5",
+"oczekiwane": 5,
+"zmierzone": 5,
+"tolerancja": 0,
+"metoda": "licznik",
+"ok": true,
+"test": "limit_pracy_przed"
+},
+{
+"par": "3",
+"teza": "proba bez plomienia trwa 6001 tikow",
+"oczekiwane": 6001,
+"zmierzone": 6000,
+"tolerancja": 5,
+"metoda": "pomiar",
+"ok": true,
+"test": "nieudane_rozpalanie"
+},
+{
+"par": "3",
+"teza": "miedzy probami: stan 7 ok. 40 s",
+"oczekiwane": 400,
+"zmierzone": 402,
+"tolerancja": 15,
+"metoda": "pomiar",
+"ok": true,
+"test": "nieudane_rozpalanie"
+},
+{
+"par": "3",
+"teza": "proba 2: dawka zasobnika 0x2256*10/2",
+"oczekiwane": 75,
+"zmierzone": 74,
+"tolerancja": 3,
+"metoda": "pomiar",
+"ok": true,
+"test": "nieudane_rozpalanie"
+},
+{
+"par": "3",
+"teza": "proba 3: dawka zasobnika 0x2256*10/3",
+"oczekiwane": 50,
+"zmierzone": 49,
+"tolerancja": 3,
+"metoda": "pomiar",
+"ok": true,
+"test": "nieudane_rozpalanie"
+},
+{
+"par": "3",
+"teza": "po 3 nieudanych: alarm 139",
+"oczekiwane": true,
+"zmierzone": true,
+"tolerancja": 0,
+"metoda": "licznik",
+"ok": true,
+"test": "nieudane_rozpalanie"
+},
+{
+"par": "3",
+"teza": "alarm 139 -> stan 10",
+"oczekiwane": 10,
+"zmierzone": 10,
+"tolerancja": 0,
+"metoda": "licznik",
+"ok": true,
+"uwaga": "po probach stany [7, 7, 10], licznik BO+0x1d8",
+"test": "nieudane_rozpalanie"
+},
+{
+"par": "3",
+"teza": "alarm 51 w stanie 5 -> stan 10 (do 2 s)",
+"oczekiwane": true,
+"zmierzone": true,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"uwaga": "po 19 tikach",
+"test": "blokada_51"
+},
+{
+"par": "14",
+"teza": "alarm 51 skasowany: palnik wychodzi ze stanu 10 SAM, bez potwierdzenia",
+"oczekiwane": true,
+"zmierzone": true,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "blokada_51"
+},
+{
+"par": "3",
+"teza": "stan 6: licznik +100 na 10 s",
+"oczekiwane": true,
+"zmierzone": true,
+"tolerancja": 0,
+"metoda": "licznik",
+"ok": true,
+"uwaga": "BO+0x1f4",
+"test": "wygaszanie_blad"
+},
+{
+"par": "3",
+"teza": "tuz przed 36001 tikow: brak alarmu 131",
+"oczekiwane": false,
+"zmierzone": false,
+"tolerancja": 0,
+"metoda": "licznik",
+"ok": true,
+"test": "wygaszanie_blad"
+},
+{
+"par": "3",
+"teza": "stan 6 z plomieniem: alarm 131 przy 36001 tikach (1 h)",
+"oczekiwane": 20,
+"zmierzone": 20,
+"tolerancja": 4,
+"metoda": "licznik",
+"ok": true,
+"test": "wygaszanie_blad"
+},
+{
+"par": "3",
+"teza": "alarm 131 -> stan 10",
+"oczekiwane": 10,
+"zmierzone": 10,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "wygaszanie_blad"
+},
+{
+"par": "3",
+"teza": "licznik pracy ciaglej: +2 na 120 s",
+"oczekiwane": 2,
+"zmierzone": 2,
+"tolerancja": 0,
+"metoda": "licznik",
+"ok": true,
+"test": "limit_pracy"
+},
+{
+"par": "3",
+"teza": "licznik 180 min (0x2999 = 3 h) nie konczy, 181 konczy: stan 6",
+"oczekiwane": 6,
+"zmierzone": 6,
+"tolerancja": 0,
+"metoda": "licznik",
+"ok": true,
+"uwaga": "licznik 181, wejscie w 6 po 7190",
+"test": "limit_pracy"
+},
+{
+"par": "2",
+"teza": "alarm 2 -> mode 0",
+"oczekiwane": 0,
+"zmierzone": 0,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "przegrzanie_w_pracy"
+},
+{
+"par": "2.1",
+"teza": "alarm 2 -> pompa kotla i pompa CO1 ON",
+"oczekiwane": [
+1,
+1
+],
+"zmierzone": [
+1,
+1
+],
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "przegrzanie_w_pracy"
+},
+{
+"par": "3",
+"teza": "stan palnika 2 s po alarmie 2",
+"oczekiwane": null,
+"zmierzone": 0,
+"metoda": "zapis",
+"ok": true,
+"test": "przegrzanie_w_pracy"
+},
+{
+"par": "3",
+"teza": "alarm 4 -> stan 10",
+"oczekiwane": 10,
+"zmierzone": 10,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "blokada_4"
+},
+{
+"par": "14",
+"teza": "alarm 4 skasowany, bez potwierdzenia: palnik nadal w stanie 10",
+"oczekiwane": 10,
+"zmierzone": 10,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "blokada_4"
+},
+{
+"par": "14",
+"teza": "po potwierdzeniu alarmu 4 palnik wychodzi ze stanu 10",
+"oczekiwane": true,
+"zmierzone": true,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"uwaga": "stan 6",
+"test": "blokada_4"
+},
+{
+"par": "6",
+"teza": "HALL = 1, 0 obr/min: alarm 201 po 600 tikach",
+"oczekiwane": 600,
+"zmierzone": 602,
+"tolerancja": 30,
+"metoda": "pomiar",
+"ok": true,
+"test": "dmuchawa_hall"
+},
+{
+"par": "6",
+"teza": "alarm 201 -> stan 10",
+"oczekiwane": 10,
+"zmierzone": 10,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "dmuchawa_hall"
+},
+{
+"par": "14",
+"teza": "alarm 201 bez potwierdzenia trzyma stan 10 (dmuchawa stoi, 0 obr/min)",
+"oczekiwane": 10,
+"zmierzone": 10,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "dmuchawa_hall"
+},
+{
+"par": "14",
+"teza": "po potwierdzeniu 201 palnik wychodzi ze stanu 10",
+"oczekiwane": true,
+"zmierzone": true,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "dmuchawa_hall"
+},
+{
+"par": "3",
+"teza": "utrata IO BIG w stanie 5 -> stan 0 razem z alarmem 110 (29-32 s)",
+"oczekiwane": 305,
+"zmierzone": 301,
+"tolerancja": 25,
+"metoda": "pomiar",
+"ok": true,
+"test": "io_offline"
+},
+{
+"par": "3",
+"teza": "po powrocie modulu, trwajace zadanie -> stan 7",
+"oczekiwane": 7,
+"zmierzone": 7,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "io_offline"
+},
+{
+"par": "3",
+"teza": "plomien wykryty w stanie 7 (proba 0) -> stan 6",
+"oczekiwane": 6,
+"zmierzone": 6,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "io_offline"
+},
+{
+"par": "3",
+"teza": "alarm 140 -> stan 10",
+"oczekiwane": 10,
+"zmierzone": 10,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "blokada_140"
+},
+{
+"par": "14",
+"teza": "alarm 140 bez potwierdzenia trzyma stan 10",
+"oczekiwane": true,
+"zmierzone": true,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "blokada_140"
+},
+{
+"par": "14",
+"teza": "potwierdzenie kasuje alarm 140 (tablica 0x08025230)",
+"oczekiwane": 0,
+"zmierzone": 0,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "blokada_140"
+},
+{
+"par": "14",
+"teza": "po potwierdzeniu 140 palnik wychodzi ze stanu 10",
+"oczekiwane": true,
+"zmierzone": true,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "blokada_140"
+},
+{
+"par": "6 lambda",
+"teza": "za duzo tlenu: krok korekty -1",
+"oczekiwane": [
+-1,
+-1,
+-1,
+-1
+],
+"zmierzone": [
+-1,
+-1,
+-1,
+-1
+],
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "lambda_duzo"
+},
+{
+"par": "6 lambda",
+"teza": "za duzo tlenu: odstep krokow 300 tikow = 30 s",
+"oczekiwane": 300,
+"zmierzone": 300,
+"tolerancja": 2,
+"metoda": "pomiar",
+"ok": true,
+"uwaga": "O2 18.9 %, cel 10.5 %",
+"test": "lambda_duzo"
+},
+{
+"par": "6 lambda",
+"teza": "za duzo tlenu: kres korekty -15",
+"oczekiwane": -15,
+"zmierzone": -15,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "lambda_duzo"
+},
+{
+"par": "6 lambda",
+"teza": "za malo tlenu: krok korekty +1",
+"oczekiwane": [
+1,
+1,
+1,
+1
+],
+"zmierzone": [
+1,
+1,
+1,
+1
+],
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "lambda_malo"
+},
+{
+"par": "6 lambda",
+"teza": "za malo tlenu: odstep krokow 300 tikow = 30 s",
+"oczekiwane": 300,
+"zmierzone": 300,
+"tolerancja": 2,
+"metoda": "pomiar",
+"ok": true,
+"uwaga": "O2 3.0 %, cel 10.5 %",
+"test": "lambda_malo"
+},
+{
+"par": "6 lambda",
+"teza": "za malo tlenu: kres korekty +15",
+"oczekiwane": 15,
+"zmierzone": 15,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "lambda_malo"
+},
+{
+"par": "6 lambda",
+"teza": "O2 = 21,0 % (powietrze): pomiar niewazny",
+"oczekiwane": 0,
+"zmierzone": 0,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "lambda_waznosc"
+},
+{
+"par": "6 lambda",
+"teza": "pomiar niewazny przed uplywem 60 s z O2 < 21,0 %",
+"oczekiwane": 0,
+"zmierzone": 0,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "lambda_waznosc"
+},
+{
+"par": "6 lambda",
+"teza": "pomiar wazny po 60 s",
+"oczekiwane": 1,
+"zmierzone": 1,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "lambda_waznosc"
+},
+{
+"par": "6 lambda",
+"teza": "0x2D0 w1 = 600: waznosc 0",
+"oczekiwane": 0,
+"zmierzone": 0,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "lambda_waznosc"
+},
+{
+"par": "6 lambda",
+"teza": "0x2D0 w1 = 601: waznosc 1",
+"oczekiwane": 1,
+"zmierzone": 1,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "lambda_waznosc"
+},
+{
+"par": "6 lambda",
+"teza": "0x2D0 w1 = 899: waznosc 1",
+"oczekiwane": 1,
+"zmierzone": 1,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "lambda_waznosc"
+},
+{
+"par": "6 lambda",
+"teza": "0x2D0 w1 = 900: waznosc 0",
+"oczekiwane": 0,
+"zmierzone": 0,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "lambda_waznosc"
+},
+{
+"par": "6 lambda",
+"teza": "0x1D0 B0 bit 4 = 0: pomiar niewazny",
+"oczekiwane": 0,
+"zmierzone": 0,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "lambda_waznosc"
+},
+{
+"par": "6 lambda",
+"teza": "pomiar niewazny przy O2 19 %: korekta mimo to rosnie +1 co 30 s (blad oryginalu)",
+"oczekiwane": 3,
+"zmierzone": 3,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "lambda_waznosc"
+},
+{
+"par": "4",
+"teza": "regulator mocy liczy co 60 s (odstepy zmian sa wielokrotnoscia 600 tikow)",
+"oczekiwane": true,
+"zmierzone": [
+600,
+599
+],
+"metoda": "pomiar",
+"ok": true,
+"test": "regulator"
+},
+{
+"par": "3",
+"teza": "tlen chwilowy < 5 % przez 9001 tikow (15 min) -> alarm 203",
+"oczekiwane": 9001,
+"zmierzone": 9010,
+"tolerancja": 15,
+"metoda": "pomiar",
+"ok": true,
+"test": "tlen_203"
+},
+{
+"par": "3",
+"teza": "alarm 203 nie zatrzymuje palnika",
+"oczekiwane": 5,
+"zmierzone": 5,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "tlen_203"
+}
+]
