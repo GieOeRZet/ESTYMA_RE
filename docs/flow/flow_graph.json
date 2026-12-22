@@ -472,12 +472,12 @@
   ],
   [
    "Autokonfig/wyj.wykonawcze",
-   "Przed palnikiem",
+   "Reszta 0x0807x",
    2
   ],
   [
    "Autokonfig/wyj.wykonawcze",
-   "Reszta 0x0807x",
+   "Przed palnikiem",
    2
   ],
   [
@@ -526,27 +526,27 @@
    1
   ],
   [
+   "Bufor",
+   "Palnik",
+   1
+  ],
+  [
    "Podajniki/paliwo",
    "Palnik",
    1
   ],
   [
    "Bufor",
-   "Palnik",
-   1
-  ],
-  [
-   "Bufor",
    "Podajniki/paliwo",
-   1
-  ],
-  [
-   "CWU",
-   "Kocioł",
    1
   ],
   [
    "Autokonfig/wyj.wykonawcze",
+   "Kocioł",
+   1
+  ],
+  [
+   "CWU",
    "Kocioł",
    1
   ],
@@ -607,12 +607,12 @@
   ]
  ],
  "flow_pid": {
-  "Autokonfig/wyj.wykonawcze -> Tabela parametrów": [
-   "0x0004"
-  ],
   "Autokonfig/wyj.wykonawcze -> HAL/RTC": [
    "0x0004",
    "0x0005"
+  ],
+  "Autokonfig/wyj.wykonawcze -> Tabela parametrów": [
+   "0x0004"
   ],
   "Kocioł -> Dmuchawa/PID": [
    "0x228C"

@@ -6,7 +6,7 @@
 
 ## 1. Funkcje logiki aplikacji vs dokumentacja
 
-Zakres: funkcje sklasyfikowane jako logika aplikacji (`klasyfikacja_funkcji_v4.tsv`, klasy APP_LOGIKA, APP_LOGIKA?, INNE?) w obszarach logiki (0x08010000–0x0802A000 i 0x08061000–0x08080000; obszar 0x0802A–0x08061 to GUI/TouchGFX, poza zakresem). **Razem 569 funkcji, 120352 B; opisanych 170 funkcji (29 %), 90432 B (75 % bajtów).** Klasyfikator ma szum (klasa „?”), a podział na podsystemy to przedziały adresów od kotwic z PSEUDOKOD §0a – wiersz = obszar, nie dowód przynależności [Ś].
+Zakres: funkcje sklasyfikowane jako logika aplikacji (`klasyfikacja_funkcji_v4.tsv`, klasy APP_LOGIKA, APP_LOGIKA?, INNE?) w obszarach logiki (0x08010000–0x0802A000 i 0x08061000–0x08080000; obszar 0x0802A–0x08061 to GUI/TouchGFX, poza zakresem). **Razem 569 funkcji, 120352 B; opisanych 172 funkcji (30 %), 90500 B (75 % bajtów).** Klasyfikator ma szum (klasa „?”), a podział na podsystemy to przedziały adresów od kotwic z PSEUDOKOD §0a – wiersz = obszar, nie dowód przynależności [Ś].
 
 | obszar (od adresu) | podsystem | funkcji | opisanych | bajtów | opisanych B | pokrycie | PID czytane statycznie | największe nieopisane (rozmiar@adres) | opis behawioralny (poza adresami) |
 |---|---|---|---|---|---|---|---|---|---|
@@ -14,11 +14,11 @@ Zakres: funkcje sklasyfikowane jako logika aplikacji (`klasyfikacja_funkcji_v4.t
 | `0x0801d92c` | Kanały I/O modułów CAN, nadzór węzłów, timery programowe | 121 | 27 | 8842 | 3110 | 35 % | 7 | 506@0x0801e2d2, 408@0x0801f9b2, 328@0x0801f424 |  |
 | `0x080200d0` | SDO serwer (0x604/0x584) | 6 | 0 | 966 | 0 | 0 % | 0 | 774@0x080200d0 | serwer SDO opisany **behawioralnie** (bez adresów funkcji): PROTOKOL_CAN §2 [W], `sdo_scan.csv`, emulacja – do zamiennika wystarcza |
 | `0x080204a4` | Kaskada | 3 | 2 | 400 | 340 | 85 % | 13 |  |  |
-| `0x08020640` | Zapalarka, detektor płomienia, filtr temperatury kotła/spalin | 33 | 9 | 1594 | 554 | 34 % | 2 | 182@0x080207e6, 122@0x08020690 |  |
+| `0x08020640` | Zapalarka, detektor płomienia, filtr temperatury kotła/spalin | 33 | 10 | 1594 | 584 | 36 % | 2 | 182@0x080207e6, 122@0x08020690 |  |
 | `0x08020cd2` | Agregator odbiorników ciepła | 15 | 5 | 764 | 308 | 40 % | 1 | 134@0x08020eaa, 120@0x08020f4a |  |
 | `0x08020fce` | Rozsyłanie zmienionych parametrów (param_push) | 10 | 3 | 1700 | 492 | 28 % | 0 | 302@0x0802100c, 286@0x0802143c, 204@0x08021368 |  |
 | `0x08021748` | Tabela parametrów: odczyt/zapis/EEPROM | 32 | 4 | 12746 | 10732 | 84 % | 1 | 610@0x0802417c, 330@0x08024a70, 176@0x08024cc0 |  |
-| `0x08024e6c` | Menedżer alarmów | 22 | 10 | 2346 | 1016 | 43 % | 3 | 784@0x080253f4, 128@0x08025374, 124@0x08025704 |  |
+| `0x08024e6c` | Menedżer alarmów | 22 | 11 | 2346 | 1054 | 44 % | 3 | 784@0x080253f4, 128@0x08025374, 124@0x08025704 |  |
 | `0x080258d8` | Dmuchawa/wentylator spalin, biblioteka PID | 9 | 6 | 870 | 772 | 88 % | 11 |  |  |
 | `0x08026384` | Wyjścia dwustanowe, tryby testowe | 33 | 8 | 4786 | 1166 | 24 % | 16 | 1302@0x0802789a, 904@0x08026cb8, 694@0x080275e0 |  |
 | `0x080280fc` | Autokonfiguracja modułów, wyjścia wykonawcze | 27 | 11 | 2226 | 1546 | 69 % | 13 | 318@0x08028840, 152@0x08028148 |  |
@@ -66,7 +66,7 @@ Kolumna „nieopisane” to parametry, które funkcja **czyta** (statyka v2), a 
 
 ## 3. Parametry (655)
 
-| | opisany w SPEC/PSEUDO/ALARMY/PROTOKOL | nieopisany tam |
+| | wymieniony w SPEC/PSEUDO/ALARMY/PROTOKOL (to nie dowód poprawności, zob. `auto/AUDYT_W.md`) | niewymieniony tam |
 |---|---|---|
 | **czytany przez logikę** (statyka v2) | 352 (w tym 67 instancji o tej samej nazwie, np. CO2–CO4) | **0** (luka specyfikacji) |
 | **nieczytany** w statyce | 68 (RO/wyjścia/CAN lub tablice poza trackerem) | 235 (głównie GUI, harmonogramy, Wi-Fi, liczniki – `PARAMETRY_MARTWE.md`) |

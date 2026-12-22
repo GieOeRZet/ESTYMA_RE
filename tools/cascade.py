@@ -12,9 +12,13 @@ def feed2(sm,B):
     for n in NODES: sm.inject(0x700+n,b'\x05',1)
     for cob,w in B.items(): sm.inject(cob,struct.pack('<4H',*w))
     sm.run_estyma(1000,maxins=4_000_000_000)
-def run(sm,B,secs):
+PROBE_T=(0x3519,0x351b,0x351c,0x3174,0x2112,0x2280)
+def run(sm,B,secs,sched=None,trace=None):
     rows=[]
     for s in range(secs):
+        for at,fn in (sched or ()):
+            if at==s: fn(sm,B)
+        if trace is not None and s%5==0: trace.append([s]+[sm.sdo_read(p) for p in PROBE_T])
         n0=len(sm.frames); feed2(sm,B); last={}
         for t,i,dl,d in sm.frames[n0:]:
             if i in(0x584,0x704): continue
@@ -30,17 +34,16 @@ def summ(rows):
             for d in ds:
                 if not c or c[-1][1]!=d: c.append([s,d])
     return r
-def exp(name,sdos,mods,secs,probe,every=10):
+def exp(name,sdos,mods,secs,probe,sched=None):
     r,w=os.pipe(); pid=os.fork()
     if pid==0:
         os.close(r)
         try:
             for i,v in sdos: sm.sdo_write(i,v)
             B={k:list(v) for k,v in BASE.items()}
-            for (cob,wd),v in mods.items(): B[cob][wd]=v
-            rows=run(sm,B,secs)
-            pr=[]
-            res={'ramki':summ(rows)}
+            for (cob,wd),v in mods.items(): B.setdefault(cob,[0,0,0,0])[wd]=v
+            tr=[]; rows=run(sm,B,secs,sched,tr)
+            res={'ramki':summ(rows),'przebieg_kolumny':['s']+[hex(p) for p in PROBE_T],'przebieg':tr}
         except Exception as e: res={'ERR':repr(e)}
         # sonda po przebiegu
         try: res['sonda']={hex(p):sm.sdo_read(p) for p in probe}
@@ -73,10 +76,21 @@ if __name__=='__main__':
     KAS=[(0x350c,1),(0x351a,3),(0x3517,1),(0x3518,1)]
     cold={(0x2c5,1):raw(300),(0x2c5,2):raw(300),(0x2c5,0):raw(300),(0x4c5,1):raw(300)}   # bufor zimny -> energia niska
     hot={(0x2c5,1):raw(800),(0x2c5,2):raw(750),(0x2c5,0):raw(800),(0x4c5,1):raw(750)}
-    EX=[('bez_kaskady',[],{},60,PR),
-        ('kaskada_bufor_zimny',KAS,cold,300,PR),
+    SL=lambda n,dc:(lambda sm,B: sm.inject(0x584+n,bytes([0x4b,0x01,0x20,0x01])+struct.pack('<i',dc)))
+    def many(n,dc,a,b): return [(t,SL(n,dc)) for t in range(a,b)]
+    def setb(m):
+        def f(sm,B):
+            for (cob,wd),v in m.items(): B[cob][wd]=v
+        return f
+    EX=[('bez_kaskady',[],{},30,PR),
+        ('kaskada_bufor_zimny',KAS,cold,200,PR),
         ('kaskada_bufor_goracy',KAS,hot,300,PR),
-        ('kaskada_slave_TPDO',KAS,{**cold,(0x1ef,0):raw(500)},120,PR)]
+        # w dol: zimny 140 s (stopien rosnie), potem goracy, prog energii max 0x3516 obnizony do 55 %
+        ('kaskada_w_dol',KAS+[(0x3515,20),(0x3516,55)],cold,420,PR,[(140,setb(hot))]),
+        # sciezka zwrotna: slave1 SDO 0x585, slave2 TPDO1 0x1F0, slave3 milczy
+        ('slave_SDO_i_TPDO',KAS,{**cold,(0x1f0,0):raw(550)},40,PR,many(1,612,3,40)),
+        # slave1 odpowiada do s 10, potem milknie
+        ('slave_cisza',KAS,cold,40,PR,many(1,612,3,10))]
     OUT={}
     for e in EX:
         n,r=exp(*e); OUT[n]=r; print(n,json.dumps(r)[:500],flush=True)

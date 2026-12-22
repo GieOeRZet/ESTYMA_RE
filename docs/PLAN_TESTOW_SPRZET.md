@@ -21,21 +21,21 @@ Cel: zamknąć wszystko, czego nie rozstrzygnęły kod i emulacja (`MACIERZ_POKR
 | A1 | Pełna lista ramek i okresów | 30 min nagrania w stanie 0, potem pełny cykl pellet | lista COB-ID zgodna z `PROTOKOL_CAN.md` §5/§9; heartbeat `0x704` co 1 s; RPDO do 0x40–0x47 co ~5 s, 0x56 co 2–5 s, lambda `0x250` co ~200 ms | PROTOKOL §5 [N] („pełna lista okresowych ramek”) |
 | A2 | Start systemu | nagrać zimny start panelu (zasilanie panelu OFF→ON) | skan SDO `0x601..0x67F` (`40 18 10 02`), potem odczyty `0x2001`; kolejność i odstępy jak w `docs/flow/cascade.json` / `tx_profile*` | kolejność startu [Ś] |
 | A3 | **Które sterowanie dmuchawy jest fizycznie użyte** | cykl 7→1→2→5, zapis 0x201 (B2–3 = %·36), 0x556 (PWM·1024/100), 0x356 B0–1 (opóźnienie triaka) | wszystkie trzy obecne w ramkach; **[GPIO]** pomiar PWM/triaka na wyjściu modułu BIG wskaże, które steruje silnikiem | MACIERZ §5 (0x201/0x556/0x356) |
-| A4 | Czasy stanów 1/2/7, moc %, dmuchawa | cykl od zimnego startu z podsłuchem + równoległy odczyt parametrów z HA | stan 1: min `0x370C`·60 s; stan 2: `0x2290`·600 tików; stan 7 ~280 s; dmuchawa 100/30/40/32–34 % (PROTOKOL §9) | przebiegi czasowe vs model |
+| A4 | Czasy stanów 1/2/7, moc %, dmuchawa | cykl od zimnego startu z podsłuchem + równoległy odczyt parametrów z HA | stan 1: min `0x370C`·60 s; stan 2: `0x2290`·600 tików; stan 7: przy `0x3003` ≠ 0 (kocioł użytkownika: 200) ok. 10 s, przy `0x3003` = 0 ok. 280–380 s z ruchami rusztu (AUDYT A11); dmuchawa 100/30/40/32–34 % (PROTOKOL §9) | przebiegi czasowe vs model |
 | A5 | Znaczenie niezmapowanych słów PDO IO BIG (0x56/0x57) | nagrać TPDO 0x2D6/0x3D6/0x4D6/0x1D7… przy zmianach: temperatura kotła, CWU, zewn., podajnik, ciśnienie; skorelować z odczytem z HA | w0 0x2D6 = T kotła, w3 = T zewn., 0x3D6 w0 = CWU, w2 = T podajnika (`FLOW_GRAF` §5c); pozostałe słowa – do opisania | PROTOKOL §3e [N] |
 | A6 | Skalowanie NTC (surowe → °C) | zapisać pary (słowo TPDO, odczyt z HA) w zakresie 0–95 °C | zgodne z tablicą firmware (emulator: `raw()`); odchyłki = kalibracja | tabela kalibracji |
 | A7 | Bit B6 0x01 w ramce solara `0x445` | nagrać 0x445 przy pracy/postoju solara | stały 1 w emulacji [N] | FLOW §7b |
 | A8 | Kierunki mieszaczy A/B (otwieraj/zamykaj) | nagrać mieszacz CO1 przy zimnym/gorącym zasilaniu | A = `0x256 B0 0x04` gdy za zimno, B = `0x08` gdy za gorąco; impuls co 31 s | FLOW §7b (kierunki z emulacji) |
-| A9 | Kaskada – ścieżka zwrotna slave | jeśli dostępna kaskada: nagrać SDO `0x600+n` zapisy `0x3004:01` (0x55 / 0x07) i odpowiedzi `0x580+n`, TPDO 0x6F–0x71 | zapisy co 1 s; temperatura slave w `0x200A–0x200C`; licznik `0x351B` start (5678?) | FLOW §7c (6) [Ś], PROTOKOL §3 [N] `0x3004` |
-| A10 | Zmiana stopnia kaskady w dół | j.w., energia bufora > `0x3516` | stopień −1 po 60·`0x3518` s | FLOW §7c (6) |
+| A9 | Kaskada – ścieżka zwrotna slave | jeśli dostępna kaskada: nagrać SDO `0x600+n` zapisy `0x3004:01` (0x55 / 0x07) i odpowiedzi `0x580+n`, TPDO 0x6F–0x71 | zapisy co 1 s; temperatura slave w `0x200A–0x200C`; licznik `0x351B` start (5678?) | potwierdzenie FLOW §7c (5) na sprzęcie |
+| A10 | Zmiana stopnia kaskady w dół | j.w., energia bufora > `0x3516` | stopień −1 po 60·`0x3518` s, gdy także góra bufora > `0x2280` | potwierdzenie FLOW §7c (3) na sprzęcie |
 
 ## Faza B – odczyt aktywny przez magistralę (po A, tylko SDO *read*, tylko na kotle w stanie 0 lub przy zgodzie)
 
 | ID | Cel | Procedura | Kryterium | Zamyka |
 |---|---|---|---|---|
 | B1 | **Rozbieżność odczytu u8 przez SDO** (256+v vs 0..255) | odczytać SDO po kolei kilkanaście parametrów u8 (znanych z HA) i porównać z wartością rzeczywistą | wynik zgodny z HA → emulator ma błąd; niezgodny → cecha firmware | MACIERZ §5 |
-| B2 | Zawartość parametrów inicjalizowanych „5678” (liczniki 0x351B/0x351C itd.) | odczyt po zimnym starcie panelu | wartość inna niż 5678 → artefakt emulatora | FLOW §7c (3) [N] |
-| B3 | Parametry konfiguracji realnego kotła | pełny skan `0x2000–0x4FFF` odczytami SDO (jeśli adapter pozwala; **tylko czytanie**) | zgodność z `docs/kociol_real/` | weryfikacja zrzutu |
+| B2 | Zawartość parametrów inicjalizowanych „5678” (liczniki 0x351B/0x351C itd.) | odczyt po zimnym starcie panelu | wartość inna niż 5678 → artefakt emulatora | FLOW §7c (4) [N] |
+| B3 | Parametry konfiguracji realnego kotła | skan odczytami SDO parametrów z `parametry.csv`, **z pominięciem `0x3730–0x373B` (Wi-Fi) i `0x2170` (PIN)**; surowy log przed zapisem do repo sprawdzić pod kątem tych indeksów | zgodność z `docs/kociol_real/` | weryfikacja zrzutu |
 
 ## Faza C – stół z zamiennikiem (dopiero po A/B; bez oryginalnego panelu; kocioł w stanie 0 lub same moduły na stole)
 

@@ -19,6 +19,7 @@ Cel: zaprojektować nowy, nowoczesny interfejs dotykowy panelu kotła pelletoweg
 Ekran główny ⇄ MENU. MENU → Kocioł, Palnik, Ogrzewanie obwód 1 (2…4 gdy skonfigurowane), CWU, Bufor, Solary, Dodatkowy magazyn paliwa, Kaskada, Historia alarmów, Informacje o programie, Internet/Sieć. Z każdego ekranu: „dom” → ekran główny, „<” → poziom wyżej. Ekran główny: dotknięcie ilustracji kotła → PALNIK; kafel paliwa/zasobnika → Paliwo (uzupełnianie); kafel obwodu → OGRZEWANIE n; przycisk on/off kotła w dolnym pasku; ikona zębatki → ustawienia bieżącego ekranu. Pełne drzewo: `KATALOG_EKRANOW.md` (crawl).
 
 ## 4. Ekrany – opis widgetów i warunków
+Warunki widoczności pochodzą z emulacji oryginału. Lista widgetów łączy oryginał z propozycjami projektowymi; tylko wiersze 12 i 13 porównano ze zrzutami, więc obecność danego widgetu w oryginale sprawdzaj w `zasoby/ekrany/`.
 | # | Ekran | Widgety | Warunek widoczności |
 |---|---|---|---|
 | 1 | Główny | duża wartość temp. kotła (°C, z `Boiler temp`), napis stanu („Wyłączony”/„Praca”/„Alarm”) , ilustracja kotła, dzień tygodnia, harmonogram dobowy 0–24 h (czerwone pasy = grzanie), zegar, temp. zewn., zapas paliwa (kg), kafle obwodów, przycisk MENU, on/off | kafel CWU gdy `Hot water configuration`=1; kafle obwodów wg `Heating configuration` (1–4); temp. zewn. gdy czujnik skonfigurowany |
@@ -32,8 +33,8 @@ Ekran główny ⇄ MENU. MENU → Kocioł, Palnik, Ogrzewanie obwód 1 (2…4 gd
 | 9 | SOLARY | temp. kolektora, pompa solarna, status | `Solar configuration`=1 |
 | 10 | MAGAZYN PALIWA | poziom dodatkowego magazynu, tryb | `Additional fuel storage`=1 |
 | 11 | KASKADA | MASTER + SLAVE 1…3: stopień mocy, status | kaskada aktywna; liczba slave wg ustawienia |
-| 12 | HISTORIA ALARMÓW | lista (kod, opis, data/godz., aktywny/skasowany), przewijanie, „Kasuj” | zawsze |
-| 13 | INFO | wersja oprogramowania, numer seryjny, godziny pracy, zużycie paliwa | zawsze |
+| 12 | HISTORIA ALARMÓW | oryginał: lista + dwa przyciski przewijania (góra/dół). *Propozycja:* kod, opis, data/godz., znacznik aktywny/skasowany | zawsze |
+| 13 | INFO | oryginał: wersja programu, model kotła, producent sterownika, kod modułu pokojowego (**nie pokazywać w mockupach**) | zawsze |
 | 14 | INTERNET/SIEĆ | status połączenia, zdalne zmiany (on/off), stan chmury | dane logowania Wi‑Fi: nie wyświetlać w specyfikacji |
 | 15 | TEST WYJŚĆ (serwis) | siatka przełączników wyjść: dmuchawa, podajnik, pompy, zawory, zapalarka | tylko tryb serwisowy |
 | 16 | PROGRAM | siatka 7 dni × 24 h, tap = zmiana pasa, kopiuj dzień | z ekranów ogrzewania/kotła |

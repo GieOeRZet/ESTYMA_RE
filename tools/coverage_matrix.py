@@ -148,7 +148,7 @@ for p in allp:
     if r and not d: rd_nodesc.append(p)
     if d and not r: nr_desc.append(p)
 L += ['## 3. Parametry (655)', '',
-      '| | opisany w SPEC/PSEUDO/ALARMY/PROTOKOL | nieopisany tam |', '|---|---|---|',
+      '| | wymieniony w SPEC/PSEUDO/ALARMY/PROTOKOL (to nie dowód poprawności, zob. `auto/AUDYT_W.md`) | niewymieniony tam |', '|---|---|---|',
       f'| **czytany przez logikę** (statyka v2) | {cls[(True,True)]} (w tym {len(inst)} instancji o tej samej nazwie, np. CO2–CO4) | **{cls[(True,False)]}** (luka specyfikacji) |',
       f'| **nieczytany** w statyce | {cls[(False,True)]} (RO/wyjścia/CAN lub tablice poza trackerem) | {cls[(False,False)]} (głównie GUI, harmonogramy, Wi-Fi, liczniki – `PARAMETRY_MARTWE.md`) |', '',
       f'Dowolny dokument (także LOGIKA/MAPA/KONFIGURACJE) wymienia {len(ANY_PIDS & set(allp))} z 655 parametrów.', '',

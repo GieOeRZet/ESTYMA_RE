@@ -59,7 +59,7 @@ Nadal otwarte (kod nie rozstrzyga bez dalszej pracy):
 | # | Kwestia | Jak domknąć |
 |---|---|---|
 | C6 (**ZAMKNIĘTE r.90**: `0x08026430` = regulator lambda, zob. PSEUDOKOD, sekcja „Regulacja lambda”; warunek `[BO+0x1A4+0x22]` nadal [Ś]) | Źródło korekty chwilowej BO+0x156 (`0x08026430`, wołane w `0x080639E4`) i warunek `[BO+0x1A4+0x22] ∈ {0,1}` w `0x08063F24` | przeczytać `0x08026430` i konstruktor obiektu BO+0x1A4 |
-| C7 | Tekst 0x2151 vs rzeczywisty ruch rusztu na wejściu stanu 7 (czy `0x0806441E` sam sprawdza okno ciszy) | przeczytać `0x0806441E` |
+| C7 (**ZAMKNIĘTE r.93**) | Czy `0x0806441E` sam sprawdza okno ciszy | **Nie.** Funkcja sprawdza tylko pole trybu [+0xA] = 1 i żądanie [+6] ([W kod]). Wywołujący na wejściu stanu 7 sprawdza BO+0x285 = 0, BO+0xBE = 1 i BO+0xBA ≠ 0, też bez okna ciszy i `0x2151`. Przy `0x3003` ≠ 0 (kocioł użytkownika: 200) tego ruchu nie ma. |
 
 ## D. Sprawdzone, bez sprzeczności
 
@@ -71,3 +71,6 @@ Nadal otwarte (kod nie rozstrzyga bez dalszej pracy):
 
 ## Runda 92 – luki parametrów
 65 parametrów czytanych a nieopisanych dopisano w `PSEUDOKOD_STEROWNIKA.md` §17 (instancje obiegów CO, stany pomp/mieszaczy, kaskada, sterownik dmuchawy, przegląd/alarm 52, pamięć alarmów). Macierz: luk 0. **Pewność:** część wpisów to [Ś]/[N] (znaczenie pól kaskady, jednostka liczników, `0x3001`, `0x3120`, `0x3629`, `0x22D1`) – to „opisane”, nie „zweryfikowane”; do potwierdzenia ze sprzętem.
+
+## Runda 93 – korekta rundy 92
+Runda 92 oznaczyła część wpisów §17 jako [W] bez przeczytania kodu. Po sprawdzeniu poprawione: `0x216F` (mieszacz powrotu, nie CO1), `0x2164` (ważność prognozy, nie czujnik radiowy), `0x0005` (wygaszanie żądania, nie reset), `0x22D1`/`0x2214` (źródło 0 = kocioł, 1 = bufor, po restarcie), `0x3500`/`0x350B`/`0x3629` (wybór obiektów w konstruktorze), kaskada (warunek temperatury góry bufora, zachowanie liczników). Potwierdzone bez zmian: `0x300D`. „Luk 0” w macierzy oznacza tylko, że parametr jest **wymieniony**; dowody sprawdza `tools/re_auto.py` (`docs/auto/AUDYT_W.md`).

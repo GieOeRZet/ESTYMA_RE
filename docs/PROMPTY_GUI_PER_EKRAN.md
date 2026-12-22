@@ -83,13 +83,13 @@ Screen 'KASKADA': 4 stacked rows MASTER, SLAVE 1, SLAVE 2, SLAVE 3, each with bo
 ## 13_alarmy – HISTORIA ALARMÓW
 
 ```
-Screen 'HISTORIA ALARMÓW': scrollable list, each row: code, Polish description, date/time, active (red dot) or cleared (grey); 'Kasuj' button; empty-state 'Brak alarmów'.
+Screen 'HISTORIA ALARMÓW': scrollable list, each row: code, Polish description, date/time, active (red dot) or cleared (grey); two large scroll buttons (up / down) on the right; empty-state 'Brak alarmów'.
 ```
 
 ## 14_info – INFORMACJE O PROGRAMIE
 
 ```
-Info screen: key-value list - wersja oprogramowania, numer seryjny, godziny pracy, zużycie paliwa, status modułów. Placeholder values only.
+Info screen: key-value list - 'Wersja programu v2.213', 'Model kotła Bio Compact 10 kW', 'Sterownik Estyma'. No PIN or access codes.
 ```
 
 ## 15_internet – INTERNET
@@ -119,7 +119,7 @@ Modal over dimmed screen: parameter name, huge value '65 °C', -/+ round buttons
 ## 19_alarm – Baner alarmu
 
 ```
-Overlay banner over home screen: red pulsing bar 'ALARM 10: Brak płomienia' with 'Potwierdź' button; also warning (orange) variant.
+Overlay banner over home screen: red pulsing bar 'ALARM 51: Brak paliwa' with 'Potwierdź' button; also warning (orange) variant.
 ```
 
 ## 20_arkusz – Arkusz ikon i kolorów
