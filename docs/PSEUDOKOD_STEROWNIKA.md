@@ -22,7 +22,7 @@ Kolejność ma znaczenie tylko w tym sensie, że odbiorniki (CO/CWU/bufor) liczo
 
 | # | obiekty (funkcja tick) | rola |
 |---|---|---|
-| 1 | 0x0801D9EE, 0x0801DC6C, 0x0801DABA (test) | test zapalarki 0x2284; wywołanie wirtualne co 10 przebiegów [Ś] |
+| 1 | 0x0801D9EE, 0x0801DC6C | **brzęczyk** (PWM z TIM2; menedżer alarmów włącza przy `0x3506` ≠ 0 tryb 4 = krótkie sygnały bez przerwy albo 5 = sygnał co ok. 10 s); **heartbeat panelu** 0x704, bajt 05, co 10 przebiegów = 1 s [W kod, r.95; wcześniej błędnie „test zapalarki”] |
 | 2 | 0x08075630, 0x080756EE, 0x0807423C, 0x08064010 (×1) | **magazyn paliwa zewnętrzny** (silniki, czujniki, alarmy 150/151) |
 | 3 | 0x0807DE58 | dodatkowy magazyn paliwa 0x3525 |
 | 4 | 0x080281EC (obj 0x20021FA0) | **konfiguracja / autokonfiguracja** modułów (0x3501), resolver obecności podsystemów |
@@ -32,7 +32,7 @@ Kolejność ma znaczenie tylko w tym sensie, że odbiorniki (CO/CWU/bufor) liczo
 | 8 | 0x08073D38, 0x08073ECC ×2, 0x08073FD0 | moduł **lambda** (O2 0x371F, obecność 0x2123), przepływomierze 0x371A/0x371E |
 | 9 | 0x0801EBC4/0x0801ECB8/0x0801ED10/0x0801EDE0/0x0801EE60/0x0801EEC8/0x0801EF4E (ok. 60 obiektów) | **kanały wejść/wyjść modułów**: analogowe (filtr, przeliczenie NTC), cyfrowe, czujnik rezerwy 0x3607 (0x0801ED7E) |
 | 10 | 0x0801F06A ×5 | czujniki z licznikiem ważności (temp. pokojowe/radiowe) [Ś] |
-| 11 | 0x0801DABA ×61 | **timery programowe** (0xFFFF = wyłączony; liczą przy aktywnym warunku) |
+| 11 | 0x0801DABA ×61 | **wyjścia dwustanowe z trybem testu**: [+8] = 1 wymusza wyłączenie, 2 włączenie, 0 = wartość z logiki [+6]; test sam wygasa po [+0xE] przebiegach (0xFFFF = bez limitu); m.in. test zapalarki `0x2284` [W kod, r.95; wcześniej błędnie „timery programowe”] |
 | 12 | 0x0801F224 | dosyłanie wartości co 10 cykli |
 | 13 | **0x08068A68 kocioł** (`boiler_main_tick`, obj 0x20020ED4) + pompa kotła 0x0806967C + mieszacz powrotu 0x08069428 + **regulator mocy** 0x0806926C (obj 0x20020FEC) | §2, §4, §7 |
 | 14 | 0x080258D8 | wyjście dmuchawy z rampą |

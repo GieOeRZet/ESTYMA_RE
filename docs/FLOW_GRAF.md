@@ -54,8 +54,8 @@ flowchart LR
   nBufor["Bufor"]
   nWyjścia_dwustanowe -->|1| nBufor
   nWyjścia_dwustanowe -->|1| nCWU
-  nPodajniki_paliwo -->|1| nPalnik
   nBufor -->|1| nPalnik
+  nPodajniki_paliwo -->|1| nPalnik
   nBufor -->|1| nPodajniki_paliwo
   nAutokonfig_wyj_wykonawcze -->|1| nKocioł
   nCWU -->|1| nKocioł

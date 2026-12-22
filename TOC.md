@@ -73,7 +73,7 @@ Graf kodu i dekompilacji: `graphify-out/` (patrz „Graphify” na końcu).
 - [17. Uzupełnienia luk parametrów (runda 92)](docs/PSEUDOKOD_STEROWNIKA.md#17-uzupełnienia-luk-parametrów-runda-92)
 
 ### `docs/AUDYT_SPOJNOSCI.md`
-**audyt sprzeczności (r.89)**: rozstrzygnięcia, tezy obalone w LOGIKA, otwarte — 79 linii
+**audyt sprzeczności (r.89)**: rozstrzygnięcia, tezy obalone w LOGIKA, otwarte — 82 linii
 - [A. Sprzeczności rozstrzygnięte i poprawione w SPEC/PSEUDO](docs/AUDYT_SPOJNOSCI.md#a-sprzeczności-rozstrzygnięte-i-poprawione-w-specpseudo)
 - [B. Tezy obalone w LOGIKA (dziennik), nie korzystać](docs/AUDYT_SPOJNOSCI.md#b-tezy-obalone-w-logika-dziennik-nie-korzystać)
 - [C. Otwarte kwestie z pierwszego audytu – domknięte kodem (runda 89b)](docs/AUDYT_SPOJNOSCI.md#c-otwarte-kwestie-z-pierwszego-audytu--domknięte-kodem-runda-89b)
@@ -81,6 +81,7 @@ Graf kodu i dekompilacji: `graphify-out/` (patrz „Graphify” na końcu).
 - [Runda 92 – luki parametrów](docs/AUDYT_SPOJNOSCI.md#runda-92--luki-parametrów)
 - [Runda 93 – korekta rundy 92](docs/AUDYT_SPOJNOSCI.md#runda-93--korekta-rundy-92)
 - [Runda 94 – automat RE](docs/AUDYT_SPOJNOSCI.md#runda-94--automat-re)
+- [Runda 95 – domknięcie spisu funkcji](docs/AUDYT_SPOJNOSCI.md#runda-95--domknięcie-spisu-funkcji)
 
 ### `docs/ALARMY.md`
 alarmy: tabela zbiorcza 72 kodów (warunek, czas, kasowanie, reakcja, adres) — 172 linii
@@ -391,7 +392,7 @@ mapa obiektów systemu, planista, kolejność tików — 347 linii
 - [24. Klasyfikacja v4 + proba Ghidry i zrodel bibliotek (tools/klasyfikuj_v4.py)](docs/MAPA_SYSTEMU.md#24-klasyfikacja-v4--proba-ghidry-i-zrodel-bibliotek-toolsklasyfikuj_v4py)
 
 ### `docs/OPIS_FUNKCJI.md`
-opis ~150 funkcji z kolejki automatu (moduły CAN, palnik, CWU, EEPROM, SDO, panel, RTOS), runda 94 — 85 linii
+opis ok. 390 funkcji: logika, moduły CAN, konstruktory, EEPROM, SDO, sprzęt, GUI, RTOS (rundy 94–95) — 216 linii
 - [Wejścia modułów CAN](docs/OPIS_FUNKCJI.md#wejścia-modułów-can)
 - [Wyjścia modułów CAN](docs/OPIS_FUNKCJI.md#wyjścia-modułów-can)
 - [Palnik i kocioł](docs/OPIS_FUNKCJI.md#palnik-i-kocioł)
@@ -399,6 +400,12 @@ opis ~150 funkcji z kolejki automatu (moduły CAN, palnik, CWU, EEPROM, SDO, pan
 - [Parametry i pamięć nieulotna](docs/OPIS_FUNKCJI.md#parametry-i-pamięć-nieulotna)
 - [Panel i system](docs/OPIS_FUNKCJI.md#panel-i-system)
 - [Biblioteka GUI bez wpływu na logikę](docs/OPIS_FUNKCJI.md#biblioteka-gui-bez-wpływu-na-logikę)
+- [Konstruktory obiektów](docs/OPIS_FUNKCJI.md#konstruktory-obiektów)
+- [Parametry i modele kotłów](docs/OPIS_FUNKCJI.md#parametry-i-modele-kotłów)
+- [Moduły CAN: metody](docs/OPIS_FUNKCJI.md#moduły-can-metody)
+- [Uruchomienie sprzętu](docs/OPIS_FUNKCJI.md#uruchomienie-sprzętu)
+- [GUI i system](docs/OPIS_FUNKCJI.md#gui-i-system)
+- [To nie są funkcje](docs/OPIS_FUNKCJI.md#to-nie-są-funkcje)
 
 ### `docs/PARAMETRY.md`
 tabela 655 parametrów (PID, nazwa, typ, zakres, domyślna, RAM) — 663 linii
@@ -616,7 +623,7 @@ Sterowanie zdalne / zastąpienie panelu — specyfikacja dla ESP32 (z RE FW2213T
 - [4. Czego brakuje / ryzyka](docs/STEROWANIE_ZDALNE.md#4-czego-brakuje--ryzyka)
 
 ### `docs/auto/AUDYT_W.md`
-generowane: sprawdzenie wpisów [W] z kodem — 14 linii
+generowane: sprawdzenie wpisów [W] z kodem — 15 linii
 - [Potwierdzone ręcznie (automat ich nie widzi)](docs/auto/AUDYT_W.md#potwierdzone-ręcznie-automat-ich-nie-widzi)
 
 ### `docs/auto/KARTY_FUNKCJI.md`
@@ -1982,7 +1989,7 @@ Dla plików danych: **tworzy/czyta** = skrypty w `tools/`, **cytowany w** = doku
 | `MACIERZ_POKRYCIA.md` | macierz pokrycia RE: podsystemy × funkcje/parametry/alarmy, lista luk (generowana: `tools/coverage_matrix.py`) |  |  |
 | `MAPA_POL_OBIEKTOW.md` | mapa pól obiektów (BO+offset → parametr/znaczenie) |  |  |
 | `MAPA_SYSTEMU.md` | mapa obiektów systemu, planista, kolejność tików |  |  |
-| `OPIS_FUNKCJI.md` | opis ~150 funkcji z kolejki automatu (moduły CAN, palnik, CWU, EEPROM, SDO, panel, RTOS), runda 94 |  |  |
+| `OPIS_FUNKCJI.md` | opis ok. 390 funkcji: logika, moduły CAN, konstruktory, EEPROM, SDO, sprzęt, GUI, RTOS (rundy 94–95) |  |  |
 | `PARAMETRY.md` | tabela 655 parametrów (PID, nazwa, typ, zakres, domyślna, RAM) |  |  |
 | `PARAMETRY_KONFIGURACJE.md` | które parametry działają w jakiej konfiguracji (CO/CWU/bufor/solar/moduły) |  |  |
 | `PARAMETRY_MARTWE.md` | parametry czytane / nieczytane (hooki + analiza statyczna v2, r.88) |  |  |

@@ -1,10 +1,10 @@
 {
  "funkcje": 571,
- "opisane": 331,
- "opisane_B_%": 87,
+ "opisane": 571,
+ "opisane_B_%": 100,
  "luki_zywe": 0,
- "luki_tylko_start": 188,
- "luki_bez_uzycia": 52,
+ "luki_tylko_start": 0,
+ "luki_bez_uzycia": 0,
  "kanaly": 20,
  "zasieg_statyczny": 310,
  "wykonane": 235,
@@ -12,9 +12,11 @@
  "alarmy_z_miejscem": 27,
  "wyjscia_bez_logiki": [],
  "audyt_W": [
+  439,
   438,
-  438,
-  {}
+  {
+   "inna funkcja": 1
+  }
  ],
  "nierozwiazane_wywolania": 16
 }

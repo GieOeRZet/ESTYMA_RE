@@ -77,3 +77,6 @@ Runda 92 oznaczyła część wpisów §17 jako [W] bez przeczytania kodu. Po spr
 
 ## Runda 94 – automat RE
 `tools/dyn_cov.py` + `tools/re_auto.py`. Wykryte i poprawione: 507 funkcji ukrytych w bloku oznaczonym jako dane (magazyn paliwa, czyszczenie wymiennika), funkcje pocięte na tablicach skoków, brakujące adresy przy wpisach [W]. Wynik: 438/438 par [W]–parametr ma dostęp w kodzie (3 potwierdzone ręcznie), każde wyjście ma logikę. Audyt potwierdza **dostęp do parametru**, nie treść zdania. Kolejka żywych funkcji opisana w `OPIS_FUNKCJI.md`. Otwarte bez sprzętu: funkcje bez dowodu użycia (`auto/KOLEJKA.md`), znaczenie `0x373C..0x3746`.
+
+## Runda 95 – domknięcie spisu funkcji
+Opisane pozostałe 240 funkcji (start, sterowniki, GUI, stałe). Poprawione stare opisy planisty: `0x0801D9EE` = brzęczyk, `0x0801DC6C` = heartbeat panelu 0x704, `0x0801DABA` ×61 = wyjścia dwustanowe z trybem testu (nie timery). Nowe: watchdog ok. 8 s.

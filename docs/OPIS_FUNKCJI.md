@@ -83,3 +83,134 @@ Funkcje, które `tools/re_auto.py` wskazał jako żywe, a które nie miały opis
 
 ## Biblioteka GUI bez wpływu na logikę
 `0x080621D4` sortowanie krawędzi i `0x0806291A`, `0x080628A2` rysowanie odcinka (TouchGFX, wypełnianie kształtów) [Ś].
+
+# Część 2: kod startowy i funkcje bez dowodu użycia (runda 95)
+
+Osiągalne tylko przy starcie albo niewykonane w żadnym scenariuszu. [W kod], chyba że stoi inny znacznik. „Bez dowodu użycia” nie znaczy „martwe”: część wołają przerwania i GUI, których emulacja nie uruchamia.
+
+## Konstruktory obiektów
+Każdy obiekt cykliczny woła konstruktor bazowy `0x08024824`, który ustawia okres [+4] = 1 oraz licznik [+5] i dopisuje obiekt do listy planisty (`0x0802478C`). Funkcja cykliczna to pierwsza metoda tablicy; jej rola jest w PSEUDOKOD §0a.
+
+| Konstruktor | Ile obiektów (`0x080101AC`) | Licznik startowy | Tablica metod | Funkcja cykliczna |
+|---|---|---|---|---|
+| `0x0801D9AC` | 1 | 30 | `0x080A4424` | `0x0801D9EE` |
+| `0x0801DC44` | 1 | 1 | `0x080A4430` | `0x0801DC6C` |
+| `0x0801DC9C` | 1 | 1 | `0x080A1D2C` | `0x08075630` |
+| `0x0801DD2C` | 1 | 1 | `0x080A43B8` | `0x0807423C` |
+| `0x0801DD4C` | 1 | 1 | `0x080A43C4` | `0x0807DE58` |
+| `0x0801DD6C` | 1 | 30 | `0x080A4580` | `0x080281EC` |
+| `0x0801DD98` | 1 | 30 | `0x080A43DC` | `0x08024E6C` |
+| `0x0801DDC0` | 1 | 1 | `0x080A44F0` | `0x08020FCE` |
+| `0x0801DDE4` | 7 | 1 | `0x0808B810` | `0x0801DE44` |
+| `0x0801EAB8` | 1 | 1 | `0x080A44C0` | `0x08073D38` |
+| `0x0801EB04` | 2 | 1 | `0x080A43D0` | `0x08073ECC` |
+| `0x0801EB48` | 1 | 1 | `0x080A4598` | `0x08073FD0` |
+| `0x0801EB68` | 48 | 30 | `0x080A1BD8` | `0x0801EBC4` |
+| `0x0801EC90` | 16 | 30 | `0x080A43F4` | `0x0801ECB8` |
+| `0x0801ECE4` | 4 | 30 | `0x080A4448` | `0x0801ED10` |
+| `0x0801EDA8` | 2 | 30 | `0x080A3140` | `0x0801EDE0` |
+| `0x0801EE34` | 2 | 30 | `0x080A45C8` | `0x0801EE60` |
+| `0x0801EE9C` | 2 | 30 | `0x080A455C` | `0x0801EEC8` |
+| `0x0801EF04` | 1 | 1 | `0x080A31C0` | `0x0801EF4E` |
+| `0x0801EFE0` | 5 | 30 | `0x080A1C00` | `0x0801F06A` |
+| `0x0801F150` | 61 | 1 | `0x080A1CA0` | `0x0801DABA` |
+| `0x0801F1DC` | 1 | 1 | `0x080A1C78` | `0x0801F224` |
+| `0x0801F288` | 1 | 30 | `0x080A440C` | `0x08068A68` |
+| `0x0801F36C` | 1 | 1 | `0x080A43AC` | `0x08026384` |
+| `0x0801F848` | 1 | 254 | `0x080A443C` | `0x0801F868` |
+| `0x0801FD78` | 1 | 30 | `0x080A4574` | `0x08073798` |
+| `0x0801FD98` | 1 | 30 | `0x080A44B4` | `0x08071D38` |
+| `0x0801FDC8` | 1 | 1 | `0x080A45B0` | `0x0801DBD2` |
+| `0x0801FDE8` | 1 | 30 | `0x080A4418` | `0x080264F4` |
+| `0x0801FE10` | 1 | 30 | `0x080A44E4` | `0x0806EA62` |
+| `0x0801FE2C` | 1 | 30 | `0x080A1C14` | `0x08075D50` |
+| `0x0801FE50` | 1 | 30 | `0x080A44A8` | `0x08064104` |
+| `0x0801FE68` | 4 | 1 | `0x080A45A4` | `0x0801FEA4` |
+| `0x080203EC` | 1 | 30 | `0x080A4568` | `0x080729FC` |
+| `0x0802044C` | 1 | 1 | `0x080A446C` | `0x08072638` |
+| `0x08020468` | 1 | 1 | `0x080A4454` | `0x080204A4` |
+| `0x080208E8` | 2 | 1 | `0x080A1C3C` | `0x08020924` |
+| `0x08020974` | 1 | 1 | `0x080A1C28` | `0x080209BE` |
+| `0x08020ADC` | 1 | 1 | `0x080A1C64` | `0x08020B10` |
+| `0x08020B74` | 2 | 1 | `0x080A4484` | `0x08020B9C` |
+| `0x08020BD4` | 1 | 1 | `0x080A4478` | `0x08020BFC` |
+| `0x08024D9C` | wewnątrz innego obiektu | 30 | `0x080A44D8` | `0x080756EE` |
+| `0x08024E4C` | wewnątrz innego obiektu | 1 | `0x080A4538` | `0x080A58D6` |
+| `0x080257A0` | wewnątrz innego obiektu | 30 | `0x080A4508` | `0x0806967C` |
+| `0x080257B8` | wewnątrz innego obiektu | 30 | `0x080A44CC` | `0x08069428` |
+| `0x080257D8` | wewnątrz innego obiektu | 30 | `0x080A44FC` | `0x0806926C` |
+| `0x08025820` | wewnątrz innego obiektu | 1 | `0x080A4400` | `0x080258D8` |
+| `0x08028094` | wewnątrz innego obiektu | 1 | `0x080A449C` | `0x08064010` |
+| `0x080280C4` | wewnątrz innego obiektu | 1 | `0x080A3150` | `0x0806426C` |
+| `0x08028D94` | wewnątrz innego obiektu | 1 | `0x080A43A0` | `0x080280FC` |
+
+| Pozostałe | Co robi |
+|---|---|
+| `0x08010E34` | Skok do konstruktora głównego `0x08010E38` (łączy obiekty, wejścia i wyjścia). |
+| `0x08020418` | Kaskada: obiekt kotła slave (3 sztuki, dwie tablice metod: zapis zadanej i odbiór odpowiedzi). |
+| `0x0801FF44` | Serwer SDO: numer węzła panelu = 4. |
+| `0x080208C4`, `0x08027DCE`, `0x08027DD8`, `0x08027DE8`, `0x08027DF6`, `0x08028840` | operator new oraz wektor C++ (rozmiar, pojemność, kopiowanie, dopisanie, powiększenie ×1,5). |
+| `0x08024DB8` | Wywołanie konstruktorów statycznych z tablicy startowej. |
+| `0x0801EE7E`, `0x080264E0`, `0x0802578A`, `0x0802637C`, `0x0801F27C`, `0x08020FCC` | Zerowanie pól i metody puste. `0x080264E0`: wartości startowe odbiornika ciepła (zadana 7, ograniczenie 100). `0x0802578A`: dobieg pompy [min] → tiki (×600). |
+| `0x0802625C` | Współczynniki regulatora PID: A0 = P+I+D, A1 = −P−2D, A2 = D (postać przyrostowa jak w CMSIS); dwa ograniczenia wyjścia. |
+| `0x0802066C`, `0x08020690` | Statystyki palnika w RAM podtrzymywanym: gdy znacznik ≠ 0x154, wyczyść i ustaw znacznik; zawsze licznik startów +1. |
+
+## Parametry i modele kotłów
+| Funkcja | Co robi |
+|---|---|
+| `0x08011AE4`, `0x08011C00`, `0x0802143C` | Rejestracja parametru: numer, adres RAM, typ, granice, nazwa; tablica po 44 B na parametr. |
+| `0x0802417C`, `0x08024534` | Tablica 23 modeli kotłów: numer zestawu → wspólna lista granic, lista wartości modelu, nazwa. Lista: PRESETY_MODELI. |
+| `0x0802446C`, `0x080243DE`, `0x08024416`, `0x08021748`, `0x080217B4` | Start: dla zestawu z `0x0004` nadaje parametrom granice i wartości domyślne modelu. |
+| `0x08024494`, `0x0802443E` | Wgranie wartości modelu do parametrów (przywrócenie ustawień). |
+| `0x0802100C`, `0x0802113A`, `0x0802155A`, `0x080215BC` | Start: wyszukuje parametry poza granicami i wpisuje im wartość domyślną; `0x080215BC` wpisuje domyślne we wszystkich 660 pozycjach. |
+| `0x08021A1A` | Zerowanie pola pomocniczego parametru. |
+| `0x08024A70`, `0x08024C2E` | Emulacja EEPROM: sprawdzenie i naprawa stron przy starcie, formatowanie obu stron. |
+| `0x080732D4` | Liczba 4-cyfrowa wyliczana z identyfikatora procesora i argumentu. Nie analizowana dalej (temat kodów dostępu wyłączony). |
+
+## Moduły CAN: metody
+| Funkcja | Co robi |
+|---|---|
+| `0x0801E0D0`, `0x0801E11A` | Odczyt surowej wartości kanału (jak `0x0801E042`, inne typy modułu). |
+| `0x0801E1B6`, `0x0801E1C4` | Zamiana numeru wyjścia analogowego i cyfrowego na numer kanału modułu z dwoma wyjściami (0x20→0x24, 0/1→0x10/0x11). |
+| `0x0801EC6E`, `0x0801ED86`, `0x0801EE12` | Zapis wyjścia przez moduł, tylko gdy moduł istnieje i zgłasza obecność. |
+| `0x0801EEEE` | Odczyt wejścia bez znacznika statusu. |
+| `0x0801F042`, `0x0801F04E`, `0x0801F056` | Wartość / średnia czujnika radiowego; brak ważnych danych ([+0x2C] ≠ 0) → status 3. |
+| `0x0801F1CA`, `0x0801F958` | Wyszukanie modułu; lista obecnych węzłów (do 20) z nazwami dla GUI (`0x0801F9B2`). |
+| `0x0801F7B0`, `0x0801F83E` | Drugi automat palnika (nieużywany): przejście do rozpalania; adres elementu tablicy co 88 B. |
+| `0x0801D93A` | Układ list w GUI: przesuwa elementy za wskazanym i liczy największy wymiar [Ś]. |
+| `0x08020AD6`, `0x08020B6E`, `0x08020BCE`, `0x08026842` | Stała 42732, ustawienie flagi, getter, przekazanie wywołania. |
+| `0x08020B9C`, `0x08020B74` | Licznik impulsów: gdy odczyt wejścia wzrósł dokładnie o 1, zlicza zdarzenie. |
+| `0x08069256`, `0x0807399E` | Funkcje puste. `0x0806781E`: przełączenie zadania FreeRTOS, gdy argument = 0 [Ś]. |
+
+## Uruchomienie sprzętu
+| Funkcja | Co robi |
+|---|---|
+| `0x08074518` | SystemInit: zegary. |
+| `0x0806FD78` | Inicjalizacja płytki: SDRAM, dotyk, SPI, liczniki PWM, zegar RTC, CAN 125 kbit/s, ADC (kanał 18), na końcu **watchdog IWDG**: dzielnik 64, licznik 4000 = ok. 8 s przy 32 kHz. |
+| `0x080702CC` | Zewnętrzna pamięć SDRAM: czasy i tryb FMC. |
+| `0x08070A60`, `0x08027E94`, `0x08028D24`, `0x08028D52` | PWM trzech wyjść (LED) i podświetlenia: wyprowadzenia, okres, start. `0x08027E28` i skok `0x08024850`: TIM2 dla brzęczyka. |
+| `0x08070AFC` | RTC: podtrzymanie, źródło zegara, dzielniki 128 × 256; po pierwszym starcie znacznik 0x32F2 w rejestrze zapasowym. |
+| `0x08070CB0`, `0x08070CCA`, `0x08070D26` | ADC: reset, konfiguracja, włączenie. |
+| `0x08071584`, `0x08071662`, `0x08071714`, `0x08071734`, `0x080717DC` | CAN: inicjalizacja, filtry, wartości domyślne, wysłanie, odbiór (biblioteka ST). |
+| `0x08067D70`, `0x08067DE2`, `0x08067DE6`, `0x08067DEA`, `0x08067DF4` | GPIO: konfiguracja, ustaw, wyzeruj, zapis bitu, funkcja alternatywna (biblioteka ST). |
+| `0x08070960`, `0x080712BC`, `0x080712D0`, `0x0807144A`, `0x08071454` | Przerwanie DMA czytania zewnętrznej pamięci przez SPI5: kolejne porcje po 65535 elementów (do 32) prosto do SDRAM, potem zwolnienie układu [Ś: że to grafika]. |
+| `0x08072EE8`, `0x0807318A` | Stan startowy LED i wybudzenie podświetlenia (dotyk → pełna jasność). |
+
+## GUI i system
+| Funkcja | Co robi |
+|---|---|
+| `0x0806FB68`, `0x0806FD2A`, `0x0806FF78`, `0x0806FFBC`, `0x0806FFBE`, `0x0806FFC8`, `0x0807024C`, `0x08070FD4`, `0x08071014`, `0x08071020`, `0x08071874`, `0x08071896`, `0x08071898`, `0x080718A0`, `0x08071930`, `0x08071942` | Start TouchGFX: ekran 480 × 272, bufory w SDRAM (0xC0000000), 16 bitów na piksel, obiekty ekranu i dotyku. |
+| `0x08070174` | Rysowanie czcionek i bitmap przez DMA2D. |
+| `0x08064444`, `0x0806444A` | Tablica bitmap i ich liczba (188). |
+| `0x080666EE`, `0x08066896`, `0x08066A04`, `0x08066A3A`, `0x08066A48`, `0x08066EA2`, `0x08066EEC`, `0x08066F8C`, `0x08066FD2`, `0x08066FD4`, `0x0807499A`, `0x080749EA` | Warstwa sprzętowa TouchGFX: przełączanie buforów ekranu, semafor bufora, sygnał odświeżenia, przerwania LTDC i DMA2D. |
+| `0x08061518`, `0x080617FE`, `0x08061E78`, `0x08062674` | Widok GUI: dodanie elementów na ekran i sprzątanie. |
+| `0x08061C68`, `0x08061C98`, `0x08061D58`, `0x08061D88`, `0x08061DB8`, `0x08061E18`, `0x08061E48` | Wybór bitmapy 91–94 wg wariantu 0–3; 94 to ikona użytkownika w pasku, więc zapewne poziom dostępu [Ś]. |
+| `0x0806212E`, `0x0806216A`, `0x080623D4`, `0x080628D2`, `0x08062A86` | Wypełnianie kształtów z wygładzaniem (TouchGFX). `0x080670A4`: krok interpolacji rysowania odcinka [Ś]. |
+| `0x0802789A`, `0x080268BA`, `0x08066ACE` | free, przerwanie programu (abort), pętla bez końca po braku pamięci (kończy ją watchdog [Ś]). |
+| `0x08029106`, `0x08029120`, `0x08029194`, `0x080291BC`, `0x080291C0`, `0x0802926E`, `0x0802927A`, `0x080292EC`, `0x080293B4`, `0x080293B6`, `0x080293C4`, `0x080293EC`, `0x08029442`, `0x0802944E`, `0x08029462`, `0x080290C4`, `0x080290E4`, `0x080290FC` | Obsługa błędów C++ (wyjątek „za długi wektor”, napisy) [Ś]. |
+| `0x080287D4`, `0x080671A4`, `0x0806732A`, `0x080673B4`, `0x08067630`, `0x0806785A`, `0x08067CAA`, `0x08067CB0`, `0x08067E1C`, `0x08067ECC`, `0x08067F08`, `0x08068088`, `0x080680A2` | memset oraz FreeRTOS: kolejki, tworzenie zadań, start planisty, dziedziczenie priorytetu, sterta 20 kB (0x4E18), listy [Ś nazwy]. |
+
+## To nie są funkcje
+Stałe i adresy za kodem, które Ghidra wzięła za instrukcje: `0x08011AD2`, `0x08011C28`, `0x0806367A`, `0x08063F6C`, `0x08066FD6` (napisy), `0x08067D48`, `0x080697A0`, `0x08070228`, `0x080702B4`, `0x0807372C`, `0x08073CA6`.
+
+Krótkie metody złożone razem przez Ghidrę: `0x0801D9CE` (brzęczyk: polecenie 4, 5 lub 0 zeruje licznik podtrzymania danego trybu [+0xC], [+0xD], [+0xE]; tryb gaśnie po 10 przebiegach bez polecenia), `0x08074372` (magazyn: ustaw żądanie [+7]; zeruj żądanie i zegar).

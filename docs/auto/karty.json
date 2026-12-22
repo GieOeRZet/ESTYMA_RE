@@ -2,7 +2,8 @@
 "0x80101ac": {
 "rozmiar": 3132,
 "opisana": [
-"LOGIKA_PALNIKA"
+"LOGIKA_PALNIKA",
+"OPIS_FUNKCJI"
 ],
 "statycznie": false,
 "scenariusze": [],
@@ -16,7 +17,9 @@
 },
 "0x8010e34": {
 "rozmiar": 4,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -31,6 +34,7 @@
 "rozmiar": 2942,
 "opisana": [
 "MAPA_SYSTEMU",
+"OPIS_FUNKCJI",
 "PSEUDOKOD_STEROWNIKA"
 ],
 "statycznie": false,
@@ -94,7 +98,9 @@
 },
 "0x8011ad2": {
 "rozmiar": 18,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -107,7 +113,9 @@
 },
 "0x8011ae4": {
 "rozmiar": 284,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -120,7 +128,9 @@
 },
 "0x8011c00": {
 "rozmiar": 40,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -133,7 +143,9 @@
 },
 "0x8011c28": {
 "rozmiar": 192,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -196,7 +208,9 @@
 },
 "0x801d93a": {
 "rozmiar": 114,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -209,7 +223,9 @@
 },
 "0x801d9ac": {
 "rozmiar": 34,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -222,7 +238,9 @@
 },
 "0x801d9ce": {
 "rozmiar": 32,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -236,6 +254,8 @@
 "0x801d9ee": {
 "rozmiar": 204,
 "opisana": [
+"AUDYT_SPOJNOSCI",
+"OPIS_FUNKCJI",
 "PSEUDOKOD_STEROWNIKA"
 ],
 "statycznie": true,
@@ -270,7 +290,9 @@
 "0x801daba": {
 "rozmiar": 78,
 "opisana": [
+"AUDYT_SPOJNOSCI",
 "LOGIKA_PALNIKA",
+"OPIS_FUNKCJI",
 "PSEUDOKOD_STEROWNIKA"
 ],
 "statycznie": true,
@@ -412,6 +434,7 @@
 "0x801dbd2": {
 "rozmiar": 62,
 "opisana": [
+"OPIS_FUNKCJI",
 "PSEUDOKOD_STEROWNIKA"
 ],
 "statycznie": true,
@@ -448,7 +471,9 @@
 },
 "0x801dc44": {
 "rozmiar": 40,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -462,6 +487,8 @@
 "0x801dc6c": {
 "rozmiar": 38,
 "opisana": [
+"AUDYT_SPOJNOSCI",
+"OPIS_FUNKCJI",
 "PSEUDOKOD_STEROWNIKA"
 ],
 "statycznie": true,
@@ -495,7 +522,9 @@
 },
 "0x801dc9c": {
 "rozmiar": 48,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -527,7 +556,9 @@
 },
 "0x801dd2c": {
 "rozmiar": 26,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -540,7 +571,9 @@
 },
 "0x801dd4c": {
 "rozmiar": 28,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -553,7 +586,9 @@
 },
 "0x801dd6c": {
 "rozmiar": 38,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -566,7 +601,9 @@
 },
 "0x801dd98": {
 "rozmiar": 36,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -579,7 +616,9 @@
 },
 "0x801ddc0": {
 "rozmiar": 32,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -592,7 +631,9 @@
 },
 "0x801dde4": {
 "rozmiar": 96,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -607,6 +648,7 @@
 "rozmiar": 288,
 "opisana": [
 "ALARMY",
+"OPIS_FUNKCJI",
 "PSEUDOKOD_STEROWNIKA"
 ],
 "statycznie": true,
@@ -847,7 +889,9 @@
 },
 "0x801e0d0": {
 "rozmiar": 74,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -860,7 +904,9 @@
 },
 "0x801e11a": {
 "rozmiar": 56,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -950,7 +996,9 @@
 },
 "0x801e1b6": {
 "rozmiar": 14,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -963,7 +1011,9 @@
 },
 "0x801e1c4": {
 "rozmiar": 22,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -1428,7 +1478,9 @@
 },
 "0x801eab8": {
 "rozmiar": 68,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -1441,7 +1493,9 @@
 },
 "0x801eb04": {
 "rozmiar": 58,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -1454,7 +1508,9 @@
 },
 "0x801eb48": {
 "rozmiar": 26,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -1467,7 +1523,9 @@
 },
 "0x801eb68": {
 "rozmiar": 48,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -1601,6 +1659,7 @@
 "0x801ebc4": {
 "rozmiar": 170,
 "opisana": [
+"OPIS_FUNKCJI",
 "PSEUDOKOD_STEROWNIKA"
 ],
 "statycznie": true,
@@ -1680,7 +1739,9 @@
 },
 "0x801ec6e": {
 "rozmiar": 34,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -1693,7 +1754,9 @@
 },
 "0x801ec90": {
 "rozmiar": 30,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -1707,6 +1770,7 @@
 "0x801ecb8": {
 "rozmiar": 44,
 "opisana": [
+"OPIS_FUNKCJI",
 "PSEUDOKOD_STEROWNIKA"
 ],
 "statycznie": true,
@@ -1756,7 +1820,9 @@
 },
 "0x801ece4": {
 "rozmiar": 38,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -1770,6 +1836,7 @@
 "0x801ed10": {
 "rozmiar": 110,
 "opisana": [
+"OPIS_FUNKCJI",
 "PSEUDOKOD_STEROWNIKA"
 ],
 "statycznie": true,
@@ -1807,7 +1874,9 @@
 },
 "0x801ed86": {
 "rozmiar": 34,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -1820,7 +1889,9 @@
 },
 "0x801eda8": {
 "rozmiar": 30,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -1870,6 +1941,7 @@
 "0x801ede0": {
 "rozmiar": 50,
 "opisana": [
+"OPIS_FUNKCJI",
 "PSEUDOKOD_STEROWNIKA"
 ],
 "statycznie": true,
@@ -1905,7 +1977,9 @@
 },
 "0x801ee12": {
 "rozmiar": 34,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -1918,7 +1992,9 @@
 },
 "0x801ee34": {
 "rozmiar": 34,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -1932,6 +2008,7 @@
 "0x801ee60": {
 "rozmiar": 30,
 "opisana": [
+"OPIS_FUNKCJI",
 "PSEUDOKOD_STEROWNIKA"
 ],
 "statycznie": true,
@@ -1966,7 +2043,9 @@
 },
 "0x801ee7e": {
 "rozmiar": 30,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -1979,7 +2058,9 @@
 },
 "0x801ee9c": {
 "rozmiar": 34,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -1993,6 +2074,7 @@
 "0x801eec8": {
 "rozmiar": 38,
 "opisana": [
+"OPIS_FUNKCJI",
 "PSEUDOKOD_STEROWNIKA"
 ],
 "statycznie": true,
@@ -2027,7 +2109,9 @@
 },
 "0x801eeee": {
 "rozmiar": 22,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -2040,7 +2124,9 @@
 },
 "0x801ef04": {
 "rozmiar": 58,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -2090,6 +2176,7 @@
 "0x801ef4e": {
 "rozmiar": 132,
 "opisana": [
+"OPIS_FUNKCJI",
 "PSEUDOKOD_STEROWNIKA"
 ],
 "statycznie": true,
@@ -2124,7 +2211,9 @@
 },
 "0x801efe0": {
 "rozmiar": 98,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -2137,7 +2226,9 @@
 },
 "0x801f042": {
 "rozmiar": 12,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -2150,7 +2241,9 @@
 },
 "0x801f04e": {
 "rozmiar": 8,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -2163,7 +2256,9 @@
 },
 "0x801f056": {
 "rozmiar": 20,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -2177,6 +2272,7 @@
 "0x801f06a": {
 "rozmiar": 84,
 "opisana": [
+"OPIS_FUNKCJI",
 "PSEUDOKOD_STEROWNIKA"
 ],
 "statycznie": true,
@@ -2287,7 +2383,9 @@
 },
 "0x801f150": {
 "rozmiar": 42,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -2464,7 +2562,9 @@
 },
 "0x801f1ca": {
 "rozmiar": 18,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -2477,7 +2577,9 @@
 },
 "0x801f1dc": {
 "rozmiar": 64,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -2491,6 +2593,7 @@
 "0x801f224": {
 "rozmiar": 34,
 "opisana": [
+"OPIS_FUNKCJI",
 "PROTOKOL_CAN",
 "PSEUDOKOD_STEROWNIKA"
 ],
@@ -2561,7 +2664,9 @@
 },
 "0x801f27c": {
 "rozmiar": 2,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -2574,7 +2679,9 @@
 },
 "0x801f288": {
 "rozmiar": 126,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -2602,7 +2709,9 @@
 },
 "0x801f36c": {
 "rozmiar": 96,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -2798,7 +2907,9 @@
 },
 "0x801f7b0": {
 "rozmiar": 14,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -2868,7 +2979,9 @@
 },
 "0x801f83e": {
 "rozmiar": 10,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -2881,7 +2994,9 @@
 },
 "0x801f848": {
 "rozmiar": 28,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -2995,7 +3110,9 @@
 },
 "0x801f958": {
 "rozmiar": 90,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -3024,7 +3141,9 @@
 },
 "0x801fd78": {
 "rozmiar": 26,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -3037,7 +3156,9 @@
 },
 "0x801fd98": {
 "rozmiar": 42,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -3050,7 +3171,9 @@
 },
 "0x801fdc8": {
 "rozmiar": 26,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -3063,7 +3186,9 @@
 },
 "0x801fde8": {
 "rozmiar": 36,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -3076,7 +3201,9 @@
 },
 "0x801fe10": {
 "rozmiar": 22,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -3089,7 +3216,9 @@
 },
 "0x801fe2c": {
 "rozmiar": 26,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -3102,7 +3231,9 @@
 },
 "0x801fe50": {
 "rozmiar": 18,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -3115,7 +3246,9 @@
 },
 "0x801fe68": {
 "rozmiar": 60,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -3129,6 +3262,7 @@
 "0x801fea4": {
 "rozmiar": 16,
 "opisana": [
+"OPIS_FUNKCJI",
 "PSEUDOKOD_STEROWNIKA"
 ],
 "statycznie": true,
@@ -3253,7 +3387,9 @@
 },
 "0x801ff44": {
 "rozmiar": 12,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -3360,7 +3496,9 @@
 },
 "0x80203ec": {
 "rozmiar": 40,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -3373,7 +3511,9 @@
 },
 "0x8020418": {
 "rozmiar": 48,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -3386,7 +3526,9 @@
 },
 "0x802044c": {
 "rozmiar": 22,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -3399,7 +3541,9 @@
 },
 "0x8020468": {
 "rozmiar": 60,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -3414,6 +3558,7 @@
 "rozmiar": 128,
 "opisana": [
 "LOGIKA_PALNIKA",
+"OPIS_FUNKCJI",
 "PSEUDOKOD_STEROWNIKA"
 ],
 "statycznie": true,
@@ -3606,7 +3751,9 @@
 },
 "0x802066c": {
 "rozmiar": 36,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -3619,7 +3766,9 @@
 },
 "0x8020690": {
 "rozmiar": 122,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -3773,7 +3922,9 @@
 },
 "0x80208c4": {
 "rozmiar": 32,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -3786,7 +3937,9 @@
 },
 "0x80208e8": {
 "rozmiar": 50,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -3801,6 +3954,7 @@
 "rozmiar": 66,
 "opisana": [
 "LOGIKA_PALNIKA",
+"OPIS_FUNKCJI",
 "PSEUDOKOD_STEROWNIKA",
 "SPECYFIKACJA_ZAMIENNIKA"
 ],
@@ -3876,7 +4030,9 @@
 },
 "0x8020974": {
 "rozmiar": 74,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -3891,6 +4047,7 @@
 "rozmiar": 120,
 "opisana": [
 "LOGIKA_PALNIKA",
+"OPIS_FUNKCJI",
 "PSEUDOKOD_STEROWNIKA"
 ],
 "statycznie": true,
@@ -4010,7 +4167,9 @@
 },
 "0x8020ad6": {
 "rozmiar": 6,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -4023,7 +4182,9 @@
 },
 "0x8020adc": {
 "rozmiar": 42,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -4037,6 +4198,7 @@
 "0x8020b10": {
 "rozmiar": 90,
 "opisana": [
+"OPIS_FUNKCJI",
 "PSEUDOKOD_STEROWNIKA"
 ],
 "statycznie": true,
@@ -4093,7 +4255,9 @@
 },
 "0x8020b6e": {
 "rozmiar": 6,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -4106,7 +4270,9 @@
 },
 "0x8020b74": {
 "rozmiar": 34,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -4119,7 +4285,9 @@
 },
 "0x8020b9c": {
 "rozmiar": 50,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -4132,7 +4300,9 @@
 },
 "0x8020bce": {
 "rozmiar": 6,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -4145,7 +4315,9 @@
 },
 "0x8020bd4": {
 "rozmiar": 40,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -4159,6 +4331,7 @@
 "0x8020bfc": {
 "rozmiar": 162,
 "opisana": [
+"OPIS_FUNKCJI",
 "PSEUDOKOD_STEROWNIKA"
 ],
 "statycznie": true,
@@ -4683,7 +4856,9 @@
 },
 "0x8020fcc": {
 "rozmiar": 2,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -4697,6 +4872,7 @@
 "0x8020fce": {
 "rozmiar": 62,
 "opisana": [
+"OPIS_FUNKCJI",
 "PSEUDOKOD_STEROWNIKA"
 ],
 "statycznie": true,
@@ -4732,7 +4908,9 @@
 },
 "0x802100c": {
 "rozmiar": 302,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -4745,7 +4923,9 @@
 },
 "0x802113a": {
 "rozmiar": 66,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -4870,7 +5050,9 @@
 },
 "0x802143c": {
 "rozmiar": 286,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -4883,7 +5065,9 @@
 },
 "0x802155a": {
 "rozmiar": 98,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -4896,7 +5080,9 @@
 },
 "0x80215bc": {
 "rozmiar": 58,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -4951,7 +5137,9 @@
 },
 "0x8021748": {
 "rozmiar": 108,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -4964,7 +5152,9 @@
 },
 "0x80217b4": {
 "rozmiar": 94,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -5004,7 +5194,9 @@
 },
 "0x8021a1a": {
 "rozmiar": 6,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -5032,7 +5224,9 @@
 },
 "0x802417c": {
 "rozmiar": 610,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -5045,7 +5239,9 @@
 },
 "0x80243de": {
 "rozmiar": 56,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -5058,7 +5254,9 @@
 },
 "0x8024416": {
 "rozmiar": 40,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -5071,7 +5269,9 @@
 },
 "0x802443e": {
 "rozmiar": 46,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -5084,7 +5284,9 @@
 },
 "0x802446c": {
 "rozmiar": 40,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -5097,7 +5299,9 @@
 },
 "0x8024494": {
 "rozmiar": 32,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -5110,7 +5314,9 @@
 },
 "0x8024534": {
 "rozmiar": 12,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -5243,7 +5449,9 @@
 },
 "0x802478c": {
 "rozmiar": 60,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -5291,7 +5499,9 @@
 },
 "0x8024824": {
 "rozmiar": 36,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -5304,7 +5514,9 @@
 },
 "0x8024850": {
 "rozmiar": 4,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -5317,7 +5529,9 @@
 },
 "0x8024a70": {
 "rozmiar": 330,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -5398,7 +5612,9 @@
 },
 "0x8024c2e": {
 "rozmiar": 42,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -5469,7 +5685,9 @@
 },
 "0x8024d9c": {
 "rozmiar": 22,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -5482,7 +5700,9 @@
 },
 "0x8024db8": {
 "rozmiar": 24,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -5512,7 +5732,9 @@
 },
 "0x8024e4c": {
 "rozmiar": 26,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -5528,6 +5750,7 @@
 "opisana": [
 "LOGIKA_PALNIKA",
 "MAPA_SYSTEMU",
+"OPIS_FUNKCJI",
 "PSEUDOKOD_STEROWNIKA"
 ],
 "statycznie": true,
@@ -6258,7 +6481,9 @@
 },
 "0x802578a": {
 "rozmiar": 22,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -6271,7 +6496,9 @@
 },
 "0x80257a0": {
 "rozmiar": 18,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -6284,7 +6511,9 @@
 },
 "0x80257b8": {
 "rozmiar": 28,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -6297,7 +6526,9 @@
 },
 "0x80257d8": {
 "rozmiar": 60,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -6310,7 +6541,9 @@
 },
 "0x8025820": {
 "rozmiar": 64,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -6360,6 +6593,7 @@
 "opisana": [
 "ANALIZA_FUNKCJI",
 "LOGIKA_PALNIKA",
+"OPIS_FUNKCJI",
 "PROTOKOL_CAN",
 "PSEUDOKOD_STEROWNIKA"
 ],
@@ -6494,7 +6728,9 @@
 },
 "0x802625c": {
 "rozmiar": 90,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -6598,7 +6834,9 @@
 },
 "0x802637c": {
 "rozmiar": 2,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -6612,6 +6850,7 @@
 "0x8026384": {
 "rozmiar": 116,
 "opisana": [
+"OPIS_FUNKCJI",
 "PSEUDOKOD_STEROWNIKA"
 ],
 "statycznie": true,
@@ -6780,7 +7019,9 @@
 },
 "0x80264e0": {
 "rozmiar": 20,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -6797,6 +7038,7 @@
 "ANALIZA_FUNKCJI",
 "LOGIKA_PALNIKA",
 "MAPA_SYSTEMU",
+"OPIS_FUNKCJI",
 "PSEUDOKOD_STEROWNIKA"
 ],
 "statycznie": true,
@@ -7001,7 +7243,9 @@
 },
 "0x8026842": {
 "rozmiar": 6,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -7041,7 +7285,9 @@
 },
 "0x80268ba": {
 "rozmiar": 4,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -7138,7 +7384,9 @@
 },
 "0x802789a": {
 "rozmiar": 1302,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -7189,7 +7437,9 @@
 },
 "0x8027dce": {
 "rozmiar": 10,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -7202,7 +7452,9 @@
 },
 "0x8027dd8": {
 "rozmiar": 16,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -7215,7 +7467,9 @@
 },
 "0x8027de8": {
 "rozmiar": 14,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -7228,7 +7482,9 @@
 },
 "0x8027df6": {
 "rozmiar": 44,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -7241,7 +7497,9 @@
 },
 "0x8027e28": {
 "rozmiar": 102,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -7254,7 +7512,9 @@
 },
 "0x8027e94": {
 "rozmiar": 86,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -7339,7 +7599,9 @@
 },
 "0x8028094": {
 "rozmiar": 18,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -7352,7 +7614,9 @@
 },
 "0x80280c4": {
 "rozmiar": 46,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -7366,6 +7630,7 @@
 "0x80280fc": {
 "rozmiar": 52,
 "opisana": [
+"OPIS_FUNKCJI",
 "PSEUDOKOD_STEROWNIKA"
 ],
 "statycznie": true,
@@ -7673,6 +7938,7 @@
 "rozmiar": 184,
 "opisana": [
 "LOGIKA_PALNIKA",
+"OPIS_FUNKCJI",
 "PSEUDOKOD_STEROWNIKA"
 ],
 "statycznie": true,
@@ -8043,7 +8309,9 @@
 },
 "0x80287d4": {
 "rozmiar": 8,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -8097,7 +8365,9 @@
 },
 "0x8028840": {
 "rozmiar": 318,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -8110,7 +8380,9 @@
 },
 "0x8028d24": {
 "rozmiar": 14,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -8189,7 +8461,9 @@
 },
 "0x8028d52": {
 "rozmiar": 22,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -8202,7 +8476,9 @@
 },
 "0x8028d94": {
 "rozmiar": 26,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -8233,7 +8509,9 @@
 },
 "0x80290c4": {
 "rozmiar": 32,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -8246,7 +8524,9 @@
 },
 "0x80290e4": {
 "rozmiar": 24,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -8259,7 +8539,9 @@
 },
 "0x80290fc": {
 "rozmiar": 10,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -8272,7 +8554,9 @@
 },
 "0x8029106": {
 "rozmiar": 2,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -8285,7 +8569,9 @@
 },
 "0x8029120": {
 "rozmiar": 116,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -8298,7 +8584,9 @@
 },
 "0x8029194": {
 "rozmiar": 30,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -8311,7 +8599,9 @@
 },
 "0x80291bc": {
 "rozmiar": 4,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -8324,7 +8614,9 @@
 },
 "0x80291c0": {
 "rozmiar": 118,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -8337,7 +8629,9 @@
 },
 "0x802926e": {
 "rozmiar": 12,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -8350,7 +8644,9 @@
 },
 "0x802927a": {
 "rozmiar": 114,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -8363,7 +8659,9 @@
 },
 "0x80292ec": {
 "rozmiar": 194,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -8376,7 +8674,9 @@
 },
 "0x80293b4": {
 "rozmiar": 2,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -8389,7 +8689,9 @@
 },
 "0x80293b6": {
 "rozmiar": 6,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -8402,7 +8704,9 @@
 },
 "0x80293c4": {
 "rozmiar": 32,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -8415,7 +8719,9 @@
 },
 "0x80293ec": {
 "rozmiar": 86,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -8428,7 +8734,9 @@
 },
 "0x8029442": {
 "rozmiar": 12,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -8441,7 +8749,9 @@
 },
 "0x802944e": {
 "rozmiar": 20,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -8454,7 +8764,9 @@
 },
 "0x8029462": {
 "rozmiar": 46,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -8467,7 +8779,9 @@
 },
 "0x8061518": {
 "rozmiar": 130,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -8480,7 +8794,9 @@
 },
 "0x80617fe": {
 "rozmiar": 38,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -8493,7 +8809,9 @@
 },
 "0x8061c68": {
 "rozmiar": 38,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -8506,7 +8824,9 @@
 },
 "0x8061c98": {
 "rozmiar": 38,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -8519,7 +8839,9 @@
 },
 "0x8061d58": {
 "rozmiar": 38,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -8532,7 +8854,9 @@
 },
 "0x8061d88": {
 "rozmiar": 38,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -8545,7 +8869,9 @@
 },
 "0x8061db8": {
 "rozmiar": 38,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -8558,7 +8884,9 @@
 },
 "0x8061e18": {
 "rozmiar": 38,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -8571,7 +8899,9 @@
 },
 "0x8061e48": {
 "rozmiar": 38,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -8584,7 +8914,9 @@
 },
 "0x8061e78": {
 "rozmiar": 10,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -8612,7 +8944,9 @@
 },
 "0x806212e": {
 "rozmiar": 60,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -8625,7 +8959,9 @@
 },
 "0x806216a": {
 "rozmiar": 106,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -8653,7 +8989,9 @@
 },
 "0x80623d4": {
 "rozmiar": 70,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -8666,7 +9004,9 @@
 },
 "0x8062674": {
 "rozmiar": 2,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -8694,7 +9034,9 @@
 },
 "0x80628d2": {
 "rozmiar": 72,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -8722,7 +9064,9 @@
 },
 "0x8062a86": {
 "rozmiar": 134,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -9274,7 +9618,9 @@
 },
 "0x806367a": {
 "rozmiar": 22,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -9885,7 +10231,9 @@
 },
 "0x8063f6c": {
 "rozmiar": 28,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -10011,6 +10359,7 @@
 "rozmiar": 66,
 "opisana": [
 "ALARMY",
+"OPIS_FUNKCJI",
 "PSEUDOKOD_STEROWNIKA"
 ],
 "statycznie": true,
@@ -10230,6 +10579,7 @@
 "rozmiar": 434,
 "opisana": [
 "LOGIKA_PALNIKA",
+"OPIS_FUNKCJI",
 "PSEUDOKOD_STEROWNIKA",
 "SPECYFIKACJA_ZAMIENNIKA"
 ],
@@ -10298,7 +10648,9 @@
 },
 "0x8064444": {
 "rozmiar": 6,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -10311,7 +10663,9 @@
 },
 "0x806444a": {
 "rozmiar": 4,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -10324,7 +10678,9 @@
 },
 "0x80666ee": {
 "rozmiar": 12,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -10337,7 +10693,9 @@
 },
 "0x8066896": {
 "rozmiar": 44,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -10350,7 +10708,9 @@
 },
 "0x8066a04": {
 "rozmiar": 42,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -10363,7 +10723,9 @@
 },
 "0x8066a3a": {
 "rozmiar": 14,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -10376,7 +10738,9 @@
 },
 "0x8066a48": {
 "rozmiar": 14,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -10389,7 +10753,9 @@
 },
 "0x8066ace": {
 "rozmiar": 2,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -10402,7 +10768,9 @@
 },
 "0x8066ea2": {
 "rozmiar": 62,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -10415,7 +10783,9 @@
 },
 "0x8066eec": {
 "rozmiar": 14,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -10428,7 +10798,9 @@
 },
 "0x8066f8c": {
 "rozmiar": 62,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -10441,7 +10813,9 @@
 },
 "0x8066fd2": {
 "rozmiar": 2,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -10454,7 +10828,9 @@
 },
 "0x8066fd4": {
 "rozmiar": 2,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -10467,7 +10843,9 @@
 },
 "0x8066fd6": {
 "rozmiar": 206,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -10480,7 +10858,9 @@
 },
 "0x80670a4": {
 "rozmiar": 94,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -10493,7 +10873,9 @@
 },
 "0x80671a4": {
 "rozmiar": 128,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -10536,7 +10918,9 @@
 },
 "0x806732a": {
 "rozmiar": 138,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -10549,7 +10933,9 @@
 },
 "0x80673b4": {
 "rozmiar": 276,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -10562,7 +10948,9 @@
 },
 "0x8067630": {
 "rozmiar": 408,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -10614,7 +11002,9 @@
 },
 "0x806781e": {
 "rozmiar": 8,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -10627,7 +11017,9 @@
 },
 "0x806785a": {
 "rozmiar": 74,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -10849,7 +11241,9 @@
 },
 "0x8067caa": {
 "rozmiar": 6,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -10862,7 +11256,9 @@
 },
 "0x8067cb0": {
 "rozmiar": 90,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -10895,7 +11291,9 @@
 },
 "0x8067d48": {
 "rozmiar": 40,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -10908,7 +11306,9 @@
 },
 "0x8067d70": {
 "rozmiar": 114,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -10921,7 +11321,9 @@
 },
 "0x8067de2": {
 "rozmiar": 4,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -10934,7 +11336,9 @@
 },
 "0x8067de6": {
 "rozmiar": 4,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -10947,7 +11351,9 @@
 },
 "0x8067dea": {
 "rozmiar": 10,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -10960,7 +11366,9 @@
 },
 "0x8067df4": {
 "rozmiar": 40,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -10973,7 +11381,9 @@
 },
 "0x8067e1c": {
 "rozmiar": 176,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -10986,7 +11396,9 @@
 },
 "0x8067ecc": {
 "rozmiar": 54,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -10999,7 +11411,9 @@
 },
 "0x8067f08": {
 "rozmiar": 34,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -11012,7 +11426,9 @@
 },
 "0x8068088": {
 "rozmiar": 26,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -11025,7 +11441,9 @@
 },
 "0x80680a2": {
 "rozmiar": 6,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -11044,6 +11462,7 @@
 "AUDYT_SPOJNOSCI",
 "LOGIKA_PALNIKA",
 "MAPA_SYSTEMU",
+"OPIS_FUNKCJI",
 "PSEUDOKOD_STEROWNIKA",
 "REGULATORY_PID"
 ],
@@ -11412,7 +11831,9 @@
 },
 "0x8069256": {
 "rozmiar": 2,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -11487,6 +11908,7 @@
 "0x806926c": {
 "rozmiar": 434,
 "opisana": [
+"OPIS_FUNKCJI",
 "PSEUDOKOD_STEROWNIKA",
 "REGULATORY_PID"
 ],
@@ -11541,6 +11963,7 @@
 "ANALIZA_FUNKCJI",
 "LOGIKA_PALNIKA",
 "MAPA_SYSTEMU",
+"OPIS_FUNKCJI",
 "PROTOKOL_CAN",
 "PSEUDOKOD_STEROWNIKA"
 ],
@@ -11709,6 +12132,7 @@
 "ANALIZA_FUNKCJI",
 "LOGIKA_PALNIKA",
 "MAPA_SYSTEMU",
+"OPIS_FUNKCJI",
 "PROTOKOL_CAN",
 "PSEUDOKOD_STEROWNIKA"
 ],
@@ -11884,7 +12308,9 @@
 },
 "0x80697a0": {
 "rozmiar": 24,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -12193,6 +12619,7 @@
 "rozmiar": 84,
 "opisana": [
 "LOGIKA_PALNIKA",
+"OPIS_FUNKCJI",
 "PSEUDOKOD_STEROWNIKA"
 ],
 "statycznie": true,
@@ -12315,7 +12742,9 @@
 },
 "0x806fb68": {
 "rozmiar": 74,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -12328,7 +12757,9 @@
 },
 "0x806fd2a": {
 "rozmiar": 78,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -12341,7 +12772,9 @@
 },
 "0x806fd78": {
 "rozmiar": 198,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -12354,7 +12787,9 @@
 },
 "0x806ff78": {
 "rozmiar": 68,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -12367,7 +12802,9 @@
 },
 "0x806ffbc": {
 "rozmiar": 2,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -12380,7 +12817,9 @@
 },
 "0x806ffbe": {
 "rozmiar": 10,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -12393,7 +12832,9 @@
 },
 "0x806ffc8": {
 "rozmiar": 16,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -12421,7 +12862,9 @@
 },
 "0x8070174": {
 "rozmiar": 180,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -12434,7 +12877,9 @@
 },
 "0x8070228": {
 "rozmiar": 36,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -12447,7 +12892,9 @@
 },
 "0x807024c": {
 "rozmiar": 104,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -12460,7 +12907,9 @@
 },
 "0x80702b4": {
 "rozmiar": 24,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -12473,7 +12922,9 @@
 },
 "0x80702cc": {
 "rozmiar": 102,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -12513,7 +12964,9 @@
 },
 "0x8070960": {
 "rozmiar": 160,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -12547,7 +13000,9 @@
 },
 "0x8070a60": {
 "rozmiar": 100,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -12596,7 +13051,9 @@
 },
 "0x8070afc": {
 "rozmiar": 134,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -12609,7 +13066,9 @@
 },
 "0x8070cb0": {
 "rozmiar": 26,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -12622,7 +13081,9 @@
 },
 "0x8070cca": {
 "rozmiar": 64,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -12635,7 +13096,9 @@
 },
 "0x8070d26": {
 "rozmiar": 18,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -12648,7 +13111,9 @@
 },
 "0x8070fd4": {
 "rozmiar": 50,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -12661,7 +13126,9 @@
 },
 "0x8071014": {
 "rozmiar": 6,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -12674,7 +13141,9 @@
 },
 "0x8071020": {
 "rozmiar": 116,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -12687,7 +13156,9 @@
 },
 "0x80712bc": {
 "rozmiar": 20,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -12700,7 +13171,9 @@
 },
 "0x80712d0": {
 "rozmiar": 16,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -12713,7 +13186,9 @@
 },
 "0x807144a": {
 "rozmiar": 10,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -12726,7 +13201,9 @@
 },
 "0x8071454": {
 "rozmiar": 12,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -12739,7 +13216,9 @@
 },
 "0x8071584": {
 "rozmiar": 222,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -12752,7 +13231,9 @@
 },
 "0x8071662": {
 "rozmiar": 178,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -12765,7 +13246,9 @@
 },
 "0x8071714": {
 "rozmiar": 32,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -12778,7 +13261,9 @@
 },
 "0x8071734": {
 "rozmiar": 168,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -12791,7 +13276,9 @@
 },
 "0x80717dc": {
 "rozmiar": 124,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -12804,7 +13291,9 @@
 },
 "0x8071874": {
 "rozmiar": 26,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -12817,7 +13306,9 @@
 },
 "0x8071896": {
 "rozmiar": 2,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -12830,7 +13321,9 @@
 },
 "0x8071898": {
 "rozmiar": 6,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -12843,7 +13336,9 @@
 },
 "0x80718a0": {
 "rozmiar": 120,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -12856,7 +13351,9 @@
 },
 "0x8071930": {
 "rozmiar": 18,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -12869,7 +13366,9 @@
 },
 "0x8071942": {
 "rozmiar": 20,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -12886,6 +13385,7 @@
 "ALARMY",
 "ANALIZA_FUNKCJI",
 "LOGIKA_PALNIKA",
+"OPIS_FUNKCJI",
 "PSEUDOKOD_STEROWNIKA"
 ],
 "statycznie": true,
@@ -13092,6 +13592,7 @@
 "0x8072638": {
 "rozmiar": 718,
 "opisana": [
+"OPIS_FUNKCJI",
 "PSEUDOKOD_STEROWNIKA"
 ],
 "statycznie": true,
@@ -13181,6 +13682,7 @@
 "0x80729fc": {
 "rozmiar": 142,
 "opisana": [
+"OPIS_FUNKCJI",
 "PSEUDOKOD_STEROWNIKA"
 ],
 "statycznie": true,
@@ -13410,7 +13912,9 @@
 },
 "0x8072ee8": {
 "rozmiar": 46,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -13574,7 +14078,9 @@
 },
 "0x807318a": {
 "rozmiar": 28,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -13648,7 +14154,9 @@
 },
 "0x80732d4": {
 "rozmiar": 80,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -13806,7 +14314,9 @@
 },
 "0x807372c": {
 "rozmiar": 12,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -13822,6 +14332,7 @@
 "opisana": [
 "ANALIZA_FUNKCJI",
 "LOGIKA_PALNIKA",
+"OPIS_FUNKCJI",
 "PSEUDOKOD_STEROWNIKA"
 ],
 "statycznie": true,
@@ -13946,7 +14457,9 @@
 },
 "0x807399e": {
 "rozmiar": 2,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -14002,7 +14515,9 @@
 },
 "0x8073ca6": {
 "rozmiar": 146,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -14017,6 +14532,7 @@
 "rozmiar": 212,
 "opisana": [
 "ALARMY",
+"OPIS_FUNKCJI",
 "PSEUDOKOD_STEROWNIKA"
 ],
 "statycznie": true,
@@ -14107,6 +14623,7 @@
 "0x8073ecc": {
 "rozmiar": 94,
 "opisana": [
+"OPIS_FUNKCJI",
 "PSEUDOKOD_STEROWNIKA"
 ],
 "statycznie": true,
@@ -14259,6 +14776,7 @@
 "rozmiar": 52,
 "opisana": [
 "MAPA_SYSTEMU",
+"OPIS_FUNKCJI",
 "PSEUDOKOD_STEROWNIKA"
 ],
 "statycznie": true,
@@ -14346,6 +14864,7 @@
 "opisana": [
 "ALARMY",
 "LOGIKA_PALNIKA",
+"OPIS_FUNKCJI",
 "PSEUDOKOD_STEROWNIKA"
 ],
 "statycznie": true,
@@ -14417,7 +14936,9 @@
 },
 "0x8074372": {
 "rozmiar": 20,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -14493,7 +15014,9 @@
 },
 "0x8074518": {
 "rozmiar": 232,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -14506,7 +15029,9 @@
 },
 "0x807499a": {
 "rozmiar": 80,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -14519,7 +15044,9 @@
 },
 "0x80749ea": {
 "rozmiar": 26,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -14616,6 +15143,7 @@
 "opisana": [
 "ANALIZA_FUNKCJI",
 "LOGIKA_PALNIKA",
+"OPIS_FUNKCJI",
 "PSEUDOKOD_STEROWNIKA"
 ],
 "statycznie": true,
@@ -14676,6 +15204,7 @@
 "rozmiar": 134,
 "opisana": [
 "LOGIKA_PALNIKA",
+"OPIS_FUNKCJI",
 "PSEUDOKOD_STEROWNIKA"
 ],
 "statycznie": true,
@@ -14744,6 +15273,7 @@
 "rozmiar": 144,
 "opisana": [
 "LOGIKA_PALNIKA",
+"OPIS_FUNKCJI",
 "PSEUDOKOD_STEROWNIKA"
 ],
 "statycznie": true,

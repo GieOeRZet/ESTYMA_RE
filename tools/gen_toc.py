@@ -28,7 +28,7 @@ COLLAPSE = {
 GROUP = [(re.compile(r'^docs/bm_\d+\.json$'), 'docs/bm_*.json', 'opis bitmap per ekran (id bitmapy → plik, rozmiar, użycie) – `docs/EKRANY_ZASOBY.md`')]
 
 RECZNE = {
-    'docs/OPIS_FUNKCJI.md': 'opis ~150 funkcji z kolejki automatu (moduły CAN, palnik, CWU, EEPROM, SDO, panel, RTOS), runda 94',
+    'docs/OPIS_FUNKCJI.md': 'opis ok. 390 funkcji: logika, moduły CAN, konstruktory, EEPROM, SDO, sprzęt, GUI, RTOS (rundy 94–95)',
     'tools/re_auto.py': 'automat RE: karty funkcji, kolejka luk, drzewa od wyjścia wstecz, audyt [W]; `--wszystko` odświeża też macierz, graf i TOC',
     'tools/dyn_cov.py': 'emulator: które funkcje się wykonują i z jakimi argumentami (15 scenariuszy, ok. 3 min) → docs/auto/dyn_cov.json',
     'tools/fn_list.py': 'pełny spis funkcji: klasyfikacja v4 + 507 funkcji ukrytych w blokach danych',
