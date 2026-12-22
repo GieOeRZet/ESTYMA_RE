@@ -55,10 +55,20 @@
    "pid_zapis": []
   },
   {
-   "klasa": "Radio gateway",
+   "klasa": "**Moduł Wi-Fi VIDE NET WIFI**",
    "handler": 134692872,
    "node": "0x5B",
    "cob": "0x1DB, 0x2DB",
+   "reach_subs": {
+    "CAN RX dekodery": 1
+   },
+   "pid_zapis": []
+  },
+  {
+   "klasa": "Radio gateway (,",
+   "handler": 134692794,
+   "node": "8",
+   "cob": "0x188, 0x288",
    "reach_subs": {
     "CAN RX dekodery": 1
    },
@@ -472,12 +482,12 @@
   ],
   [
    "Autokonfig/wyj.wykonawcze",
-   "Reszta 0x0807x",
+   "Przed palnikiem",
    2
   ],
   [
    "Autokonfig/wyj.wykonawcze",
-   "Przed palnikiem",
+   "Reszta 0x0807x",
    2
   ],
   [
@@ -527,7 +537,7 @@
   ],
   [
    "Bufor",
-   "Palnik",
+   "Podajniki/paliwo",
    1
   ],
   [
@@ -537,16 +547,16 @@
   ],
   [
    "Bufor",
-   "Podajniki/paliwo",
-   1
-  ],
-  [
-   "Autokonfig/wyj.wykonawcze",
-   "Kocioł",
+   "Palnik",
    1
   ],
   [
    "CWU",
+   "Kocioł",
+   1
+  ],
+  [
+   "Autokonfig/wyj.wykonawcze",
    "Kocioł",
    1
   ],
@@ -571,13 +581,13 @@
    1
   ],
   [
-   "Magazyn zewn./wymiennik",
    "CWU",
+   "Magazyn zewn./wymiennik",
    1
   ],
   [
-   "CWU",
    "Magazyn zewn./wymiennik",
+   "CWU",
    1
   ],
   [
@@ -629,10 +639,10 @@
   "Autokonfig/wyj.wykonawcze -> Przed palnikiem": [
    "0x0005"
   ],
-  "Autokonfig/wyj.wykonawcze -> CWU": [
+  "Autokonfig/wyj.wykonawcze -> Reszta 0x0807x": [
    "0x0005"
   ],
-  "Autokonfig/wyj.wykonawcze -> Reszta 0x0807x": [
+  "Autokonfig/wyj.wykonawcze -> CWU": [
    "0x0005"
   ]
  },

@@ -42,8 +42,8 @@ flowchart LR
   nWyjścia_dwustanowe["Wyjścia dwustanowe"]
   nWyjścia_dwustanowe -->|2| nPalnik
   nKocioł -->|2| nCWU
-  nAutokonfig_wyj_wykonawcze -->|2| nReszta_0x0807x
   nAutokonfig_wyj_wykonawcze -->|2| nPrzed_palnikiem
+  nAutokonfig_wyj_wykonawcze -->|2| nReszta_0x0807x
   nPalnik -->|2| nWyjścia_dwustanowe
   nCWU -->|2| nReszta_0x0807x
   nCWU -->|2| nHAL_RTC
@@ -54,18 +54,18 @@ flowchart LR
   nBufor["Bufor"]
   nWyjścia_dwustanowe -->|1| nBufor
   nWyjścia_dwustanowe -->|1| nCWU
-  nBufor -->|1| nPalnik
-  nPodajniki_paliwo -->|1| nPalnik
   nBufor -->|1| nPodajniki_paliwo
-  nAutokonfig_wyj_wykonawcze -->|1| nKocioł
+  nPodajniki_paliwo -->|1| nPalnik
+  nBufor -->|1| nPalnik
   nCWU -->|1| nKocioł
+  nAutokonfig_wyj_wykonawcze -->|1| nKocioł
   nRTC___czas___pomocnicze -->|1| nAutokonfig_wyj_wykonawcze
   nCAN_RX_dekodery -->|1| nHAL_RTC
   nHAL_RTC -->|1| nCWU
   nReszta_0x0807x -->|1| nHAL_RTC
   nMagazyn_zewn__wymiennik["Magazyn zewn./wymiennik"]
-  nMagazyn_zewn__wymiennik -->|1| nCWU
   nCWU -->|1| nMagazyn_zewn__wymiennik
+  nMagazyn_zewn__wymiennik -->|1| nCWU
   nCWU -->|1| nAutokonfig_wyj_wykonawcze
   nCAN_RX_dekodery -->|1| nReszta_0x0807x
   nReszta_0x0807x -->|1| nMagazyn_zewn__wymiennik
@@ -84,7 +84,8 @@ Pokazano 48 z 48 par (liczba = adresów RAM wspólnych: zapis→odczyt). Pełne 
 | Moduł lambda | `0x08073e10` | 0x1D0, 0x2D0 | CAN RX dekodery (1) |  |
 | Airflowmeter 1/2 | `0x08073f30` | 0x1D4/0x2D4, 0x1D5/0x2D5 | CAN RX dekodery (1) |  |
 | CAN IO BIG | `0x0801e2d2` | 0x1D6/0x2D6/0x3D6/0x4D6, 0x1D7/0x2D7 | Alarmy (3), Kanały CAN IO (1) |  |
-| Radio gateway | `0x08074008` | 0x1DB, 0x2DB | CAN RX dekodery (1) |  |
+| **Moduł Wi-Fi VIDE NET WIFI** | `0x08074008` | 0x1DB, 0x2DB | CAN RX dekodery (1) |  |
+| Radio gateway (, | `0x08073fba` | 0x188, 0x288 | CAN RX dekodery (1) |  |
 | VIDE ROOM 1–4 | `0x0801feb4` | 0x1E4..0x1E7 | Kanały CAN IO (1) |  |
 | SLAVE 1–3 | `0x0807369e` | 0x1EF, 0x1F0, 0x1F1 | Alarmy (2), CWU (1) |  |
 | Handler  (dawniej „CAN GATEWAY” | `0x0801dfc6` | 0x1F8, 0x1FA–0x1FF, 0x2F8, 0x2FA–0x2FF | Kanały CAN IO (1) |  |

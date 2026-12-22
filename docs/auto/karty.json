@@ -45,7 +45,9 @@
 },
 "0x8011a64": {
 "rozmiar": 110,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [
 "start_jalowy",
@@ -159,7 +161,9 @@
 },
 "0x801d92c": {
 "rozmiar": 14,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [
 "start_jalowy",
@@ -343,7 +347,9 @@
 },
 "0x801db30": {
 "rozmiar": 70,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [
 "start_jalowy",
@@ -373,7 +379,9 @@
 },
 "0x801db78": {
 "rozmiar": 20,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [
 "start_jalowy",
@@ -400,19 +408,6 @@
 "obiekty": [],
 "alarmy": [],
 "c": 2118
-},
-"0x801db8c": {
-"rozmiar": 70,
-"opisana": [],
-"statycznie": false,
-"scenariusze": [],
-"wola": [],
-"wolana_przez": [],
-"czyta": [],
-"pisze": [],
-"obiekty": [],
-"alarmy": [],
-"c": null
 },
 "0x801dbd2": {
 "rozmiar": 62,
@@ -513,7 +508,9 @@
 },
 "0x801dd22": {
 "rozmiar": 10,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [],
 "wola": [
@@ -651,7 +648,9 @@
 },
 "0x801df64": {
 "rozmiar": 30,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [
 "pellet_stan_0",
@@ -692,7 +691,9 @@
 },
 "0x801df82": {
 "rozmiar": 68,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [
 "start_jalowy",
@@ -777,7 +778,9 @@
 },
 "0x801e042": {
 "rozmiar": 56,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [
 "start_jalowy",
@@ -819,7 +822,9 @@
 },
 "0x801e07a": {
 "rozmiar": 86,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [],
 "wola": [
@@ -868,7 +873,9 @@
 },
 "0x801e152": {
 "rozmiar": 38,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [
 "start_jalowy",
@@ -908,7 +915,9 @@
 },
 "0x801e178": {
 "rozmiar": 130,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [
 "start_jalowy",
@@ -982,7 +991,9 @@
 },
 "0x801e2d2": {
 "rozmiar": 506,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [
 "pellet_stan_0",
@@ -1051,7 +1062,9 @@
 },
 "0x801e4cc": {
 "rozmiar": 60,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [
 "start_jalowy",
@@ -1093,7 +1106,9 @@
 },
 "0x801e508": {
 "rozmiar": 120,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [
 "pellet_stan_0",
@@ -1129,7 +1144,9 @@
 },
 "0x801e58a": {
 "rozmiar": 66,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [
 "start_jalowy",
@@ -1165,7 +1182,9 @@
 },
 "0x801e5c2": {
 "rozmiar": 56,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [
 "start_jalowy",
@@ -1200,7 +1219,9 @@
 },
 "0x801e5fc": {
 "rozmiar": 194,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [
 "start_jalowy",
@@ -1239,7 +1260,9 @@
 },
 "0x801e7b0": {
 "rozmiar": 30,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [
 "start_jalowy",
@@ -1274,7 +1297,9 @@
 },
 "0x801e7d0": {
 "rozmiar": 58,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [
 "start_jalowy",
@@ -1307,22 +1332,11 @@
 "alarmy": [],
 "c": 3580
 },
-"0x801e80a": {
-"rozmiar": 80,
-"opisana": [],
-"statycznie": false,
-"scenariusze": [],
-"wola": [],
-"wolana_przez": [],
-"czyta": [],
-"pisze": [],
-"obiekty": [],
-"alarmy": [],
-"c": null
-},
 "0x801e85a": {
 "rozmiar": 30,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [
 "start_jalowy",
@@ -1466,7 +1480,9 @@
 },
 "0x801eba0": {
 "rozmiar": 18,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [
 "start_jalowy",
@@ -1548,7 +1564,9 @@
 },
 "0x801ebb2": {
 "rozmiar": 18,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [
 "start_jalowy",
@@ -2035,7 +2053,9 @@
 },
 "0x801ef3e": {
 "rozmiar": 16,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [
 "start_jalowy",
@@ -2204,7 +2224,9 @@
 },
 "0x801f0d0": {
 "rozmiar": 110,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [
 "pellet_stan_0",
@@ -2278,7 +2300,9 @@
 },
 "0x801f184": {
 "rozmiar": 34,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [
 "start_jalowy",
@@ -2370,7 +2394,9 @@
 },
 "0x801f1a6": {
 "rozmiar": 2,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [
 "start_jalowy",
@@ -2401,7 +2427,9 @@
 },
 "0x801f1a8": {
 "rozmiar": 34,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [
 "start_jalowy",
@@ -2588,6 +2616,7 @@
 "0x801f3dc": {
 "rozmiar": 70,
 "opisana": [
+"OPIS_FUNKCJI",
 "PSEUDOKOD_STEROWNIKA"
 ],
 "statycznie": true,
@@ -2624,7 +2653,9 @@
 },
 "0x801f424": {
 "rozmiar": 328,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [],
 "wola": [
@@ -2652,7 +2683,9 @@
 },
 "0x801f556": {
 "rozmiar": 140,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [],
 "wola": [
@@ -2673,7 +2706,9 @@
 },
 "0x801f5e2": {
 "rozmiar": 102,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [],
 "wola": [
@@ -2692,7 +2727,9 @@
 },
 "0x801f648": {
 "rozmiar": 240,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [],
 "wola": [
@@ -2715,7 +2752,9 @@
 },
 "0x801f738": {
 "rozmiar": 86,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [],
 "wola": [
@@ -2740,7 +2779,9 @@
 },
 "0x801f78e": {
 "rozmiar": 34,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [],
 "wola": [],
@@ -2770,7 +2811,9 @@
 },
 "0x801f7be": {
 "rozmiar": 28,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [],
 "wola": [],
@@ -2787,7 +2830,9 @@
 },
 "0x801f7da": {
 "rozmiar": 30,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [],
 "wola": [],
@@ -2804,7 +2849,9 @@
 },
 "0x801f7f8": {
 "rozmiar": 70,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [],
 "wola": [],
@@ -2847,7 +2894,9 @@
 },
 "0x801f868": {
 "rozmiar": 44,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [
 "pellet_stan_0",
@@ -2878,7 +2927,9 @@
 },
 "0x801f894": {
 "rozmiar": 54,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [
 "pellet_stan_0",
@@ -2909,7 +2960,9 @@
 },
 "0x801f8ca": {
 "rozmiar": 80,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [
 "pellet_stan_0",
@@ -2955,7 +3008,10 @@
 },
 "0x801f9b2": {
 "rozmiar": 408,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI",
+"PROTOKOL_CAN"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -3210,7 +3266,9 @@
 },
 "0x801ff50": {
 "rozmiar": 30,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [
 "pellet_stan_0",
@@ -3245,7 +3303,8 @@
 "0x801ff70": {
 "rozmiar": 344,
 "opisana": [
-"MAPA_SYSTEMU"
+"MAPA_SYSTEMU",
+"OPIS_FUNKCJI"
 ],
 "statycznie": true,
 "scenariusze": [
@@ -3275,7 +3334,9 @@
 },
 "0x80200d0": {
 "rozmiar": 774,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [],
 "wola": [
@@ -3296,19 +3357,6 @@
 ],
 "alarmy": [],
 "c": 6328
-},
-"0x80203d6": {
-"rozmiar": 22,
-"opisana": [],
-"statycznie": false,
-"scenariusze": [],
-"wola": [],
-"wolana_przez": [],
-"czyta": [],
-"pisze": [],
-"obiekty": [],
-"alarmy": [],
-"c": null
 },
 "0x80203ec": {
 "rozmiar": 40,
@@ -3448,7 +3496,9 @@
 },
 "0x8020604": {
 "rozmiar": 60,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [
 "kaskada"
@@ -3491,7 +3541,9 @@
 },
 "0x8020648": {
 "rozmiar": 18,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [
 "start_jalowy",
@@ -3522,7 +3574,9 @@
 },
 "0x802065a": {
 "rozmiar": 18,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [
 "start_jalowy",
@@ -3596,7 +3650,9 @@
 },
 "0x802075e": {
 "rozmiar": 46,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [
 "pellet_stan_5",
@@ -3620,7 +3676,9 @@
 },
 "0x802078c": {
 "rozmiar": 84,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [
 "pellet_stan_5",
@@ -3642,7 +3700,9 @@
 },
 "0x80207e0": {
 "rozmiar": 6,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [],
 "wola": [],
@@ -3655,22 +3715,11 @@
 "alarmy": [],
 "c": null
 },
-"0x80207e6": {
-"rozmiar": 182,
-"opisana": [],
-"statycznie": false,
-"scenariusze": [],
-"wola": [],
-"wolana_przez": [],
-"czyta": [],
-"pisze": [],
-"obiekty": [],
-"alarmy": [],
-"c": null
-},
 "0x802089c": {
 "rozmiar": 8,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [
 "pellet_stan_7"
@@ -3878,7 +3927,9 @@
 },
 "0x8020a44": {
 "rozmiar": 4,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [],
 "wola": [],
@@ -3898,7 +3949,9 @@
 },
 "0x8020a48": {
 "rozmiar": 82,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [
 "pellet_stan_1",
@@ -3923,7 +3976,9 @@
 },
 "0x8020a9a": {
 "rozmiar": 60,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [
 "start_jalowy",
@@ -4019,7 +4074,9 @@
 },
 "0x8020b6a": {
 "rozmiar": 4,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [],
 "wola": [],
@@ -4195,7 +4252,9 @@
 },
 "0x8020d50": {
 "rozmiar": 36,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [],
 "wola": [],
@@ -4285,7 +4344,9 @@
 },
 "0x8020dec": {
 "rozmiar": 26,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [
 "start_jalowy",
@@ -4379,7 +4440,9 @@
 },
 "0x8020e44": {
 "rozmiar": 16,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [
 "start_jalowy",
@@ -4412,7 +4475,9 @@
 },
 "0x8020e54": {
 "rozmiar": 40,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [
 "start_jalowy",
@@ -4444,7 +4509,9 @@
 },
 "0x8020e7c": {
 "rozmiar": 46,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [
 "start_jalowy",
@@ -4476,7 +4543,9 @@
 },
 "0x8020eaa": {
 "rozmiar": 134,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [
 "start_jalowy",
@@ -4512,7 +4581,9 @@
 },
 "0x8020f30": {
 "rozmiar": 26,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [
 "start_jalowy",
@@ -4544,7 +4615,9 @@
 },
 "0x8020f4a": {
 "rozmiar": 120,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [
 "start_jalowy",
@@ -4576,7 +4649,9 @@
 },
 "0x8020fc2": {
 "rozmiar": 10,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [
 "pellet_stan_0",
@@ -4721,7 +4796,9 @@
 },
 "0x80212a6": {
 "rozmiar": 194,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [
 "pellet_stan_7",
@@ -4754,7 +4831,9 @@
 },
 "0x8021368": {
 "rozmiar": 204,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [
 "start_jalowy",
@@ -5044,7 +5123,9 @@
 },
 "0x8024700": {
 "rozmiar": 8,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [],
 "wola": [],
@@ -5059,7 +5140,9 @@
 },
 "0x8024708": {
 "rozmiar": 8,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [],
 "wola": [],
@@ -5074,7 +5157,9 @@
 },
 "0x8024710": {
 "rozmiar": 8,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [],
 "wola": [],
@@ -5089,7 +5174,9 @@
 },
 "0x8024718": {
 "rozmiar": 8,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [],
 "wola": [],
@@ -5104,7 +5191,9 @@
 },
 "0x8024720": {
 "rozmiar": 8,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [],
 "wola": [],
@@ -5119,7 +5208,9 @@
 },
 "0x8024764": {
 "rozmiar": 40,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [
 "start_jalowy",
@@ -5239,7 +5330,9 @@
 },
 "0x8024bba": {
 "rozmiar": 90,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [
 "start_jalowy",
@@ -5270,7 +5363,9 @@
 },
 "0x8024c14": {
 "rozmiar": 26,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [
 "start_jalowy",
@@ -5317,7 +5412,8 @@
 "0x8024c58": {
 "rozmiar": 104,
 "opisana": [
-"LOGIKA_PALNIKA"
+"LOGIKA_PALNIKA",
+"OPIS_FUNKCJI"
 ],
 "statycznie": true,
 "scenariusze": [
@@ -5351,7 +5447,9 @@
 },
 "0x8024cc0": {
 "rozmiar": 176,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [],
 "wola": [
@@ -5397,7 +5495,9 @@
 },
 "0x8024dd0": {
 "rozmiar": 54,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [],
 "wola": [],
@@ -5791,7 +5891,9 @@
 },
 "0x8025328": {
 "rozmiar": 36,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [
 "pellet_stan_0",
@@ -5991,7 +6093,9 @@
 },
 "0x8025358": {
 "rozmiar": 18,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [],
 "wola": [
@@ -6008,7 +6112,9 @@
 },
 "0x802536a": {
 "rozmiar": 10,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [],
 "wola": [
@@ -6025,7 +6131,9 @@
 },
 "0x8025374": {
 "rozmiar": 128,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [
 "pellet_stan_0",
@@ -6057,7 +6165,9 @@
 },
 "0x80253f4": {
 "rozmiar": 784,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -6070,7 +6180,9 @@
 },
 "0x8025704": {
 "rozmiar": 124,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [
 "start_jalowy",
@@ -6458,7 +6570,9 @@
 },
 "0x8026376": {
 "rozmiar": 6,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [
 "pellet_stan_5",
@@ -6535,7 +6649,9 @@
 },
 "0x80263f8": {
 "rozmiar": 18,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [],
 "wola": [],
@@ -6552,7 +6668,9 @@
 },
 "0x802640a": {
 "rozmiar": 34,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [],
 "wola": [],
@@ -6628,7 +6746,9 @@
 },
 "0x802649c": {
 "rozmiar": 68,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [
 "start_jalowy",
@@ -6838,7 +6958,9 @@
 },
 "0x8026836": {
 "rozmiar": 6,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [
 "kaskada"
@@ -6892,7 +7014,9 @@
 },
 "0x80268b4": {
 "rozmiar": 6,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [
 "start_jalowy",
@@ -6930,7 +7054,9 @@
 },
 "0x80268e0": {
 "rozmiar": 50,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [],
 "wola": [],
@@ -6945,7 +7071,9 @@
 },
 "0x8026912": {
 "rozmiar": 52,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [],
 "wola": [],
@@ -6962,7 +7090,9 @@
 },
 "0x8026cb8": {
 "rozmiar": 904,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [],
 "wola": [
@@ -6986,7 +7116,9 @@
 },
 "0x80275e0": {
 "rozmiar": 694,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [],
 "wola": [
@@ -7019,7 +7151,9 @@
 },
 "0x8027db8": {
 "rozmiar": 24,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [],
 "wola": [],
@@ -7036,7 +7170,9 @@
 },
 "0x8027dc4": {
 "rozmiar": 10,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [],
 "wola": [],
@@ -7131,7 +7267,9 @@
 },
 "0x8027eea": {
 "rozmiar": 38,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [
 "start_jalowy"
@@ -7166,7 +7304,9 @@
 },
 "0x8028042": {
 "rozmiar": 48,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [
 "start_jalowy",
@@ -7300,7 +7440,9 @@
 },
 "0x8028138": {
 "rozmiar": 4,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [
 "start_jalowy",
@@ -7333,7 +7475,9 @@
 },
 "0x802813c": {
 "rozmiar": 4,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [
 "pellet_stan_7"
@@ -7353,7 +7497,9 @@
 },
 "0x8028140": {
 "rozmiar": 8,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [
 "start_jalowy",
@@ -7377,7 +7523,9 @@
 },
 "0x8028148": {
 "rozmiar": 152,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [
 "start_jalowy",
@@ -7416,7 +7564,9 @@
 },
 "0x80281e0": {
 "rozmiar": 4,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [
 "start_jalowy",
@@ -7448,7 +7598,9 @@
 },
 "0x80281e4": {
 "rozmiar": 4,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [
 "start_jalowy",
@@ -7483,7 +7635,9 @@
 },
 "0x80281e8": {
 "rozmiar": 4,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [
 "start_jalowy",
@@ -7902,7 +8056,9 @@
 },
 "0x80287dc": {
 "rozmiar": 50,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [
 "start_jalowy",
@@ -7924,7 +8080,9 @@
 },
 "0x8028814": {
 "rozmiar": 30,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [],
 "wola": [],
@@ -7965,7 +8123,9 @@
 },
 "0x8028d32": {
 "rozmiar": 16,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [
 "start_jalowy",
@@ -7997,7 +8157,9 @@
 },
 "0x8028d42": {
 "rozmiar": 16,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [
 "start_jalowy",
@@ -8053,7 +8215,9 @@
 },
 "0x802906e": {
 "rozmiar": 34,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [],
 "wola": [],
@@ -8474,7 +8638,9 @@
 },
 "0x80621d4": {
 "rozmiar": 512,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -8513,7 +8679,9 @@
 },
 "0x80628a2": {
 "rozmiar": 48,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -8539,7 +8707,9 @@
 },
 "0x806291a": {
 "rozmiar": 364,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -9469,7 +9639,9 @@
 },
 "0x8063d0e": {
 "rozmiar": 72,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [
 "start_jalowy",
@@ -9609,7 +9781,9 @@
 },
 "0x8063e5c": {
 "rozmiar": 120,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [
 "pellet_stan_5",
@@ -10332,7 +10506,9 @@
 },
 "0x8067224": {
 "rozmiar": 262,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [],
 "wola": [
@@ -10399,7 +10575,9 @@
 },
 "0x80677c2": {
 "rozmiar": 92,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [
 "start_jalowy",
@@ -10462,7 +10640,9 @@
 },
 "0x80678a4": {
 "rozmiar": 12,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [],
 "wola": [],
@@ -10477,7 +10657,9 @@
 },
 "0x80678b0": {
 "rozmiar": 162,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [],
 "wola": [
@@ -10500,7 +10682,9 @@
 },
 "0x8067952": {
 "rozmiar": 20,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [
 "start_jalowy"
@@ -10522,7 +10706,9 @@
 },
 "0x806796c": {
 "rozmiar": 214,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [],
 "wola": [
@@ -10541,7 +10727,9 @@
 },
 "0x8067b10": {
 "rozmiar": 62,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [],
 "wola": [
@@ -10562,7 +10750,9 @@
 },
 "0x8067b4e": {
 "rozmiar": 88,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [],
 "wola": [
@@ -10582,7 +10772,9 @@
 },
 "0x8067ba6": {
 "rozmiar": 22,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [],
 "wola": [
@@ -10599,7 +10791,9 @@
 },
 "0x8067bbc": {
 "rozmiar": 86,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [],
 "wola": [
@@ -10618,7 +10812,9 @@
 },
 "0x8067c12": {
 "rozmiar": 10,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [],
 "wola": [],
@@ -10633,7 +10829,9 @@
 },
 "0x8067c78": {
 "rozmiar": 50,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [],
 "wola": [
@@ -10677,7 +10875,9 @@
 },
 "0x8067d0a": {
 "rozmiar": 62,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [],
 "wola": [
@@ -11577,7 +11777,9 @@
 },
 "0x80696ca": {
 "rozmiar": 4,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [],
 "wola": [],
@@ -11596,7 +11798,9 @@
 },
 "0x80696ce": {
 "rozmiar": 8,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [
 "start_jalowy",
@@ -11629,21 +11833,6 @@
 ],
 "alarmy": [],
 "c": 68710
-},
-"0x80696fa": {
-"rozmiar": 22,
-"opisana": [
-"LOGIKA_PALNIKA"
-],
-"statycznie": false,
-"scenariusze": [],
-"wola": [],
-"wolana_przez": [],
-"czyta": [],
-"pisze": [],
-"obiekty": [],
-"alarmy": [],
-"c": null
 },
 "0x8069710": {
 "rozmiar": 4,
@@ -11960,7 +12149,9 @@
 },
 "0x806ea24": {
 "rozmiar": 62,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [
 "start_jalowy",
@@ -12085,7 +12276,9 @@
 },
 "0x806eac8": {
 "rozmiar": 40,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [
 "start_jalowy",
@@ -12293,7 +12486,9 @@
 },
 "0x8070518": {
 "rozmiar": 212,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [
 "pellet_stan_1",
@@ -12331,7 +12526,9 @@
 },
 "0x8070a5c": {
 "rozmiar": 4,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [
 "start_jalowy"
@@ -12363,7 +12560,9 @@
 },
 "0x8070ac4": {
 "rozmiar": 46,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [
 "start_jalowy",
@@ -12732,7 +12931,9 @@
 },
 "0x8071dd4": {
 "rozmiar": 90,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [
 "start_jalowy",
@@ -12778,19 +12979,6 @@
 ]
 ],
 "c": 72648
-},
-"0x8071e54": {
-"rozmiar": 34,
-"opisana": [],
-"statycznie": false,
-"scenariusze": [],
-"wola": [],
-"wolana_przez": [],
-"czyta": [],
-"pisze": [],
-"obiekty": [],
-"alarmy": [],
-"c": null
 },
 "0x8071eec": {
 "rozmiar": 280,
@@ -12954,7 +13142,9 @@
 },
 "0x8072920": {
 "rozmiar": 212,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [
 "start_jalowy",
@@ -13031,7 +13221,9 @@
 },
 "0x8072a90": {
 "rozmiar": 84,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [
 "pellet_stan_0",
@@ -13069,7 +13261,9 @@
 },
 "0x8072ae4": {
 "rozmiar": 62,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [],
 "wola": [
@@ -13088,7 +13282,9 @@
 },
 "0x8072b22": {
 "rozmiar": 342,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [],
 "wola": [
@@ -13114,7 +13310,9 @@
 },
 "0x8072c78": {
 "rozmiar": 8,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [
 "start_jalowy",
@@ -13165,6 +13363,7 @@
 "rozmiar": 238,
 "opisana": [
 "MAPA_SYSTEMU",
+"OPIS_FUNKCJI",
 "PSEUDOKOD_STEROWNIKA"
 ],
 "statycznie": true,
@@ -13224,7 +13423,9 @@
 },
 "0x8072f18": {
 "rozmiar": 324,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [
 "start_jalowy",
@@ -13256,22 +13457,11 @@
 "alarmy": [],
 "c": 73896
 },
-"0x807305c": {
-"rozmiar": 16,
-"opisana": [],
-"statycznie": false,
-"scenariusze": [],
-"wola": [],
-"wolana_przez": [],
-"czyta": [],
-"pisze": [],
-"obiekty": [],
-"alarmy": [],
-"c": null
-},
 "0x807306c": {
 "rozmiar": 16,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [
 "start_jalowy",
@@ -13301,7 +13491,9 @@
 },
 "0x807307c": {
 "rozmiar": 26,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [
 "start_jalowy",
@@ -13325,7 +13517,9 @@
 },
 "0x8073096": {
 "rozmiar": 62,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [],
 "wola": [],
@@ -13342,7 +13536,9 @@
 },
 "0x80730d4": {
 "rozmiar": 154,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [
 "start_jalowy",
@@ -13391,7 +13587,9 @@
 },
 "0x80731a8": {
 "rozmiar": 2,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [
 "start_jalowy"
@@ -13408,7 +13606,9 @@
 },
 "0x80731aa": {
 "rozmiar": 268,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [
 "start_jalowy",
@@ -13538,7 +13738,9 @@
 },
 "0x807369e": {
 "rozmiar": 136,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [
 "pellet_stan_0",
@@ -13577,7 +13779,9 @@
 },
 "0x8073726": {
 "rozmiar": 6,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [
 "kaskada"
@@ -13610,49 +13814,6 @@
 "czyta": [],
 "pisze": [],
 "obiekty": [],
-"alarmy": [],
-"c": null
-},
-"0x8073738": {
-"rozmiar": 96,
-"opisana": [
-"PSEUDOKOD_STEROWNIKA"
-],
-"statycznie": true,
-"scenariusze": [
-"start_jalowy",
-"pellet_stan_0",
-"pellet_stan_6",
-"pellet_stan_7",
-"pellet_stan_1",
-"pellet_stan_2",
-"pellet_stan_5",
-"CO1-4_mieszacze",
-"bufor_solar_CWU",
-"kaskada",
-"wylaczenie",
-"drewno",
-"magazyn_cisnienie_przeglad",
-"brak_modulow"
-],
-"wola": [],
-"wolana_przez": [
-134690194
-],
-"czyta": [
-8202,
-8203,
-8204,
-8205,
-8206,
-8207
-],
-"pisze": [],
-"obiekty": [
-537019408,
-537019452,
-537019496
-],
 "alarmy": [],
 "c": null
 },
@@ -13986,7 +14147,9 @@
 },
 "0x8073f30": {
 "rozmiar": 110,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [
 "pellet_stan_0",
@@ -14021,7 +14184,9 @@
 },
 "0x8073f9e": {
 "rozmiar": 28,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [
 "start_jalowy",
@@ -14056,7 +14221,9 @@
 },
 "0x8073fba": {
 "rozmiar": 22,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [
 "pellet_stan_0",
@@ -14133,7 +14300,9 @@
 },
 "0x8074008": {
 "rozmiar": 122,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [
 "pellet_stan_0",
@@ -14261,7 +14430,9 @@
 },
 "0x8074386": {
 "rozmiar": 22,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [],
 "wola": [],
@@ -14279,7 +14450,9 @@
 },
 "0x807439c": {
 "rozmiar": 38,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [],
 "wola": [
@@ -14301,7 +14474,9 @@
 },
 "0x80743c2": {
 "rozmiar": 36,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [],
 "wola": [],
@@ -14359,6 +14534,7 @@
 "rozmiar": 144,
 "opisana": [
 "LOGIKA_PALNIKA",
+"OPIS_FUNKCJI",
 "PSEUDOKOD_STEROWNIKA"
 ],
 "statycznie": true,
@@ -14396,7 +14572,9 @@
 },
 "0x80756c0": {
 "rozmiar": 20,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [],
 "wola": [],
@@ -14414,7 +14592,8 @@
 "0x80756d4": {
 "rozmiar": 26,
 "opisana": [
-"ANALIZA_FUNKCJI"
+"ANALIZA_FUNKCJI",
+"OPIS_FUNKCJI"
 ],
 "statycznie": true,
 "scenariusze": [],
@@ -14475,7 +14654,9 @@
 },
 "0x807572c": {
 "rozmiar": 4,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [],
 "wola": [],
@@ -14650,7 +14831,9 @@
 },
 "0x80a58d6": {
 "rozmiar": 2,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": true,
 "scenariusze": [
 "start_jalowy",

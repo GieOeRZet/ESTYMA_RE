@@ -84,7 +84,7 @@ def ev(sym, env):
         return None if v is None else (v + k) & 0xffffffff
     v = env.get(b); return None if v is None else (v + k) & 0xffffffff
 INS = disasm(); ADDR = [x[0] for x in INS]
-CACHE = {}
+CACHE = {}; PART = {}      # PART: fragment LUKA_ -> funkcja, do ktorej nalezy
 def joined(ins, lo, hi):
     """czy kod ins skacze (warunkowo, tablica) albo wpada w [lo, hi)"""
     if not ins: return False
@@ -102,8 +102,8 @@ def body(f):
         if o is not None and o != f: end = min(end, o + INFO[o][0])
         end = min(end, f + 0x4000)
         ins = alt_disasm(f, end)
-        while i < len(STARTS) and STARTS[i] == end and INFO[end][1].startswith('LUKA') and end - f < 0x4000 and joined(ins, end, end + INFO[end][0]):
-            end += INFO[end][0]; i += 1; ins = alt_disasm(f, end)   # LUKA_ = dalszy ciag funkcji pociety przez Ghidre
+        while i < len(STARTS) and STARTS[i] == end and INFO[end][1].startswith('LUKA') and end - f < 0x4000 and INFO[end][0] < 2000 and joined(ins, end, end + INFO[end][0]):
+            PART[end] = f; end += INFO[end][0]; i += 1; ins = alt_disasm(f, end)   # LUKA_ = dalszy ciag funkcji pociety przez Ghidre
         try: acc, calls = S.analyse(ins) if ins else ((), ())
         except Exception as e: acc, calls = (), (); print('analiza', hex(f), repr(e))
         CACHE[f] = ([x for x in acc if x[0] == f], [x for x in calls if x[0] == f])
@@ -151,7 +151,7 @@ def lvl(root, n, g):
 
 # ---------- opis istniejacy ----------
 DESC = ['SPECYFIKACJA_ZAMIENNIKA', 'PSEUDOKOD_STEROWNIKA', 'LOGIKA_PALNIKA', 'ALARMY', 'PROTOKOL_CAN', 'ANALIZA_FUNKCJI',
-        'REGULATORY_PID', 'MAPA_POL_OBIEKTOW', 'MAPA_SYSTEMU', 'PARAMETRY_KONFIGURACJE', 'AUDYT_SPOJNOSCI']
+        'REGULATORY_PID', 'MAPA_POL_OBIEKTOW', 'MAPA_SYSTEMU', 'PARAMETRY_KONFIGURACJE', 'AUDYT_SPOJNOSCI', 'OPIS_FUNKCJI']
 TXT = {n: open(f'docs/{n}.md', encoding='utf-8').read() for n in DESC}
 DOCF = collections.defaultdict(set)
 for n, t in TXT.items():
@@ -182,7 +182,9 @@ def under(node, n=3):
     return lvl(node, n, CEDGE)
 def cards():
     C = {}
+    for f in APP: body(f)
     for f in APP:
+        if f in PART: continue
         R, W = pids_of(f, 'R') - SECRET, pids_of(f, 'W') - SECRET
         C[f] = dict(rozmiar=INFO[f][0], opisana=sorted(DOCF.get(f, ())), statycznie=f in CTX, scenariusze=[k for k, v in DYNF.items() if f in v],
                     wola=sorted(EDGE[f]), wolana_przez=sorted(BACK[f]), czyta=sorted(R), pisze=sorted(W),

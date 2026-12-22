@@ -74,3 +74,6 @@ Nadal otwarte (kod nie rozstrzyga bez dalszej pracy):
 
 ## Runda 93 – korekta rundy 92
 Runda 92 oznaczyła część wpisów §17 jako [W] bez przeczytania kodu. Po sprawdzeniu poprawione: `0x216F` (mieszacz powrotu, nie CO1), `0x2164` (ważność prognozy, nie czujnik radiowy), `0x0005` (wygaszanie żądania, nie reset), `0x22D1`/`0x2214` (źródło 0 = kocioł, 1 = bufor, po restarcie), `0x3500`/`0x350B`/`0x3629` (wybór obiektów w konstruktorze), kaskada (warunek temperatury góry bufora, zachowanie liczników). Potwierdzone bez zmian: `0x300D`. „Luk 0” w macierzy oznacza tylko, że parametr jest **wymieniony**; dowody sprawdza `tools/re_auto.py` (`docs/auto/AUDYT_W.md`).
+
+## Runda 94 – automat RE
+`tools/dyn_cov.py` + `tools/re_auto.py`. Wykryte i poprawione: 507 funkcji ukrytych w bloku oznaczonym jako dane (magazyn paliwa, czyszczenie wymiennika), funkcje pocięte na tablicach skoków, brakujące adresy przy wpisach [W]. Wynik: 438/438 par [W]–parametr ma dostęp w kodzie (3 potwierdzone ręcznie), każde wyjście ma logikę. Audyt potwierdza **dostęp do parametru**, nie treść zdania. Kolejka żywych funkcji opisana w `OPIS_FUNKCJI.md`. Otwarte bez sprzętu: funkcje bez dowodu użycia (`auto/KOLEJKA.md`), znaczenie `0x373C..0x3746`.

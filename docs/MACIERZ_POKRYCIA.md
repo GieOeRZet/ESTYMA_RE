@@ -6,12 +6,12 @@
 
 ## 1. Funkcje logiki aplikacji vs dokumentacja
 
-Zakres: funkcje sklasyfikowane jako logika aplikacji (`klasyfikacja_funkcji_v4.tsv`, klasy APP_LOGIKA, APP_LOGIKA?, INNE?) w obszarach logiki (0x08010000–0x0802A000 i 0x08061000–0x08080000; obszar 0x0802A–0x08061 to GUI/TouchGFX, poza zakresem). **Razem 569 funkcji, 120352 B; opisanych 172 funkcji (30 %), 90500 B (75 % bajtów).** Klasyfikator ma szum (klasa „?”), a podział na podsystemy to przedziały adresów od kotwic z PSEUDOKOD §0a – wiersz = obszar, nie dowód przynależności [Ś].
+Zakres: funkcje sklasyfikowane jako logika aplikacji (`klasyfikacja_funkcji_v4.tsv`, klasy APP_LOGIKA, APP_LOGIKA?, INNE?) w obszarach logiki (0x08010000–0x0802A000 i 0x08061000–0x08080000; obszar 0x0802A–0x08061 to GUI/TouchGFX, poza zakresem). **Razem 569 funkcji, 120352 B; opisanych 173 funkcji (30 %), 90908 B (75 % bajtów).** Klasyfikator ma szum (klasa „?”), a podział na podsystemy to przedziały adresów od kotwic z PSEUDOKOD §0a – wiersz = obszar, nie dowód przynależności [Ś].
 
 | obszar (od adresu) | podsystem | funkcji | opisanych | bajtów | opisanych B | pokrycie | PID czytane statycznie | największe nieopisane (rozmiar@adres) | opis behawioralny (poza adresami) |
 |---|---|---|---|---|---|---|---|---|---|
 | `0x080101ac` | Start systemu, konstruktory, tabela rejestracji parametrów | 9 | 3 | 54918 | 54270 | 98 % | 0 | 284@0x08011ae4, 192@0x08011c28 |  |
-| `0x0801d92c` | Kanały I/O modułów CAN, nadzór węzłów, timery programowe | 121 | 27 | 8842 | 3110 | 35 % | 7 | 506@0x0801e2d2, 408@0x0801f9b2, 328@0x0801f424 |  |
+| `0x0801d92c` | Kanały I/O modułów CAN, nadzór węzłów, timery programowe | 121 | 28 | 8842 | 3518 | 39 % | 7 | 506@0x0801e2d2, 328@0x0801f424, 240@0x0801f648 |  |
 | `0x080200d0` | SDO serwer (0x604/0x584) | 6 | 0 | 966 | 0 | 0 % | 0 | 774@0x080200d0 | serwer SDO opisany **behawioralnie** (bez adresów funkcji): PROTOKOL_CAN §2 [W], `sdo_scan.csv`, emulacja – do zamiennika wystarcza |
 | `0x080204a4` | Kaskada | 3 | 2 | 400 | 340 | 85 % | 13 |  |  |
 | `0x08020640` | Zapalarka, detektor płomienia, filtr temperatury kotła/spalin | 33 | 10 | 1594 | 584 | 36 % | 2 | 182@0x080207e6, 122@0x08020690 |  |
@@ -69,9 +69,9 @@ Kolumna „nieopisane” to parametry, które funkcja **czyta** (statyka v2), a 
 | | wymieniony w SPEC/PSEUDO/ALARMY/PROTOKOL (to nie dowód poprawności, zob. `auto/AUDYT_W.md`) | niewymieniony tam |
 |---|---|---|
 | **czytany przez logikę** (statyka v2) | 352 (w tym 67 instancji o tej samej nazwie, np. CO2–CO4) | **0** (luka specyfikacji) |
-| **nieczytany** w statyce | 68 (RO/wyjścia/CAN lub tablice poza trackerem) | 235 (głównie GUI, harmonogramy, Wi-Fi, liczniki – `PARAMETRY_MARTWE.md`) |
+| **nieczytany** w statyce | 81 (RO/wyjścia/CAN lub tablice poza trackerem) | 222 (głównie GUI, harmonogramy, Wi-Fi, liczniki – `PARAMETRY_MARTWE.md`) |
 
-Dowolny dokument (także LOGIKA/MAPA/KONFIGURACJE) wymienia 497 z 655 parametrów.
+Dowolny dokument (także LOGIKA/MAPA/KONFIGURACJE) wymienia 506 z 655 parametrów.
 
 ### 3a. Czytane przez logikę, nieopisane kanonicznie – lista luk
 

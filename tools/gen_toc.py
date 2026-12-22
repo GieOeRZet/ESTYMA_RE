@@ -28,6 +28,16 @@ COLLAPSE = {
 GROUP = [(re.compile(r'^docs/bm_\d+\.json$'), 'docs/bm_*.json', 'opis bitmap per ekran (id bitmapy → plik, rozmiar, użycie) – `docs/EKRANY_ZASOBY.md`')]
 
 RECZNE = {
+    'docs/OPIS_FUNKCJI.md': 'opis ~150 funkcji z kolejki automatu (moduły CAN, palnik, CWU, EEPROM, SDO, panel, RTOS), runda 94',
+    'tools/re_auto.py': 'automat RE: karty funkcji, kolejka luk, drzewa od wyjścia wstecz, audyt [W]; `--wszystko` odświeża też macierz, graf i TOC',
+    'tools/dyn_cov.py': 'emulator: które funkcje się wykonują i z jakimi argumentami (15 scenariuszy, ok. 3 min) → docs/auto/dyn_cov.json',
+    'tools/fn_list.py': 'pełny spis funkcji: klasyfikacja v4 + 507 funkcji ukrytych w blokach danych',
+    'docs/auto/KARTY_FUNKCJI.md': 'generowane: karta każdej funkcji logiki',
+    'docs/auto/KOLEJKA.md': 'generowane: funkcje bez opisu wg wagi',
+    'docs/auto/WSTECZ.md': 'generowane: wyjścia i alarmy → logika → parametry → źródła danych',
+    'docs/auto/AUDYT_W.md': 'generowane: sprawdzenie wpisów [W] z kodem',
+    'docs/auto/karty.json': 'dane kart', 'docs/auto/stan.json': 'liczniki postępu', 'docs/auto/dyn_cov.json': 'wynik tools/dyn_cov.py',
+    'docs/auto/ram.bin.gz': 'zrzut RAM z emulatora (Wi-Fi i PIN wyzerowane)',
     'docs/PLAN_TESTOW_SPRZET.md': 'plan testów na sprzęcie: fazy A (podsłuch) – D (cykl zamknięty), kryteria, otwarte pytania [Ś]/[N]',
     'tools/cascade.py': 'kaskada master: energia bufora → stopień 0x3519 → zapisy SDO 0x3004:01 do slave (fork) → docs/flow/cascade.json',
     'docs/flow/cascade.json': 'wynik tools/cascade.py',

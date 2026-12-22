@@ -39,7 +39,8 @@ Schemat: moduł → panel „TPDO” `0x180/0x280/0x380/0x480 + node`, panel →
 | Moduł lambda (`0x8073E10`) | 0x50 | 0x1D0, 0x2D0 | tlen %: u16/10 |
 | Airflowmeter 1/2 (`0x8073F30`) | 0x54, 0x55 | 0x1D4/0x2D4, 0x1D5/0x2D5 | przepływ powietrza spalania: w3 → 0x371A / 0x371E; 0x54 w0 → wersja SW — §3d [W] |
 | CAN IO BIG (`0x801E2D2`) | 0x56 (+0x57) | 0x1D6/0x2D6/0x3D6/0x4D6, 0x1D7/0x2D7 | |
-| Radio gateway (`0x8074008`) | 0x5B | 0x1DB, 0x2DB | czujniki radiowe |
+| **Moduł Wi-Fi VIDE NET WIFI** (`0x8074008`) | 0x5B | 0x1DB, 0x2DB | stan modułu → `0x373C..0x3746`: pola 7/2-bitowe, 4-bitowe, liczba 32-bit i 24-bit (adres sieciowy? [N]). Wcześniej błędnie „Radio gateway” (runda 94) |
+| Radio gateway (`0x8073FBA`, `0x801F0D0`) | 8 | 0x188, 0x288 | wersja programu bramki → `0x366A`/`0x366B`; 0x288 = bajt stanu czujnika radiowego o węźle z bajtu 1 |
 | VIDE ROOM 1–4 (`0x801FEB4`) | 0x64–0x67 | 0x1E4..0x1E7 | 6 B: stan pokoju |
 | SLAVE 1–3 (`0x807369E`) | 0x6F, 0x70, 0x71 | 0x1EF, 0x1F0, 0x1F1 | w0 → Remote boiler 1/2/3 temp (0x200A/0x200B/0x200C) — §3a [W] |
 | Handler `0x801DFC6` (dawniej „CAN GATEWAY”) | 0x78, 0x7A–0x7F | 0x1F8, 0x1FA–0x1FF, 0x2F8, 0x2FA–0x2FF | 0x78 = **CAN IO Mini 0** (w0 → Inside temp 0x3640, w3 → wersja); 0x7F TPDO2 w1 → **External fuel storage level sens.** 0x3524; 0x7A–0x7E brak reakcji — §3c [W/N] |
@@ -380,3 +381,18 @@ Wejście: **węzeł 0x7F TPDO1 (0x1FF) w0 ≠ 0 = czujnik pełnego zasobnika** (
 
 ## 10. CAN IO BIG (0x56) z prawdziwego kotła: konfiguracja PDO (skan SDO v1, TeklaPelletCANv2) [W]
 RPDO1 `0x256` → `0x6200:01` (8 bit, wyjścia cyfrowe); RPDO2 `0x356` → `0x6411:01` (16 bit, wyjście analogowe); RPDO3/4 `0x456`/`0x556`. TPDO1 `0x1D6` ← `0x6000:01` (8 bit, wejścia cyfrowe); TPDO2 `0x2D6` ← `0x6401:01` (16 bit, wejście analogowe 1 = temperatura kotła); TPDO3/4 `0x3D6`/`0x4D6`. Product code `0x00010002`. Zgadza się z §7–§9 (emulacja). Szczegóły i rozbieżność kodowania u8 (`256 + v` w skanie v1 a bajt 5 = 0 w kodzie FW2213): `docs/kociol_real/ZRODLA_TEKLAPELLET.md`.
+
+
+## Nazwy węzłów wg producenta (`0x0801F9B2`, runda 94) [W]
+
+| Węzeł | Nazwa | Węzeł | Nazwa |
+|---|---|---|---|
+| 5, 6, 7 | SLAVE 1–3 (kaskada) | 0x5A | VIDE GSM |
+| 8 | RADIO GATEWAY | 0x5B | VIDE NET WIFI |
+| 0x40–0x47 | CAN IO 0–7 | 0x5C | VIDE NET |
+| 0x50 | MODUL LAMBDA | 0x64–0x67 | VIDE ROOM 1–4 |
+| 0x51 | IO BOARD PRO | 0x6E–0x75 | CAN GATEWAY 0–7 |
+| 0x54, 0x55 | FLOWMETER 1, 2 | 0x78–0x7F | CAN IO MINI 0–7 |
+| 0x56, 0x57 | CAN IO BIG | | |
+
+Panel sam ma węzeł 4. Funkcja nie wykonała się w emulacji; nazwy służą zapewne do listy modułów w GUI [Ś].
