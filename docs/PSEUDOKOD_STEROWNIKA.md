@@ -344,8 +344,8 @@ elif dol > 0x2115: ladowanie = 0 ; zapotrzebowanie = 7      # przy zimnej gorze 
 zadanie mocy = ladowanie ? 100 : 0 ; w ladowaniu jesli 0x3011 = 1 i energia >= 30: 30-49 -> 80, 50-79 -> 60, >= 80 -> 40
 zadanie pompy ladowania = ladowanie and T_kotla >= dol + 10*0x3170 (5) ; OFF <= dol + 10*0x3170 - 10 ; dodatkowo kociol >= T_min_pompy (45), OFF < 44 (zezwolenie nadaje kociol, §7)
    BUFOR NIE MA WLASNEGO WYJSCIA, laduje go pompa KOTLA (0x256 B0 0x20) [W emulacja r.97]:
-     0x299E = 0 (domyslnie), palnik stoi: bufor jest zwyklym odbiornikiem kotla -> pompa ON, gdy bufor laduje i kociol >= dol + 5 ; dol cieplejszy od kotla -> OFF
-     0x299E = 0, palnik pracuje: pompa ON wg §7 (35/33 C), niezaleznie od dolu bufora
+     0x299E = 0 (domyslnie; 0x08068A68), palnik stoi: bufor jest zwyklym odbiornikiem kotla -> pompa ON, gdy bufor laduje i kociol >= dol + 5 ; dol cieplejszy od kotla -> OFF
+     0x299E = 0 (0x08068A68), palnik pracuje: pompa ON wg §7 (35/33 C), niezaleznie od dolu bufora
      0x299E = 2: pompa = zadanie pompy ladowania (0x08068D58), takze przy pracujacym palniku
    (bit 0x10 to wylacznie pompa CWU; wczesniejszy zapis byl pomylka z rundy 64)
 zezwolenie poboru dla obiegow: gora > 0x2281 -> ON ; < 0x2281 - 1 -> OFF

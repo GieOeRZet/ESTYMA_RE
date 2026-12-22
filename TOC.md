@@ -628,7 +628,7 @@ Sterowanie zdalne / zastąpienie panelu — specyfikacja dla ESP32 (z RE FW2213T
 sprawdzenie treści opisów w emulatorze (r.96): teza, wartość oczekiwana, zmierzona, wynik — 318 linii
 
 ### `docs/auto/AUDYT_W.md`
-generowane: sprawdzenie wpisów [W] z kodem — 16 linii
+generowane: sprawdzenie wpisów [W] z kodem — 14 linii
 - [Potwierdzone ręcznie (automat ich nie widzi)](docs/auto/AUDYT_W.md#potwierdzone-ręcznie-automat-ich-nie-widzi)
 
 ### `docs/auto/KARTY_FUNKCJI.md`

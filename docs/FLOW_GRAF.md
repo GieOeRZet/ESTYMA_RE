@@ -42,8 +42,8 @@ flowchart LR
   nWyjścia_dwustanowe["Wyjścia dwustanowe"]
   nWyjścia_dwustanowe -->|2| nPalnik
   nKocioł -->|2| nCWU
-  nAutokonfig_wyj_wykonawcze -->|2| nPrzed_palnikiem
   nAutokonfig_wyj_wykonawcze -->|2| nReszta_0x0807x
+  nAutokonfig_wyj_wykonawcze -->|2| nPrzed_palnikiem
   nPalnik -->|2| nWyjścia_dwustanowe
   nCWU -->|2| nReszta_0x0807x
   nCWU -->|2| nHAL_RTC
@@ -54,9 +54,9 @@ flowchart LR
   nBufor["Bufor"]
   nWyjścia_dwustanowe -->|1| nBufor
   nWyjścia_dwustanowe -->|1| nCWU
+  nBufor -->|1| nPodajniki_paliwo
   nPodajniki_paliwo -->|1| nPalnik
   nBufor -->|1| nPalnik
-  nBufor -->|1| nPodajniki_paliwo
   nAutokonfig_wyj_wykonawcze -->|1| nKocioł
   nCWU -->|1| nKocioł
   nRTC___czas___pomocnicze -->|1| nAutokonfig_wyj_wykonawcze

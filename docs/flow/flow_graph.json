@@ -482,12 +482,12 @@
   ],
   [
    "Autokonfig/wyj.wykonawcze",
-   "Przed palnikiem",
+   "Reszta 0x0807x",
    2
   ],
   [
    "Autokonfig/wyj.wykonawcze",
-   "Reszta 0x0807x",
+   "Przed palnikiem",
    2
   ],
   [
@@ -536,6 +536,11 @@
    1
   ],
   [
+   "Bufor",
+   "Podajniki/paliwo",
+   1
+  ],
+  [
    "Podajniki/paliwo",
    "Palnik",
    1
@@ -543,11 +548,6 @@
   [
    "Bufor",
    "Palnik",
-   1
-  ],
-  [
-   "Bufor",
-   "Podajniki/paliwo",
    1
   ],
   [
@@ -636,10 +636,10 @@
   "Wyjścia dwustanowe -> Palnik": [
    "0x371D"
   ],
-  "Autokonfig/wyj.wykonawcze -> Przed palnikiem": [
+  "Autokonfig/wyj.wykonawcze -> CWU": [
    "0x0005"
   ],
-  "Autokonfig/wyj.wykonawcze -> CWU": [
+  "Autokonfig/wyj.wykonawcze -> Przed palnikiem": [
    "0x0005"
   ],
   "Autokonfig/wyj.wykonawcze -> Reszta 0x0807x": [
