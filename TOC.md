@@ -46,7 +46,7 @@ Graf kodu i dekompilacji: `graphify-out/` (patrz „Graphify” na końcu).
 - [11. Wartości zestawu 180 dla funkcji dodatkowych](docs/SPECYFIKACJA_ZAMIENNIKA.md#11-wartości-zestawu-180-dla-funkcji-dodatkowych)
 
 ### `docs/PSEUDOKOD_STEROWNIKA.md`
-**ŹRÓDŁO PRAWDY nr 2** – pseudokod całości w kolejności pętli 10 Hz — 467 linii
+**ŹRÓDŁO PRAWDY nr 2** – pseudokod całości w kolejności pętli 10 Hz — 470 linii
 - [0. Architektura czasowa [W]](docs/PSEUDOKOD_STEROWNIKA.md#0-architektura-czasowa-w)
   - [0a. Kolejność jednego przebiegu [W, emulacja: hak na 0x080247EC, konfiguracja CO2+CWU+bufor+solar]](docs/PSEUDOKOD_STEROWNIKA.md#0a-kolejność-jednego-przebiegu-w-emulacja-hak-na-0x080247ec-konfiguracja-co2cwubuforsolar)
 - [1. Wejścia [W]](docs/PSEUDOKOD_STEROWNIKA.md#1-wejścia-w)
@@ -625,10 +625,10 @@ Sterowanie zdalne / zastąpienie panelu — specyfikacja dla ESP32 (z RE FW2213T
 - [4. Czego brakuje / ryzyka](docs/STEROWANIE_ZDALNE.md#4-czego-brakuje--ryzyka)
 
 ### `docs/WERYFIKACJA_EMULACJA.md`
-sprawdzenie treści opisów w emulatorze (r.96): teza, wartość oczekiwana, zmierzona, wynik — 311 linii
+sprawdzenie treści opisów w emulatorze (r.96): teza, wartość oczekiwana, zmierzona, wynik — 318 linii
 
 ### `docs/auto/AUDYT_W.md`
-generowane: sprawdzenie wpisów [W] z kodem — 14 linii
+generowane: sprawdzenie wpisów [W] z kodem — 16 linii
 - [Potwierdzone ręcznie (automat ich nie widzi)](docs/auto/AUDYT_W.md#potwierdzone-ręcznie-automat-ich-nie-widzi)
 
 ### `docs/auto/KARTY_FUNKCJI.md`

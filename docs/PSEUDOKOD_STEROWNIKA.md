@@ -169,6 +169,7 @@ drewno (typ 1) [W emulacja r.97]:
       (dlatego po alarmie 140 lub wypaleniu pierwszy zapis tylko ustawia blokade, startuje dopiero drugie). 0x300B = 1 dziala w stanie 1 (-> 0), w stanie 5 nie.
    detektor spalania drewna 0x080209BE (NIE czujnik jasnosci): probka T kotla co 60 s, 10 probek w buforze kolowym
       1 = ktoras probka wyzsza od poprzedniej w buforze o > 0,5 C ; 2 = nieznany (kociol >= 50 C lub poczatek) ; 0 = kociol < 50 C bez przyrostu > 18000 tikow (30 min)
+      wynik jest PODTRZYMYWANY: ponizej 50 C bez przyrostu zostaje ostatnia wartosc (1 lub 2) az do uplywu 30 min
       blad oryginalu: na styku bufora najnowsza probka sasiaduje z najstarsza, wiec stygniecie tez daje 1
    1 (dmuchawa 0x3005 = 20 %, 600 s) -> 2 (0x3006 = 30 %; po 180 s i detektorze 1 -> 5 ; po 30 min: detektor 1 lub 2 -> 5, detektor 0 -> alarm 140, stan 10)
    5 (dmuchawa stala 0x3000 = 70 %, bez PID): po 7200 s (2 h) od wejscia i detektorze 0 -> flaga BO+0x15A = 1, stan 0 BEZ ALARMU, sam nie ruszy
@@ -239,7 +240,7 @@ Luki z `MACIERZ_POKRYCIA.md` §3a domknięte czytaniem kodu:
 | `0x3602` Is fuel reserve | flaga = (poziom zasobnika `<` próg rezerwy): ustawia/zdejmuje alarm 50 (`0x08064162`); druga flaga (`+0x17`) analogicznie dla progu pustego (alarm 51) | `0x08064162` |
 | `0x3606` Input IN17 config | `= 1` włącza `0x080641AC` (obsługa wejścia IN17 jako czujnika rezerwy zewnętrznego magazynu) [Ś] | `0x08064104` |
 | `0x4008` Burning type active | typ faktycznie pracujący: 0 = pellet; 1 = drewno gdy `[r4+0xC]` = 0 (palnik nie ma płomienia/stanu pracy) po wyborze typu 1/2; przy typie 2 (drewno→pellet) i warunku `[r7+0x1A]` = 1 wraca do 0 (pellet) | `0x08062B84..BC6` |
-| `0x299E` Boiler pump work mode | 0 = pompa po `0x?`·600 tików opóźnienia (`[sl]`·600) po `[obj+0x11E]` = 0 i `0x08020E20` (zezwolenie); 1 = ochrona powrotu `0x08069158` (T powrotu `BO`… `0x4000` < `0x204`−10 °C i brak alarmu 3); 2 = histereza temperatur (`0x0802683C`) [Ś szczegóły trybów] | `0x08068CCC..D6A`, `0x08069158` |
+| `0x299E` Boiler pump work mode | 0 = pompa po `0x?`·600 tików opóźnienia (`[sl]`·600) po `[obj+0x11E]` = 0 i `0x08020E20` (zezwolenie); 1 = ochrona powrotu `0x08069158` (T powrotu `BO`… `0x4000` < `0x204`−10 °C i brak alarmu 3); 2 = według żądania pompy ładowania bufora (`0x0802683C`), od T kotła ≥ `0x2207` [W emulacja r.97, `0x08068A68`] | `0x08068CCC..D6A`, `0x08069158` |
 | `0x2268` / `0x226E` / `0x226F` / `0x2275` / `0x227A` | krzywa wentylatora spalin: punkty przy mocy 20/40/60/80/100 %, poniżej 20 % = `0x2268`, interpolacja liniowa (`0x080252D6`) → `0x228C` Exhaust fan power; test `0x2293`=2 wymusza `0x2298` | `0x080691DE` |
 Domknięte w drugiej części rundy 91:
 | PID | znaczenie | dowód |
@@ -248,7 +249,7 @@ Domknięte w drugiej części rundy 91:
 | `0x4006` Power regulator [%] | wyjście regulatora mocy `[+0x16]` (PID, `0x0806926C`, co 600 tików) — pełny opis w `REGULATORY_PID.md`; kocioł obcina je do [Min power, Max power] (`0x08068BEA/BFE/C24/C32`) | `REGULATORY_PID.md` §struktura |
 | `0x226D` Burner storage feeding time [dS] | piszą go stany 1/2/5/8 (czas dawki zasobnika); `0x080640DE` liczy wypełnienie ‰ = 1000·on/(on+off) z liczników `[obj+0xA]`, `[obj+0xE]`, zero gdy `[obj+0x1A]` = 0 i `[obj+7]` = 0 | `0x080640DE` |
 | `0x216A` Exchanger cleaning request | `0x08075DD6`: jeśli `+7` ≠ 1 → `+7` = 1 (żądanie), wywołanie `0x080208A4` (start), timer `+0x16` = 10·`0x3121` (czas czyszczenia [s], tiki 0,1 s); koniec zdejmuje żądanie (`LOGIKA_PALNIKA.md` §obiekt 0x20024650) | `0x08075DD6` |
-| `0x299E` tryby pompy kotła (`0x08068CC4..D6A`) [Ś] | tryb 0: pompa ON, gdy palnik pracuje (`[obj+0x11E]` ≠ 0); po wygaszeniu dobieg `600·[sl]` tików, potem pompa = zezwolenie odbioru `0x08020E20`. Tryb 1: ochrona powrotu `0x08069158` (palnik pracuje, brak alarmu 3, `T_powrotu/10 < [obj+0x204]−10` i `0x08020E20`) → ON. Tryb 2: histereza po T kotła względem progu `0x2207` (ON ≥ próg przez `0x0802683C`, OFF < próg − 1) | `0x08068CC4..D6A`, `0x08069158` |
+| `0x299E` tryby pompy kotła (`0x08068CC4..D6A`) [Ś] | tryb 0: pompa ON, gdy palnik pracuje (`[obj+0x11E]` ≠ 0); po wygaszeniu dobieg `600·[sl]` tików, potem pompa = zezwolenie odbioru `0x08020E20`. Tryb 1: ochrona powrotu `0x08069158` (palnik pracuje, brak alarmu 3, `T_powrotu/10 < [obj+0x204]−10` i `0x08020E20`) → ON. Tryb 2: przy T kotła ≥ `0x2207` pompa = żądanie pompy ładowania bufora (getter `0x0802683C`), OFF < próg − 1; działa tylko z buforem | `0x08068CC4..D6A`, `0x08069158` |
 
 ## 7. Pompy i mieszacze – sterowniki generyczne [W]
 
@@ -342,7 +343,10 @@ if gora < 0x2280: ladowanie = 1 ; zapotrzebowanie 0x2211 = 0x2115 (65) + 0x299B 
 elif dol > 0x2115: ladowanie = 0 ; zapotrzebowanie = 7      # przy zimnej gorze goracy dol NIE konczy ladowania
 zadanie mocy = ladowanie ? 100 : 0 ; w ladowaniu jesli 0x3011 = 1 i energia >= 30: 30-49 -> 80, 50-79 -> 60, >= 80 -> 40
 zadanie pompy ladowania = ladowanie and T_kotla >= dol + 10*0x3170 (5) ; OFF <= dol + 10*0x3170 - 10 ; dodatkowo kociol >= T_min_pompy (45), OFF < 44 (zezwolenie nadaje kociol, §7)
-   BUFOR NIE MA WLASNEGO WYJSCIA: zadanie czyta tylko kociol (0x08068D58) i tylko przy 0x299E = 2 -> wtedy pompa KOTLA (0x256 B0 0x20) = to zadanie
+   BUFOR NIE MA WLASNEGO WYJSCIA, laduje go pompa KOTLA (0x256 B0 0x20) [W emulacja r.97]:
+     0x299E = 0 (domyslnie), palnik stoi: bufor jest zwyklym odbiornikiem kotla -> pompa ON, gdy bufor laduje i kociol >= dol + 5 ; dol cieplejszy od kotla -> OFF
+     0x299E = 0, palnik pracuje: pompa ON wg §7 (35/33 C), niezaleznie od dolu bufora
+     0x299E = 2: pompa = zadanie pompy ladowania (0x08068D58), takze przy pracujacym palniku
    (bit 0x10 to wylacznie pompa CWU; wczesniejszy zapis byl pomylka z rundy 64)
 zezwolenie poboru dla obiegow: gora > 0x2281 -> ON ; < 0x2281 - 1 -> OFF
 gora > 90 C -> przegrzanie (obiegi odbieraja cieplo), pompa bufora OFF
@@ -357,7 +361,6 @@ kaskada (0x350C = 1, co 1 s): poziom 0 -> 1 od razu przy ladowaniu bufora i waru
    maks. poziom = najwyzszy z ustawionych 0x3511..0x3511+0x351A (nie liczba kotlow)
    w gore: ladowanie and (energia < 0x3515 or gora < 0x2280) -> licznik 0x351B++, po > 60*0x3517 s poziom++ (do maks.) ; gdy warunek znika, licznik STOI (nie kasuje sie)
    w dol:  energia > 0x3516 and gora > 0x2280 nieprzerwanie przez > 60*0x3518 s -> poziom-- (min 1) ; temperatury porownywane w pelnych C
-   po starcie systemu liczniki maja wartosc 5678 (kasuje je dopiero brak ladowania), wiec pierwszy stopien moze wejsc od razu (blad oryginalu)
    bez ladowania: poziom 0 ; kociol k pracuje (zadana 0x2211) gdy poziom >= 0x3511+k, inaczej komenda 7 (stop)
 czyszczenie wymiennika (0x08075D50): co 0x3122 min pracy palnika [0x08068A68] (i raz po starcie) przez 0x3121 s [0x08075DD6] (180: 0 = wyl.),
    start gdy flaga (1 po starcie systemu) i (0x216B == 0 lub poza oknem ciszy 0x3508..0x3509 (22-6)) ; wyjscie 0x27E B0 0x02

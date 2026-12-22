@@ -513,6 +513,78 @@
 },
 {
 "par": "11",
+"teza": "0x299E = 0, palnik stoi, ladowanie, kociol 70, dol 30: pompa kotla ON [palnik, ladowanie, pompa]",
+"oczekiwane": [
+0,
+1,
+1
+],
+"zmierzone": [
+0,
+1,
+1
+],
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "bufor_pompa_tryb0"
+},
+{
+"par": "11",
+"teza": "0x299E = 0: dol 73 > kociol -> pompa kotla OFF mimo ladowania",
+"oczekiwane": [
+0,
+1,
+0
+],
+"zmierzone": [
+0,
+1,
+0
+],
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "bufor_pompa_tryb0"
+},
+{
+"par": "11",
+"teza": "0x299E = 0: dol znow 30 -> pompa ON",
+"oczekiwane": [
+0,
+1,
+1
+],
+"zmierzone": [
+0,
+1,
+1
+],
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "bufor_pompa_tryb0"
+},
+{
+"par": "11",
+"teza": "0x299E = 0, palnik pracuje, kociol 50 < dol 55: pompa kotla ON niezaleznie od dolu",
+"oczekiwane": [
+1,
+0,
+1
+],
+"zmierzone": [
+1,
+0,
+1
+],
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "bufor_pompa_tryb0_palnik"
+},
+{
+"par": "11",
 "teza": "0x299E = 2, kociol 50, dol 55: pompa kotla OFF",
 "oczekiwane": 0,
 "zmierzone": 0,
@@ -1740,6 +1812,46 @@ false
 "metoda": "licznik",
 "ok": true,
 "test": "kaskada_poziomy"
+},
+{
+"par": "12",
+"teza": "zapis: liczniki 0x351B/0x351C przed wlaczeniem kaskady",
+"oczekiwane": null,
+"zmierzone": [
+5678,
+5678
+],
+"metoda": "pomiar",
+"ok": true,
+"test": "kaskada_rozruch"
+},
+{
+"par": "12",
+"teza": "kaskada wlaczona, bufor jeszcze bez pomiarow: liczniki skasowane",
+"oczekiwane": [
+0,
+0,
+0
+],
+"zmierzone": [
+0,
+0,
+0
+],
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "kaskada_rozruch"
+},
+{
+"par": "12",
+"teza": "potem zimny bufor: start od poziomu 1, bez przeskoku",
+"oczekiwane": 1,
+"zmierzone": 1,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "kaskada_rozruch"
 },
 {
 "par": "12",

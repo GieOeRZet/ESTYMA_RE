@@ -3,7 +3,7 @@
 Plik generowany: `python3 tools/verify_dyn.py` (palnik, kocioł, pompy, CWU, CO, alarmy) i `python3 tools/verify_dyn2.py` (mieszacze, bufor, solar, kaskada, drewno). Oczekiwane = wartość z `PSEUDOKOD_STEROWNIKA.md`, zmierzone = zachowanie oryginalnego firmware w emulatorze.
 Tik = 100 ms. Metoda „licznik”: tempo i próg sprawdzone osobno (licznik ustawiony tuż przed limitem), pełny czas nie był odczekany. Temperatury w 0,1 °C. Emulacja nie zastępuje testu na sprzęcie.
 
-**Zgodne: 297 z 297.**
+**Zgodne: 303 z 303.**
 
 | § | Teza | Oczekiwane | Zmierzone | Metoda | Wynik | Uwaga |
 |---|---|---|---|---|---|---|
@@ -53,6 +53,10 @@ Tik = 100 ms. Metoda „licznik”: tempo i próg sprawdzone osobno (licznik ust
 | 11 | dol 29.6: zadanie pompy ladowania dopiero od kotla 0x2207 = 45, mimo ze dol + 5 jest nizej | 450 | 450 | pomiar | OK |  |
 | 11 | zadanie pompy bufora nie ustawia bitu 0x10 | [1, 0] | [1, 0] | pomiar | OK |  |
 | 11 | koniec zadania, gdy kociol < 44 | 439 | 438 | pomiar | OK |  |
+| 11 | 0x299E = 0, palnik stoi, ladowanie, kociol 70, dol 30: pompa kotla ON [palnik, ladowanie, pompa] | [0, 1, 1] | [0, 1, 1] | pomiar | OK |  |
+| 11 | 0x299E = 0: dol 73 > kociol -> pompa kotla OFF mimo ladowania | [0, 1, 0] | [0, 1, 0] | pomiar | OK |  |
+| 11 | 0x299E = 0: dol znow 30 -> pompa ON | [0, 1, 1] | [0, 1, 1] | pomiar | OK |  |
+| 11 | 0x299E = 0, palnik pracuje, kociol 50 < dol 55: pompa kotla ON niezaleznie od dolu | [1, 0, 1] | [1, 0, 1] | pomiar | OK |  |
 | 11 | 0x299E = 2, kociol 50, dol 55: pompa kotla OFF | 0 | 0 | pomiar | OK |  |
 | 11 | 0x299E = 2: pompa KOTLA (0x20) rusza przy dol + 5 = 60.5 | 605 | 605 | pomiar | OK |  |
 | 11 | bit 0x10 bez zmian (to pompa CWU) | 0 | 0 | pomiar | OK |  |
@@ -161,6 +165,9 @@ Tik = 100 ms. Metoda „licznik”: tempo i próg sprawdzone osobno (licznik ust
 | 12 | master poziom 2, slave1 poziom 1, stopien 1: master 7, slave1 85 | [7, 85] | [7, 85] | pomiar | OK |  |
 | 12 | stopien 2: oba 85 | [85, 85] | [85, 85] | licznik | OK |  |
 | 12 | maks. stopien = 2 (1 slave) | 2 | 2 | licznik | OK |  |
+| 12 | zapis: liczniki 0x351B/0x351C przed wlaczeniem kaskady | – | [5678, 5678] | pomiar | zapis |  |
+| 12 | kaskada wlaczona, bufor jeszcze bez pomiarow: liczniki skasowane | [0, 0, 0] | [0, 0, 0] | pomiar | OK |  |
+| 12 | potem zimny bufor: start od poziomu 1, bez przeskoku | 1 | 1 | pomiar | OK |  |
 | 12 | energia 100 > 80, gora 89.9: ladowanie trwa | 1 | 1 | pomiar | OK |  |
 | 12 | w dol co > 60*0x3518 s (62 s) | 620 | 620 | pomiar | OK |  |
 | 12 | w dol najwyzej do 1 | 1 | 1 | pomiar | OK |  |

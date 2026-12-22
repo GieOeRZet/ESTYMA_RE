@@ -42,8 +42,8 @@ flowchart LR
   nWyjścia_dwustanowe["Wyjścia dwustanowe"]
   nWyjścia_dwustanowe -->|2| nPalnik
   nKocioł -->|2| nCWU
-  nAutokonfig_wyj_wykonawcze -->|2| nReszta_0x0807x
   nAutokonfig_wyj_wykonawcze -->|2| nPrzed_palnikiem
+  nAutokonfig_wyj_wykonawcze -->|2| nReszta_0x0807x
   nPalnik -->|2| nWyjścia_dwustanowe
   nCWU -->|2| nReszta_0x0807x
   nCWU -->|2| nHAL_RTC
@@ -54,18 +54,18 @@ flowchart LR
   nBufor["Bufor"]
   nWyjścia_dwustanowe -->|1| nBufor
   nWyjścia_dwustanowe -->|1| nCWU
-  nBufor -->|1| nPalnik
   nPodajniki_paliwo -->|1| nPalnik
+  nBufor -->|1| nPalnik
   nBufor -->|1| nPodajniki_paliwo
-  nCWU -->|1| nKocioł
   nAutokonfig_wyj_wykonawcze -->|1| nKocioł
+  nCWU -->|1| nKocioł
   nRTC___czas___pomocnicze -->|1| nAutokonfig_wyj_wykonawcze
   nCAN_RX_dekodery -->|1| nHAL_RTC
   nHAL_RTC -->|1| nCWU
   nReszta_0x0807x -->|1| nHAL_RTC
   nMagazyn_zewn__wymiennik["Magazyn zewn./wymiennik"]
-  nMagazyn_zewn__wymiennik -->|1| nCWU
   nCWU -->|1| nMagazyn_zewn__wymiennik
+  nMagazyn_zewn__wymiennik -->|1| nCWU
   nCWU -->|1| nAutokonfig_wyj_wykonawcze
   nCAN_RX_dekodery -->|1| nReszta_0x0807x
   nReszta_0x0807x -->|1| nMagazyn_zewn__wymiennik
@@ -382,7 +382,7 @@ Scenariusz: bufor (`0x2107`=1, węzeł 0x45), `0x350C`=1 (master), `0x351A`=3 (3
 | bufor zimny | 0 % | **4** | 0x55 od s 1 | 0x07, **0x55 od s 63** | 0x07, **0x55 od s 125** |
 | bufor gorący | 70 % (między min 50 a max 80) | **2** (stoi) | 0x55 od s 1 | 0x07 | 0x07 |
 
-Wnioski: (1) stopień rośnie co 62 s przy `0x3517`=1 min, do limitu `0x351A`+1 [W]; (2) przy energii 70 % i górze bufora 63,6 °C (> `0x2280` = 45) licznik `0x351B` zatrzymał się na 10 i stał do końca próby, stopień 2 bez zmian [W]; warunkiem jest i energia, i temperatura góry; (3) **w dół** (`0x3516` obniżone do 55 %): 4→3→2→1 co 62 s, slave dostają `0x07` w kolejności 3, 2, 1 (s 216, 278, 340) [W]; (4) pierwszy krok zaraz po włączeniu kaskady, bo `0x351B` miał wartość początkową 5678; bez ładowania bufora liczniki są zerowane, więc efekt dotyczy tylko włączenia kaskady w trakcie ładowania [W emulacja, N na sprzęcie]; (5) **ścieżka zwrotna** (`0x0807369E`): odpowiedź SDO `0x584+n` na `0x2001:01` → `0x200A+n−1` (zadane 612 → odczyt 612); bez odpowiedzi SDO działa TPDO1 `0x1EE+n` (słowo 0 = surowe NTC); po 10 odpytaniach bez odpowiedzi i bez TPDO wartość 19990 = brak czujnika [W]; (6) panel nie wysyła dla kaskady żadnych PDO.
+Wnioski: (1) stopień rośnie co 62 s przy `0x3517`=1 min, do najwyższego z ustawionych poziomów `0x3511`… (tu 4) [W]; (2) przy energii 70 % i górze bufora 63,6 °C (> `0x2280` = 45) licznik `0x351B` zatrzymał się na 10 i stał do końca próby, stopień 2 bez zmian [W]; warunkiem jest i energia, i temperatura góry; (3) **w dół** (`0x3516` obniżone do 55 %): 4→3→2→1 co 62 s, slave dostają `0x07` w kolejności 3, 2, 1 (s 216, 278, 340) [W]; (4) pierwszy krok zaraz po włączeniu kaskady, bo `0x351B` miał wartość początkową 5678; bez ładowania bufora liczniki są zerowane, więc efekt dotyczy tylko włączenia kaskady w trakcie ładowania [W emulacja, N na sprzęcie]; (5) **ścieżka zwrotna** (`0x0807369E`): odpowiedź SDO `0x584+n` na `0x2001:01` → `0x200A+n−1` (zadane 612 → odczyt 612); bez odpowiedzi SDO działa TPDO1 `0x1EE+n` (słowo 0 = surowe NTC); po 10 odpytaniach bez odpowiedzi i bez TPDO wartość 19990 = brak czujnika [W]; (6) panel nie wysyła dla kaskady żadnych PDO.
 
 
 ## 6. Ograniczenia i luki grafu

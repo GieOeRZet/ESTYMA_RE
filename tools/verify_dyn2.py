@@ -169,6 +169,21 @@ def bufor_z_cwu(w):
     w.set((0x2106, 1), (0x2014, 0))
     bufor(w, 400, 300, 700, cwu=True); chk('15', 'z CWU (program 0): bit 0x10 = tylko pompa CWU, 0 mimo ladowania bufora', 0, PB(w)); RES[-1]['uwaga'] = f'ladowanie {w.m(LAD)}, zadanie pompy {w.m(0x20022138)}, ramki ' + str({hex(i): v.hex() for i, v in w.out.items() if i in (0x256, 0x245, 0x445, 0x345, 0x240)})
 
+def _p0(w, tryb):
+    """palnik stoi (kociol wylaczony), CO program 0, kociol 70, gora zimna: czy pompe kotla prowadzi dol bufora"""
+    bufor(w, 380, 300, 700, (0x299e, tryb), (0x2064, 0), (0x2002, 0)); w.step(300); o = [w.m(BO + 0x11e), w.m(LAD), PK(w)()]; w.B[0x2c5][2] = raw(730); w.step(600); q = [w.m(BO + 0x11e), w.m(LAD), PK(w)()]; w.B[0x2c5][2] = raw(300); w.step(600)
+    return o, q, [w.m(BO + 0x11e), w.m(LAD), PK(w)()]
+@test(T2)
+def bufor_pompa_tryb0(w):
+    o, q, z = _p0(w, 0); chk('11', '0x299E = 0, palnik stoi, ladowanie, kociol 70, dol 30: pompa kotla ON [palnik, ladowanie, pompa]', [0, 1, 1], o); chk('11', '0x299E = 0: dol 73 > kociol -> pompa kotla OFF mimo ladowania', [0, 1, 0], q); chk('11', '0x299E = 0: dol znow 30 -> pompa ON', [0, 1, 1], z)
+@test(T2)
+def bufor_pompa_tryb0_palnik(w):
+    bufor(w, 380, 550, 500, (0x299e, 0), (0x2064, 0), (0x299f, 1)); w.set((0x3001, 1)); w.step(60); chk('11', '0x299E = 0, palnik pracuje, kociol 50 < dol 55: pompa kotla ON niezaleznie od dolu', [1, 0, 1], [w.m(BO + 0x11e), w.m(0x20022138), PK(w)()])
+@test(T2)
+def kaskada_rozruch(w):
+    RES.append({'par': '12', 'teza': 'zapis: liczniki 0x351B/0x351C przed wlaczeniem kaskady', 'oczekiwane': None, 'zmierzone': [w.P(0x351b), w.P(0x351c)], 'metoda': 'pomiar', 'ok': True}); bez_cwu(w); w.set((0x2107, 1), (0x350c, 1), (0x351a, 1), (0x3511, 1), (0x3512, 2), (0x3517, 5)); w.step(50)
+    chk('12', 'kaskada wlaczona, bufor jeszcze bez pomiarow: liczniki skasowane', [0, 0, 0], [w.P(0x3519), w.P(0x351b), w.P(0x351c)]); w.nodes |= {0x45}; w.B[0x2c5] = [raw(380), raw(380), raw(300), 0]; w.B[0x3c5] = [raw(340), 0, 0, 0]; w.B[0x4c5] = [0, raw(300), 0, 0]; w.until(lambda: w.m(LAD), 300); w.step(100); chk('12', 'potem zimny bufor: start od poziomu 1, bez przeskoku', 1, w.P(0x3519))
+
 # ---------- kaskada ----------
 KO = 0x2002435c
 def kask(w, gora, dol, *kv): w.poke(KO + 0x1e, 0, 'I'); bufor(w, gora, dol, 300, (0x350c, 1), (0x351a, 3), (0x3517, 1), (0x3518, 1), *kv); w.watch = {'po': lambda: w.P(0x3519), 'g': lambda: w.P(0x351b), 'd': lambda: w.P(0x351c)}

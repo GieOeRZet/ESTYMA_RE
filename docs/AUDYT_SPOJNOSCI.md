@@ -111,7 +111,7 @@ Narzędzie `tools/verify_dyn2.py`, wyniki w tym samym `docs/WERYFIKACJA_EMULACJA
 | stan 5 drewna kończy tylko zmiana mode | także po 2 h bez spalania: stan 0 bez alarmu, bez ponowienia (LOGIKA podawała 7200 tików zamiast sekund) |
 | podtrzymanie drewna: `0x3007`/`0x3717`, pauza `0x3715`/`0x3716` | tylko `0x3007` |
 | typ 2 przechodzi na pellet po alarmie 140 | także po cichym wypaleniu w stanie 5 |
-| pompa bufora = 0x256 B0 0x10 | bufor nie ma wyjścia; żądanie steruje pompą kotła przy `0x299E` = 2; bit 0x10 to pompa CWU |
+| pompa bufora = 0x256 B0 0x10 | bufor nie ma wyjścia, ładuje go pompa kotła (przy `0x299E` = 0 jako zwykły odbiornik, przy 2 wprost według żądania bufora); bit 0x10 to pompa CWU, w rundzie 64 wzięta omyłkowo za pompę bufora |
 | żądanie pompy bufora: tylko dół + 5 °C | dodatkowo kocioł ≥ 45 °C (OFF < 44) |
 | ładowanie bufora kończy się, gdy dół ≥ 65 °C | tylko gdy góra nie jest poniżej progu startu |
 | moc żądana przez bufor zawsze 100 % | bez ładowania 0 % |

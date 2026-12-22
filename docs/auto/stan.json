@@ -12,9 +12,11 @@
  "alarmy_z_miejscem": 27,
  "wyjscia_bez_logiki": [],
  "audyt_W": [
-  454,
-  454,
-  {}
+  457,
+  455,
+  {
+   "inna funkcja": 2
+  }
  ],
  "nierozwiazane_wywolania": 16
 }
