@@ -300,7 +300,7 @@ wynikowa 0x201A = { program 0x2014: 0 -> 7 | 1 -> eco 0x2012 | 2 -> harmonogram 
                   ; "grzej teraz" 0x2210 -> komfort ; antylegionella trwa -> 0x201C (70)
 ladowanie: start gdy CWU < 10*(wynikowa - 0x2212 (5)) ; koniec gdy CWU >= 10*wynikowa
 zapotrzebowanie 0x2111 = ladowanie ? wynikowa + 0x2216 (5) : 7
-pompa CWU: ladowanie and T_kotla >= T_min_pompy (45; OFF < 44; prog i zezwolenie nadaje kociol 0x08068A68, §7) and T_kotla >= CWU + 10*0x2218 (5) ;   # warunek T_min_pompy dopisany w r.96 [W emulacja]
+pompa CWU: ladowanie and T_kotla >= T_min_pompy (45; OFF < 44; zezwolenie nadaje kociol, §7) and T_kotla >= CWU + 10*0x2218 (5) ;   # warunek T_min_pompy dopisany w r.96 [W emulacja]
             OFF przy <= CWU + 10*0x2218 - 10 ; dobieg 1 s
            zrzut ciepla: przegrzanie kotla and T_kotla >= CWU + delta -> ON (maks. 30 min, dobieg 3 min)
            CWU > 10*0x201C -> OFF zawsze
