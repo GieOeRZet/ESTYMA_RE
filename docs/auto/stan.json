@@ -13,10 +13,8 @@
  "wyjscia_bez_logiki": [],
  "audyt_W": [
   439,
-  438,
-  {
-   "inna funkcja": 1
-  }
+  439,
+  {}
  ],
  "nierozwiazane_wywolania": 16
 }

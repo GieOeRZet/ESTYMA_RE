@@ -623,7 +623,7 @@ Sterowanie zdalne / zastąpienie panelu — specyfikacja dla ESP32 (z RE FW2213T
 - [4. Czego brakuje / ryzyka](docs/STEROWANIE_ZDALNE.md#4-czego-brakuje--ryzyka)
 
 ### `docs/auto/AUDYT_W.md`
-generowane: sprawdzenie wpisów [W] z kodem — 15 linii
+generowane: sprawdzenie wpisów [W] z kodem — 14 linii
 - [Potwierdzone ręcznie (automat ich nie widzi)](docs/auto/AUDYT_W.md#potwierdzone-ręcznie-automat-ich-nie-widzi)
 
 ### `docs/auto/KARTY_FUNKCJI.md`

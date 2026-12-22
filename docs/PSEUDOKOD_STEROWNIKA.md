@@ -22,7 +22,7 @@ Kolejność ma znaczenie tylko w tym sensie, że odbiorniki (CO/CWU/bufor) liczo
 
 | # | obiekty (funkcja tick) | rola |
 |---|---|---|
-| 1 | 0x0801D9EE, 0x0801DC6C | **brzęczyk** (PWM z TIM2; menedżer alarmów włącza przy `0x3506` ≠ 0 tryb 4 = krótkie sygnały bez przerwy albo 5 = sygnał co ok. 10 s); **heartbeat panelu** 0x704, bajt 05, co 10 przebiegów = 1 s [W kod, r.95; wcześniej błędnie „test zapalarki”] |
+| 1 | 0x0801D9EE, 0x0801DC6C | **brzęczyk** (PWM z TIM2; menedżer alarmów `0x08024E6C` włącza przy `0x3506` ≠ 0 tryb 4 = krótkie sygnały bez przerwy albo 5 = sygnał co ok. 10 s); **heartbeat panelu** 0x704, bajt 05, co 10 przebiegów = 1 s [W kod, r.95; wcześniej błędnie „test zapalarki”] |
 | 2 | 0x08075630, 0x080756EE, 0x0807423C, 0x08064010 (×1) | **magazyn paliwa zewnętrzny** (silniki, czujniki, alarmy 150/151) |
 | 3 | 0x0807DE58 | dodatkowy magazyn paliwa 0x3525 |
 | 4 | 0x080281EC (obj 0x20021FA0) | **konfiguracja / autokonfiguracja** modułów (0x3501), resolver obecności podsystemów |
