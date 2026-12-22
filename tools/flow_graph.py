@@ -191,7 +191,7 @@ def rxclass(cob):
     if n == 0x50: return 'moduł lambda 0x50'
     if n in (0x54, 0x55): return 'przepływomierze 0x54/55'
     if n in (0x56, 0x57): return 'IO BIG 0x56/57'
-    if n == 0x5b: return 'radio gateway 0x5B'
+    if n == 0x5b: return 'modul Wi-Fi 0x5B'
     if 0x64 <= n <= 0x67: return 'VIDE ROOM 0x64-67'
     if n in (0x6f, 0x70, 0x71): return 'SLAVE 0x6F-71'
     if n in (0x78,) or 0x7a <= n <= 0x7f: return 'CAN IO Mini 0x78,7A-7F'

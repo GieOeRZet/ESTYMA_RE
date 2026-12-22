@@ -48,7 +48,7 @@ Stan bazowy `0x256` = `22 08 20` (pompy ZAŁ w bezczynności emulatora; polaryza
 | CAN IO 0/1 (0x40/0x41) | 0x1C0/0x1C1 | w0 = temp. wewn. (surowy ADC NTC, **skala nieliniowa**, `docs/ntc_cal.json`), w3 = wersja |
 | Lambda 0x50 | 0x1D0/0x2D0 | tlen = u16/10 [%] |
 | Airflowmeter 0x54/0x55 | 0x1D4/0x1D5 | w3 = przepływ powietrza |
-| Radio gateway 0x5B / czujniki 0x48–0x4C | 0x1C8–0x1CC | w1/w2 bateria [mV], w3 wersja |
+| Radio gateway (węzeł 8) / czujniki 0x48–0x4C | 0x1C8–0x1CC | w1/w2 bateria [mV], w3 wersja |
 | VideRoom 0x64–0x67 | 0x1E4–0x1E7 | `data[0..1]` u16 BE (temp.), `data[2..3]` u16 BE, `data[5]` wersja, `data[6]` b0 tryb baterii (§3f) |
 | SLAVE 0x6F/0x70/0x71 | 0x1EF–0x1F1 | w0 = temp. kotła zdalnego 1/2/3 |
 | CAN IO Mini 0x78 | 0x1F8/0x2F8 | temp. wewn. = u16 LE − 0x111 (§3f) |

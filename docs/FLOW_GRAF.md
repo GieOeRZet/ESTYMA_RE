@@ -54,18 +54,18 @@ flowchart LR
   nBufor["Bufor"]
   nWyjścia_dwustanowe -->|1| nBufor
   nWyjścia_dwustanowe -->|1| nCWU
-  nBufor -->|1| nPodajniki_paliwo
   nPodajniki_paliwo -->|1| nPalnik
   nBufor -->|1| nPalnik
-  nCWU -->|1| nKocioł
+  nBufor -->|1| nPodajniki_paliwo
   nAutokonfig_wyj_wykonawcze -->|1| nKocioł
+  nCWU -->|1| nKocioł
   nRTC___czas___pomocnicze -->|1| nAutokonfig_wyj_wykonawcze
   nCAN_RX_dekodery -->|1| nHAL_RTC
   nHAL_RTC -->|1| nCWU
   nReszta_0x0807x -->|1| nHAL_RTC
   nMagazyn_zewn__wymiennik["Magazyn zewn./wymiennik"]
-  nCWU -->|1| nMagazyn_zewn__wymiennik
   nMagazyn_zewn__wymiennik -->|1| nCWU
+  nCWU -->|1| nMagazyn_zewn__wymiennik
   nCWU -->|1| nAutokonfig_wyj_wykonawcze
   nCAN_RX_dekodery -->|1| nReszta_0x0807x
   nReszta_0x0807x -->|1| nMagazyn_zewn__wymiennik
@@ -173,10 +173,10 @@ Handler zapisuje pola RAM (hook zapisu podczas obslugi ramki; wartosci rozne od 
 | SLAVE 0x6F-71 | 0x1ef..0x1f1 (3) | `0x0807369e` | 9 | CWU (6) | `0x08073592`:3, `0x080215f6`:3, `0x08073738`:3 | CWU (1) |  → — |
 | VIDE ROOM 0x64-67 | 0x1e4..0x1e7 (3) | `0x0801feb4` | 12 | Kanały CAN IO (3) | `0x080215f6`:3, `0x0801fea4`:3 | — |  → — |
 | czujniki radiowe 0x48-4C | 0x1c8 | `0x0801f0d0` | 4 | — | `0x080215f6`:3 | — |  → — |
+| modul Wi-Fi 0x5B | 0x1db, 0x2db | `0x08074008` | 7 | CAN RX dekodery (1) | `0x080215f6`:6, `0x08073fd0`:1 | — |  → — |
 | moduł lambda 0x50 | 0x1d0, 0x2d0 | `0x08073e10` | 10 | CAN RX dekodery (4) | `0x08073d38`:3, `0x080215f6`:3, `0x08073eaa`:1 | — |  → — |
 | obecność panelu 0x24x | 0x240 | `0x08072a90` | 2 | CWU (1) | `0x080729fc`:1 | — |  → — |
 | przepływomierze 0x54/55 | 0x1d4, 0x2d4 | `0x08073f30` | 7 | CAN RX dekodery (2) | `0x080215f6`:2, `0x08073ecc`:2 | — |  → — |
-| radio gateway 0x5B | 0x1db, 0x2db | `0x08074008` | 7 | CAN RX dekodery (1) | `0x080215f6`:6, `0x08073fd0`:1 | — |  → — |
 
 ```mermaid
 flowchart LR
@@ -192,10 +192,10 @@ flowchart LR
   nRX_IO_BIG_0x56_57["RX IO BIG 0x56/57"] -->|18| nKanały_CAN_IO["Kanały CAN IO"]
   nRX_SLAVE_0x6F_71["RX SLAVE 0x6F-71"] -->|6| nCWU["CWU"]
   nRX_VIDE_ROOM_0x64_67["RX VIDE ROOM 0x64-67"] -->|3| nKanały_CAN_IO["Kanały CAN IO"]
+  nRX_modul_Wi_Fi_0x5B["RX modul Wi-Fi 0x5B"] -->|1| nCAN_RX_dekodery["CAN RX dekodery"]
   nRX_moduł_lambda_0x50["RX moduł lambda 0x50"] -->|4| nCAN_RX_dekodery["CAN RX dekodery"]
   nRX_obecność_panelu_0x24x["RX obecność panelu 0x24x"] -->|1| nCWU["CWU"]
   nRX_przepływomierze_0x54_55["RX przepływomierze 0x54/55"] -->|2| nCAN_RX_dekodery["CAN RX dekodery"]
-  nRX_radio_gateway_0x5B["RX radio gateway 0x5B"] -->|1| nCAN_RX_dekodery["CAN RX dekodery"]
 ```
 
 ## 5c. Słowo ramki RX → parametr → logika (skażenie różnicowe, emulacja) [W]

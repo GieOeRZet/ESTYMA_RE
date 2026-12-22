@@ -227,7 +227,7 @@ Pełny sweep TPDO1 (4 słowa, test 300 vs baza 2500) dla węzłów z §3 oznaczo
 | 0x7F | **External fuel storage level sens. state** (0x3524/13604) – magazyn paliwa zewnętrznego (dodatkowy, `Additional fuel storage` 0x3525/13605), nie "gateway" |
 | 0x7A-0x7E | brak reakcji w teście (puste/nieużywane w tej wersji FW, lub wymagają innej semantyki słów) |
 
-Te węzły radiowe (0x48-0x4C) komunikują się z gatewayem radiowym `0x8074008` (węzeł **0x5B** z §3
+Te węzły radiowe (0x48-0x4C) komunikują się z gatewayem radiowym `0x8073FBA` (węzeł **8**, runda 94 z §3
 — to on fizycznie odbiera radiowo i re-publikuje na CAN pod tymi wirtualnymi ID czujników), co
 tłumaczy wcześniejszy kod `ch_circuit_control`: typ czujnika pokojowego **3 = radiowy** woła
 `FUN_0801FF24` – teraz wiadomo, że odpowiada to właśnie węzłom 0x49-0x4C (po jednym na obieg CO).
