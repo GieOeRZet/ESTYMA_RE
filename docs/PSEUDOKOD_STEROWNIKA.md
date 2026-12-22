@@ -22,7 +22,7 @@ Kolejność ma znaczenie tylko w tym sensie, że odbiorniki (CO/CWU/bufor) liczo
 
 | # | obiekty (funkcja tick) | rola |
 |---|---|---|
-| 1 | 0x0801D9EE, 0x0801DC6C | test zapalarki 0x2284; wywołanie wirtualne co 10 przebiegów [Ś] |
+| 1 | 0x0801D9EE, 0x0801DC6C, 0x0801DABA (test) | test zapalarki 0x2284; wywołanie wirtualne co 10 przebiegów [Ś] |
 | 2 | 0x08075630, 0x080756EE, 0x0807423C, 0x08064010 (×1) | **magazyn paliwa zewnętrzny** (silniki, czujniki, alarmy 150/151) |
 | 3 | 0x0807DE58 | dodatkowy magazyn paliwa 0x3525 |
 | 4 | 0x080281EC (obj 0x20021FA0) | **konfiguracja / autokonfiguracja** modułów (0x3501), resolver obecności podsystemów |
@@ -30,7 +30,7 @@ Kolejność ma znaczenie tylko w tym sensie, że odbiorniki (CO/CWU/bufor) liczo
 | 6 | 0x08020FCE | rozsyłanie zmienionych parametrów po CAN (`param_push_changed` 0x0802117C, cmd 0x42 na 0x584) |
 | 7 | 0x0801DE44 ×7, 0x0801E878 ×9 | **nadzór węzłów CAN** (heartbeat, licznik nieodpowiedzi > 50 → alarmy 100–107, 110) |
 | 8 | 0x08073D38, 0x08073ECC ×2, 0x08073FD0 | moduł **lambda** (O2 0x371F, obecność 0x2123), przepływomierze 0x371A/0x371E |
-| 9 | 0x0801EBC4/0x0801ECB8/0x0801ED10/0x0801EDE0/0x0801EE60/0x0801EEC8/0x0801EF4E (ok. 60 obiektów) | **kanały wejść/wyjść modułów**: analogowe (filtr, przeliczenie NTC), cyfrowe, czujnik rezerwy 0x3607 |
+| 9 | 0x0801EBC4/0x0801ECB8/0x0801ED10/0x0801EDE0/0x0801EE60/0x0801EEC8/0x0801EF4E (ok. 60 obiektów) | **kanały wejść/wyjść modułów**: analogowe (filtr, przeliczenie NTC), cyfrowe, czujnik rezerwy 0x3607 (0x0801ED7E) |
 | 10 | 0x0801F06A ×5 | czujniki z licznikiem ważności (temp. pokojowe/radiowe) [Ś] |
 | 11 | 0x0801DABA ×61 | **timery programowe** (0xFFFF = wyłączony; liczą przy aktywnym warunku) |
 | 12 | 0x0801F224 | dosyłanie wartości co 10 cykli |
@@ -132,14 +132,14 @@ co przebieg:
       koniec (flaga 0x1D4 -> stan 1): BO+0x285 == 0: bezczynnosc > 300 tikow (30 s postoju rusztu lacznie);
                                       BO+0x285 != 0: tik >= 101 (~10 s)   # kocioł użytkownika: 0x3003 = 200 -> 10 s
       => czas ~ 10 s + ruchy rusztu + 30 s; przy ponownej probie (proby > 0) brak ruchow rusztu: ~40 s  [Ś: czas z kodu]
-      (wczesniejszy opis: ruch 0x228B (120 s) x 0x2258, ~380 s w emulacji - zgodny z powyzszym dla 0x2258 = 3)
+      (wczesniejszy opis: ruch 0x228B (120 s, 0x0806426C; liczba ruchow 0x2258: 0x080633C6) x 0x2258, ~380 s w emulacji - zgodny z powyzszym dla 0x2258 = 3)
       0x2151 "Grate silence mode" = 1 w oknie ciszy 0x3508..0x3509 blokuje jedna sciezke startu ruchu (0x080634B6) [W kod];
       w emulacji ruchy przy 0/112/232 s nadal wystepuja (tylko 2 s przerwy) - efekt praktyczny [N]
    1: (0x080634FE [W kod]) wejscie: proby BO+0x268++ ; t = tiki w stanie
       t == 0: podajnik zasobnika ON przez 0x2256*10 tikow (proba 1), /2 (proba 2), /3 (proba 3)
       t == 5: zapalarka ON ;  t == 20: podajnik palnika ON przez 0x2256*10 + 200 tikow
       dmuchawa 0x2289: proba 1 od t >= 0x370D*10 (podgrzew), kolejne od t >= 10 ; moc (wskaznik) 30 %
-      t > 0x370C*600 and plomien (jasnosc > 0x226A przez 51 probek) -> proby = 0, stan = 2
+      t > 0x370C*600 (0x080634FE) and plomien (jasnosc > 0x226A (0x08020924) przez 51 probek) -> proby = 0, stan = 2
       t >= 6001 (600 s) -> nieudane: stan = 7 (ponowna proba: bez rusztu, ~40 s) ; 3 nieudane -> alarm 139, stan = 10
    2: (0x08063C04 [W kod]) dmuchawa 0x3704 ; dozowanie ON1 = 0x2257*0x299A/100 (zasobnik), ON2 = ON1*0x370B/100 (palnik), cykl BO+0x270
       moc (wskaznik) 30 % ;  po 0x2290*600 tikach (domyslnie 1 min) -> stan = 5
@@ -182,7 +182,7 @@ gain = param * speed(0x225A = 10) / 10000
 u += (Kp+Ki+Kd)*e + (-Kp-2Kd)*e1 + Kd*e2 ;  e2 = e1 ; e1 = e
 u  = clamp(u, 0x2270 (50), 0x2271 (100))           # anty-windup
 co 10 tikow: moc = min(u, moc_poprz + 30) ; jesli moc - u >= 21: moc = 0
-moc_zmierzona 0x4005 = srednia wazona 20 ostatnich cykli dozowania (stany 1/2: 30 %)
+moc_zmierzona 0x4005 (0x08062B0C) = srednia wazona 20 ostatnich cykli dozowania (stany 1/2: 30 %)
 ```
 
 ## 5. Dozowanie paliwa [W] (stan 5)
@@ -212,7 +212,7 @@ wentylator spalin: 0x456 B2-3 = triak, tabela typu 1
 ### Regulacja lambda (korekta dmuchawy, `0x3605`) [W kod, runda 90]
 Tylko w stanie 5 (pellet, `0x0806391C`), **co 30 tików (3 s)**:
 1. `0x0802647A`: cel O2 = interpolacja liniowa po mocy palnika (`BO+0xEE`, 30…100 %) między `0x214E` (O2 przy 30 % mocy, 0,1 %, domyślnie 120 = 12,0 %) a `0x2152` (przy 100 %, domyślnie 80 = 8,0 %); poza zakresem obcięte do końców. Wynik w `BO+0x158` = parametr `0x371D` „Oxygen target [0.1%]” (tylko odczyt, widoczny po SDO).
-2. Gdy `0x3605` = 1: `0x08026430`: pomiar = s16 `[[BO+0x194]+6]` (= `0x371F` tlen uśredniony, 0,1 %) ważny tylko gdy `[+0xA]` i `[+0xB]` ≠ 0 (moduł lambda obecny i ramki świeże). Błąd = cel − pomiar. Błąd < −1 (za dużo tlenu) → korekta `BO+0x156` −1 (dolny limit −15, `BO+0x162`); błąd ≥ 2 (za mało tlenu) → +1 (górny limit +15, `BO+0x163`); martwa strefa −1…+1. Korekta to s16 punktów % dmuchawy dodawanych w `0x08063F24` do krzywej i `0x2273` (→ ±15 pkt, krok 1 pkt/3 s).
+2. Gdy `0x3605` = 1: `0x08026430`: pomiar = s16 `[[BO+0x194]+6]` (= `0x371F`, zapisuje `0x08073D38`, tlen uśredniony, 0,1 %) ważny tylko gdy `[+0xA]` i `[+0xB]` ≠ 0 (moduł lambda obecny i ramki świeże). Błąd = cel − pomiar. Błąd < −1 (za dużo tlenu) → korekta `BO+0x156` −1 (dolny limit −15, `BO+0x162`); błąd ≥ 2 (za mało tlenu) → +1 (górny limit +15, `BO+0x163`); martwa strefa −1…+1. Korekta to s16 punktów % dmuchawy dodawanych w `0x08063F24` do krzywej i `0x2273` (→ ±15 pkt, krok 1 pkt/3 s).
 3. Gdy `0x3605` = 0: korekta `BO+0x156` zerowana co 3 s — brak regulacji.
 Zerowanie `BO+0x156` przy wejściu w stany: inicjalizacja palnika `0x080261BC..` (limity −15/+15 ustawiane w konstruktorze). Przy braku ważnego pomiaru (r1 niezainicjowane w gałęzi „nie”) zachowanie [N] — w zamienniku: **zamrozić korektę**.
 
@@ -270,7 +270,7 @@ bez czujnika pokojowego: eco = obieg nie grzeje (wyjatek: Permanent pump 0x22F1)
 calc = clamp(calc, 0, 0x22D5 (70))
 zapotrzebowanie 0x22F5 = (obieg grzeje and calc >= 0x22E9 (20), histereza 1) ? calc + 0x22B1 (10) : 7
 pompa = zapotrzebowanie and zezwolenie zrodla (kociol/bufor > prog) ; dobieg 10 wywolan
-przegrzanie zrodla (kociol/bufor > 90 C, flaga 0x08020DD2) -> pompa ON, calc = min(0x2146, 0x22D5)
+przegrzanie zrodla (kociol/bufor > 90 C, flaga 0x08020DD2) -> pompa ON, calc = min(0x2146, 0x22D5) w 0x0806E3C4
 kominiarz -> pompa ON, calc = 0x22D5
 mieszacz (tylko 0x22A5+n = 1, czujnik zasilania): regulacja do calc (sec. 7)
 alarmy: 20+n czujnik pokojowy ; 24+n czujnik zasilania (pompa OFF, mieszacz domykany) ;
@@ -338,7 +338,7 @@ kaskada (0x350C = 1, co 1 s): poziom 0 -> 1 przy ladowaniu bufora;
    w gore: ladowanie and (energia < 0x3515 or gora < 0x2280) przez > 60*0x3517 s -> poziom++ (do maks.)
    w dol:  energia > 0x3516 and gora > 0x2280 przez > 60*0x3518 s -> poziom-- (min 1)
    bez ladowania: poziom 0 ; kociol k pracuje (zadana 0x2211) gdy poziom >= 0x3511+k, inaczej komenda 7 (stop)
-czyszczenie wymiennika (0x08075D50): co 0x3122 min pracy palnika (i raz po starcie) przez 0x3121 s (180: 0 = wyl.),
+czyszczenie wymiennika (0x08075D50): co 0x3122 min pracy palnika [0x08068A68] (i raz po starcie) przez 0x3121 s [0x08075DD6] (180: 0 = wyl.),
    start gdy flaga (1 po starcie systemu) i (0x216B == 0 lub poza oknem ciszy 0x3508..0x3509 (22-6)) ; wyjscie 0x27E B0 0x02
 cisnienie (0x350D = 1): poza [0x3129, 0x312A] (0,1-2,0 bar) przez licznik 300 -> alarm 53 (mode 0) ;
    kasowanie w pasmie [min + 0,2 ; maks - 0,2]
@@ -346,10 +346,10 @@ cisnienie (0x350D = 1): poza [0x3129, 0x312A] (0,1-2,0 bar) przez licznik 300 ->
 
 ## 13. Paliwo [W] (`0x08064104`, obj 0x20022300)
 ```
-zuzycie: zapas 0x3601 -= kg (min 0) ; licznik calkowity 0x3507 += kg ; licznik uzytkownika 0x2294 += kg
+zuzycie: zapas 0x3601 -= kg (min 0) ; licznik calkowity 0x3507 += kg ; licznik uzytkownika 0x2294 += kg [0x08064146]
 co 1 s: zapas < 0x3603 (40) -> alarm 50 (info) ; zapas < 0x3604 (0 = wyl.) -> alarm 51 -> palnik stan 10
-dosypywanie 0x2266 = 1: podajnik zasobnika ciagle 0x2260 s (30), licznik 0x2267, potem 0x2266 = 0
-serwis: suma paliwa >= ostatnie + 0x3128 (1500 kg) -> alarm 160 ; >= ostatnie + 0x3127 (300 kg) -> alarm 161
+dosypywanie 0x2266 = 1: podajnik zasobnika ciagle 0x2260 s (30), licznik 0x2267, potem 0x2266 = 0 [0x08062B0C]
+serwis: suma paliwa >= ostatnie + 0x3128 (1500 kg) -> alarm 160 ; >= ostatnie + 0x3127 (300 kg) -> alarm 161 [0x08068A68]
 magazyn zewnetrzny: czujnik rezerwy -> 151 ; nieudane napelnienia >= limit -> 150
 ```
 
@@ -421,7 +421,7 @@ Parametry czytane przez logikę, których nie było w SPEC/PSEUDO. Większość 
 | PID | Rola | Opis |
 |---|---|---|
 | `0x2016–2019`, `0x22A1–22A4`, `0x22C1–22C4`, `0x2301–2304`, `0x2166–2169`, `0x4001–4004`, `0x400C–400F` | wejścia/stany obiegu CO n (`0x0806E3C4`/`0x0806E834`) [W] | `0x2016+n` temperatura pokojowa (czujnik), `0x22A1+n` typ czujnika pokojowego, `0x22C1+n` kalibracja czujnika [°C], `0x2301+n` stan termostatu (§8), `0x2166+n` wynik temperatury obiegu (res), `0x4001+n` zmierzona temperatura zasilania obiegu, `0x400C+n` temperatura zasilania przy −10 °C (punkt krzywej §8). Logika identyczna dla n=0..3 (§8). |
-| `0x22B9–22BC`, `0x216F` | stan mieszacza: CO1..CO4 / **powrotu kotła** (`0x08069460` zapis, `0x0806955E` odczyt) [W: adresy RAM] | `0x22B9+n` leży w obiekcie obiegu n (+0x76), `0x216F` w obiekcie kotła, czyli mieszacz powrotu (`0x216C..0x216E`). 0 = stoi, 1 = zimniej, 2 = cieplej (LOGIKA, testy mieszacza CO1). |
+| `0x22B9–22BC`, `0x216F` | stan mieszacza: CO1..CO4 / **powrotu kotła** (`0x08069460` zapis, `0x0806955E` odczyt) [W: adresy RAM] | `0x22B9+n` leży w obiekcie obiegu n (+0x76), `0x216F` w obiekcie kotła, czyli mieszacz powrotu (`0x216C..0x216E`; `0x216C` czyta `0x08068A68`, `0x08069158`). 0 = stoi, 1 = zimniej, 2 = cieplej (LOGIKA, testy mieszacza CO1). |
 | `0x2278`, `0x311C`, `0x3749` | stany pomp CWU / solar / cyrkulacja (`0x0806967C`) [W] | te same sterowniki pomp co §7 (tryb wymuszenia +0x0C, dobieg, ćwiczenie 5 dni); `0x2278` pompa CWU, `0x311C` pompa solarna, `0x3749` pompa cyrkulacji CWU. |
 | `0x22D1–22D4`, `0x2214` | źródło ciepła obiegu n / CWU (konstruktor `0x08010E38`) [W] | **0 = kocioł, 1 = bufor**: obieg jest dopisywany (`0x08020CB4`) do listy odbiorników kotła (0x20020EDC) albo bufora (0x20022098). Czytane w konstruktorze, więc zmiana listy odbiorników działa **dopiero po restarcie**; `0x2214` czyta też na bieżąco `0x08071EEC`. |
 | `0x350B` | numer profilu [W: miejsca odczytu; znaczenie wartości N] | konstruktor wybiera nim zestaw obiektów wejść/wyjść (wartości 1 i 2 mają osobne gałęzie, `0x08011034`), a `0x0802847C` włącza nim jeden z modułów, gdy `0x3500`=0 i `0x3501`=1. |

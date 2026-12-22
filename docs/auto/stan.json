@@ -1,0 +1,20 @@
+{
+ "funkcje": 579,
+ "opisane": 177,
+ "opisane_B_%": 75,
+ "luki_zywe": 151,
+ "luki_tylko_start": 188,
+ "luki_bez_uzycia": 63,
+ "kanaly": 20,
+ "zasieg_statyczny": 311,
+ "wykonane": 236,
+ "PID_z_dostepem": 479,
+ "alarmy_z_miejscem": 27,
+ "wyjscia_bez_logiki": [],
+ "audyt_W": [
+  438,
+  438,
+  {}
+ ],
+ "nierozwiazane_wywolania": 16
+}
