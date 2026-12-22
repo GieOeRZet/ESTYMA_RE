@@ -57,8 +57,8 @@ flowchart LR
   nBufor -->|1| nPalnik
   nPodajniki_paliwo -->|1| nPalnik
   nBufor -->|1| nPodajniki_paliwo
-  nAutokonfig_wyj_wykonawcze -->|1| nKocioł
   nCWU -->|1| nKocioł
+  nAutokonfig_wyj_wykonawcze -->|1| nKocioł
   nRTC___czas___pomocnicze -->|1| nAutokonfig_wyj_wykonawcze
   nCAN_RX_dekodery -->|1| nHAL_RTC
   nHAL_RTC -->|1| nCWU
@@ -275,31 +275,31 @@ Scenariusz bazowy: pellet, stan 5 (modulacja), płomień, kocioł 65 °C, IO BIG
 | bufor (+0x45, 0x2107=1) | TPDO `0x3c5` słowo 0x2 = 3328 | 0x445: B2 | pompa solarna |
 | bufor (+0x45, 0x2107=1) | TPDO `0x3c5` słowo 0x2 = 896 | 0x445: B2 | pompa solarna |
 | bufor (+0x45, 0x2107=1) | TPDO `0x3c5` słowo 0x2 = 4000 | 0x445: B2 | pompa solarna |
-| CO1–4 (0x2105=4, 0x3502=1, programy 3, +węzeł 0x40) | TPDO `0x2d6` słowo 0x0 = 3328 | 0x440: B0; 0x340: B2; 0x256: B0,1 | mieszacz CO2, pompa CO2, ruszt, zapalarka (B1 0x02..0x20); pompa CO3; pompa CO4; pompy: CO1 / CWU(bufora) / kotła + mieszacz CO1 (B0 0x02,0x04,0x08,0x10,0x20,0x40) |
-| CO1–4 (0x2105=4, 0x3502=1, programy 3, +węzeł 0x40) | TPDO `0x2d6` słowo 0x0 = 4000 | 0x440: B0; 0x340: B2; 0x256: B0,1 | mieszacz CO2, pompa CO2, ruszt, zapalarka (B1 0x02..0x20); pompa CO3; pompa CO4; pompy: CO1 / CWU(bufora) / kotła + mieszacz CO1 (B0 0x02,0x04,0x08,0x10,0x20,0x40) |
+| CO1–4 (0x2105=4, 0x3502=1, programy 3, +węzeł 0x40) | TPDO `0x2d6` słowo 0x0 = 3328 | 0x440: B0; 0x340: B2; 0x256: B0,1 | mieszacz CO2, pompa CO2, ruszt, zapalarka (B1 0x02..0x20); pompa CO3; pompa CO4; pompy: CO1 / CWU / kotła + mieszacz CO1 (B0 0x02,0x04,0x08,0x10,0x20,0x40) |
+| CO1–4 (0x2105=4, 0x3502=1, programy 3, +węzeł 0x40) | TPDO `0x2d6` słowo 0x0 = 4000 | 0x440: B0; 0x340: B2; 0x256: B0,1 | mieszacz CO2, pompa CO2, ruszt, zapalarka (B1 0x02..0x20); pompa CO3; pompa CO4; pompy: CO1 / CWU / kotła + mieszacz CO1 (B0 0x02,0x04,0x08,0x10,0x20,0x40) |
 | CO1–4 (0x2105=4, 0x3502=1, programy 3, +węzeł 0x40) | SDO `0x2065` CH program = 0 | 0x256: B1 | mieszacz CO2, pompa CO2, ruszt, zapalarka (B1 0x02..0x20) |
 | CO1–4 (0x2105=4, 0x3502=1, programy 3, +węzeł 0x40) | SDO `0x2066` CH program = 0 | 0x340: B2 | pompa CO3 |
 | CO1–4 (0x2105=4, 0x3502=1, programy 3, +węzeł 0x40) | SDO `0x2067` CH program = 0 | 0x440: B0 | pompa CO4 |
-| CO1–4 (0x2105=4, 0x3502=1, programy 3, +węzeł 0x40) | SDO `0x2105` Heating configuration = 65280 | 0x440: B0; 0x340: B2; 0x256: B0,1 | mieszacz CO2, pompa CO2, ruszt, zapalarka (B1 0x02..0x20); pompa CO3; pompa CO4; pompy: CO1 / CWU(bufora) / kotła + mieszacz CO1 (B0 0x02,0x04,0x08,0x10,0x20,0x40) |
-| CO1–4 (0x2105=4, 0x3502=1, programy 3, +węzeł 0x40) | SDO `0x2207` Boiler minimal pump temperature = 70 | 0x440: B0; 0x340: B2; 0x256: B0,1 | mieszacz CO2, pompa CO2, ruszt, zapalarka (B1 0x02..0x20); pompa CO3; pompa CO4; pompy: CO1 / CWU(bufora) / kotła + mieszacz CO1 (B0 0x02,0x04,0x08,0x10,0x20,0x40) |
+| CO1–4 (0x2105=4, 0x3502=1, programy 3, +węzeł 0x40) | SDO `0x2105` Heating configuration = 65280 | 0x440: B0; 0x340: B2; 0x256: B0,1 | mieszacz CO2, pompa CO2, ruszt, zapalarka (B1 0x02..0x20); pompa CO3; pompa CO4; pompy: CO1 / CWU / kotła + mieszacz CO1 (B0 0x02,0x04,0x08,0x10,0x20,0x40) |
+| CO1–4 (0x2105=4, 0x3502=1, programy 3, +węzeł 0x40) | SDO `0x2207` Boiler minimal pump temperature = 70 | 0x440: B0; 0x340: B2; 0x256: B0,1 | mieszacz CO2, pompa CO2, ruszt, zapalarka (B1 0x02..0x20); pompa CO3; pompa CO4; pompy: CO1 / CWU / kotła + mieszacz CO1 (B0 0x02,0x04,0x08,0x10,0x20,0x40) |
 | CO1–4 (0x2105=4, 0x3502=1, programy 3, +węzeł 0x40) | SDO `0x22a2` Room temp sensor type = 5 | 0x256: B1 | mieszacz CO2, pompa CO2, ruszt, zapalarka (B1 0x02..0x20) |
 | CO1–4 (0x2105=4, 0x3502=1, programy 3, +węzeł 0x40) | SDO `0x22a3` Room temp sensor type = 5 | 0x340: B2 | pompa CO3 |
 | CO1–4 (0x2105=4, 0x3502=1, programy 3, +węzeł 0x40) | SDO `0x22ea` Min CH temp for pump [C] = 60 | 0x256: B1 | mieszacz CO2, pompa CO2, ruszt, zapalarka (B1 0x02..0x20) |
 | CO1–4 (0x2105=4, 0x3502=1, programy 3, +węzeł 0x40) | SDO `0x22eb` Min CH temp for pump [C] = 60 | 0x340: B2 | pompa CO3 |
 | CO1–4 (0x2105=4, 0x3502=1, programy 3, +węzeł 0x40) | SDO `0x22ec` Min CH temp for pump [C] = 60 | 0x440: B0 | pompa CO4 |
-| CO1–4 (0x2105=4, 0x3502=1, programy 3, +węzeł 0x40) | SDO `0x300d` Hot water priority = 1 | 0x440: B0; 0x340: B2; 0x256: B0,1 | mieszacz CO2, pompa CO2, ruszt, zapalarka (B1 0x02..0x20); pompa CO3; pompa CO4; pompy: CO1 / CWU(bufora) / kotła + mieszacz CO1 (B0 0x02,0x04,0x08,0x10,0x20,0x40) |
+| CO1–4 (0x2105=4, 0x3502=1, programy 3, +węzeł 0x40) | SDO `0x300d` Hot water priority = 1 | 0x440: B0; 0x340: B2; 0x256: B0,1 | mieszacz CO2, pompa CO2, ruszt, zapalarka (B1 0x02..0x20); pompa CO3; pompa CO4; pompy: CO1 / CWU / kotła + mieszacz CO1 (B0 0x02,0x04,0x08,0x10,0x20,0x40) |
 | pellet stan 5 | SDO `0x2002` Boiler program = 0 | 0x556: B0,1; 0x356: B0,2; 0x456: B2; 0x201: B2,3 | PWM dmuchawy (hi); PWM dmuchawy (lo); dmuchawa %·36 (hi); dmuchawa %·36 (lo); podajnik palnika (B2 0x01); triak dmuchawy / podajnik palnika; wentylator spalin (triak) |
 | pellet stan 5 | SDO `0x2005` Boiler on/off = 0 | 0x556: B0,1; 0x356: B0,2; 0x456: B2; 0x201: B2,3 | PWM dmuchawy (hi); PWM dmuchawy (lo); dmuchawa %·36 (hi); dmuchawa %·36 (lo); podajnik palnika (B2 0x01); triak dmuchawy / podajnik palnika; wentylator spalin (triak) |
-| pellet stan 5 | SDO `0x2014` Hot water 1 program = 537001984 | 0x256: B0 | pompy: CO1 / CWU(bufora) / kotła + mieszacz CO1 (B0 0x02,0x04,0x08,0x10,0x20,0x40) |
-| pellet stan 5 | SDO `0x2064` CH program = 537001984 | 0x256: B0 | pompy: CO1 / CWU(bufora) / kotła + mieszacz CO1 (B0 0x02,0x04,0x08,0x10,0x20,0x40) |
-| pellet stan 5 | SDO `0x2105` Heating configuration = 65280 | 0x256: B0 | pompy: CO1 / CWU(bufora) / kotła + mieszacz CO1 (B0 0x02,0x04,0x08,0x10,0x20,0x40) |
-| pellet stan 5 | SDO `0x2106` Hot water configuration = 65280 | 0x256: B0 | pompy: CO1 / CWU(bufora) / kotła + mieszacz CO1 (B0 0x02,0x04,0x08,0x10,0x20,0x40) |
-| pellet stan 5 | SDO `0x214a` CH mixer test = 2 | 0x256: B0 | pompy: CO1 / CWU(bufora) / kotła + mieszacz CO1 (B0 0x02,0x04,0x08,0x10,0x20,0x40) |
-| pellet stan 5 | SDO `0x214b` CH mixer test = 2 | 0x256: B0 | pompy: CO1 / CWU(bufora) / kotła + mieszacz CO1 (B0 0x02,0x04,0x08,0x10,0x20,0x40) |
+| pellet stan 5 | SDO `0x2014` Hot water 1 program = 537001984 | 0x256: B0 | pompy: CO1 / CWU / kotła + mieszacz CO1 (B0 0x02,0x04,0x08,0x10,0x20,0x40) |
+| pellet stan 5 | SDO `0x2064` CH program = 537001984 | 0x256: B0 | pompy: CO1 / CWU / kotła + mieszacz CO1 (B0 0x02,0x04,0x08,0x10,0x20,0x40) |
+| pellet stan 5 | SDO `0x2105` Heating configuration = 65280 | 0x256: B0 | pompy: CO1 / CWU / kotła + mieszacz CO1 (B0 0x02,0x04,0x08,0x10,0x20,0x40) |
+| pellet stan 5 | SDO `0x2106` Hot water configuration = 65280 | 0x256: B0 | pompy: CO1 / CWU / kotła + mieszacz CO1 (B0 0x02,0x04,0x08,0x10,0x20,0x40) |
+| pellet stan 5 | SDO `0x214a` CH mixer test = 2 | 0x256: B0 | pompy: CO1 / CWU / kotła + mieszacz CO1 (B0 0x02,0x04,0x08,0x10,0x20,0x40) |
+| pellet stan 5 | SDO `0x214b` CH mixer test = 2 | 0x256: B0 | pompy: CO1 / CWU / kotła + mieszacz CO1 (B0 0x02,0x04,0x08,0x10,0x20,0x40) |
 | pellet stan 5 | SDO `0x214c` CH mixer test = 2 | 0x240: B0 | mieszacz CO3/CO4 |
 | pellet stan 5 | SDO `0x214d` CH mixer test = 2 | 0x240: B0 | mieszacz CO3/CO4 |
 | pellet stan 5 | SDO `0x216d` Boiler return mixer test = 2 | 0x245: B0; 0x27d: B0 | mieszacz powrotu; moduł Mini (powrót) |
-| pellet stan 5 | SDO `0x2207` Boiler minimal pump temperature = 70 | 0x256: B0 | pompy: CO1 / CWU(bufora) / kotła + mieszacz CO1 (B0 0x02,0x04,0x08,0x10,0x20,0x40) |
+| pellet stan 5 | SDO `0x2207` Boiler minimal pump temperature = 70 | 0x256: B0 | pompy: CO1 / CWU / kotła + mieszacz CO1 (B0 0x02,0x04,0x08,0x10,0x20,0x40) |
 | pellet stan 5 | SDO `0x2259` Burner storage feeder test = 2 | 0x456: B0,2 | podajnik zasobnika; wentylator spalin (triak) |
 | pellet stan 5 | SDO `0x2261` blower char. 1 = 0 | 0x556: B0,1; 0x356: B0; 0x201: B2,3 | PWM dmuchawy (hi); PWM dmuchawy (lo); dmuchawa %·36 (hi); dmuchawa %·36 (lo); triak dmuchawy / podajnik palnika |
 | pellet stan 5 | SDO `0x2261` blower char. 1 = 100 | 0x556: B0,1; 0x356: B0; 0x201: B2,3 | PWM dmuchawy (hi); PWM dmuchawy (lo); dmuchawa %·36 (hi); dmuchawa %·36 (lo); triak dmuchawy / podajnik palnika |
@@ -321,23 +321,23 @@ Scenariusz bazowy: pellet, stan 5 (modulacja), płomień, kocioł 65 °C, IO BIG
 | pellet stan 5 | SDO `0x229e` CH pump test = 2 | 0x256: B1 | mieszacz CO2, pompa CO2, ruszt, zapalarka (B1 0x02..0x20) |
 | pellet stan 5 | SDO `0x229f` CH pump test = 2 | 0x340: B2 | pompa CO3 |
 | pellet stan 5 | SDO `0x22a0` CH pump test = 2 | 0x440: B0 | pompa CO4 |
-| pellet stan 5 | SDO `0x22a1` Room temp sensor type = 5 | 0x256: B0 | pompy: CO1 / CWU(bufora) / kotła + mieszacz CO1 (B0 0x02,0x04,0x08,0x10,0x20,0x40) |
-| pellet stan 5 | SDO `0x22e9` Min CH temp for pump [C] = 60 | 0x256: B0 | pompy: CO1 / CWU(bufora) / kotła + mieszacz CO1 (B0 0x02,0x04,0x08,0x10,0x20,0x40) |
+| pellet stan 5 | SDO `0x22a1` Room temp sensor type = 5 | 0x256: B0 | pompy: CO1 / CWU / kotła + mieszacz CO1 (B0 0x02,0x04,0x08,0x10,0x20,0x40) |
+| pellet stan 5 | SDO `0x22e9` Min CH temp for pump [C] = 60 | 0x256: B0 | pompy: CO1 / CWU / kotła + mieszacz CO1 (B0 0x02,0x04,0x08,0x10,0x20,0x40) |
 | pellet stan 5 | SDO `0x299d` HALL Activated = 1 | 0x356: B0 | triak dmuchawy / podajnik palnika |
-| pellet stan 5 | SDO `0x299e` Boiler pump work mode = 2 | 0x256: B0 | pompy: CO1 / CWU(bufora) / kotła + mieszacz CO1 (B0 0x02,0x04,0x08,0x10,0x20,0x40) |
+| pellet stan 5 | SDO `0x299e` Boiler pump work mode = 2 | 0x256: B0 | pompy: CO1 / CWU / kotła + mieszacz CO1 (B0 0x02,0x04,0x08,0x10,0x20,0x40) |
 | pellet stan 5 | SDO `0x299f` Burning type = 2 | 0x556: B0,1; 0x356: B0,2; 0x456: B2; 0x201: B2,3 | PWM dmuchawy (hi); PWM dmuchawy (lo); dmuchawa %·36 (hi); dmuchawa %·36 (lo); podajnik palnika (B2 0x01); triak dmuchawy / podajnik palnika; wentylator spalin (triak) |
-| pellet stan 5 | SDO `0x300d` Hot water priority = 1 | 0x256: B0 | pompy: CO1 / CWU(bufora) / kotła + mieszacz CO1 (B0 0x02,0x04,0x08,0x10,0x20,0x40) |
+| pellet stan 5 | SDO `0x300d` Hot water priority = 1 | 0x256: B0 | pompy: CO1 / CWU / kotła + mieszacz CO1 (B0 0x02,0x04,0x08,0x10,0x20,0x40) |
 | pellet stan 5 | SDO `0x311b` Solar temperature alarm min[C] = 0 | 0x445: B2 | pompa solarna |
 | pellet stan 5 | SDO `0x311f` Solar pump test = 2 | 0x445: B2 | pompa solarna |
 | pellet stan 5 | SDO `0x351e` External fuel storage motor 1 test = 2 | 0x27f: B0 | magazyn zewn., silnik 1 |
 | pellet stan 5 | SDO `0x351f` External fuel storage motor 2 test = 2 | 0x27f: B0 | magazyn zewn., silnik 1 |
 | pellet stan 5 | SDO `0x360a` State on closing actuator out in stop = 1 | 0x256: B1 | mieszacz CO2, pompa CO2, ruszt, zapalarka (B1 0x02..0x20) |
 | pellet stan 5 | SDO `0x374a` HW1 circular pump test = 2 | 0x27e: B0 | czyszczenie wymiennika / cyrkulacja CWU |
-| pellet stan 5 | TPDO `0x2d6` słowo 0x0 = 3328 | 0x256: B0 | pompy: CO1 / CWU(bufora) / kotła + mieszacz CO1 (B0 0x02,0x04,0x08,0x10,0x20,0x40) |
+| pellet stan 5 | TPDO `0x2d6` słowo 0x0 = 3328 | 0x256: B0 | pompy: CO1 / CWU / kotła + mieszacz CO1 (B0 0x02,0x04,0x08,0x10,0x20,0x40) |
 | pellet stan 5 | TPDO `0x2d6` słowo 0x0 = 0 | 0x201: B2,3; 0x456: B2; 0x556: B0,1; 0x356: B0,2 | PWM dmuchawy (hi); PWM dmuchawy (lo); dmuchawa %·36 (hi); dmuchawa %·36 (lo); podajnik palnika (B2 0x01); triak dmuchawy / podajnik palnika; wentylator spalin (triak) |
-| pellet stan 5 | TPDO `0x2d6` słowo 0x0 = 4000 | 0x256: B0 | pompy: CO1 / CWU(bufora) / kotła + mieszacz CO1 (B0 0x02,0x04,0x08,0x10,0x20,0x40) |
-| pellet stan 5 | TPDO `0x3d6` słowo 0x0 = 896 | 0x256: B0 | pompy: CO1 / CWU(bufora) / kotła + mieszacz CO1 (B0 0x02,0x04,0x08,0x10,0x20,0x40) |
-| pellet stan 5 | TPDO `0x3d6` słowo 0x0 = 0 | 0x256: B0 | pompy: CO1 / CWU(bufora) / kotła + mieszacz CO1 (B0 0x02,0x04,0x08,0x10,0x20,0x40) |
+| pellet stan 5 | TPDO `0x2d6` słowo 0x0 = 4000 | 0x256: B0 | pompy: CO1 / CWU / kotła + mieszacz CO1 (B0 0x02,0x04,0x08,0x10,0x20,0x40) |
+| pellet stan 5 | TPDO `0x3d6` słowo 0x0 = 896 | 0x256: B0 | pompy: CO1 / CWU / kotła + mieszacz CO1 (B0 0x02,0x04,0x08,0x10,0x20,0x40) |
+| pellet stan 5 | TPDO `0x3d6` słowo 0x0 = 0 | 0x256: B0 | pompy: CO1 / CWU / kotła + mieszacz CO1 (B0 0x02,0x04,0x08,0x10,0x20,0x40) |
 | pellet stan 5 | TPDO `0x3d6` słowo 0x3 = 3328 | 0x256: B1 | mieszacz CO2, pompa CO2, ruszt, zapalarka (B1 0x02..0x20) |
 | pellet stan 5 | TPDO `0x3d6` słowo 0x3 = 896 | 0x256: B1 | mieszacz CO2, pompa CO2, ruszt, zapalarka (B1 0x02..0x20) |
 | pellet stan 5 | TPDO `0x3d6` słowo 0x3 = 4000 | 0x256: B1 | mieszacz CO2, pompa CO2, ruszt, zapalarka (B1 0x02..0x20) |
@@ -367,7 +367,7 @@ Zasilanie 11,7 °C (zimne, poniżej celu 60 °C): wszystkie kierunki A włączon
 | solar_zasobnik>80_T1<T2 | T1 55,5 / T2 65,8 | s0:B2=1 → s12:B2=0 | 0 | 0 |
 | solar_mroz | T1 −30,3 / T2 28,2 | s0:B2=1 → s5:B2=0 → s43:B2=1 | 3 | 0 |
 
-Wnioski: (1) T1 > T2 + 10·`0x3116` → pompa ON, status 1, moc `0x2101` ≈ 9383 [W]; (2) T1 < T2 → pompa OFF po ~7–12 s (filtr/opóźnienie), status 0, moc 0 [W]; (3) mróz (T1 ≈ −30 °C, próg `0x311B`+5) → status 3, pompa ON po ~43 s [W]; (4) statusy 5/7 (T2 > `0x3119` ≥ 70 °C) i 4 (T1 > `0x311A`−10) **nieosiągalne w emulacji**: tablica NTC wejścia obcina odczyt (maks. ≈ 76 °C kolektor, ≈ 66 °C zasobnik) – tylko z kodu (PSEUDOKOD §10) [Ś].
+Wnioski: (1) T1 > T2 + 10·`0x3116` → pompa ON, status 1, moc `0x2101` ≈ 9383 [W]; (2) T1 < T2 → pompa OFF po ~7–12 s (filtr/opóźnienie), status 0, moc 0 [W]; (3) mróz (T1 ≈ −30 °C, próg `0x311B`+5) → status 3, pompa ON po ~43 s [W]; (4) statusy 5, 7 (T2 > `0x3119`, T2 > +10 °C) i 4 (T1 > `0x311A`−10) zmierzone w rundzie 97 (`tools/verify_dyn2.py`, WERYFIKACJA_EMULACJA) [W].
 
 
 ## 7c. Kaskada (master): energia bufora → stopień `0x3519` → komendy SDO do slave [W, emulacja]
@@ -389,7 +389,7 @@ Wnioski: (1) stopień rośnie co 62 s przy `0x3517`=1 min, do limitu `0x351A`+1 
 
 - Przepływ RAM statyczny: rozwiązano 2117 z 10084 dostępów `argN+off` (obiekt znany tylko dla wywołań z `r0=stała` / wejść obiektów; `mov r0,r8` itp. gubi bazę) [Ś].
 - §5b (dynamika zapisów/odczytów) kończy się na polach kanału; skok kanał → parametr domyka §5c (skażenie różnicowe). Hook zapisu RAM na 0x20020000–0x20025000 destabilizuje emulator (Unicorn, derailment ~t=3000 ms), więc **funkcji pośredniczącej** (kto kopiuje pole kanału do parametru) nie znamy z adresu — [N]; znamy tylko zależność wartości [W].
-- §7 (wyjścia) = zależność wartości, nie ścieżka wywołań; bufor, CO2–4, mieszacze i solar pokryte w §7/§7b; kaskada w §7c; niepokryte: statusy solara 4/5/7 (nieosiągalne w emulacji, tylko z kodu).
+- §7 (wyjścia) = zależność wartości, nie ścieżka wywołań; bufor, CO2–4, mieszacze i solar pokryte w §7/§7b; kaskada w §7c; statusy solara 4/5/7: runda 97.
 - Wywołania wirtualne (`blx rN`, vtable obiektów wyjść `0x08028D68`→`[vtbl+8]`) i kolejka zadań nie są w grafie wywołań; łącznik logika → wyjście idzie przez pole obiektu wyjścia (+6/+8). W zamian §4 daje mapę dynamiczną parametr/wyjście → ramka.
 - Wnioski robocze: (a) wartości z modułów trafiają do pól kanału (`0x2002132x`, `0x20023f7x`…), są czytane przez `0x0801E508` (getter kanału) i publikowane przez `param_push 0x080215F6`; (b) lambda: `0x08073E10` zapisuje `0x371F`, czyta go regulator lambda `0x08073D38`/palnik (PSEUDOKOD „Regulacja lambda”).
 - Następny krok: zapis kanał → parametr przez śledzenie *instrukcji* (hook CODE tylko w oknie jednego ticku) albo statyczne rozwiązanie wskaźnika kanału w `0x0801E508`.

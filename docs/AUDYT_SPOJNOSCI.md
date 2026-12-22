@@ -100,3 +100,23 @@ Narzędzie `tools/verify_dyn.py`, wyniki `docs/WERYFIKACJA_EMULACJA.md`. Poprawi
 | po powrocie modułu IO BIG stan 6 | przy żądaniu 7; do 6 tylko gdy jest płomień |
 
 Starsze skrypty używały `ntc_cal.json` do zadawania temperatury kotła. Progi odczytywane z `0x2001` pozostają ważne; temperatury podane jako „zadane” w tych próbach były w rzeczywistości niższe.
+
+## Runda 97 – mieszacze, bufor, solar, kaskada, drewno
+Narzędzie `tools/verify_dyn2.py`, wyniki w tym samym `docs/WERYFIKACJA_EMULACJA.md`. Poprawione błędy:
+
+| Było | Jest |
+|---|---|
+| drewno rusza samo po zgłoszeniu żądania | tylko po ręcznym `0x3001`, które jest przełącznikiem start/stop |
+| drewno: „płomień” jak w pellecie (jasność) | osobny detektor `0x080209BE`: przyrost temperatury kotła > 0,5 °C/min, trzy stany; stygnięcie też liczy jako przyrost (błąd oryginału) |
+| stan 5 drewna kończy tylko zmiana mode | także po 2 h bez spalania: stan 0 bez alarmu, bez ponowienia (LOGIKA podawała 7200 tików zamiast sekund) |
+| podtrzymanie drewna: `0x3007`/`0x3717`, pauza `0x3715`/`0x3716` | tylko `0x3007` |
+| typ 2 przechodzi na pellet po alarmie 140 | także po cichym wypaleniu w stanie 5 |
+| pompa bufora = 0x256 B0 0x10 | bufor nie ma wyjścia; żądanie steruje pompą kotła przy `0x299E` = 2; bit 0x10 to pompa CWU |
+| żądanie pompy bufora: tylko dół + 5 °C | dodatkowo kocioł ≥ 45 °C (OFF < 44) |
+| ładowanie bufora kończy się, gdy dół ≥ 65 °C | tylko gdy góra nie jest poniżej progu startu |
+| moc żądana przez bufor zawsze 100 % | bez ładowania 0 % |
+| nadwyżka impulsu mieszacza > 31 s przechodzi na następny cykl | przepada, co 31 s liczy się od nowa |
+| alarm 24 (czujnik zasilania CO): pompa OFF, mieszacz domykany | pompa pracuje, mieszacz stoi; tak jak w starym opisie działają alarmy 20 i 80 |
+| kaskada: maks. stopień = liczba kotłów, licznik „w górę” liczony nieprzerwanie | maks. = najwyższy ustawiony poziom, licznik „w górę” zatrzymuje się i nie kasuje |
+
+Solar: bez błędów, statusy 4, 5 i 7 (dotąd tylko z kodu) zmierzone. Pułapka emulatora: szeroki podgląd zapisów pamięci na polach palnika psuje warunek w bloku IT i drewno fałszywie wpada w stan 6; starsze narzędzia podglądały pojedyncze bajty, więc nie są dotknięte.

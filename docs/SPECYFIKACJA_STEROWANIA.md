@@ -59,4 +59,5 @@ Jeden obraz, jedna klasa palnika; algorytm wybiera parametr **Burning type 10655
 - **Pellet (0):** 0→7 Czyszczenie (dmuchawa 100 %, ~380 s) → 1 Rozpalanie (zapalarka, podajniki, dmuchawa 30 %; do 3 prób po ≤600 s, potem alarm 139 → stan 10) → 2 Rozżarzanie (dmuchawa 40 %, 60 s po płomieniu) → 5 Modulacja (PID mocy, tabela blower char, cykliczny podajnik) → `mode=2` → 6 Wygaszanie (dmuchawa 50 %, do zgaśnięcia płomienia, ≥3 min) → 0.
 - **Drewno (1):** 1 Rozpalanie (dmuchawa 20 %, 600 s) → 2 (dmuchawa 30 %, 180 s) → 5 (dmuchawa stała 70 %, bez PID mocy) → `mode=2` → 8 Podtrzymanie (dmuchawa 20 %).
 - **Drewno→pellet (2):** jak drewno, ale przy fladze błędu `BO+0x15A` typ zerowany trwale do 0 i palnik przechodzi na cykl pellet.
+- **Uzupełnienie r.97:** drewno rusza tylko po ręcznym `0x3001`, a spalanie wykrywa z przyrostu temperatury kotła, nie z jasności. Aktualny opis: `SPECYFIKACJA_ZAMIENNIKA.md` §3b.
 Postęp: maszyna stanów ≈95 % (brak: alarm 139 w drewnie, histerezy w skali rzeczywistej), całość ≈72 %.

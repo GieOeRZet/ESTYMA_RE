@@ -354,7 +354,7 @@ def nieudane_rozpalanie(w):
 
 def raport():
     ok = [x for x in OUT if x['ok'] and x['oczekiwane'] is not None]; f = lambda v: str(v).replace('|', '/'); L = ['# Weryfikacja treści opisów w emulatorze', '',
-        'Plik generowany: `python3 tools/verify_dyn.py`. Oczekiwane = wartość z `PSEUDOKOD_STEROWNIKA.md`, zmierzone = zachowanie oryginalnego firmware w emulatorze.',
+        'Plik generowany: `python3 tools/verify_dyn.py` (palnik, kocioł, pompy, CWU, CO, alarmy) i `python3 tools/verify_dyn2.py` (mieszacze, bufor, solar, kaskada, drewno). Oczekiwane = wartość z `PSEUDOKOD_STEROWNIKA.md`, zmierzone = zachowanie oryginalnego firmware w emulatorze.',
         'Tik = 100 ms. Metoda „licznik”: tempo i próg sprawdzone osobno (licznik ustawiony tuż przed limitem), pełny czas nie był odczekany. Temperatury w 0,1 °C. Emulacja nie zastępuje testu na sprzęcie.', '',
         f"**Zgodne: {len(ok)} z {sum(x['oczekiwane'] is not None for x in OUT)}.**", '', '| § | Teza | Oczekiwane | Zmierzone | Metoda | Wynik | Uwaga |', '|---|---|---|---|---|---|---|']
     for x in sorted(OUT, key=lambda x: (x['test'])): L.append(f"| {x['par']} | {x['teza']} | {'–' if x['oczekiwane'] is None else f(x['oczekiwane'])} | {f(x['zmierzone'])} | {x['metoda']} | {'zapis' if x['oczekiwane'] is None else 'OK' if x['ok'] else '**NIE**'} | {f(x.get('uwaga', ''))} |")
@@ -379,15 +379,21 @@ def collect():
     d = json.loads(d); OUT.extend(d['r']); bad = [x for x in d['r'] if not x['ok']]; print(f"== {n} {d['t']} s: {len(d['r']) - len(bad)}/{len(d['r'])}", flush=True)
     for x in d['r'] if os.environ.get('V') else bad: print('  ', 'OK ' if x['ok'] else 'NIE', x['teza'], '| oczek.', x['oczekiwane'], '| zmierz.', x['zmierzone'], x.get('uwaga', ''), flush=True)
     if bad: print('   alarmy', d['al'], 'zdarzenia', d['ev'], flush=True)
-if __name__ == '__main__':
+J = R + 'docs/auto/weryfikacja_emulacja.json'
+def main(tt, bb):
+    """uruchamia wybrane testy; wyniki podmienia w JSON po nazwie testu i przebudowuje raport z calosci"""
     sel = sys.argv[1:]; t0 = time.time(); w = World(); w.sm.run_estyma(4000); w.nf = len(w.sm.frames)
-    b = {k: f for k, f in BURN.items() if not sel or k in sel}
-    for k, f in T.items():
+    zle = [n for n in sel if n not in tt and n not in bb]
+    if zle: sys.exit(f'nieznane testy: {zle}')
+    b = {k: f for k, f in bb.items() if not sel or k in sel}
+    for k, f in tt.items():
         if not sel or k in sel: spawn(w, k, f)
     if b:
         go5(w); print('stan', w.state(), 'po', round(time.time() - t0), 's', flush=True)
         for k, f in b.items(): spawn(w, k, f)
     while ACT: collect()
-    print(f"RAZEM {sum(x['ok'] for x in OUT)}/{len(OUT)} w {round(time.time() - t0)} s")
-    if not sel: raport()
-    if not sel: json.dump(OUT, open(R + 'docs/auto/weryfikacja_emulacja.json', 'w'), ensure_ascii=False, indent=0)
+    print(f"RAZEM {sum(x['ok'] for x in OUT)}/{len(OUT)} w {round(time.time() - t0)} s"); nowe = {x['test'] for x in OUT}
+    if os.environ.get('BEZ_ZAPISU'): return
+    OUT.extend(x for x in (json.load(open(J)) if os.path.exists(J) else []) if x['test'] not in nowe); OUT.sort(key=lambda x: x['test'])
+    raport(); json.dump(OUT, open(J, 'w'), ensure_ascii=False, indent=0)
+if __name__ == '__main__': main(T, BURN)

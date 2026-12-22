@@ -551,12 +551,12 @@
    1
   ],
   [
-   "Autokonfig/wyj.wykonawcze",
+   "CWU",
    "Kocioł",
    1
   ],
   [
-   "CWU",
+   "Autokonfig/wyj.wykonawcze",
    "Kocioł",
    1
   ],
@@ -617,12 +617,12 @@
   ]
  ],
  "flow_pid": {
+  "Autokonfig/wyj.wykonawcze -> Tabela parametrów": [
+   "0x0004"
+  ],
   "Autokonfig/wyj.wykonawcze -> HAL/RTC": [
    "0x0004",
    "0x0005"
-  ],
-  "Autokonfig/wyj.wykonawcze -> Tabela parametrów": [
-   "0x0004"
   ],
   "Kocioł -> Dmuchawa/PID": [
    "0x228C"

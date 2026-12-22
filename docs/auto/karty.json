@@ -4046,6 +4046,7 @@
 "0x80209be": {
 "rozmiar": 120,
 "opisana": [
+"AUDYT_SPOJNOSCI",
 "LOGIKA_PALNIKA",
 "OPIS_FUNKCJI",
 "PSEUDOKOD_STEROWNIKA"
@@ -9340,8 +9341,7 @@
 "opisana": [
 "AUDYT_SPOJNOSCI",
 "LOGIKA_PALNIKA",
-"PSEUDOKOD_STEROWNIKA",
-"SPECYFIKACJA_ZAMIENNIKA"
+"PSEUDOKOD_STEROWNIKA"
 ],
 "statycznie": true,
 "scenariusze": [],
@@ -9433,8 +9433,7 @@
 "opisana": [
 "AUDYT_SPOJNOSCI",
 "LOGIKA_PALNIKA",
-"PSEUDOKOD_STEROWNIKA",
-"SPECYFIKACJA_ZAMIENNIKA"
+"PSEUDOKOD_STEROWNIKA"
 ],
 "statycznie": true,
 "scenariusze": [],
@@ -9636,8 +9635,7 @@
 "rozmiar": 66,
 "opisana": [
 "AUDYT_SPOJNOSCI",
-"LOGIKA_PALNIKA",
-"SPECYFIKACJA_ZAMIENNIKA"
+"LOGIKA_PALNIKA"
 ],
 "statycznie": true,
 "scenariusze": [
@@ -9873,8 +9871,7 @@
 "opisana": [
 "AUDYT_SPOJNOSCI",
 "LOGIKA_PALNIKA",
-"PSEUDOKOD_STEROWNIKA",
-"SPECYFIKACJA_ZAMIENNIKA"
+"PSEUDOKOD_STEROWNIKA"
 ],
 "statycznie": true,
 "scenariusze": [
@@ -10250,7 +10247,8 @@
 "opisana": [
 "LOGIKA_PALNIKA",
 "MAPA_SYSTEMU",
-"PROTOKOL_CAN"
+"PROTOKOL_CAN",
+"PSEUDOKOD_STEROWNIKA"
 ],
 "statycznie": true,
 "scenariusze": [

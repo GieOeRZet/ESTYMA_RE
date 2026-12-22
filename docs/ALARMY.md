@@ -131,10 +131,10 @@ Tik logiki = 10 Hz (0,1 s); „co 10” = co 1 s. Reakcje: **blokada** = palnik 
 | 6 | Przegrzanie palnika/podajnika | T podajnika > limit + 70 °C (limit = BO+0x284) | < limit + 68 °C | **blokada** | W |
 | 7 | Przerwanie obwodu bezpieczeństwa palnika | **brak zgłoszenia w FW2213TK** (tylko kasowanie `0x08062F18`) | – | – | W kod |
 | 8 | Uszkodzenie czujnika temperatury spalin | brak zgłoszenia w FW2213TK (tylko w tabeli tekstów) | – | – | W kod |
-| 20–23 | Uszkodzenie czujnika pokojowego 1–4 | czujnik pokojowy obiegu n: status 1/2, albo typ 5 ze statusem 3, albo typ 3 (radiowy) bez komunikacji (`0x0806E928`, kod 20+n) | odczyt OK | obieg n: tryb awaryjny (calc = min(ręczna, maks.)) | W kod |
-| 24–27 | Uszkodzenie czujnika temperatury CO1–4 | 0x22A5+n „CH sensor use” = 1 i status czujnika zasilania 1/2 (`0x0806E8EE`, kod 24+n) | status OK | obieg n: pompa OFF, mieszacz domykany | W kod |
+| 20–23 | Uszkodzenie czujnika pokojowego 1–4 | czujnik pokojowy obiegu n: status 1/2, albo typ 5 ze statusem 3, albo typ 3 (radiowy) bez komunikacji (`0x0806E928`, kod 20+n) | odczyt OK | obieg n: pompa OFF, mieszacz domykany | W emulacja r.97 |
+| 24–27 | Uszkodzenie czujnika temperatury CO1–4 | 0x22A5+n „CH sensor use” = 1 i status czujnika zasilania 1/2 (`0x0806E8EE`, kod 24+n) | status OK | obieg n: pompa pracuje dalej, mieszacz stoi | W emulacja r.97 |
 | 30 | Uszkodzenie czujnika CWU | status 1/2 (raw 0 → po ok. 20 s) | status OK | CWU bez ładowania | W |
-| 31 / 32 | Uszkodzenie czujnika bufora góra / dół | status 1/2 | status OK | bufor bez ładowania [Ś] | W kod |
+| 31 / 32 | Uszkodzenie czujnika bufora góra / dół | status 1/2 | status OK | bufor bez ładowania, zapotrzebowanie 7, moc 0 | W emulacja r.97 |
 | 36 | Uszkodzenie czujnika temp. zewnętrznej | 10 kolejnych błędnych odczytów (przewodowy: status 1/2; radiowy: status ≠ 4) | poprawny odczyt | obiegi pogodowe bez czujnika [Ś] | W kod |
 | 40–42 | Uszkodzenie czujnika kolektora / zbiornika / powrotu solarów | status 1/2 (moduł 0x45 obecny) | status OK; bez modułu kasowane 40–43 | brak (logika solara liczy dalej) | W (runda 81) |
 | 43 | Uszkodzenie czujnika solar T4 | brak zgłoszenia (tylko kasowanie) | – | – | W kod |
@@ -142,7 +142,7 @@ Tik logiki = 10 Hz (0,1 s); „co 10” = co 1 s. Reakcje: **blokada** = palnik 
 | 51 | Brak paliwa | zapas < 0x3604 (0 = wyłączony) | zapas ≥ próg | **blokada** natychmiast; kategoria krytyczna | W |
 | 52 | Zalecany coroczny przegląd | termin minął i > 14 dni od ostatniego potwierdzenia | termin = 0 | info | W kod |
 | 53 | Ciśnienie kotła | ciśnienie poza 0x3129..0x312A (0,1–2,0 bar) przez 300 tików = 30 s | w paśmie [min + 0,2; maks − 0,2] | stop | W (runda 74) |
-| 80–83 | Przekroczenie temp. maksymalnej CO1–4 | czujnik obiegu używany i sprawny, T zasilania > (maks. obiegu + 10 °C) **przez 1200 s (20 min)** – licznik w bloku wykonywanym co 10 wywołań (`0x0806E96E`, `0x0806E9F4`) [W: T zasilania 95 °C → alarm 80 po 1201 s, runda 85] | T ≤ próg (licznik = 0) | obieg n: jak awaria czujnika (pompa OFF, mieszacz zamykany) [Ś] | W (czas) ; Ś: maks. = 0x22D5+n |
+| 80–83 | Przekroczenie temp. maksymalnej CO1–4 | czujnik obiegu używany i sprawny, T zasilania > (maks. obiegu + 10 °C) **przez 1200 s (20 min)** – licznik w bloku wykonywanym co 10 wywołań (`0x0806E96E`, `0x0806E9F4`) [W: T zasilania 95 °C → alarm 80 po 1201 s, runda 85] | T ≤ próg (licznik = 0) | obieg n: pompa OFF, mieszacz zamykany [W emulacja r.97] | W (czas) ; Ś: maks. = 0x22D5+n |
 | 100–107 | Komunikacja z modułem 0–7 (CAN IO 0x40–0x47) | licznik nieodpowiedzi > 50, decyzja co 10 | moduł odpowiada | funkcje modułu nieaktywne | W kod |
 | 110 | Komunikacja z modułem BIG (0x56) | jw.; zmierzone 29–32 s | ok. 10 s po powrocie | palnik **stan 0** od razu (bez wygaszania), pompy ON; po powrocie stan 6 | W (runda 78) |
 | 115 | Komunikacja z modułem Lambda | mechanizm modułów [Ś] (w obrazie tylko kasowanie `0x08073D4E/0x08073D70`) | moduł odpowiada | brak korekty tlenu [Ś] | Ś |
@@ -152,7 +152,7 @@ Tik logiki = 10 Hz (0,1 s); „co 10” = co 1 s. Reakcje: **blokada** = palnik 
 | 130 | Błąd czyszczenia | brak zgłoszenia (tylko test `0x080638A0`) | – | – | W kod |
 | 131 | Błąd wygaszania | licznik wygaszania ≥ 36001 tików (1 h) | – | blokada | W |
 | 139 | Nieudane rozpalanie | wyczerpane próby rozpalania | potwierdzenie | blokada | W |
-| 140 | Brak ognia/opału | stan 2: 18000 tików (30 min) bez płomienia; modulacja: brak płomienia ≥ 3001 tików (5 min) | potwierdzenie | blokada; kategoria krytyczna; drewno→pellet przełącza typ na pellet | W |
+| 140 | Brak ognia/opału | drewno, stan 2: 18000 tików (30 min) i detektor przyrostu temperatury = 0 (nie czujnik jasności); modulacja: brak płomienia ≥ 3001 tików (5 min) | potwierdzenie | blokada; kategoria krytyczna; drewno→pellet przełącza typ na pellet | W |
 | 150 | Magazyn paliwa: brak paliwa / czujnik maks. | 0x352B (15) cykli transportu (po 55 s) bez sygnału pełnego (0x7F TPDO1 w0) | potwierdzenie (`0x08025134`) [Ś] | magazyn stop i blokada startów | W (runda 86: 5 cykli → 260 s) |
 | 151 | Rezerwa paliwa (magazyn) | czujnik rezerwy aktywny (polaryzacja +0x12) | czujnik nieaktywny | info | W kod |
 | 160 | Wyczyść wymiennik | suma spalonego paliwa ≥ ostatnie czyszczenie + 0x3128 (1500 kg) | potwierdzenie | info | W kod |

@@ -278,7 +278,7 @@ import glob
 TT = {}
 for fp in sorted(glob.glob('docs/flow/tx_taint2_*.json')):
     TT[os.path.basename(fp)[len('tx_taint2_'):-5]] = json.load(open(fp))
-OUTD = {('0x256', 0): 'pompy: CO1 / CWU(bufora) / kotła + mieszacz CO1 (B0 0x02,0x04,0x08,0x10,0x20,0x40)', ('0x256', 1): 'mieszacz CO2, pompa CO2, ruszt, zapalarka (B1 0x02..0x20)',
+OUTD = {('0x256', 0): 'pompy: CO1 / CWU / kotła + mieszacz CO1 (B0 0x02,0x04,0x08,0x10,0x20,0x40)', ('0x256', 1): 'mieszacz CO2, pompa CO2, ruszt, zapalarka (B1 0x02..0x20)',
         ('0x356', 0): 'triak dmuchawy / podajnik palnika', ('0x356', 1): 'triak dmuchawy (opóźnienie)', ('0x356', 2): 'podajnik palnika (B2 0x01)',
         ('0x456', 0): 'podajnik zasobnika', ('0x456', 2): 'wentylator spalin (triak)', ('0x456', 3): 'wentylator spalin (triak)', ('0x556', 0): 'PWM dmuchawy (lo)', ('0x556', 1): 'PWM dmuchawy (hi)',
         ('0x201', 2): 'dmuchawa %·36 (lo)', ('0x201', 3): 'dmuchawa %·36 (hi)', ('0x240', 0): 'mieszacz CO3/CO4', ('0x340', 2): 'pompa CO3', ('0x440', 0): 'pompa CO4',
@@ -319,7 +319,7 @@ if MS:
     for n,lab in (('baza','T1 73,3 / T2 28,2'),('solar_T1>T2','T1 73,3 / T2 28,2 (kolektor gorętszy)'),('solar_T1<T2','T1 17,1 / T2 37,3'),('solar_zasobnik>80_T1<T2','T1 55,5 / T2 65,8'),('solar_mroz','T1 −30,3 / T2 28,2')):
         r=MS[n]; fr=r['ramki'].get('0x445',[]); sd=r['sonda']
         L.append(f"| {n} | {lab} | {' → '.join('s'+str(a)+':B2='+('1' if b[4:6]=='01' else '0') for a,b in fr)} | {sd['0x3120']} | {sd['0x2101']} |")
-    L += ['', 'Wnioski: (1) T1 > T2 + 10·`0x3116` → pompa ON, status 1, moc `0x2101` ≈ 9383 [W]; (2) T1 < T2 → pompa OFF po ~7–12 s (filtr/opóźnienie), status 0, moc 0 [W]; (3) mróz (T1 ≈ −30 °C, próg `0x311B`+5) → status 3, pompa ON po ~43 s [W]; (4) statusy 5/7 (T2 > `0x3119` ≥ 70 °C) i 4 (T1 > `0x311A`−10) **nieosiągalne w emulacji**: tablica NTC wejścia obcina odczyt (maks. ≈ 76 °C kolektor, ≈ 66 °C zasobnik) – tylko z kodu (PSEUDOKOD §10) [Ś].', '']
+    L += ['', 'Wnioski: (1) T1 > T2 + 10·`0x3116` → pompa ON, status 1, moc `0x2101` ≈ 9383 [W]; (2) T1 < T2 → pompa OFF po ~7–12 s (filtr/opóźnienie), status 0, moc 0 [W]; (3) mróz (T1 ≈ −30 °C, próg `0x311B`+5) → status 3, pompa ON po ~43 s [W]; (4) statusy 5, 7 (T2 > `0x3119`, T2 > +10 °C) i 4 (T1 > `0x311A`−10) zmierzone w rundzie 97 (`tools/verify_dyn2.py`, WERYFIKACJA_EMULACJA) [W].', '']
 CS = json.load(open('docs/flow/cascade.json')) if os.path.exists('docs/flow/cascade.json') else None
 if CS:
     L += ['', '## 7c. Kaskada (master): energia bufora → stopień `0x3519` → komendy SDO do slave [W, emulacja]', '',
@@ -333,7 +333,7 @@ if CS:
 L += ['', '## 6. Ograniczenia i luki grafu', '',
       f'- Przepływ RAM statyczny: rozwiązano {NOBJ} z {sum(1 for a in acc if a[3]=="a0")} dostępów `argN+off` (obiekt znany tylko dla wywołań z `r0=stała` / wejść obiektów; `mov r0,r8` itp. gubi bazę) [Ś].',
       '- §5b (dynamika zapisów/odczytów) kończy się na polach kanału; skok kanał → parametr domyka §5c (skażenie różnicowe). Hook zapisu RAM na 0x20020000–0x20025000 destabilizuje emulator (Unicorn, derailment ~t=3000 ms), więc **funkcji pośredniczącej** (kto kopiuje pole kanału do parametru) nie znamy z adresu — [N]; znamy tylko zależność wartości [W].',
-      '- §7 (wyjścia) = zależność wartości, nie ścieżka wywołań; bufor, CO2–4, mieszacze i solar pokryte w §7/§7b; kaskada w §7c; niepokryte: statusy solara 4/5/7 (nieosiągalne w emulacji, tylko z kodu).',
+      '- §7 (wyjścia) = zależność wartości, nie ścieżka wywołań; bufor, CO2–4, mieszacze i solar pokryte w §7/§7b; kaskada w §7c; statusy solara 4/5/7: runda 97.',
       '- Wywołania wirtualne (`blx rN`, vtable obiektów wyjść `0x08028D68`→`[vtbl+8]`) i kolejka zadań nie są w grafie wywołań; łącznik logika → wyjście idzie przez pole obiektu wyjścia (+6/+8). W zamian §4 daje mapę dynamiczną parametr/wyjście → ramka.',
       '- Wnioski robocze: (a) wartości z modułów trafiają do pól kanału (`0x2002132x`, `0x20023f7x`…), są czytane przez `0x0801E508` (getter kanału) i publikowane przez `param_push 0x080215F6`; (b) lambda: `0x08073E10` zapisuje `0x371F`, czyta go regulator lambda `0x08073D38`/palnik (PSEUDOKOD „Regulacja lambda”).',
       '- Następny krok: zapis kanał → parametr przez śledzenie *instrukcji* (hook CODE tylko w oknie jednego ticku) albo statyczne rozwiązanie wskaźnika kanału w `0x0801E508`.']

@@ -49,6 +49,8 @@ Cel: zamknąć wszystko, czego nie rozstrzygnęły kod i emulacja (`MACIERZ_POKR
 | C6 | Lambda (0x250 / węzeł lambda) | podsłuch + test protokołu sondy | `0x371F` (0,1 % O2) odczytywane poprawnie |
 | C7 | Krzywa NTC (r.96: jedna dla wszystkich czujników) | wzorcowy rezystor lub termometr w 3 punktach na wejściu kotła i CWU | `0x2001` i `0x2110` zgodne z `ntc2_cal.json` ±1 °C |
 | C8 | Potwierdzanie alarmów | wywołać i usunąć alarm 2 (symulator czujnika), potem potwierdzić na panelu | kocioł stoi do potwierdzenia, potem wraca |
+| C9 | Pompa kotła przy buforze | `0x299E` = 2, bufor zimny, kocioł rozgrzewać od 40 °C | pompa kotła rusza dopiero od 45 °C i dołu + 5 °C; bit 0x10 bez zmian |
+| C10 | Drewno: start i wypalenie | typ 1, żądanie ciepła, potem `0x3001` | bez `0x3001` nic; po nim stan 1; ponowne `0x3001` zatrzymuje |
 
 ## Faza D – pełny cykl zamknięty (po C, nadzór człowieka, STB sprawny)
 

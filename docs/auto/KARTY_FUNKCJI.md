@@ -656,7 +656,7 @@ Jedna karta na funkcję logiki. Pochodzenie: statyka z rozwiązanymi wskaźnikam
 74 B; opis: OPIS_FUNKCJI; scenariusze: nie wykonana; C: 7047
 
 ### 0x080209BE FUN_080209be
-120 B; opis: LOGIKA_PALNIKA, OPIS_FUNKCJI, PSEUDOKOD_STEROWNIKA; scenariusze: start_jalowy, pellet_stan_0, pellet_stan_6, pellet_stan_7, pellet_stan_1, pellet_stan_2, pellet_stan_5, CO1-4_mieszacze, bufor_solar_CWU, kaskada, wylaczenie, drewno, magazyn_cisnienie_przeglad, brak_modulow; C: 7073
+120 B; opis: AUDYT_SPOJNOSCI, LOGIKA_PALNIKA, OPIS_FUNKCJI, PSEUDOKOD_STEROWNIKA; scenariusze: start_jalowy, pellet_stan_0, pellet_stan_6, pellet_stan_7, pellet_stan_1, pellet_stan_2, pellet_stan_5, CO1-4_mieszacze, bufor_solar_CWU, kaskada, wylaczenie, drewno, magazyn_cisnienie_przeglad, brak_modulow; C: 7073
 - woła: `0x08020A48`, `0x08020A9A`
 - obiekty (r0): 0x20014448
 - czyta: `0x2001` Boiler temp[dC]
@@ -1541,7 +1541,7 @@ Jedna karta na funkcję logiki. Pochodzenie: statyka z rozwiązanymi wskaźnikam
 - alarmy: 4 Uszkodzenie czujnika palnika/podajnika (kasuje), 4 Uszkodzenie czujnika palnika/podajnika (zgłasza), 6 Przegrzanie palnika/podajnika (kasuje), 6 Przegrzanie palnika/podajnika (zgłasza)
 
 ### 0x08062F20 burner_state_transition
-250 B; opis: AUDYT_SPOJNOSCI, LOGIKA_PALNIKA, PSEUDOKOD_STEROWNIKA, SPECYFIKACJA_ZAMIENNIKA; scenariusze: nie wykonana; C: 60659
+250 B; opis: AUDYT_SPOJNOSCI, LOGIKA_PALNIKA, PSEUDOKOD_STEROWNIKA; scenariusze: nie wykonana; C: 60659
 - wołana przez: `0x08062B0C` burner_tick
 - woła: `0x08063026`, `0x080630D4`, `0x08063174`, `0x080631C6`, `0x08063690`, `0x08063804`
 - obiekty (r0): palnik
@@ -1565,7 +1565,7 @@ Jedna karta na funkcję logiki. Pochodzenie: statyka z rozwiązanymi wskaźnikam
 - zapisuje: `0x228C` Exhaust fan power, `0x4007` Blower power [%]
 
 ### 0x08063174 FUN_08063174
-82 B; opis: AUDYT_SPOJNOSCI, LOGIKA_PALNIKA, PSEUDOKOD_STEROWNIKA, SPECYFIKACJA_ZAMIENNIKA; scenariusze: nie wykonana; C: 60887
+82 B; opis: AUDYT_SPOJNOSCI, LOGIKA_PALNIKA, PSEUDOKOD_STEROWNIKA; scenariusze: nie wykonana; C: 60887
 - wołana przez: `0x08062F20` burner_state_transition
 - woła: `0x08063CCA` burner_outputs_reset
 - obiekty (r0): palnik
@@ -1607,7 +1607,7 @@ Jedna karta na funkcję logiki. Pochodzenie: statyka z rozwiązanymi wskaźnikam
 22 B; opis: OPIS_FUNKCJI; scenariusze: nie wykonana; C: brak
 
 ### 0x08063690 FUN_08063690
-66 B; opis: AUDYT_SPOJNOSCI, LOGIKA_PALNIKA, SPECYFIKACJA_ZAMIENNIKA; scenariusze: start_jalowy, magazyn_cisnienie_przeglad, brak_modulow; C: 61725
+66 B; opis: AUDYT_SPOJNOSCI, LOGIKA_PALNIKA; scenariusze: start_jalowy, magazyn_cisnienie_przeglad, brak_modulow; C: 61725
 - wołana przez: `0x08062F20` burner_state_transition, `0x08063240` burner_state_action
 - woła: `0x080268B4`, `0x08063CCA` burner_outputs_reset
 - obiekty (r0): palnik
@@ -1648,7 +1648,7 @@ Jedna karta na funkcję logiki. Pochodzenie: statyka z rozwiązanymi wskaźnikam
 - alarmy: 140 Brak ognia/opału (zgłasza)
 
 ### 0x08063B42 FUN_08063b42
-194 B; opis: AUDYT_SPOJNOSCI, LOGIKA_PALNIKA, PSEUDOKOD_STEROWNIKA, SPECYFIKACJA_ZAMIENNIKA; scenariusze: brak_modulow; C: 62095
+194 B; opis: AUDYT_SPOJNOSCI, LOGIKA_PALNIKA, PSEUDOKOD_STEROWNIKA; scenariusze: brak_modulow; C: 62095
 - wołana przez: `0x08063240` burner_state_action
 - woła: `0x08063CC4`, `0x08063CCA` burner_outputs_reset
 - obiekty (r0): palnik
@@ -1717,7 +1717,7 @@ Jedna karta na funkcję logiki. Pochodzenie: statyka z rozwiązanymi wskaźnikam
 28 B; opis: OPIS_FUNKCJI; scenariusze: nie wykonana; C: brak
 
 ### 0x08063F88 burner_state_save_load
-58 B; opis: LOGIKA_PALNIKA, MAPA_SYSTEMU, PROTOKOL_CAN; scenariusze: drewno; C: 62487
+58 B; opis: LOGIKA_PALNIKA, MAPA_SYSTEMU, PROTOKOL_CAN, PSEUDOKOD_STEROWNIKA; scenariusze: drewno; C: 62487
 - wołana przez: `0x080282A4`
 - woła: `0x0801FF3A`, `0x080631C6`
 - obiekty (r0): palnik

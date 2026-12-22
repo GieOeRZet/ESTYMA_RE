@@ -38,11 +38,15 @@ Typ spalania 0x299F „Burning type” (nie w presecie; ustawiany osobno): 0 pel
 | 10 Alarm | wszystko off | kasowanie alarmu |
 Watchdog płomienia w modulacji: 3001 tików bez płomienia → alarm 140, stan 10.
 
-### 3b. Drewno (typ 1)
-1 Rozpalanie (dmuchawa 0x3005 = 20 %, 600 s) → 2 (dmuchawa 0x3006 = 30 %; po 180 s **i** płomieniu) → 5 (dmuchawa stała 0x3000 = 70 %, bez PID mocy) → mode=2 → 8 Podtrzymanie (dmuchawa 0x3007/0x3717 = 20 %; pauza 0x3715/0x3716, `0x08063B42`). Brak płomienia 30 min w stanie 2 → alarm 140. Brak czyszczenia i ponawiania prób. Stan 8 na drewnie (`0x08063174`, bez timera 0x3715/0x3716 – te dotyczą tylko pellet): mode=2 → zostaje (dmuchawa BO+0x1CA), mode=3 → 5, mode=0/1 → reset do 0 (`0x08063690`); stan 5 drewno: mode=0 → 0, mode=1/2 → 8, mode=3 → zostaje (gdy flaga błędu 0x15A=1 → 0) [W kod `0x08062F20`, runda 89]. Blokada 0x300B „Stop burning wood”.
+### 3b. Drewno (typ 1) [W emulacja, runda 97]
+- **Start tylko ręczny:** zapis 0x3001 = 1. Bez niego palnik stoi w stanie 0 mimo żądania ciepła. 0x3001 jest przełącznikiem: w stanach 1/2/5 przerywa pracę (→ 0). Po alarmie 140 lub wypaleniu trzeba go użyć dwa razy (błąd oryginału; w zamienniku zrobić osobny start i stop).
+- 1 Rozpalanie (dmuchawa 0x3005 = 20 %, 600 s) → 2 (dmuchawa 0x3006 = 30 %) → po 180 s, gdy spalanie wykryte → 5 (dmuchawa stała 0x3000 = 70 %, bez PID) → mode 2 → 8 Podtrzymanie (dmuchawa 0x3007 = 20 %) → mode 3 → 5. Mode 0/1 → 0 (ze stanu 5 przy mode 1 → 8).
+- **Wykrywanie spalania:** nie czujnik jasności, tylko przyrost temperatury kotła > 0,5 °C między próbkami co 60 s; kocioł ≥ 50 °C = „nieznane”; < 50 °C bez przyrostu przez 30 min = brak. Oryginał myli stygnięcie z przyrostem, tego nie powielać.
+- Stan 2 po 30 min: brak → alarm 140; „nieznane” → 5. Stan 5 po 2 h i braku spalania → 0 bez alarmu i bez samoczynnego ponowienia.
+- Parametry 0x3715/0x3716/0x3717 dotyczą tylko pelletu. Brak czyszczenia i ponawiania prób. 0x300B „Stop burning wood” działa w stanie 1, w stanie 5 nie.
 
 ### 3c. Drewno→pellet (typ 2)
-Jak drewno; przy fladze błędu spalania (np. alarm 140) typ jest trwale zmieniany na 0 (zapis do 0x299F) i palnik przechodzi w cykl pellet.
+Jak drewno; po braku spalania (30 min w stanie 2 albo wypalenie w stanie 5) typ jest trwale zmieniany na 0 (zapis do 0x299F) i palnik przechodzi w cykl pellet.
 
 ## 4. Regulator mocy PID (pellet, stan 5) [W]
 - Co 60 s. Rampa zadanej 1 °C/krok. Uchyb `e = 10·Z_rampa − T_kotła[dC]`, obcięty do ±100.
@@ -76,9 +80,9 @@ Interpolacja liniowa charakterystyki 0x2261–0x2265 na poziomach mocy 20/40/60/
 - Lato (tylko przy 0x3505 ≥ 1 i 0x2315 = 1): T_zewn śr. ≥ 0x372A (18) → obieg wył.; powrót przy ≤ 16.
 
 ## 8a. Bufor i zadana kotła [W]
-Ładowanie bufora startuje gdy góra < 0x2114 (45 °C), kończy gdy dół ≥ 0x2115 (65 °C). W czasie ładowania zapotrzebowanie = 0x2115 + 0x299B (20) = 85 °C. Program kotła auto (0x2002=2): zadana 0x2004 = max(zapotrzebowań CO/CWU/bufor), obcięta do 80 °C, bez zapotrzebowania 60 °C; program ręczny (3): 0x2003. Energia bufora 0x3174 liniowo 0–100 % (≈33–72 °C odczytu góry). Czujniki: CAN IO 0x45 (PROTOKOL_CAN §9b).
+Ładowanie bufora startuje gdy góra < 0x2114 (45 °C), kończy gdy góra ≥ progu startu i dół > 0x2115 (65 °C); przy zimnej górze gorący dół nie kończy ładowania. W czasie ładowania zapotrzebowanie = 0x2115 + 0x299B (20) = 85 °C. Program kotła auto (0x2002=2): zadana 0x2004 = max(zapotrzebowań CO/CWU/bufor), obcięta do 80 °C, bez zapotrzebowania 60 °C; program ręczny (3): 0x2003. Energia bufora 0x3174 liniowo 0–100 % (≈33–72 °C odczytu góry). Czujniki: CAN IO 0x45 (PROTOKOL_CAN §9b).
 
-Uzupełnienie (runda 64): pompa ładowania bufora = ładowanie ∧ T kotła ≥ dół + 0x3170 (5; histereza 1 °C), wyjście 0x256 B0 0x10; energia = (średnia T − 0x2281)/(0x2115 − 0x2281); przy 0x3011=1 żądanie mocy od bufora 100/80/60/40 % dla energii <30/30–49/50–79/≥80 %; obiegi mogą brać z bufora, gdy góra > 0x2281; góra > 90 °C = przegrzanie. Logika działa tylko przy obecnym module 0x45.
+Uzupełnienie (runda 64): pompa ładowania bufora = ładowanie ∧ T kotła ≥ dół + 0x3170 (5; histereza 1 °C) ∧ kocioł ≥ 0x2207 (45); **bez własnego wyjścia**: steruje pompą kotła (0x256 B0 0x20) i tylko przy 0x299E = 2 (runda 97; bit 0x10 to wyłącznie pompa CWU); energia = (średnia T − 0x2281)/(0x2115 − 0x2281); przy 0x3011=1 żądanie mocy od bufora 100/80/60/40 % dla energii <30/30–49/50–79/≥80 %; obiegi mogą brać z bufora, gdy góra > 0x2281; góra > 90 °C = przegrzanie. Logika działa tylko przy obecnym module 0x45.
 
 ## 8b. CWU – progi [W]
 Temperatura wynikowa 0x201A wg programu CWU (komfort 0x2010=45 / eco 0x2012=30 / harmonogram). Ładowanie startuje gdy CWU < wynikowa − 0x2212 (5), kończy przy CWU ≥ wynikowa. W czasie ładowania zapotrzebowanie dla kotła = wynikowa + 0x2216 (5), pompa CWU wg §7.

@@ -79,6 +79,7 @@ RECZNE = {
     'docs/FW2213TK.bin': 'kopia robocza obrazu firmware (baza 0x08010000, sha256 w docs/README.md)',
     'docs/WERYFIKACJA_EMULACJA.md': 'sprawdzenie treści opisów w emulatorze (r.96): teza, wartość oczekiwana, zmierzona, wynik',
     'docs/auto/weryfikacja_emulacja.json': 'surowe wyniki `tools/verify_dyn.py`',
+    'tools/verify_dyn2.py': 'druga część: mieszacze, bufor, solar, kaskada, drewno (dopisuje wyniki do tego samego raportu, ok. 6 min)',
     'tools/verify_dyn.py': 'sprawdza progi, czasy i warunki z PSEUDOKOD w emulatorze (po 3 procesy, ok. 9 min całość; z nazwą testu szybciej)',
     'docs/AUDYT_SPOJNOSCI.md': '**audyt sprzeczności (r.89)**: rozstrzygnięcia, tezy obalone w LOGIKA, otwarte',
     'docs/SPECYFIKACJA_ZAMIENNIKA.md': '**ŹRÓDŁO PRAWDY nr 1** – zwarta specyfikacja algorytmów zamiennika (wartości, progi, stany)',
