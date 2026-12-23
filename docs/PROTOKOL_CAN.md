@@ -422,7 +422,7 @@ CO3: pompa 0x340 B2 0x01, mieszacz 0x240 B0 0x08; CO4: pompa 0x440 B0 0x01, mies
 Wejście: **węzeł 0x7F TPDO2 (0x2FF): w1 < 2000 = zasobnik pełny (0x3524 = 1), w2 < 2000 = stan czujnika rezerwy 0x352A = 1, w2 ≥ 2000 → alarm 151** [W emulacja r.98; wcześniejsze „0x1FF w0” było błędem: ramka 0x1FF tylko uobecniała moduł, a brak 0x2FF daje w1 = 0, czyli „pełny”]. Wyjścia: **0x27F B0 0x02 = silnik 1 (transporter), B0 0x04 = silnik 2 (podajnik magazynu)**. Logika: LOGIKA_PALNIKA.md runda 86.
 
 ## 10. CAN IO BIG (0x56) z prawdziwego kotła: konfiguracja PDO (skan SDO v1, TeklaPelletCANv2) [W]
-RPDO1 `0x256` → `0x6200:01` (8 bit, wyjścia cyfrowe); RPDO2 `0x356` → `0x6411:01` (16 bit, wyjście analogowe); RPDO3/4 `0x456`/`0x556`. TPDO1 `0x1D6` ← `0x6000:01` (8 bit, wejścia cyfrowe); TPDO2 `0x2D6` ← `0x6401:01` (16 bit, wejście analogowe 1 = temperatura kotła); TPDO3/4 `0x3D6`/`0x4D6`. Product code `0x00010002`. Zgadza się z §7–§9 (emulacja). Szczegóły i rozbieżność kodowania u8 (`256 + v` w skanie v1 a bajt 5 = 0 w kodzie FW2213): `docs/kociol_real/ZRODLA_TEKLAPELLET.md`.
+RPDO1 `0x256` → `0x6200:01` (8 bit, wyjścia cyfrowe); RPDO2 `0x356` → `0x6411:01` (16 bit, wyjście analogowe); RPDO3/4 `0x456`/`0x556`. TPDO1 `0x1D6` ← `0x6000:01` (8 bit, wejścia cyfrowe); TPDO2 `0x2D6` ← `0x6401:01` (16 bit, wejście analogowe 1 = temperatura kotła); TPDO3/4 `0x3D6`/`0x4D6`. Product code `0x00010002`. Zgadza się z §7–§9 (emulacja). Szczegóły i rozbieżność kodowania u8 (`256 + v` w skanie v1, zrobionym na firmware 2118, a bajt 5 = 0 w kodzie FW2213): `docs/kociol_real/ZRODLA_TEKLAPELLET.md`.
 
 
 ## Nazwy węzłów wg producenta (`0x0801F9B2`, runda 94) [W]

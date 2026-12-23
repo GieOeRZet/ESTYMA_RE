@@ -54,11 +54,11 @@ flowchart LR
   nBufor["Bufor"]
   nWyjścia_dwustanowe -->|1| nBufor
   nWyjścia_dwustanowe -->|1| nCWU
-  nBufor -->|1| nPalnik
-  nPodajniki_paliwo -->|1| nPalnik
   nBufor -->|1| nPodajniki_paliwo
-  nAutokonfig_wyj_wykonawcze -->|1| nKocioł
+  nPodajniki_paliwo -->|1| nPalnik
+  nBufor -->|1| nPalnik
   nCWU -->|1| nKocioł
+  nAutokonfig_wyj_wykonawcze -->|1| nKocioł
   nRTC___czas___pomocnicze -->|1| nAutokonfig_wyj_wykonawcze
   nCAN_RX_dekodery -->|1| nHAL_RTC
   nHAL_RTC -->|1| nCWU

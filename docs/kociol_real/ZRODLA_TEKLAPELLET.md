@@ -49,12 +49,16 @@ Zgodność z naszą emulacją (PROTOKOL_CAN §7–§9):
 
 Wniosek dla zamiennika: moduł BIG to standardowe urządzenie CiA 401 z COB-ID 0x200/0x300/0x400/0x500 + 0x56 (RPDO) i 0x180/0x280/0x380/0x480 + 0x56 (TPDO). Te same ramki może wysyłać nowy sterownik.
 
-## 4. Rozbieżność do wyjaśnienia na magistrali [N]
+## 4. Odczyt u8 jako 256 + wartość: cecha starego firmware 2118 [Ś]
 Skan v1 odczytywał parametry typu u8 jako `256 + wartość` (np. `0x3708` = 269 dla 13 min; `0x226A` = 286 dla 30; także min/max z sub 3/4). Parametry u16 odczytywał bez dodatku (`0x216C` = 45, `0x3603` = 17). Kod serwera SDO FW2213 (`0x080200D0`, gałąź typu 1 → `0x0802019C`) zapisuje tylko bajt 4 i zeruje bajty 5–7. Emulator zwraca `42 6A 22 01 14 00 00 00`. Moduł v2 przy weryfikacji zapisu maskuje u8 do młodszego bajtu (`web.cpp`, `TT_U8 ? back & 0xFF`), co pośrednio potwierdza, że na prawdziwej magistrali bajt 5 bywa ≠ 0.
 
-Hipotezy:
-- inny węzeł też odpowiada na `0x604`;
-- różnica w ścieżce nadawania;
-- artefakt starego klienta v1.
+**Wyjaśnienie (r.100) [Ś]: skan v1 pochodzi z innego firmware'u.** W samym skanie `0x3664` = **2118** [W], a kocioł ma 2213 dopiero od 2026-12-11 (`HANDOFF_2026-12-10.md` w v2). Na 267 parametrów u8 z naszej tablicy 266 ma w skanie wartość 256–511, czyli to stała cecha tamtej wersji, a nie przypadek [W]. Analizowany plik to 2213 i on zeruje bajt 5. Nie potwierdzono wprost, że prawdziwy panel 2213 też zeruje bajt 5: moduł v2 obcina u8 do młodszego bajtu, więc z jego odczytów tego nie widać (PLAN_TESTOW B1).
 
 Zamiennik i klienci mają czytać u8 jako `data[4]`. Rozstrzygnąć podsłuchem ramek `0x584` (bez zapisu).
+
+## 5. Uzupełnienie z v2, commit 1b0e62a (runda 100)
+1. **Dwa firmware'y w danych.** Wszystko z `rejestry_v1/` (paźdz.–list. 2026) to panel **2118**; `params_2026-12-16.json` to **2213**. Skanu v1 nie używać jako dowodu na zachowanie 2213 (zakresy, domyślne, kodowanie). Konfiguracja PDO modułu BIG (§3) opisuje sam moduł, nie panel.
+2. **Zgodność skal na kotle** [W]: tabela producenta (`tabele_producenta/tabele_nastaw.json`, Tekla 02/2025) dla Draco Bio Compact FII 18 daje 5,9 s przy 14 kg/h i 5,2 s przy 16 kg/h, czyli po interpolacji **5,3 s przy 15,7 kg/h**. Na kotle jest `0x2272` = 15,7 i `0x2257` = 5,3. Potwierdza to jednostki 0,1 kg/h i 0,1 s.
+3. **Bilans dawki** [Ś]: 5,3 s w cyklu `0x3700` = 20 s przy 15,7 kg/h to 4,2 kg/h przy mocy 100 %, czyli ok. 20 kW w paliwie (4,8 kWh/kg). Pasuje do kotła 18 kW.
+4. **Obciążenie magistrali** [W pomiar modułu]: 31,2 mln ramek w 2,9 doby = ok. **125 ramek/s**. W emulatorze sam panel (układ 0/0/2, bez pozostałych modułów) nadaje ok. 42 ramki/s, z czego ok. 10/s to skan SDO węzłów. Reszta to moduły oraz odczyty robione przez sam moduł TeklaPellet; podziału bez nagrania nie znamy [N].
+5. **Moduł jako odbiornik:** 1467 przepełnień na 31,2 mln ramek. Obecny firmware modułu nie udostępnia surowych ramek.

@@ -119,7 +119,7 @@ RECZNE = {
     'docs/kociol_real/POROWNANIE.md': 'realny kocioł vs domyślne vs preset 180 (`real_compare.py`)',
     'docs/kociol_real/skale_wyswietlania.csv': 'skale wyświetlania 655 PID (z device_model TeklaPellet)',
     'docs/kociol_real/ZRODLA_TEKLAPELLET.md': 'co wzięto z TeklaPellet/HA: FW 2213, jednostki, PDO BIG, statystyki',
-    'docs/zewnetrzne_teklapellet/README.md': 'kopia materiałów TeklaPelletCANv2 (commit 4335420; repo odpięte – nie zaglądać)',
+    'docs/zewnetrzne_teklapellet/README.md': 'kopia materiałów TeklaPelletCANv2 (commity 4335420 i 1b0e62a; repo tylko do czytania, bez zmian w nim)',
     'tools/static_access.py': 'statyczny tracker dostępów v2 (CFG, IT, tbb) → acc/calls',
     'tools/static_this.py': 'ustala „this” funkcji (planista + propagacja) → docs/static_param_access.json',
     'tools/real_compare.py': 'porównanie realny kocioł / domyślne / preset 180 → docs/kociol_real/POROWNANIE.md',

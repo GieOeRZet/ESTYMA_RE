@@ -1282,11 +1282,12 @@ realny kocioł vs domyślne vs preset 180 (`real_compare.py`) — 217 linii
 - [Niepodane przez panel (206)](docs/kociol_real/POROWNANIE.md#niepodane-przez-panel-206)
 
 ### `docs/kociol_real/ZRODLA_TEKLAPELLET.md`
-co wzięto z TeklaPellet/HA: FW 2213, jednostki, PDO BIG, statystyki — 60 linii
+co wzięto z TeklaPellet/HA: FW 2213, jednostki, PDO BIG, statystyki — 64 linii
 - [1. Źródła](docs/kociol_real/ZRODLA_TEKLAPELLET.md#1-źródła)
 - [2. Ustalenia [W = pomiar na prawdziwym kotle]](docs/kociol_real/ZRODLA_TEKLAPELLET.md#2-ustalenia-w--pomiar-na-prawdziwym-kotle)
 - [3. CAN IO BIG (węzeł 86 = 0x56): konfiguracja PDO z prawdziwego modułu [W]](docs/kociol_real/ZRODLA_TEKLAPELLET.md#3-can-io-big-węzeł-86--0x56-konfiguracja-pdo-z-prawdziwego-modułu-w)
-- [4. Rozbieżność do wyjaśnienia na magistrali [N]](docs/kociol_real/ZRODLA_TEKLAPELLET.md#4-rozbieżność-do-wyjaśnienia-na-magistrali-n)
+- [4. Odczyt u8 jako 256 + wartość: cecha starego firmware 2118 [Ś]](docs/kociol_real/ZRODLA_TEKLAPELLET.md#4-odczyt-u8-jako-256--wartość-cecha-starego-firmware-2118-ś)
+- [5. Uzupełnienie z v2, commit 1b0e62a (runda 100)](docs/kociol_real/ZRODLA_TEKLAPELLET.md#5-uzupełnienie-z-v2-commit-1b0e62a-runda-100)
 
 ### `docs/tx_profile.md`
 okresowy profil TX panelu — 68 linii
@@ -1295,7 +1296,7 @@ okresowy profil TX panelu — 68 linii
 Profil ramek TX panelu (symulacja EstymaTask, 62000 ms, z symulowanymi modulami: heartbeat+TPDO1-4 ze wszystkich znanych wezlow) — 192 linii
 
 ### `docs/zewnetrzne_teklapellet/README.md`
-kopia materiałów TeklaPelletCANv2 (commit 4335420; repo odpięte – nie zaglądać) — 11 linii
+kopia materiałów TeklaPelletCANv2 (commity 4335420 i 1b0e62a; repo tylko do czytania, bez zmian w nim) — 14 linii
 
 ### `docs/zewnetrzne_teklapellet/re_docs/RE_ALARMY_WARUNKI_2026-12-14.md`
 RE: warunki wyzwalania alarmów (z kodu binarki FW2213TK) — 58 linii
@@ -2172,7 +2173,7 @@ Dla plików danych: **tworzy/czyta** = skrypty w `tools/`, **cytowany w** = doku
 ### `docs/zewnetrzne_teklapellet/`
 | plik | adnotacja | tworzy/czyta | cytowany w |
 |---|---|---|---|
-| `README.md` | kopia materiałów TeklaPelletCANv2 (commit 4335420; repo odpięte – nie zaglądać) |  |  |
+| `README.md` | kopia materiałów TeklaPelletCANv2 (commity 4335420 i 1b0e62a; repo tylko do czytania, bez zmian w nim) |  |  |
 
 ### `docs/zewnetrzne_teklapellet/re_docs/`
 | plik | adnotacja | tworzy/czyta | cytowany w |
@@ -2188,6 +2189,11 @@ Dla plików danych: **tworzy/czyta** = skrypty w `tools/`, **cytowany w** = doku
 | `alarmy-kody.csv` | materiał zewnętrzny TeklaPelletCANv2 (kopia; model UI/rejestrów) (55 wierszy; kolumny: ﻿kod,kod hex,"opis (firmware, bez polskich znaków)",opis (karta),zrodlo) |  |  |
 | `katalog-rejestrow.csv` | materiał zewnętrzny TeklaPelletCANv2 (kopia; model UI/rejestrów) (694 wierszy; kolumny: ﻿wezel,index,sub,nazwa,status,opis / za co odpowiada,typ,zakres min,zakres max,skala / kod) |  | docs/kociol_real/ZRODLA_TEKLAPELLET.md |
 | `snap-197-baseline-2026-11-06.csv` | materiał zewnętrzny TeklaPelletCANv2 (kopia; model UI/rejestrów) (198 wierszy; kolumny: index;id_panelu;nazwa_w_katalogu;wartosc_surowa_2026-11-06_13:18) |  |  |
+
+### `docs/zewnetrzne_teklapellet/tabele_producenta/`
+| plik | adnotacja | tworzy/czyta | cytowany w |
+|---|---|---|---|
+| `tabele_nastaw.json` | materiał zewnętrzny TeklaPelletCANv2 (kopia; model UI/rejestrów) (JSON obiekt, 4 kluczy (np. zrodlo, procedura, kody_kotla, grupy)) |  | docs/kociol_real/ZRODLA_TEKLAPELLET.md |
 
 ### `docs/zewnetrzne_teklapellet/ui_model/`
 | plik | adnotacja | tworzy/czyta | cytowany w |

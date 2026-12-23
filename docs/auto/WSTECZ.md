@@ -110,7 +110,7 @@ Dla każdego wyjścia i alarmu: logika, która nim steruje, jej parametry (do 3 
 - logika: `0x080282A4` [konfiguracja]
 - nastawy: `0x2005` Boiler on/off, `0x2270` Min power, `0x2271` Max power, `0x22A1` Room temp sensor type, `0x22A2` Room temp sensor type, `0x22A3` Room temp sensor type, `0x22A4` Room temp sensor type, `0x299F` Burning type, `0x3001` Start burning wood, `0x3005` Fireup blower power on wood [%], `0x300B` Stop burning wood, `0x3606` Input IN17 config, `0x3720` Outside temp. averaging period [h]
 - pomiary i stany: `0x3712` Blower type
-- dane wejściowe zapisują: `0x08062B0C` burner_tick [palnik], `0x08063FC2` [palnik], `0x080634FE` burner_fireup [palnik], `0x080636D2` [palnik], `0x08063026` [palnik], `0x080630D4` [palnik], `0x08063174` [palnik], `0x08068A68` boiler_main_tick [kocioł]
+- dane wejściowe zapisują: `0x08062B0C` burner_tick [palnik], `0x08063FC2` [palnik], `0x080634FE` burner_fireup [palnik], `0x080636D2` [palnik], `0x080630D4` [palnik], `0x08063026` [palnik], `0x08063174` [palnik], `0x08068A68` boiler_main_tick [kocioł]
 
 ### Podajnik zasobnika (test `0x2259`)
 - logika: `0x08062B0C` burner_tick [palnik]
@@ -271,13 +271,13 @@ Kod pobiera wartość czujnika funkcją `getter(kanał, &parametr)`. Dla `0x0801
 - logika: `0x08073D38` [0x200242C0]
 - nastawy: `0x2123` Lambda module presence, `0x2165` Compatibility timestamp
 - pomiary i stany: `0x371F` Lambda oxygen averaged [%], `0x404C` Alarm next index
-- dane wejściowe zapisują: `0x0801E5FC` [0x20023F54], `0x0801E5FC` [0x20021BB0], `0x0801E5FC` [0x20021A40], `0x0801E5FC` [regulator mocy+0x324], `0x0801E5FC` [0x20021D20], `0x08073766` [0x20024410], `0x08073592` slave_poll [0x20024410], `0x08073592` slave_poll [0x2002443C]
+- dane wejściowe zapisują: `0x0801E5FC` [0x20023F54], `0x0801E5FC` [0x20021A40], `0x0801E5FC` [regulator mocy+0x324], `0x0801E5FC` [0x20021BB0], `0x0801E5FC` [0x20021D20], `0x08073766` [0x20024410], `0x08073592` slave_poll [0x20024410], `0x08073592` slave_poll [0x2002443C]
 
 ### Alarm 131 Błąd wygaszania
 - logika: `0x080636D2` [palnik]
 - nastawy: `0x2165` Compatibility timestamp, `0x218A` Is grate cleaning on, `0x226B` Burning off time [min], `0x300C` Blower power in burning off [%], `0x370F` Burning off burner feeder work time [s]
 - pomiary i stany: `0x404C` Alarm next index
-- dane wejściowe zapisują: `0x0806426C` [palnik+0xB4], `0x080631C6` [palnik], `0x08063026` [palnik], `0x080630D4` [palnik], `0x08063174` [palnik], `0x08024F98` [alarmy], `0x08072638` [0x20008D1C], `0x08020924` flame_detector_update [0x20014428]
+- dane wejściowe zapisują: `0x0806426C` [palnik+0xB4], `0x080631C6` [palnik], `0x080630D4` [palnik], `0x08063026` [palnik], `0x08063174` [palnik], `0x08024F98` [alarmy], `0x08072638` [0x20008D1C], `0x08020924` flame_detector_update [0x20014428]
 
 ### Alarm 139 Nieudane rozpalanie
 - logika: `0x08063240` burner_state_action [palnik]
