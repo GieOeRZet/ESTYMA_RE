@@ -9,7 +9,7 @@ Uwaga: w rejestrze (`parametry.csv`) kolumna `min` bywa śmieciem (wskaźnik/tag
 | `0x08025104 / 0x08025198 / 0x0802516C` | alarmy: ustaw / skasuj / testuj bit alarmu o numerze r1 w obiekcie alarmów (`[0x20024794+0xC]`) | [Ś] |
 | `0x08069710` | zwraca wskaźnik struktury czasu (0x20024880) | [W] |
 | `0x08069714(tablica_harmonogramu)` | odczyt RTC (0x08028F18 czas, 0x08028FF8 data), dzień tygodnia = (dzień mod 7); zwraca czy bieżąca godzina jest „aktywna” w harmonogramie | [Ś] |
-| `0x0806955A / 0x08069554` | ustawienie/zmiana stanu pompy/zaworu (obj+0x48) | [N] |
+| `0x0806955A / 0x08069554` | ustawienie stanu wyjścia (pompa/mieszacz, obj+0x48); działanie wyjść zmierzone: PROTOKOL_CAN §7c | [Ś] |
 | globalna struktura `0x20024794` | `[+0]` s16 temp. zewnętrzna [dC], `[+2]` temp. odczytana z czujnika pokojowego, `[+4]` obiekt, `[+8]` obiekt konfiguracji (`+0xF` = „Heating configuration” 0x2105 = liczba obiegów CO), `[+0xC]` obiekt alarmów | [Ś] |
 
 ## Obieg CO (grzewczy) – `0x0806E3C4` (obiekt per obieg; wywoływany co tick zadania)
@@ -37,8 +37,8 @@ else:   # krzywa grzewcza (pogodowa), 3 odcinki
    elif x >= -100: calc = map(x, 0,-100, T0*10, T-10*10, 1)/10                # -10..0 °C
    else:           calc = map(x, -100,-200, T-10*10, T-20*10, 1)/10           # -20..-10 °C
    # korekta od temp. pokojowej (gdy jest czujnik): ± (room - res) * CorrectionFactor / 10
-   if room < res: calc -= (res-room)*factor/10   (ślad 0x806E5B4: odejmowanie)   # kierunek do weryfikacji [N]
-   if room > res: calc += (room-res)*factor/10
+   if room < res: calc += (res-room)*factor/10   # chłodniej niż zadana -> woda cieplejsza [W emulacja r.99, kod 0x0806E5A8..E5EA]
+   if room > res: calc -= (room-res)*factor/10   # przy room >= res dochodzi jeszcze obniżenie 0x22E5
 # 4. obniżenie nocne: gdy program 2 i harmonogram nieaktywny albo program 0/eco: calc -= CH_temp_lowering (0x22E5)
 # 5. limity: calc = clamp(calc, 0, CH_max_temp(0x22D5)); jeśli res == 70: calc = 7
 # 6. tryb ograniczania zużycia energii (0x22F9): licznik/zmniejszanie calc o 'lowering' (rampa +1 co ~600 ticków)
@@ -48,7 +48,7 @@ else:   # krzywa grzewcza (pogodowa), 3 odcinki
 ```
 Parametry krzywej (domyślne z rejestru): −20 °C → 55, −10 °C → 50, 0 °C → 45, +10 °C → 30 [°C], max 70, współczynnik korekty 6, obniżenie 5, min dla pompy 20.
 **Weryfikacja numeryczna [W]** (`tools/ch_curve.py`, `docs/ch_curve_raw.json`): przy CH mode=1, program=3, brak czujnika pokojowego, temperatura zewnętrzna −15,1 °C → `CH temp calc`=52, −20,6 °C → 55, −23,4 °C → 56, a `CH needed temp`(0x22F5) = calc + 10 (CH delta source 0x22B1). Wzór dla x < −10 °C: `T(-10)*10 + (x+100)*(T(-20)-T(-10))*10/(-100)` zgodny z wartościami (50→55 °C).
-Pozycje [N]: dokładny kierunek korekty pokojowej i szczegóły trybu oszczędzania – do potwierdzenia na emulatorze (zmiana temp. pokojowej i obserwacja 0x22AD).
+Kierunek korekty pokojowej i tryb oszczędzania `0x22F9` potwierdzone w emulatorze (runda 99): PSEUDOKOD §8.
 
 ## Funkcja pokojowa – `0x0806E834` (odczyt czujników temperatury pokojowej)
 Dla każdego obiegu: typ czujnika `Room temp sensor type` (0x22A1..): 1,2,5 = czujnik z modułu VideRoom/CAN (wywołanie wirtualne `obj+0x14+4`), 3 = czujnik radiowy (`0x0801FF24`), 4 = styk termostatu (stan bitu), 0 = brak. `Room measured temp` (0x2016..) = odczyt + `Room sensor cal` (0x22C1..). Brak odpowiedzi → alarm (bity `0x14+n`, `0x18+n`) [Ś].

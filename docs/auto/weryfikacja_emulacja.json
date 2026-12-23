@@ -11,6 +11,220 @@
 "test": "alarm36"
 },
 {
+"par": "14",
+"teza": "przerwa czujnika kotla w trakcie cyklu: alarm 1 zgloszony",
+"oczekiwane": true,
+"zmierzone": true,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"uwaga": "po 240 tikach",
+"test": "alarm_1_w_pracy"
+},
+{
+"par": "14",
+"teza": "alarm 1: mode 3 -> 0, palnik stan 0, pompy CO1 + CWU + kotla ON (0x256 B0 = 0x32)",
+"oczekiwane": [
+3,
+0,
+0,
+50
+],
+"zmierzone": [
+3,
+0,
+0,
+50
+],
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "alarm_1_w_pracy"
+},
+{
+"par": "14",
+"teza": "czujnik wrocil: alarm 1 znika sam, bez potwierdzenia, palnik rusza od nowa (mode 3, stan 7)",
+"oczekiwane": [
+false,
+3,
+7
+],
+"zmierzone": [
+false,
+3,
+7
+],
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "alarm_1_w_pracy"
+},
+{
+"par": "14 drewno",
+"teza": "0x299D = 1, drewno, brak obrotow -> alarm 201 trzyma, ale BEZ blokady: co 10 tikow cykl stanow 1 -> 10 -> 0 -> 1 (20 cykli w 200 tikach)",
+"oczekiwane": [
+true,
+20
+],
+"zmierzone": [
+true,
+20
+],
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"uwaga": "dmuchawa pulsuje 20 % / 0",
+"test": "alarm_201_drewno"
+},
+{
+"par": "14 drewno",
+"teza": "obroty wrocily: alarm 201 trzyma do potwierdzenia",
+"oczekiwane": true,
+"zmierzone": true,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "alarm_201_drewno"
+},
+{
+"par": "14 drewno",
+"teza": "po potwierdzeniu alarm znika, stan 1 bez przerw",
+"oczekiwane": [
+false,
+1,
+0
+],
+"zmierzone": [
+false,
+1,
+0
+],
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "alarm_201_drewno"
+},
+{
+"par": "14 drewno",
+"teza": "0x299D = 0: brak obrotow bez alarmu, stan 5 trwa",
+"oczekiwane": [
+false,
+5
+],
+"zmierzone": [
+false,
+5
+],
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "alarm_201_wyl"
+},
+{
+"par": "14",
+"teza": "bateria 2499 mV: licznik 10800 maleje o 1 co 10 tikow",
+"oczekiwane": 1,
+"zmierzone": 1,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "alarm_250"
+},
+{
+"par": "14",
+"teza": "licznik do zera -> alarm 250",
+"oczekiwane": true,
+"zmierzone": true,
+"tolerancja": 0,
+"metoda": "licznik",
+"ok": true,
+"test": "alarm_250"
+},
+{
+"par": "14",
+"teza": "bateria 2500 mV -> alarm 250 kasuje sie sam",
+"oczekiwane": false,
+"zmierzone": false,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "alarm_250"
+},
+{
+"par": "14",
+"teza": "przerwa czujnika zewn. (raw 4095), obieg pogodowy: alarm 36, ale krzywa liczy dalej z odczytu -34 C: zadana 45 -> 62, zima",
+"oczekiwane": [
+45,
+true,
+62,
+0
+],
+"zmierzone": [
+45,
+true,
+62,
+0
+],
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"uwaga": "0x3721 = -341",
+"test": "alarm_36_przerwa"
+},
+{
+"par": "14",
+"teza": "czujnik wrocil: alarm 36 znika sam, zadana 45",
+"oczekiwane": [
+false,
+45
+],
+"zmierzone": [
+false,
+45
+],
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "alarm_36_przerwa"
+},
+{
+"par": "14",
+"teza": "zwarcie czujnika zewn. (raw 0): alarm 36, odczyt 150 C -> tryb lato, zadana CO 7 (ogrzewanie wylaczone)",
+"oczekiwane": [
+45,
+true,
+7,
+1
+],
+"zmierzone": [
+45,
+true,
+7,
+1
+],
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"uwaga": "0x3721 = 1500",
+"test": "alarm_36_zwarcie"
+},
+{
+"par": "14",
+"teza": "czujnik wrocil: alarm 36 znika sam, zadana 45",
+"oczekiwane": [
+false,
+45
+],
+"zmierzone": [
+false,
+45
+],
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "alarm_36_zwarcie"
+},
+{
 "par": "9",
 "teza": "antylegionella: wtorek (1) 01:00:00 -> nie rusza",
 "oczekiwane": 45,
@@ -182,6 +396,32 @@
 "metoda": "pomiar",
 "ok": true,
 "test": "brak_plomienia"
+},
+{
+"par": "CAN",
+"teza": "obca ramka 0x240 (drugi panel) -> przez 9 s zadnej ramki w kolejce nadawczej",
+"oczekiwane": [
+true,
+0
+],
+"zmierzone": [
+true,
+0
+],
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "bramka_kod"
+},
+{
+"par": "CAN",
+"teza": "nadawanie wraca po 10 s",
+"oczekiwane": 100,
+"zmierzone": 101,
+"tolerancja": 3,
+"metoda": "pomiar",
+"ok": true,
+"test": "bramka_kod"
 },
 {
 "par": "CAN",
@@ -857,6 +1097,36 @@
 "metoda": "pomiar",
 "ok": true,
 "test": "cisnienie"
+},
+{
+"par": "3",
+"teza": "0x2258 = 3, 0x2151 = 1, godz. 12 (cisza 22-6): ruchow rusztu w stanie 7 = 4",
+"oczekiwane": 4,
+"zmierzone": 4,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "cisza_rusztu_dzien"
+},
+{
+"par": "3",
+"teza": "0x2258 = 3, 0x2151 = 1, godz. 23 (cisza 22-6): ruchow rusztu w stanie 7 = 1",
+"oczekiwane": 1,
+"zmierzone": 1,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "cisza_rusztu_noc"
+},
+{
+"par": "3",
+"teza": "0x2258 = 3, 0x2151 = 0, godz. 23 (cisza 22-6): ruchow rusztu w stanie 7 = 4",
+"oczekiwane": 4,
+"zmierzone": 4,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "cisza_rusztu_wyl"
 },
 {
 "par": "8",
@@ -2694,6 +2964,35 @@ false
 "test": "kominiarz"
 },
 {
+"par": "8",
+"teza": "czujnik radiowy 0x49 wybrany od startu: temperatura w 0x2016",
+"oczekiwane": 250,
+"zmierzone": 250,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "korekta_pokojowa"
+},
+{
+"par": "8",
+"teza": "krzywa 45 (0 C na zewn.), zadana pokojowa 21,0: pokoj 20 -> +6 (0x22D9 na 1 C); 21 -> -5 (0x22E5); 25 -> -5 - 4*6",
+"oczekiwane": [
+51,
+40,
+16
+],
+"zmierzone": [
+51,
+40,
+16
+],
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"uwaga": "zadana pokojowa 210",
+"test": "korekta_pokojowa"
+},
+{
 "par": "6 lambda",
 "teza": "za duzo tlenu: krok korekty -1",
 "oczekiwane": [
@@ -2915,6 +3214,44 @@ false
 "metoda": "licznik",
 "ok": true,
 "test": "limit_pracy_przed"
+},
+{
+"par": "13.1",
+"teza": "0x352B = 5 cykli bez sygnalu pelnego -> alarm 150, silniki stop",
+"oczekiwane": [
+2600,
+0,
+0
+],
+"zmierzone": [
+2600,
+0,
+0
+],
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "magazyn_150_potwierdzenie"
+},
+{
+"par": "13.1",
+"teza": "alarm 150 trzyma i blokuje az do potwierdzenia, potem silnik rusza od razu",
+"oczekiwane": [
+true,
+0,
+false,
+1
+],
+"zmierzone": [
+true,
+0,
+false,
+1
+],
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "magazyn_150_potwierdzenie"
 },
 {
 "par": "13.1",
@@ -3757,6 +4094,72 @@ true,
 "test": "modul_offline"
 },
 {
+"par": "14",
+"teza": "od startu 0x3500=0 0x3502=0 0x350B=2 CO1-4, bez modulow -> alarmy komunikacji",
+"oczekiwane": [
+100
+],
+"zmierzone": [
+100
+],
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"uwaga": "alarmy [100]",
+"test": "moduly_fabryczne"
+},
+{
+"par": "14",
+"teza": "od startu 0x3500=1 0x3502=0 0x350B=2 CO1-1, bez modulow -> alarmy komunikacji",
+"oczekiwane": [
+106
+],
+"zmierzone": [
+106
+],
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"uwaga": "alarmy [106]",
+"test": "moduly_io6"
+},
+{
+"par": "14",
+"teza": "od startu 0x3500=0 0x3502=1 0x350B=2 CO1-4, bez modulow -> alarmy komunikacji",
+"oczekiwane": [
+119,
+120
+],
+"zmierzone": [
+119,
+120
+],
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"uwaga": "alarmy [119, 120]",
+"test": "moduly_mini"
+},
+{
+"par": "14",
+"teza": "od startu 0x3500=0 0x3502=1 0x350B=1 CO1-4, bez modulow -> alarmy komunikacji",
+"oczekiwane": [
+118,
+119,
+120
+],
+"zmierzone": [
+118,
+119,
+120
+],
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"uwaga": "alarmy [118, 119, 120]",
+"test": "moduly_mini_profil1"
+},
+{
 "par": "3",
 "teza": "proba bez plomienia trwa 6001 tikow",
 "oczekiwane": 6001,
@@ -3816,6 +4219,32 @@ true,
 "ok": true,
 "uwaga": "po probach stany [7, 7, 10], licznik BO+0x1d8",
 "test": "nieudane_rozpalanie"
+},
+{
+"par": "8",
+"teza": "0x22F9 = 1, palnik pracuje, powrot 30 < 0x216C - 10 C: zadana CO -1 C co 60 s",
+"oczekiwane": [
+-1,
+-1
+],
+"zmierzone": [
+-1,
+-1
+],
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "oszczednosc_22f9"
+},
+{
+"par": "8",
+"teza": "powrot 55: obnizenie cofane +1 C co 60 s",
+"oczekiwane": 1,
+"zmierzone": 1,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "oszczednosc_22f9"
 },
 {
 "par": "13",
@@ -3886,6 +4315,46 @@ true,
 "metoda": "pomiar",
 "ok": true,
 "test": "paliwo"
+},
+{
+"par": "13",
+"teza": "0x3606 = 1, czujnik rezerwy 0 -> 1: zapas 150 kg -> 200",
+"oczekiwane": 200,
+"zmierzone": 200,
+"tolerancja": 1,
+"metoda": "pomiar",
+"ok": true,
+"test": "paliwo_in17"
+},
+{
+"par": "13",
+"teza": "0x3606 = 0, czujnik rezerwy 0 -> 1: zapas 150 kg -> 150",
+"oczekiwane": 150,
+"zmierzone": 150,
+"tolerancja": 1,
+"metoda": "pomiar",
+"ok": true,
+"test": "paliwo_in17"
+},
+{
+"par": "13",
+"teza": "0x3606 = 2, czujnik rezerwy 0 -> 1: zapas 150 kg -> 150",
+"oczekiwane": 150,
+"zmierzone": 150,
+"tolerancja": 1,
+"metoda": "pomiar",
+"ok": true,
+"test": "paliwo_in17"
+},
+{
+"par": "13",
+"teza": "0x3606 = 1, czujnik 1 -> 0: zapas obciety do 0x3603 = 40",
+"oczekiwane": 40,
+"zmierzone": 40,
+"tolerancja": 1,
+"metoda": "pomiar",
+"ok": true,
+"test": "paliwo_in17"
 },
 {
 "par": "3/ALARMY",
@@ -4179,6 +4648,61 @@ false,
 "metoda": "zapis",
 "ok": true,
 "test": "przegrzanie_w_pracy"
+},
+{
+"par": "6",
+"teza": "korekta 0x2273 = +10 dziala przy 0x362B = 0 i 1",
+"oczekiwane": [
+10,
+10
+],
+"zmierzone": [
+10,
+10
+],
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "przeplywomierz_362b"
+},
+{
+"par": "6",
+"teza": "0x362B = 2 poza zakresem 0..1: wartosc nieprzyjeta (warunek >= 2 w 0x08063F3A nieosiagalny)",
+"oczekiwane": true,
+"zmierzone": true,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "przeplywomierz_362b"
+},
+{
+"par": "4",
+"teza": "program 2: moc zadana palnika = min(PID, max(suma mocy odbiornikow, 0x2270)); odbiornik 100 / 70 / 30 % -> 100 / 70 / 50",
+"oczekiwane": [
+100,
+70,
+50
+],
+"zmierzone": [
+100,
+70,
+50
+],
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"uwaga": "PID [100, 100, 100, 100]",
+"test": "pulap_mocy"
+},
+{
+"par": "4",
+"teza": "program 3 (reczny): pulap = 0x2271, moc odbiornika 30 % nie ogranicza",
+"oczekiwane": 100,
+"zmierzone": 100,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "pulap_mocy"
 },
 {
 "par": "14",
@@ -5430,6 +5954,102 @@ false
 "ok": true,
 "uwaga": "[(110, 'st', 0, 1), (116, 'st', 1, 2), (139, 'st', 2, 5), (919, 'st', 5, 10), (920, 'st', 10, 0), (921, 'st', 0, 7)]",
 "test": "typ2_wypalenie"
+},
+{
+"par": "CAN",
+"teza": "0x1D7 w2 = czujnik rezerwy 0x3607: raw 100 -> 1, 4000 -> 0",
+"oczekiwane": [
+1,
+0
+],
+"zmierzone": [
+1,
+0
+],
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "wezel_57"
+},
+{
+"par": "CAN",
+"teza": "0x2D7 w0 = obroty dmuchawy 0x299C",
+"oczekiwane": 1234,
+"zmierzone": 1234,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "wezel_57"
+},
+{
+"par": "CAN",
+"teza": "0x1D7 w3 = cisnienie 0x3333 (inna wartosc raw -> inny odczyt)",
+"oczekiwane": true,
+"zmierzone": true,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "wezel_57"
+},
+{
+"par": "CAN",
+"teza": "0x1DB/0x2DB -> 0x373C (7 b), 0x373D/3746/3744/3745 (po 2 b), 0x3742/3743 (po 4 b), 0x373F (32 b), 0x3740 (24 b)",
+"oczekiwane": [
+85,
+0,
+1,
+2,
+3,
+7,
+10,
+67305985,
+460293
+],
+"zmierzone": [
+85,
+0,
+1,
+2,
+3,
+7,
+10,
+67305985,
+460293
+],
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "wifi_5b"
+},
+{
+"par": "CAN",
+"teza": "30 s ciszy modulu Wi-Fi: pola zerowane poza 0x3742/0x3743",
+"oczekiwane": [
+0,
+0,
+0,
+0,
+0,
+7,
+10,
+0,
+0
+],
+"zmierzone": [
+0,
+0,
+0,
+0,
+0,
+7,
+10,
+0,
+0
+],
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "wifi_5b"
 },
 {
 "par": "3",

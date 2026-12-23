@@ -16,7 +16,7 @@ Wyciąg z `parametry.csv` (RAM = adres w urządzeniu). Wszystkie pozycje są par
 | 0x225A | Pwr reg. speed | –30 | 10 | 0x20021000 |
 | 0x4006 | Power regulator [%] (wyjście, RO) | | | 0x20021002 |
 
-Dwa zestawy nastaw (Kp/Ki/Kd oraz Kp2/Ki2/Kd2) – prawdopodobnie jeden dla pracy w stanie ustalonym, drugi dla szybkiej zmiany/rozruchu [N]. „Pwr reg. speed” – prędkość zmiany wyjścia (ogranicznik tempa) [N].
+Dwa zestawy nastaw (Kp/Ki/Kd oraz Kp2/Ki2/Kd2) – zestaw 1 poniżej zadanej (×5 przy uchybie ≥ 10 °C), zestaw 2 na zadanej i powyżej; „Pwr reg. speed” mnoży wszystkie nastawy [W kod `0x0806926C`, wzór niżej].
 
 ## Charakterystyki dmuchawy i wentylatora spalin (moc % → obroty %)
 | Parametry | Wartości domyślne |
@@ -95,9 +95,9 @@ Wnioski [W co do obserwacji, Ś co do składowych]:
 1. Przy stałym dodatnim uchybie wyjście **narasta liniowo o ≈ +4 % na krok (60 s)** – działa człon całkujący; wyjście jest obcinane do 100 %.
 2. Skok uchybu (zmiana PV) daje **natychmiastowy impuls do 100 %** w pierwszym kroku (człon proporcjonalny ×5 przy uchybie ≥ 10 °C), który po następnym kroku **wraca do 50 % (Min power)** i ponownie narasta od 50 % – po wyjściu z nasycenia integrator jest przywracany do Min power (anty-windup do dolnej granicy).
 3. Przy małym uchybie (+1,4 °C) wyjście stabilizuje się na **96 %** – prawdopodobnie przez to, że w emulacji PV pozostaje poniżej zadanej, a człon całkujący jest ograniczony; w prawdziwym kotle PV rośnie, więc regulator schodzi z mocy (zestaw 2).
-4. Regulator ma stałą pracę w stanie 5; **brak odpowiedzi poniżej Min power**: wyjście nigdy nie spada poniżej 50 % w tym teście (nie badano uchybu ujemnego – PV w emulacji nie przekracza ≈ 79 °C przy zadanej 65 °C wymagałby wejścia ≈ 100 °C [N]).
+4. Regulator ma stałą pracę w stanie 5; **brak odpowiedzi poniżej Min power**: wyjście nigdy nie spada poniżej 50 % w tym teście (nie badano uchybu ujemnego – PV w emulacji nie przekracza ≈ 79 °C przy zadanej 65 °C wymagałby wejścia ≈ 100 °C); gałąź ujemna odczytana z kodu, wzór niżej.
 
-Do zbadania [N]: odpowiedź przy uchybie ujemnym (zestaw 2), wpływ „Pwr reg. speed”, rzeczywisty dzielnik skali nastaw (literały float w `0x08069308..0x08069334`).
+Pytania z tego miejsca zamknął „Dokładny wzór regulatora” (runda 29): zestaw 2, mnożnik speed i dzielnik 10000.
 
 ## Dokładny wzór regulatora (runda 29: biblioteka PID `0x080262B6` / `0x08026310`, stała `0x08069420 = 10000.0f`) [W]
 
@@ -140,7 +140,7 @@ Zapisy „Blower power [%]” (0x4007, RAM `0x20020C9A`) w pełnym cyklu zimnego
 | Stan | Moc dmuchawy | Miejsce zapisu | Źródło wartości |
 |---|---|---|---|
 | 1 Rozpalanie (≈ 600 s) | **20 %** | `0x0806323A` | 0x3005 „Fireup blower power on wood” (20) – ten sam zapis co dla pelletu; 0x2289 „Blower power during fire up” = 30 nie zadziałał w stanie 1 |
-| 2 Rozżarzanie | **30 %** | `0x0806308A` | 0x3006 „Incandescing blower power on wood” (30) / 0x2289 (30) – wartości domyślne się pokrywają, nie rozróżniono [N] |
+| 2 Rozżarzanie | **30 %** | `0x0806308A` | 0x3006 „Incandescing blower power on wood” (30) / 0x2289 (30) – rozdzielone później: drewno `0x3006`, pellet `0x2289` (PSEUDOKOD §3) |
 | wygaszanie (przejście 5→8→0, 45 zapisów) | **50 %** | `0x0806373A` | 0x300C „Blower power in burning off” (50) |
 | reset do 0 | 0 % | `0x08063CD0` | zatrzymanie |
 
@@ -160,7 +160,7 @@ Skoki 100 → 50 → +4/krok przy e ≥ 100 zgadzają się z tym samym wzorem (r
 
 **3. Przeliczenie mocy na dmuchawę (stan 5) [W – dopasowanie do 7 punktów].** Obserwowane pary (moc %, dmuchawa %): (29, 32), (34, 33), (43, 35), (50, 37), (56, 39), (64, 41). Dopasowuje się **interpolacja liniowa tabeli „blower char. 1–5” (30, 35, 40, 47, 55 %) rozpiętej na poziomach mocy 20 / 40 / 60 / 80 / 100 %**: np. 29 % → 30 + 5·(9/20) = 32,2; 43 % → 35,8; 50 % → 37,5; 64 % → 41,4. Pasuje do wszystkich punktów (±1 %). Poniżej 20 % – wartość pierwszego punktu (30 %) [Ś]. 
 
-**4. KOREKTA wcześniejszego „pułapu mocy z odbiorników”.** Przy odbiorniku wirtualnym 30 % moc rosła do 64 %, więc **pułap = suma żądań odbiorników NIE obowiązuje w tej postaci** – w teście moc nie była ograniczona do 30 %. Argumenty `0x0806C3A` (PID, cap) przekazywane do palnika mają inne znaczenie niż opisano w rundzie 30; dokładna rola `cap` pozostaje [N]. Wcześniejsze zdanie „faktyczna moc palnika nie przekracza sumy mocy żądanych przez odbiorniki” należy uznać za **niepotwierdzone**.
+**4. KOREKTA wcześniejszego „pułapu mocy z odbiorników”.** Przy odbiorniku wirtualnym 30 % moc rosła do 64 %, więc **pułap = suma żądań odbiorników NIE obowiązuje w tej postaci** – w teście moc nie była ograniczona do 30 %. Argumenty `0x0806C3A` (PID, cap) przekazywane do palnika mają inne znaczenie niż opisano w rundzie 30; **[Zamknięte r.99]** `cap` ogranicza moc w `0x08063E48`, ale tylko w programie kotła 0 i 2; tamten test szedł w programie 3, gdzie pułapem jest Max power, stąd 64 % (PSEUDOKOD §4). Wcześniejsze zdanie „faktyczna moc palnika nie przekracza sumy mocy żądanych przez odbiorniki” należy uznać za **niepotwierdzone**.
 
 ## Runda 32 – funkcja ustawienia mocy palnika (`0x08063E48`, vtable palnika +4; `tools/cap_probe.py`) [W]
 

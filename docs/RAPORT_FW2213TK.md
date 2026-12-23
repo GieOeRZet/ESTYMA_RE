@@ -1,5 +1,7 @@
 # Analiza firmware FW2213TK (Estyma igneoTOUCH, HMI sterownika kotła)
 > **Uwaga:** ten raport jest wstępny. Aktualna specyfikacja protokołu: `PROTOKOL_CAN.md` (CANopen SDO węzeł 4, 125 kbit/s potwierdzone przez użytkownika), logika: `LOGIKA_PALNIKA.md`.
+>
+> Znaki [N] poniżej to stan z początku projektu; zadania, kolejki CAN, piny CAN2 (PB12/PB13) i rejestr parametrów rozstrzygnęły późniejsze rundy (`OPIS_FUNKCJI.md`, `SPRZET_PANELU.md`, `PROTOKOL_CAN.md`).
 
 Plik: `analiza/FW2213TK_kopia.bin` (kopia, tylko do odczytu, `chmod a-w`)
 SHA-256: `1d679d6810cfb44a4c1d862d67552b7220f3edeb3a2807f3067d46185d0c5071` (zgodne z podanym)

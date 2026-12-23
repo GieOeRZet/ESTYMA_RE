@@ -12,7 +12,7 @@ Cel: zastąpić oryginalny sterownik. Ten plik to mapa: co jest rozebrane, gdzie
 | Palnik: stany, rozpalanie, gaszenie | `LOGIKA_PALNIKA.md` | ~65 % [W/Ś] | brak zmierzonej modulacji (moc %, podajniki, dmuchawa) naturalnym cyklem; stany 3/4/6/7/9 nie ustawiane w kodzie |
 | Wybór trybu palnika przez kocioł | `LOGIKA_PALNIKA.md` (runda 6), `boiler_main_tick 0x08068A68` | ~60 % [W] | rola `zadana==7`, źródło zadanej kotła |
 | Moc % palnika | `LOGIKA_PALNIKA.md` (runda 7) | ~50 % [Ś] | powiązanie z cyklem podajnika |
-| Obiegi CO (krzywa pogodowa) | `ANALIZA_FUNKCJI.md` (ch_circuit_control) | ~80 % [W] | kierunek korekty pokojowej [N] |
+| Obiegi CO (krzywa pogodowa) | `ANALIZA_FUNKCJI.md` (ch_circuit_control) | ~80 % [W] | kierunek korekty pokojowej zamknięty (r.99, PSEUDOKOD §8) |
 | CWU, bufor, zapotrzebowanie (0x080267C6) | `ANALIZA_FUNKCJI.md` | ~55 % [Ś] | histerezy i progi liczbowe |
 | Kaskada | `ANALIZA_FUNKCJI.md` | ~60 % [Ś] | kolejność/rotacja |
 | Solar, magazyn paliwa | `ANALIZA_FUNKCJI.md` | ~40 % [Ś] | |
@@ -41,7 +41,7 @@ Cel: zastąpić oryginalny sterownik. Ten plik to mapa: co jest rozebrane, gdzie
 | CO | ~80 % | ~83 % | histereza 1 °C, tryby wymuszeń |
 | Całość pod wymianę sterownika | ~50 % | ~56 % | |
 
-Otwarte [N]: dokładne źródło minimalnej temperatury pompy CWU 45 °C, funkcja `0x08069158` (pompa kotła, program 1), histerezy bufora i kaskady, stan 6 palnika.
+Otwarte wtedy, dziś zamknięte (PSEUDOKOD §3, §7, §11, §12): dokładne źródło minimalnej temperatury pompy CWU 45 °C, funkcja `0x08069158` (pompa kotła, program 1), histerezy bufora i kaskady, stan 6 palnika.
 
 ## Aktualizacja (rundy 25–38)
 
@@ -52,7 +52,7 @@ Otwarte [N]: dokładne źródło minimalnej temperatury pompy CWU 45 °C, funkcj
 | Maszyna stanów palnika | ~85 % | stany 6 i 7 odnalezione, sekwencja nieudanego rozpalania, tablica selektora |
 | Mapa pól obiektów → PID | nowa | MAPA_POL_OBIEKTOW.md (179 pól) |
 | Całość pod wymianę sterownika | ~65 % | |
-Otwarte [N]: normalny wyzwalacz stanu 6 (poza nieudanym rozpalaniem), źródło żądania 10655, odpowiedź PID przy uchybie ujemnym, histerezy bufora/kaskady.
+Otwarte wtedy, dziś zamknięte (PSEUDOKOD §3, §4, §11): normalny wyzwalacz stanu 6 (poza nieudanym rozpalaniem), źródło żądania 10655, odpowiedź PID przy uchybie ujemnym, histerezy bufora/kaskady.
 
 ## Aktualizacja (rundy 39–44): model spalania pellet vs drewno [W emulacja]
 Jeden obraz, jedna klasa palnika; algorytm wybiera parametr **Burning type 10655** (0 pellet, 1 drewno, 2 drewno→pellet). Zadanie pracy daje kocioł przez `mode` (3 grzej / 2 gaś / 1 gaś-zadana osiągnięta; histereza między progami), wyliczane co 10 tików z T kotła względem zadanej ± histerezy.

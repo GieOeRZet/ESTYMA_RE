@@ -58,7 +58,7 @@ Nadal otwarte (kod nie rozstrzyga bez dalszej pracy):
 
 | # | Kwestia | Jak domknąć |
 |---|---|---|
-| C6 (**ZAMKNIĘTE r.90**: `0x08026430` = regulator lambda, zob. PSEUDOKOD, sekcja „Regulacja lambda”; warunek `[BO+0x1A4+0x22]` nadal [Ś]) | Źródło korekty chwilowej BO+0x156 (`0x08026430`, wołane w `0x080639E4`) i warunek `[BO+0x1A4+0x22] ∈ {0,1}` w `0x08063F24` | przeczytać `0x08026430` i konstruktor obiektu BO+0x1A4 |
+| C6 (**ZAMKNIĘTE r.90**: `0x08026430` = regulator lambda, zob. PSEUDOKOD, sekcja „Regulacja lambda”; warunek `[BO+0x1A4+0x22]` = `0x362B`, r.99) | Źródło korekty chwilowej BO+0x156 (`0x08026430`, wołane w `0x080639E4`) i warunek `[BO+0x1A4+0x22] ∈ {0,1}` w `0x08063F24` | przeczytać `0x08026430` i konstruktor obiektu BO+0x1A4 |
 | C7 (**ZAMKNIĘTE r.93**) | Czy `0x0806441E` sam sprawdza okno ciszy | **Nie.** Funkcja sprawdza tylko pole trybu [+0xA] = 1 i żądanie [+6] ([W kod]). Wywołujący na wejściu stanu 7 sprawdza BO+0x285 = 0, BO+0xBE = 1 i BO+0xBA ≠ 0, też bez okna ciszy i `0x2151`. Przy `0x3003` ≠ 0 (kocioł użytkownika: 200) tego ruchu nie ma. |
 
 ## D. Sprawdzone, bez sprzeczności
@@ -137,3 +137,24 @@ Narzędzie `tools/verify_dyn3.py`, wyniki w tym samym `docs/WERYFIKACJA_EMULACJA
 Uzupełnione braki: pełna tabela nadawania (PROTOKOL_CAN §4), bramka nadawania (panel ustępuje innemu), wejście STB, rozkaz 0x3004 po stronie podrzędnego, warunki włączenia alarmów 160/161 (domyślnie wyłączone). Harmonogramy CO, CWU i kotła, czasy czyszczenia wymiennika oraz cykl magazynu zgodne z opisem.
 
 Zastrzeżenia: zegar RTC podstawiany; czujniki radiowe przepięte w RAM (wybór następuje przy starcie panelu); czasy 3 h i sumy kilogramów metodą „licznik”; bramka nadawania odczytana z flag, nie z faktycznego braku ramek; alarm 250 i reakcja na alarm 1 tylko z kodu; oczekiwane w testach ramek i histerezy 0x26F pochodzą z kodu lub pierwszego pomiaru, więc te wiersze są kontrolą powtarzalności, nie niezależnym potwierdzeniem.
+
+## Runda 99 – domknięcie spraw możliwych bez sprzętu
+Narzędzia `tools/verify_dyn4.py` i `tools/variant_map.py`. Poprawione błędy:
+
+| Było | Jest |
+|---|---|
+| alarmy 118–120 nie wystąpią | występują przy `0x3502` = 1 ustawionym przy starcie (118 zależnie od profilu); nie wystąpi 116 |
+| mapa wyjść i czujników jedna dla wszystkich | zależy od `0x3500`/`0x3502`/`0x350B` czytanych przy starcie: `WARIANTY_MODULOW.md` (9 układów) |
+| podświetlenie = TIM1_CH2, PA9 | TIM12_CH2, PB15; PA9, PC9 i PA7 to trzy diody LED |
+| korekta pokojowa: chłodniej → odejmuje | chłodniej → dodaje; po osiągnięciu zadanej dochodzi obniżenie `0x22E5` |
+| `0x2151` bez praktycznego efektu | w ciszy jeden ruch rusztu zamiast czterech |
+| alarm 201 zawsze blokuje palnik | na pellecie tak; na drewnie co 1 s nowa próba startu i pulsująca dmuchawa |
+| alarm 36: obiegi „bez czujnika” | krzywa liczy z błędnego odczytu: przerwa grzeje mocniej, zwarcie wyłącza ogrzewanie |
+| moc palnika nie zależy od odbiorników (REGULATORY r.31) | w programie 0 i 2 pułap = max(suma mocy odbiorników, `0x2270`); w ręcznym `0x2271` |
+| alarm 1: reakcja z kodu | zmierzona w trakcie pracy, wraca sam bez potwierdzenia |
+| 0x57: efekty złożone | zwykłe pola: rezerwa, ciśnienie, obroty, blokada zewnętrzna |
+| krzywa dmuchawy zależna od nieznanego warunku | warunek = `0x362B`, w dozwolonym zakresie 0..1 zawsze spełniony |
+
+Zdjęte zastrzeżenia z rundy 98: bramka nadawania (wykonany prawdziwy kod), czujnik radiowy pokojowy i zewnętrzny wybrane od startu, alarm 250, reakcja na alarm 1.
+
+Zostaje tylko na sprzęt: faktyczny ruch na magistrali, polaryzacja styku STB, które z trzech sterowań dmuchawy jest podłączone, reakcja modułów na zanik ramek, bity 0x256 B2 0x20 i 0x445 B6, adresy kaskady, znaczenie pól Wi-Fi, kolory LED, reset wyświetlacza (PB5). Warianty modułów inne niż 0/0/2 nie mają żadnego odniesienia do prawdziwego kotła.

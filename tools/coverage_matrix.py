@@ -13,7 +13,7 @@ import csv, re, json, bisect, collections, os
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 DESC = ['SPECYFIKACJA_ZAMIENNIKA', 'PSEUDOKOD_STEROWNIKA', 'LOGIKA_PALNIKA', 'ALARMY', 'PROTOKOL_CAN', 'ANALIZA_FUNKCJI',
-        'REGULATORY_PID', 'MAPA_POL_OBIEKTOW', 'MAPA_SYSTEMU', 'PARAMETRY_KONFIGURACJE', 'AUDYT_SPOJNOSCI']
+        'REGULATORY_PID', 'MAPA_POL_OBIEKTOW', 'MAPA_SYSTEMU', 'PARAMETRY_KONFIGURACJE', 'AUDYT_SPOJNOSCI', 'OPIS_FUNKCJI']
 CANON = ['SPECYFIKACJA_ZAMIENNIKA', 'PSEUDOKOD_STEROWNIKA', 'ALARMY', 'PROTOKOL_CAN']
 rd = lambda n: open(f'docs/{n}.md', encoding='utf-8').read()
 TXT = {n: rd(n) for n in DESC}
@@ -179,9 +179,8 @@ for c, t, last in rows:
 L.append('')
 
 # ---------- 6. podsumowanie luk ----------
-L += ['## 5. Co zostaje (stan na rundę 92)', '',
-      '**Z kodu (bez kotła):** zob. §1 (największe nieopisane funkcje), §2 (parametry czytane w handlerach, nieopisane w §3), §3a (parametry czytane, nieopisane w ogóle). '
-      'Otwarte konkretne pytania: `AUDYT_SPOJNOSCI.md` §C (C6, C7).', '',
-      '**Wymaga podsłuchu / sprzętu** (kod tego nie rozstrzyga; procedury: `PLAN_TESTOW_SPRZET.md`): które z trzech sterowań dmuchawy jest fizycznie użyte (0x201 / 0x556 / 0x356); rozbieżność odczytu u8 przez SDO (256+v vs 0..255); znaczenie nieudokumentowanych słów PDO modułu IO BIG; heartbeat i okresowy ruch modułów; zachowanie przy utracie modułu na żywym obiegu; przebiegi czasowe na realnym kotle (czas stanów 1/2/7, moc %, dmuchawa) do porównania z modelem.', '']
+L += ['## 5. Co zostaje (stan na rundę 99)', '',
+      '**Z kodu (bez kotła):** brak otwartych pytań o sterowanie. Zostają funkcje GUI i biblioteki z §1 oraz parametry z §3a, bez wpływu na logikę.', '',
+      '**Tylko na sprzęcie** (procedury: `PLAN_TESTOW_SPRZET.md`): faktyczny ruch i okresy na magistrali; które z trzech sterowań dmuchawy jest podłączone (0x201 / 0x556 / 0x356); polaryzacja styku STB; reakcja modułów na zanik ramek; bity 0x256 B2 0x20 i 0x445 B6; adresy kaskady; znaczenie pól Wi-Fi; czasy i moc na realnym kotle.', '']
 open('docs/MACIERZ_POKRYCIA.md', 'w', encoding='utf-8').write('\n'.join(L) + '\n')
 print('OK', tot, dict(cls), len(rd_nodesc))

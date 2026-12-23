@@ -15,7 +15,8 @@ Funkcje, które `tools/re_auto.py` wskazał jako żywe, a które nie miały opis
 | `0x08073F30` | Przepływomierz powietrza (węzły 0x54, 0x55): PDO1 = przepływ/10, druga wielkość 16-bit, wersja programu (`0x3666`/`0x3667`); PDO2 = bity stanu. |
 | `0x08073FBA` | Bramka radiowa (węzeł 8): wersja programu (`0x366A`/`0x366B`). |
 | `0x0801F9B2` | Nazwa węzła CAN po numerze (tabela w PROTOKOL_CAN). |
-| `0x08074008` | Moduł Wi-Fi (węzeł 0x5B, „VIDE NET WIFI”): PDO1 = pola 7- i 2-bitowe, PDO2 = dwa pola 4-bitowe, liczba 32-bit i liczba 24-bit → `0x373C..0x3746`. Znaczenie pól [N] (parametry bez nazw). |
+| `0x0801E1E8` | Konstruktor obiektu CAN IO: numer węzła, COB RPDO1–4 = 0x200/0x300/0x400/0x500 + n (DLC 4/8/8/8), limit ciszy 300 tików, 19 kanałów wejść. |
+| `0x08074008` | Moduł Wi-Fi (węzeł 0x5B, „VIDE NET WIFI”): PDO1 = pola 7- i 2-bitowe, PDO2 = dwa pola 4-bitowe, liczba 32-bit i liczba 24-bit → `0x373C..0x3746`. Układ pól: PROTOKOL_CAN §3; znaczenie zna tylko moduł (parametry bez nazw, logika ich nie czyta). |
 | `0x0801F868`, `0x0801F894`, `0x0801F8CA` | Skaner węzłów: co tik odczyt SDO `0x1018:02` kolejnego węzła 1..0x7F; heartbeat 0x701..0x77F lub odpowiedź 0x581..0x5FF oznacza węzeł jako obecny i zapisuje czas. |
 
 ## Wyjścia modułów CAN
@@ -33,7 +34,7 @@ Funkcje, które `tools/re_auto.py` wskazał jako żywe, a które nie miały opis
 | Funkcja | Co robi |
 |---|---|
 | `0x08063E5C` | Krzywa dmuchawy, 5 punktów (`0x2261..0x2265`) przy mocy 20/40/60/80/100 %, między nimi interpolacja; poniżej 20 % stała = punkt 1. |
-| `0x08063D0E` | Dolicza do liczników statystyk przyrost czasu pracy podajnika ([BO+0x1C]) i drugiego urządzenia ([BO+0x3C], którego [N]). `0x08020648`, `0x0802065A`: licznik + przyrost, wynik w godzinach (÷ 36000 tików 0,1 s). `0x0802089C`: licznik zdarzeń +1. |
+| `0x08063D0E` | Dolicza do liczników statystyk przyrost czasu pracy podajnika ([BO+0x1C]) (zasobnik, `0x3611`) i podajnika palnika ([BO+0x3C], `0x3612`). `0x08020648`, `0x0802065A`: licznik + przyrost, wynik w godzinach (÷ 36000 tików 0,1 s). `0x0802089C`: licznik zdarzeń +1. |
 | `0x0802075E`, `0x0802078C` | Średnia moc: średnia z 3600 próbek trafia do pierścienia 50 wartości, wynik = średnia z wypełnionych (0xFF = puste). |
 | `0x08020A48`, `0x08020A9A` | Historia 10 próbek temperatury kotła; `0x08020A9A` zwraca 1, gdy między kolejnymi próbkami jest wzrost większy od progu (rozpoznanie płomienia po temperaturze). |
 | `0x0802649C` | Zasilanie sondy lambda: włączone w stanach 1, 2, 5, 6, 7, 8; poza nimi wyłączane po 3600 tikach. |
@@ -72,7 +73,7 @@ Funkcje, które `tools/re_auto.py` wskazał jako żywe, a które nie miały opis
 |---|---|
 | `0x08072F18`, `0x0807306C`, `0x0807307C`, `0x08070AC4`, `0x08028042` | Trzy kanały LED: tryb 0 stały, 1 rozjaśnianie 0–100 %, 2 miganie; wyjście PWM. |
 | `0x080731AA` | Wybór trybu LED: 0 = kocioł wyłączony (`0x2005`), 1 = stan palnika `0x2007` (0/9/10 osobno), 2 = alarmy. |
-| `0x080730D4`, `0x08073096`, `0x08027EEA`, `0x08070A5C` | Podświetlenie ekranu: rozjaśnianie, przygaszanie, pełna jasność (wartość 300) przez PWM [Ś: że to podświetlenie]. |
+| `0x080730D4`, `0x08073096`, `0x08027EEA`, `0x08070A5C` | Podświetlenie ekranu: rozjaśnianie, przygaszanie, pełna jasność (wartość 300) przez PWM (TIM12_CH2, PB15) [Ś: że to podświetlenie]. |
 | `0x08028D32`, `0x08028D42` | Włączenie rejestru wstępnego PWM (bit OC2PE/OC4PE). |
 | `0x08070518` | Sekwencja startowa SDRAM (zegar, PALL, 8 odświeżeń, tryb 0x230, licznik 0x56A); powtarzana też w pętli `0x08072C94` co 6000 obiegów. |
 | `0x08072920`, `0x0802906E` | Data → czas uniksowy; liczba → BCD. |

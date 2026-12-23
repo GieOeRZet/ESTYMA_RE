@@ -1,9 +1,9 @@
 {
  "funkcje": 571,
- "opisane": 570,
+ "opisane": 571,
  "opisane_B_%": 100,
  "luki_zywe": 0,
- "luki_tylko_start": 1,
+ "luki_tylko_start": 0,
  "luki_bez_uzycia": 0,
  "kanaly": 20,
  "zasieg_statyczny": 310,
@@ -12,9 +12,11 @@
  "alarmy_z_miejscem": 27,
  "wyjscia_bez_logiki": [],
  "audyt_W": [
-  457,
-  457,
-  {}
+  471,
+  470,
+  {
+   "**brak dowodu**": 1
+  }
  ],
  "nierozwiazane_wywolania": 16
 }

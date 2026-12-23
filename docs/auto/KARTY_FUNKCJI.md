@@ -165,10 +165,10 @@ Jedna karta na funkcję logiki. Pochodzenie: statyka z rozwiązanymi wskaźnikam
 22 B; opis: OPIS_FUNKCJI; scenariusze: nie wykonana; C: 2920
 
 ### 0x0801E1E8 FUN_0801e1e8
-234 B; opis: **brak**; scenariusze: nie wykonana; C: 2943
+234 B; opis: OPIS_FUNKCJI; scenariusze: nie wykonana; C: 2943
 
 ### 0x0801E2D2 FUN_0801e2d2
-506 B; opis: OPIS_FUNKCJI; scenariusze: pellet_stan_0, pellet_stan_6, pellet_stan_7, pellet_stan_1, pellet_stan_2, pellet_stan_5, CO1-4_mieszacze, bufor_solar_CWU, kaskada, wylaczenie, drewno, magazyn_cisnienie_przeglad, brak_modulow; C: 3011
+506 B; opis: OPIS_FUNKCJI, PROTOKOL_CAN; scenariusze: pellet_stan_0, pellet_stan_6, pellet_stan_7, pellet_stan_1, pellet_stan_2, pellet_stan_5, CO1-4_mieszacze, bufor_solar_CWU, kaskada, wylaczenie, drewno, magazyn_cisnienie_przeglad, brak_modulow; C: 3011
 - wołana przez: `0x08073B80` can_rx_dispatch
 - woła: `0x08025328`, `0x0802534C`
 - obiekty (r0): regulator mocy+0x324, 0x20021480, 0x200215F0, 0x20021760, 0x200218D0, 0x20021A40, 0x20021BB0, 0x20021D20 … (+1)
@@ -741,7 +741,7 @@ Jedna karta na funkcję logiki. Pochodzenie: statyka z rozwiązanymi wskaźnikam
 - obiekty (r0): kocioł+0x8, bufor+0x8
 
 ### 0x08020DEC FUN_08020dec
-26 B; opis: OPIS_FUNKCJI; scenariusze: start_jalowy, pellet_stan_0, pellet_stan_6, pellet_stan_7, pellet_stan_1, pellet_stan_2, pellet_stan_5, CO1-4_mieszacze, bufor_solar_CWU, kaskada, wylaczenie, drewno, magazyn_cisnienie_przeglad, brak_modulow; C: 7513
+26 B; opis: OPIS_FUNKCJI, PSEUDOKOD_STEROWNIKA; scenariusze: start_jalowy, pellet_stan_0, pellet_stan_6, pellet_stan_7, pellet_stan_1, pellet_stan_2, pellet_stan_5, CO1-4_mieszacze, bufor_solar_CWU, kaskada, wylaczenie, drewno, magazyn_cisnienie_przeglad, brak_modulow; C: 7513
 - wołana przez: `0x08068A68` boiler_main_tick
 - obiekty (r0): kocioł+0x8
 
@@ -1111,7 +1111,7 @@ Jedna karta na funkcję logiki. Pochodzenie: statyka z rozwiązanymi wskaźnikam
 - obiekty (r0): regulator mocy+0x300
 
 ### 0x08026430 FUN_08026430
-74 B; opis: AUDYT_SPOJNOSCI, PSEUDOKOD_STEROWNIKA, SPECYFIKACJA_ZAMIENNIKA; scenariusze: nie wykonana; C: 12611
+74 B; opis: AUDYT_SPOJNOSCI, PSEUDOKOD_STEROWNIKA; scenariusze: nie wykonana; C: 12611
 - wołana przez: `0x0801F648`, `0x0806391C`
 - obiekty (r0): palnik, regulator mocy+0x120
 - czyta: `0x371D` Oxygen target [0.1%]
@@ -1688,7 +1688,7 @@ Jedna karta na funkcję logiki. Pochodzenie: statyka z rozwiązanymi wskaźnikam
 - obiekty (r0): palnik
 
 ### 0x08063E48 FUN_08063e48
-20 B; opis: REGULATORY_PID; scenariusze: pellet_stan_0, pellet_stan_6, pellet_stan_7, pellet_stan_1, pellet_stan_2, pellet_stan_5, CO1-4_mieszacze, bufor_solar_CWU, kaskada, wylaczenie, drewno, magazyn_cisnienie_przeglad, brak_modulow; C: 62372
+20 B; opis: PSEUDOKOD_STEROWNIKA, REGULATORY_PID; scenariusze: pellet_stan_0, pellet_stan_6, pellet_stan_7, pellet_stan_1, pellet_stan_2, pellet_stan_5, CO1-4_mieszacze, bufor_solar_CWU, kaskada, wylaczenie, drewno, magazyn_cisnienie_przeglad, brak_modulow; C: 62372
 - obiekty (r0): palnik
 
 ### 0x08063E5C FUN_08063e5c

@@ -181,5 +181,7 @@ Zysk łącznie: krok 1000 tików 0,25 s → 0,14 s (1,8×), wyniki identyczne.
 | `verify_dyn.py` | 96 | Sprawdzenie treści opisów: palnik, kocioł, pompy, CWU, CO, alarmy |
 | `verify_dyn2.py` | 97 | Sprawdzenie treści opisów: mieszacze, bufor, solar, kaskada, drewno. Nie zakładać szerokiego `UC_HOOK_MEM_WRITE` na polach palnika (psuje blok IT) |
 | `verify_dyn3.py` | 98 | Sprawdzenie treści opisów: ramki nadawane przez panel, kocioł podrzędny, rzadkie alarmy, harmonogramy (podstawiany RTC), czyszczenie, magazyn paliwa |
+| `verify_dyn4.py` | 99 | Sprawdzenie treści opisów: warianty modułów od startu, węzeł 0x57, Wi-Fi, bramka nadawania wykonana naprawdę, korekta pokojowa, 0x22F9, alarmy 1/36/201/250, cisza rusztu |
+| `variant_map.py` | 99 | Mapa wejść/wyjść dla wariantów 0x3500/0x3502/0x350B; `start(cfg)` daje świat z konfiguracją od startu |
 
 **Zasada (runda 87):** zanim uznasz parametr za nieczytany, sprawdź `docs/static_param_access.json` – hooki dynamiczne nie widzą nieodwiedzonych gałęzi.

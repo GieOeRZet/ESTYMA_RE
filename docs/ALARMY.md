@@ -39,7 +39,7 @@
 | 250 | Słaba bateria w czujniku zewnętrznym | c:0x8028742 | 1/1 |
 
 Alarmy zatrzymujące palnik (pętla `0x08062B0C`): 4, 6, 51, 200, 201 → `0x08063840` (stan 10) [W – potwierdzone w kodzie]. 140 → `0x08063804` [W]. 131 `0x080637FC` (próg 36001) [W].
-Tekst + logika progów: patrz notatki użytkownika w `LOGIKA_PALNIKA.md` (runda 8); progi do weryfikacji alarm po alarmie [N].
+Tekst + logika progów: patrz notatki użytkownika w `LOGIKA_PALNIKA.md` (runda 8); progi sprawdzone alarm po alarmie, wynik w tabeli zbiorczej na końcu [W].
 
 ## Weryfikacja progów w kodzie (runda 9) – [W] = zgodne z kodem
 
@@ -50,14 +50,14 @@ Tekst + logika progów: patrz notatki użytkownika w `LOGIKA_PALNIKA.md` (runda 
 | 2 przegrzanie kotła | temp (0,1 °C, `[sl+0x16]`) > **900** (90,0 °C) zgłoś; < **880** (88,0 °C) skasuj (`0x8068E4A..E6A`) [W] | |
 | 4 czujnik palnika | status 1/2 → zgłoś (`0x8062EBE`), inaczej skasuj (`0x8062EA6`) [W] | |
 | 6 przegrzanie palnika | `BO+0x112` (0,1 °C) > `limit·10 + 0x2BC` (**+70,0 °C**) zgłoś; < `limit·10 + 0x2A8` (**+68,0 °C**) skasuj; `limit = BO+0x284` (bajt) [W] | |
-| 4/6/7 wyłączone | gdy `BO+0x17D==1` i żądanie `BO+0x1C4≠0` → skasowane 6, 4, 7 (`0x8062EFA`) [W] | wariant bez czujnika palnika? [N] |
+| 4/6/7 wyłączone | gdy `BO+0x17D==1` i żądanie `BO+0x1C4≠0` → skasowane 6, 4, 7 (`0x8062EFA`) [W] | `BO+0x17D` = `0x374D` = 1, `BO+0x1C4` = `0x299F` (typ paliwa) ≠ 0, czyli drewno [W kod r.99] |
 | 5 STB | wejście `[x+6]≠0` i brak obejścia (`[x+7]==0`) → zgłoś; `[x+6]==0` → skasuj; obejście → bez zmian (`0x8069090..A4`) [W] | |
 | 52 przegląd | termin `[r5]≠0` i `termin < teraz` i `ostatnie_potw + 0x127500 s (14 dni) < teraz` → zgłoś (`0x80287B6`); termin 0 → skasuj [W] | notatka: „po terminie o >14 dni” – dokładnie: po 14 dniach od ostatniego potwierdzenia |
 | 160 wymiennik / 161 palnik | suma spalonego paliwa `[[obj+0xAC+0x1C]+0x14]` ≥ ostatnie_czyszczenie + okres (`u16 [x+4]` / `[x+2]`) i flaga włączenia `[x+1]` / `[x+0]` → zgłoś `0xA0` (160, `0x8068B66`) / `0xA1` (161, `0x8068B38`); po zgłoszeniu ostatnie_czyszczenie = suma; gdy suma < ostatnie → wyrównanie w dół [W] | to jest „czyszczenie”: alarm serwisowy, nie stan 7 |
 | 131 | licznik `[BO+0x1F6]` ≥ 0x8CA1 (36001) w gałęzi wygaszania → `0x80637FC` [W] | |
 | 140 | `0x80630C8` (stan 2: 18000 tików bez płomienia), `0x8063ACE` (modulacja: licznik `BO+0x150+0xC` ≥ 0xBB9=3001), `0x801F77E` [W] | |
 | 203 tlen | ostatnio zweryfikowane `0x08062E0A..`: tlen < 0x32 (5,0 %) i w stanie 5, licznik ≥ 0x2329 (9001) → zgłoś `0xCB` (203) [W] | |
-| 53 ciśnienie | licznik 300 przebiegów (`0x12C`), zgłoś `0x35` (53) przy wyjściu poza min·100..max·100; kasowanie z zapasem `2·100` [W] | źródło min/max (0x3129/0x312A) [N] |
+| 53 ciśnienie | licznik 300 przebiegów (`0x12C`), zgłoś `0x35` (53) przy wyjściu poza min·100..max·100; kasowanie z zapasem `2·100` [W] | min/max = `0x3129`/`0x312A` [W] |
 
 ---
 
@@ -90,7 +90,7 @@ kolejność zgłoszeń: 6 (t=860) → 2 (864) → 1 (882, skasowanie 2) → 4 (8
 - Tryb 1: status 1 lub 2 → licznik prób (bajt, start 10, `0x080286D8` ustawia 10 przy poprawnym odczycie); gdy licznik spadnie do 0 → `raise 36` (`0x08028714`), każda nieudana próba dekrementuje o 1. [W]
 - Tryb 2: status ≠ 4 → ten sam licznik 10 prób → `raise 36` (`0x08028734`). [W]
 - Poprawny odczyt: `clear 36` (`0x080286D2`) i odnowienie licznika na 10. [W]
-- **Alarm 250** (`0xFA`) – tryb 2 przy statusie 0: gdy odczyt `[+0x1C]` < 2500 (`0x9C4`) i drugi licznik `[r6+2]` (początkowo 10800 = `0x2A30` tików) dobiegnie zera → `raise 250`; skasowanie po odczycie ≥ 2500 z przeładowaniem licznika na 10800. Interpretacja: brak ważnej temperatury zewnętrznej przez 10800 tików (≈3 h przy tiku 1 s). [Ś]
+- **Alarm 250** (`0xFA`) – tryb 2 przy statusie 0: gdy odczyt `[+0x1C]` < 2500 (`0x9C4`) i drugi licznik `[r6+2]` (początkowo 10800 = `0x2A30` tików) dobiegnie zera → `raise 250`; skasowanie po odczycie ≥ 2500 z przeładowaniem licznika na 10800. `[+0x1C]` to napięcie baterii czujnika radiowego w mV: 2499 → odliczanie i alarm, 2500 → kasowanie. [W emulacja r.99]
 
 Wniosek dla sterownika zastępczego: wszystkie alarmy czujników mają ten sam schemat „status → raise/clear”; temperatura zewnętrzna tolerowana jest 10 nieudanych odczytów, a alarm 250 po ≈3 h. 
 
@@ -123,7 +123,7 @@ Tik logiki = 10 Hz (0,1 s); „co 10” = co 1 s. Reakcje: **blokada** = palnik 
 
 | kod | tekst (UI) | warunek zgłoszenia | kasowanie | reakcja | pewność |
 |---|---|---|---|---|---|
-| 1 | Uszkodzenie czujnika kotła | status czujnika kotła 1/2 (zwarcie/przerwa); raw 0 → po ok. 27 s | status OK | mode 0 i wszystkie pompy ON obserwowane (runda 78); kocioł nie testuje alarmu 1 – mechanizm przez odczyt czujnika [Ś] | W zgłoszenie / Ś reakcja |
+| 1 | Uszkodzenie czujnika kotła | status czujnika kotła 1/2 (zwarcie/przerwa); raw 0 → po ok. 27 s | status OK | w trakcie pracy: mode 3 → 0, palnik stan 0, pompy CO1, CWU i kotła ON (0x256 B0 = 0x32); po powrocie czujnika alarm znika **sam, bez potwierdzenia**, a palnik rusza od nowa (stan 7) | W emulacja r.99 |
 | 2 | Przegrzanie kotła | T kotła > 90,0 °C | < 88,0 °C | stop, pompy ON (odbiór ciepła) | W |
 | 3 | Uszkodzenie czujnika powrotu | status 1/2, tylko gdy czujnik powrotu włączony (0x350A = 1) | status OK / czujnik wyłączony | kocioł grzeje dalej (mode 3); `0x08069158` wymaga braku alarmu 3 | W emulacja r.98 |
 | 4 | Uszkodzenie czujnika palnika/podajnika | status 1/2 (raw 0 → po ok. 30 s) | status OK | **blokada** | W |
@@ -135,7 +135,7 @@ Tik logiki = 10 Hz (0,1 s); „co 10” = co 1 s. Reakcje: **blokada** = palnik 
 | 24–27 | Uszkodzenie czujnika temperatury CO1–4 | 0x22A5+n „CH sensor use” = 1 i status czujnika zasilania 1/2 (`0x0806E8EE`, kod 24+n) | status OK | obieg n: pompa pracuje dalej, mieszacz stoi | W emulacja r.97 |
 | 30 | Uszkodzenie czujnika CWU | status 1/2 (raw 0 → po ok. 20 s) | status OK | CWU bez ładowania | W |
 | 31 / 32 | Uszkodzenie czujnika bufora góra / dół | status 1/2 | status OK | bufor bez ładowania, zapotrzebowanie 7, moc 0 | W emulacja r.97 |
-| 36 | Uszkodzenie czujnika temp. zewnętrznej | przewodowy: 10 kolejnych błędnych odczytów (status 1/2); radiowy: cisza 3 h (108000 tików) | poprawny odczyt | obiegi pogodowe bez czujnika [Ś] | W emulacja (radiowy r.98, licznik) |
+| 36 | Uszkodzenie czujnika temp. zewnętrznej | przewodowy: 10 kolejnych błędnych odczytów (status 1/2); radiowy: cisza 3 h (108000 tików) | poprawny odczyt, sam | **krzywa liczy dalej z błędnego odczytu**: przerwa = −34 °C → zadana CO rośnie (45 → 62 °C); zwarcie = 150 °C → tryb lato, ogrzewanie wyłączone (zadana 7) | W emulacja r.99 (przewodowy), r.98 (radiowy, licznik) |
 | 40–42 | Uszkodzenie czujnika kolektora / zbiornika / powrotu solarów | status 1/2 (moduł 0x45 obecny) | status OK; bez modułu kasowane 40–43 | brak (logika solara liczy dalej) | W (runda 81) |
 | 43 | Uszkodzenie czujnika solar T4 | brak zgłoszenia (tylko kasowanie) | – | – | W kod |
 | 50 | Rezerwa paliwa | zapas 0x3601 < 0x3603 (co 1 s) | zapas ≥ próg | info | W (runda 79) |
@@ -143,30 +143,31 @@ Tik logiki = 10 Hz (0,1 s); „co 10” = co 1 s. Reakcje: **blokada** = palnik 
 | 52 | Zalecany coroczny przegląd | termin 0x3718 minął i > 14 dni od potwierdzenia 0x3719 | termin = 0; potwierdzenie kasuje i zapisuje 0x3719 = teraz | info | W emulacja r.98 |
 | 53 | Ciśnienie kotła | ciśnienie poza 0x3129..0x312A (0,1–2,0 bar) przez 300 tików = 30 s | w paśmie [min + 0,2; maks − 0,2] | stop | W (runda 74) |
 | 80–83 | Przekroczenie temp. maksymalnej CO1–4 | czujnik obiegu używany i sprawny, T zasilania > (maks. obiegu + 10 °C) **przez 1200 s (20 min)** – licznik w bloku wykonywanym co 10 wywołań (`0x0806E96E`, `0x0806E9F4`) [W: T zasilania 95 °C → alarm 80 po 1201 s, runda 85] | T ≤ próg (licznik = 0) | obieg n: pompa OFF, mieszacz zamykany [W emulacja r.97] | W (czas) ; Ś: maks. = 0x22D5+n |
-| 100–107 | Komunikacja z modułem 0–7 (CAN IO 0x40–0x47) | tylko moduł potrzebny w konfiguracji; zanik ramek przez 30 s (nieobecny od początku: po ok. 2 s od włączenia funkcji) | do 2 s po powrocie | info, kocioł pracuje; funkcje modułu nieaktywne | W emulacja r.98 (100, 105) |
+| 100–107 | Komunikacja z modułem 0–7 (CAN IO 0x40–0x47) | tylko moduł potrzebny w konfiguracji; zanik ramek przez 30 s (nieobecny od początku: po ok. 2 s od włączenia funkcji) | do 2 s po powrocie | info, kocioł pracuje; funkcje modułu nieaktywne | W emulacja r.98 (100, 105), r.99 (106: moduł 0x46 przy `0x3500` = 1 zamiast BIG) |
 | 110 | Komunikacja z modułem BIG (0x56) | jw.; zmierzone 29–32 s | ok. 10 s po powrocie | palnik **stan 0** od razu (bez wygaszania), pompy ON; po powrocie stan 6 | W (runda 78) |
 | 115 | Komunikacja z modułem Lambda | 0x2123 = 1 i brak ramek 0x1D0/0x2D0 przez 10 s | do 2 s po powrocie (sam heartbeat nie wystarcza) | info; bez pomiaru korekta tlenu wg PSEUDOKOD §6 | W emulacja r.98 |
-| 116, 118–120 | Komunikacja z modułem Mini 0/2/3/4 | nie wystąpi: kod zgłoszenia jest (`0x0801DEF4`), ale znacznik „potrzebny” w próbach ustawiał się tylko dla Mini 7 | – | – | W kod |
+| 118, 119, 120 | Komunikacja z modułem Mini 2 (0x7A) / Mini 3 (0x7B) / Mini 4 (0x7C) | przy starcie `0x3502` = 1 i brak ramek: 119 i 120 przy CO1–4, 118 tylko przy `0x350B` = 1 albo `0x3500` = 1 i CO ≥ 2; w układzie fabrycznym (`0x3502` = 0) nie wystąpią | po powrocie ramek | obieg CO na tym module nieaktywny | W emulacja r.99 |
+| 116 | Komunikacja z modułem Mini 0 | nie wystąpi: żaden z 9 zbadanych wariantów nie włącza Mini 0 | – | – | W emulacja r.99 |
 | 123 | Komunikacja z modułem Mini 7 (magazyn) | 0x3525 = 1 i brak ramek 0x7F przez 10 s | do 2 s po powrocie | info | W emulacja r.98 |
 | 124 | Komunikacja z przepływomierzem 1 | brak zgłoszenia | – | – | W kod |
 | 130 | Błąd czyszczenia | brak zgłoszenia (tylko test `0x080638A0`) | – | – | W kod |
 | 131 | Błąd wygaszania | licznik wygaszania ≥ 36001 tików (1 h) | – | blokada | W |
 | 139 | Nieudane rozpalanie | wyczerpane próby rozpalania | potwierdzenie | blokada | W |
 | 140 | Brak ognia/opału | drewno, stan 2: 18000 tików (30 min) i detektor przyrostu temperatury = 0 (nie czujnik jasności); modulacja: brak płomienia ≥ 3001 tików (5 min); trzecie miejsce w kodzie `0x0801F77E` należy do nieczynnego drugiego automatu palnika | potwierdzenie | blokada; kategoria krytyczna; drewno→pellet przełącza typ na pellet | W |
-| 150 | Magazyn paliwa: brak paliwa / czujnik maks. | 0x352B (15) cykli transportu (po 55 s) bez sygnału pełnego (0x2FF w1 < 2000) | potwierdzenie (`0x08025134`) [Ś] | magazyn stop i blokada startów | W (runda 86: 5 cykli → 260 s) |
+| 150 | Magazyn paliwa: brak paliwa / czujnik maks. | 0x352B (15) cykli transportu (po 55 s) bez sygnału pełnego (0x2FF w1 < 2000) | potwierdzenie (`0x08025134`); silnik rusza zaraz po nim | magazyn stop i blokada startów | W emulacja r.99 (5 cykli → 260 s) |
 | 151 | Rezerwa paliwa (magazyn) | 0x3529 = 1 i 0x2FF w2 ≥ 2000 (0x352A = 0); także po zaniku modułu 0x7F, razem z alarmem 123 | w2 < 2000 albo 0x3529 = 0 | info | W emulacja r.98 |
 | 160 | Wyczyść wymiennik | 0x3123 = 1 i suma spalonego paliwa ≥ podstawa 0x3125 + 0x3128 (1500 kg); podstawa = suma z chwili zgłoszenia | potwierdzenie | info | W emulacja r.98 (licznik) |
 | 161 | Wyczyść palnik | 0x3124 = 1 i suma ≥ podstawa 0x3126 + 0x3127 (300 kg) | potwierdzenie | info | W emulacja r.98 (licznik) |
 | 200 | Błąd czyszczenia rusztu | **brak zgłoszenia w FW2213TK**; jest tylko w zbiorze blokujących (test `0x08062C22`) | – | (blokada, gdyby wystąpił) | W kod |
-| 201 | Uszkodzenie dmuchawy palnika | tylko przy 0x299D „HALL Activated” = 1: przez 600 tików (60 s) dmuchawa ON i obroty 0x299C ≤ 0x300E·100 albo dmuchawa OFF i obroty > 0x300E·100 → flaga BO+0x60 (`0x08025A0A`) → zgłoszenie (`0x08062B56`) | flaga = 0; po potwierdzeniu flaga i licznik zerowane (`0x08025A46`) | **blokada** (stan 10, flaga trzymania BO+0x1FC = 1) | W (runda 87, pellet: HALL=1, 0 obr./min w stanie 7 → alarm po 63 s, stan 10 trwale; na drewnie palnik wraca 10 → 0 → 1 co 1 s [N]) |
+| 201 | Uszkodzenie dmuchawy palnika | tylko przy 0x299D „HALL Activated” = 1: przez 600 tików (60 s) dmuchawa ON i obroty 0x299C ≤ 0x300E·100 albo dmuchawa OFF i obroty > 0x300E·100 → flaga BO+0x60 (`0x08025A0A`) → zgłoszenie (`0x08062B56`) | flaga = 0; po potwierdzeniu flaga i licznik zerowane (`0x08025A46`) | pellet: **blokada** (stan 10, flaga trzymania BO+0x1FC = 1); **drewno: brak blokady** – co 1 s cykl stanów 1 → 10 → 0 → 1, dmuchawa pulsuje 20 %/0 aż do potwierdzenia po powrocie obrotów [W emulacja r.99]; zachowanie wygląda na przeoczenie producenta, w zamienniku nie powielać | W (runda 87, pellet: HALL=1, 0 obr./min w stanie 7 → alarm po 63 s, stan 10 trwale; na drewnie palnik wraca 10 → 0 → 1 co 1 s [N]) |
 | 202 | Otwarte drzwi kotła | brak zgłoszenia | – | – | W kod |
 | 203 | Poziom tlenu bardzo niski | moduł lambda aktywny, stan 5, tlen < 5,0 % przez ≥ 9001 tików (15 min) (`0x08062DB2`; licznik u16 BO+0x27C). Osobno ta sama funkcja ustawia flagę BO+0x280 = „tlen < cel 0x371D − 2,0 %” (podtrzymanie 10 przebiegów, BO+0x27E); **nie** jest ona warunkiem alarmu [W kod] | tlen ≥ 5 % | info (brak w zbiorze blokujących) | W emulacja r.96 |
 | 204–206 | Przepływ powietrza za niski / przepływomierz nieskalibrowany / uszkodzony | brak zgłoszenia | – | – | W kod |
-| 250 | Słaba bateria w czujniku zewnętrznym | 0x3505 = 2, bateria (0x1C8 B3–4) < 2500 mV przez 10800 s (3 h) | odczyt ≥ 2500 | info | W kod |
+| 250 | Słaba bateria w czujniku zewnętrznym | 0x3505 = 2, bateria (0x1C8 B3–4) < 2500 mV przez 10800 s (3 h) | odczyt ≥ 2500, sam | info | W emulacja r.99 (licznik) |
 | 251–254 | Słaba bateria w czujniku pokojowym 1–4 | czujnik obiegu typu 5: bateria (0x1C9+n B3–4) < 2000 mV przez 10800 s | bateria ≥ 2000 albo status 3 | info | W emulacja r.98 (251, licznik) |
 
 **Wnioski dla zamiennika:**
 1. Alarmy obiegów i modułów mają kod = baza + indeks (20+n, 24+n, 80+n, 251+n, 100+n).
-2. Blokada (stan 10): 4, 6, 51, 131, 139, 140, 201 (oraz 200, którego ten firmware nie zgłasza); potwierdzenia wymagają wszystkie poza 51, który puszcza sam po uzupełnieniu paliwa [W emulacja, r.96]. Stop (mode 0): 2 i 5 (też czekają na potwierdzenie), 53 (wraca sam) (test w `boiler_main_tick` 0x08068EEA/0x08068EFA/0x08068F38) [W], 1 [Ś], 110 (natychmiastowy stan 0).
+2. Blokada (stan 10): 4, 6, 51, 131, 139, 140, 201 (oraz 200, którego ten firmware nie zgłasza); potwierdzenia wymagają wszystkie poza 51, który puszcza sam po uzupełnieniu paliwa [W emulacja, r.96]. Stop (mode 0): 2 i 5 (też czekają na potwierdzenie), 53 (wraca sam) (test w `boiler_main_tick` 0x08068EEA/0x08068EFA/0x08068F38) [W], 1 [W emulacja r.99, wraca sam], 110 (natychmiastowy stan 0).
 3. Dwanaście kodów (7, 8, 43, 116–120, 124, 130, 200, 202, 204–206) ma tekst, ale **ten firmware ich nie zgłasza** – są dla innych wersji osprzętu (przepływomierz, drzwi, spaliny). Zamiennik może je pominąć albo zaimplementować według własnego osprzętu.
 4. Czujnik w zwarciu (raw 0) najpierw daje alarm „przegrzania” (2/6), po 20–30 s alarm czujnika (1/4/30) – patrz runda 78.

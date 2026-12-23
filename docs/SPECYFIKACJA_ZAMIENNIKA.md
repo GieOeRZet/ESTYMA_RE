@@ -53,7 +53,7 @@ Jak drewno; po braku spalania (30 min w stanie 2 albo wypalenie w stanie 5) typ 
 - Nastawy: e ≥ 100 → zestaw 1 ×5; 1 ≤ e < 100 → zestaw 1 (Kp 0x227B=60, Ki 0x227C=8, Kd 0x227D=400); e ≤ 0 → zestaw 2 (Kp2 0x228A=150, Ki2 0x227E=40, Kd2 0x227F=1400). Skalowanie `gain = param · speed / 10000` (speed 0x225A=10; nachylenie proporcjonalne do speed).
 - Forma przyrostowa: `u += a0·e + a1·e₁ + a2·e₂`, a0=Kp+Ki+Kd, a1=−Kp−2Kd, a2=Kd; obcięcie do [Min 0x2270 (50), Max 0x2271 (100)] = anty-windup.
 - Zachowanie: przy dużym uchybie +4 %/min; przy uchybie ujemnym −3…−4 %/min (z przejściowym skokiem pochodnej).
-- Zadana mocy `= clamp(PID, Min, Max)`; limiter przyrostu co 10 tików: moc ≤ zmierzona (0x4005) + 30; gdy zmierzona − zadana ≥ 21 → 0.
+- Zadana mocy `= clamp(PID, Min, pułap)`; pułap w programie kotła 0 i 2 = max(suma mocy żądanych przez odbiorniki, Min), w ręcznym = Max [W emulacja r.99]; limiter przyrostu co 10 tików: moc ≤ zmierzona (0x4005) + 30; gdy zmierzona − zadana ≥ 21 → 0.
 - Moc „zmierzona” 0x4005 = średnia ważona 20 próbek dozowania (w stanach 1/2 = 30 %).
 
 ## 5. Dozowanie paliwa (stan 5) [W]
@@ -61,7 +61,7 @@ Cykl 0x3700 = 20 s (200 tików). `ON1 = moc·MaxFeeding(0x2257)/100`, `ON2 = ON1
 Zestaw 180 (MaxFeeding 45): przy mocy 57 % podajnik 10 s z 20 s; przy 100 % 18 s z 20 s. (Zestaw 10: 6,8 s / 12 s.)
 
 ## 6. Dmuchawa w modulacji [W]
-Interpolacja liniowa charakterystyki 0x2261–0x2265 na poziomach mocy 20/40/60/80/100 %; **wynik + korekta 0x2273 (s16, −10…+40 pkt, domyślnie 0; kocioł użytkownika +18) + korekta chwilowa BO+0x156 (zerowana przy wejściu w stan), obcięty do 1…100 %** [W kod `0x08063F24`; korekta chwilowa – źródło `0x08026430` [N]]. Zestaw 180: **50/55/60/67/75 %** (zestaw 10: 30/35/40/47/55). Pomiar 180: moc 30→93 % ⇒ dmuchawa 52→72 %.
+Interpolacja liniowa charakterystyki 0x2261–0x2265 na poziomach mocy 20/40/60/80/100 %; **wynik + korekta 0x2273 (s16, −10…+40 pkt, domyślnie 0; kocioł użytkownika +18) + korekta chwilowa BO+0x156 (zerowana przy wejściu w stan), obcięty do 1…100 %** [W kod `0x08063F24`; korekta chwilowa = regulator lambda, PSEUDOKOD „Regulacja lambda”, r.90]. Zestaw 180: **50/55/60/67/75 %** (zestaw 10: 30/35/40/47/55). Pomiar 180: moc 30→93 % ⇒ dmuchawa 52→72 %.
 
 ## 7. Pompy [W]
 - Pompa kotła: przy pracującym palniku ON gdy T ≥ Tmin(0x2207=45)−10, OFF < Tmin−12; przy stojącym palniku tylko gdy odbiornik pobiera, a odbiorniki wolno zasilać od T ≥ Tmin do T < Tmin−1 [W emulacja, r.96]; awaryjnie ON przy 85,1 °C; dobieg 0x3708 (180: 0); tryby 1=OFF, 2=ręczny ON, inne=auto; ćwiczenie po 12 h postoju przez 5,1 s [W emulacja, r.96].
@@ -122,13 +122,13 @@ Panel wysyła stany wyjść ramkami RPDO (moduł CAN IO BIG to „głupie” I/O
 - Dozowanie: ON1 → podajnik zasobnika (0x456), ON2 = ON1·0x370B/100 → podajnik palnika (0x356) (preset 180: 4×, kocioł użytkownika 1,5×).
 - Dmuchawa z czujnikiem obrotów (0x299D „HALL Activated” = 1; domyślnie 0): regulacja PID do obrotów zadanych = mapa mocy na 0x300E·100…0x3013 obr./min; alarm 201 po 60 s niezgodności (włączona i obroty ≤ 0x300E·100 albo wyłączona i obroty > 0x300E·100) → blokada (stan 10) [W runda 87].
 
-## 10. Otwarte [N]
+## 10. Otwarte
 - ~~Warunek testów wyjść~~ – zamknięte (runda 69: działają przy obecnym module IO BIG, 1 = OFF, 2 = ON).
 - ~~Histerezy bufora i kaskady~~ – zamknięte (rundy 62, 64, 65).
 - ~~Interwały rusztu i Grate silence mode~~ – 0x2151 czytany w stanie 7 (runda 87); 0x3010/0x3012 bez odczytu w kodzie.
 - Miejsce w menu wyboru pellet/drewno (prawdopodobnie poziom serwisowy).
 - ~~Parametry nieczytane~~ – runda 87 (analiza statyczna `tools/static_this.py`): **czytane** są 0x226B (stan 6), 0x2151 (stan 7), 0x3715/0x3716/0x3717 (stan 8), 0x300E/0x3013 (dmuchawa z czujnikiem HALL, 0x299D). Bez odczytu w kodzie (ani dynamicznie, ani statycznie): 0x3010/0x3012 (interwały rusztu), 0x3705, 0x3008/0x3009 (powietrze wtórne), 0x370E, 0x3748 – martwe w FW2213TK [Ś: analiza statyczna pokrywa 211 funkcji z ustalonym this; runda 88, tracker CFG v2, 214 funkcji – wynik bez zmian].
-- (Źródło BO+0x156 zamknięte r.90 → PSEUDOKOD „Regulacja lambda”.) Warunek `[BO+0x1A4+0x22]` ∈ {0,1} w `0x08063F24`. Pełna lista: `AUDYT_SPOJNOSCI.md` §C.
+- (Źródło BO+0x156 zamknięte r.90 → PSEUDOKOD „Regulacja lambda”.) Warunek `[BO+0x1A4+0x22]` ∈ {0,1} w `0x08063F24` = `0x362B` „Airflow meter”; zakres parametru to 0..1, więc krzywa i korekta działają zawsze [W emulacja r.99]. Pełna lista: `AUDYT_SPOJNOSCI.md` §C.
 - Które z trzech sterowań dmuchawy jest fizycznie użyte w kotle 180: 0x201 B2–3 (węzeł 1), 0x556 PWM, 0x356 triak (typ 0x3712 = 3) – wszystkie są wysyłane jednocześnie; do sprawdzenia na sprzęcie.
 
 ## 11. Wartości zestawu 180 dla funkcji dodatkowych

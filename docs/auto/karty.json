@@ -1026,7 +1026,9 @@
 },
 "0x801e1e8": {
 "rozmiar": 234,
-"opisana": [],
+"opisana": [
+"OPIS_FUNKCJI"
+],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -1040,7 +1042,8 @@
 "0x801e2d2": {
 "rozmiar": 506,
 "opisana": [
-"OPIS_FUNKCJI"
+"OPIS_FUNKCJI",
+"PROTOKOL_CAN"
 ],
 "statycznie": true,
 "scenariusze": [
@@ -4521,7 +4524,8 @@
 "0x8020dec": {
 "rozmiar": 26,
 "opisana": [
-"OPIS_FUNKCJI"
+"OPIS_FUNKCJI",
+"PSEUDOKOD_STEROWNIKA"
 ],
 "statycznie": true,
 "scenariusze": [
@@ -6934,8 +6938,7 @@
 "rozmiar": 74,
 "opisana": [
 "AUDYT_SPOJNOSCI",
-"PSEUDOKOD_STEROWNIKA",
-"SPECYFIKACJA_ZAMIENNIKA"
+"PSEUDOKOD_STEROWNIKA"
 ],
 "statycznie": true,
 "scenariusze": [],
@@ -10098,6 +10101,7 @@
 "0x8063e48": {
 "rozmiar": 20,
 "opisana": [
+"PSEUDOKOD_STEROWNIKA",
 "REGULATORY_PID"
 ],
 "statycznie": true,

@@ -42,11 +42,11 @@ Graf kodu i dekompilacji: `graphify-out/` (patrz „Graphify” na końcu).
 - [8f. Dodatkowy magazyn paliwa (0x3525) [W] (runda 86)](docs/SPECYFIKACJA_ZAMIENNIKA.md#8f-dodatkowy-magazyn-paliwa-0x3525-w-runda-86)
 - [9. Alarmy kluczowe [W]](docs/SPECYFIKACJA_ZAMIENNIKA.md#9-alarmy-kluczowe-w)
 - [9a. Wyjścia fizyczne (CAN IO BIG, węzeł 0x56) [W]](docs/SPECYFIKACJA_ZAMIENNIKA.md#9a-wyjścia-fizyczne-can-io-big-węzeł-0x56-w)
-- [10. Otwarte [N]](docs/SPECYFIKACJA_ZAMIENNIKA.md#10-otwarte-n)
+- [10. Otwarte](docs/SPECYFIKACJA_ZAMIENNIKA.md#10-otwarte)
 - [11. Wartości zestawu 180 dla funkcji dodatkowych](docs/SPECYFIKACJA_ZAMIENNIKA.md#11-wartości-zestawu-180-dla-funkcji-dodatkowych)
 
 ### `docs/PSEUDOKOD_STEROWNIKA.md`
-**ŹRÓDŁO PRAWDY nr 2** – pseudokod całości w kolejności pętli 10 Hz — 471 linii
+**ŹRÓDŁO PRAWDY nr 2** – pseudokod całości w kolejności pętli 10 Hz — 478 linii
 - [0. Architektura czasowa [W]](docs/PSEUDOKOD_STEROWNIKA.md#0-architektura-czasowa-w)
   - [0a. Kolejność jednego przebiegu [W, emulacja: hak na 0x080247EC, konfiguracja CO2+CWU+bufor+solar]](docs/PSEUDOKOD_STEROWNIKA.md#0a-kolejność-jednego-przebiegu-w-emulacja-hak-na-0x080247ec-konfiguracja-co2cwubuforsolar)
 - [1. Wejścia [W]](docs/PSEUDOKOD_STEROWNIKA.md#1-wejścia-w)
@@ -73,7 +73,7 @@ Graf kodu i dekompilacji: `graphify-out/` (patrz „Graphify” na końcu).
 - [17. Uzupełnienia luk parametrów (runda 92)](docs/PSEUDOKOD_STEROWNIKA.md#17-uzupełnienia-luk-parametrów-runda-92)
 
 ### `docs/AUDYT_SPOJNOSCI.md`
-**audyt sprzeczności (r.89)**: rozstrzygnięcia, tezy obalone w LOGIKA, otwarte — 139 linii
+**audyt sprzeczności (r.89)**: rozstrzygnięcia, tezy obalone w LOGIKA, otwarte — 160 linii
 - [A. Sprzeczności rozstrzygnięte i poprawione w SPEC/PSEUDO](docs/AUDYT_SPOJNOSCI.md#a-sprzeczności-rozstrzygnięte-i-poprawione-w-specpseudo)
 - [B. Tezy obalone w LOGIKA (dziennik), nie korzystać](docs/AUDYT_SPOJNOSCI.md#b-tezy-obalone-w-logika-dziennik-nie-korzystać)
 - [C. Otwarte kwestie z pierwszego audytu – domknięte kodem (runda 89b)](docs/AUDYT_SPOJNOSCI.md#c-otwarte-kwestie-z-pierwszego-audytu--domknięte-kodem-runda-89b)
@@ -85,9 +85,10 @@ Graf kodu i dekompilacji: `graphify-out/` (patrz „Graphify” na końcu).
 - [Runda 96 – sprawdzenie treści opisów w emulatorze](docs/AUDYT_SPOJNOSCI.md#runda-96--sprawdzenie-treści-opisów-w-emulatorze)
 - [Runda 97 – mieszacze, bufor, solar, kaskada, drewno](docs/AUDYT_SPOJNOSCI.md#runda-97--mieszacze-bufor-solar-kaskada-drewno)
 - [Runda 98 – ramki CAN, rzadkie alarmy, harmonogramy, czyszczenie, magazyn, kocioł podrzędny](docs/AUDYT_SPOJNOSCI.md#runda-98--ramki-can-rzadkie-alarmy-harmonogramy-czyszczenie-magazyn-kocioł-podrzędny)
+- [Runda 99 – domknięcie spraw możliwych bez sprzętu](docs/AUDYT_SPOJNOSCI.md#runda-99--domknięcie-spraw-możliwych-bez-sprzętu)
 
 ### `docs/ALARMY.md`
-alarmy: tabela zbiorcza 72 kodów (warunek, czas, kasowanie, reakcja, adres) — 172 linii
+alarmy: tabela zbiorcza 72 kodów (warunek, czas, kasowanie, reakcja, adres) — 173 linii
 - [Weryfikacja progów w kodzie (runda 9) – [W] = zgodne z kodem](docs/ALARMY.md#weryfikacja-progów-w-kodzie-runda-9--w--zgodne-z-kodem)
 - [Weryfikacja dynamiczna alarmów (`tools/alarm_dyn.py`, runda 21)](docs/ALARMY.md#weryfikacja-dynamiczna-alarmów-toolsalarm_dynpy-runda-21)
   - [Alarmy czujników: 36 (temp. zewnętrzna), 250, 40–43 (solary) – analiza statyczna (runda 21)](docs/ALARMY.md#alarmy-czujników-36-temp-zewnętrzna-250-4043-solary--analiza-statyczna-runda-21)
@@ -261,7 +262,7 @@ Katalog ekranów FW2213TK (HMI igneoTOUCH) — 379 linii
   - [Aktualizacja pokrycia bitmap (dalsze sondy, `tools/ekrany_sciezki.py`)](docs/KATALOG_EKRANOW.md#aktualizacja-pokrycia-bitmap-dalsze-sondy-toolsekrany_sciezkipy)
 
 ### `docs/LOGIKA_PALNIKA.md`
-dziennik dochodzenia rund 1–89 (dowody, adresy); tezy obalone: AUDYT §B — 811 linii
+dziennik dochodzenia rund 1–89 (dowody, adresy); tezy obalone: AUDYT §B — 813 linii
 - [Obiekty i adresy [W = zweryfikowane w emulatorze]](docs/LOGIKA_PALNIKA.md#obiekty-i-adresy-w--zweryfikowane-w-emulatorze)
 - [Wnioski z przebiegów (`tools/burn_run.py`, `burn_trace.py`, `burn_force.py`; surowe `docs/burn_*_raw.json`)](docs/LOGIKA_PALNIKA.md#wnioski-z-przebiegów-toolsburn_runpy-burn_tracepy-burn_forcepy-surowe-docsburn__rawjson)
 - [Skalowanie NTC (`tools/ntc_cal.py`, `docs/ntc_cal.json`)](docs/LOGIKA_PALNIKA.md#skalowanie-ntc-toolsntc_calpy-docsntc_caljson)
@@ -351,13 +352,13 @@ dziennik dochodzenia rund 1–89 (dowody, adresy); tezy obalone: AUDYT §B — 8
   - [Runda 87 – spójność dokumentacji, statyczna mapa dostępów, korekta „martwych” parametrów [W]](docs/LOGIKA_PALNIKA.md#runda-87--spójność-dokumentacji-statyczna-mapa-dostępów-korekta-martwych-parametrów-w)
 
 ### `docs/MACIERZ_POKRYCIA.md`
-macierz pokrycia RE: podsystemy × funkcje/parametry/alarmy, lista luk (generowana: `tools/coverage_matrix.py`) — 107 linii
+macierz pokrycia RE: podsystemy × funkcje/parametry/alarmy, lista luk (generowana: `tools/coverage_matrix.py`) — 110 linii
 - [1. Funkcje logiki aplikacji vs dokumentacja](docs/MACIERZ_POKRYCIA.md#1-funkcje-logiki-aplikacji-vs-dokumentacja)
 - [2. Handlery palnika: parametry czytane vs opis w SPEC §3 / PSEUDOKOD §3](docs/MACIERZ_POKRYCIA.md#2-handlery-palnika-parametry-czytane-vs-opis-w-spec-3--pseudokod-3)
 - [3. Parametry (655)](docs/MACIERZ_POKRYCIA.md#3-parametry-655)
   - [3a. Czytane przez logikę, nieopisane kanonicznie – lista luk](docs/MACIERZ_POKRYCIA.md#3a-czytane-przez-logikę-nieopisane-kanonicznie--lista-luk)
 - [4. Alarmy (tabela zbiorcza `ALARMY.md`)](docs/MACIERZ_POKRYCIA.md#4-alarmy-tabela-zbiorcza-alarmymd)
-- [5. Co zostaje (stan na rundę 92)](docs/MACIERZ_POKRYCIA.md#5-co-zostaje-stan-na-rundę-92)
+- [5. Co zostaje (stan na rundę 99)](docs/MACIERZ_POKRYCIA.md#5-co-zostaje-stan-na-rundę-99)
 
 ### `docs/MAPA_POL_OBIEKTOW.md`
 mapa pól obiektów (BO+offset → parametr/znaczenie) — 195 linii
@@ -395,7 +396,7 @@ mapa obiektów systemu, planista, kolejność tików — 347 linii
 - [24. Klasyfikacja v4 + proba Ghidry i zrodel bibliotek (tools/klasyfikuj_v4.py)](docs/MAPA_SYSTEMU.md#24-klasyfikacja-v4--proba-ghidry-i-zrodel-bibliotek-toolsklasyfikuj_v4py)
 
 ### `docs/OPIS_FUNKCJI.md`
-opis ok. 390 funkcji: logika, moduły CAN, konstruktory, EEPROM, SDO, sprzęt, GUI, RTOS (rundy 94–95) — 216 linii
+opis ok. 390 funkcji: logika, moduły CAN, konstruktory, EEPROM, SDO, sprzęt, GUI, RTOS (rundy 94–95) — 217 linii
 - [Wejścia modułów CAN](docs/OPIS_FUNKCJI.md#wejścia-modułów-can)
 - [Wyjścia modułów CAN](docs/OPIS_FUNKCJI.md#wyjścia-modułów-can)
 - [Palnik i kocioł](docs/OPIS_FUNKCJI.md#palnik-i-kocioł)
@@ -497,7 +498,7 @@ osobne prompty dla Gemini na każdy ekran GUI + wspólny wstęp stylu — 129 li
 - [20_arkusz – Arkusz ikon i kolorów](docs/PROMPTY_GUI_PER_EKRAN.md#20_arkusz--arkusz-ikon-i-kolorów)
 
 ### `docs/PROTOKOL_CAN.md`
-protokół CAN: SDO, PDO, moduły, mapa wejść/wyjść, heartbeat — 434 linii
+protokół CAN: SDO, PDO, moduły, mapa wejść/wyjść, heartbeat — 440 linii
 - [1. Warstwa fizyczna / łącza](docs/PROTOKOL_CAN.md#1-warstwa-fizyczna--łącza)
 - [2. Panel jako serwer SDO (węzeł 4) — **kluczowe dla ESP32** [W]](docs/PROTOKOL_CAN.md#2-panel-jako-serwer-sdo-węzeł-4--kluczowe-dla-esp32-w)
 - [3. Ramki odbierane przez panel (fuzz 0x000–0x7FF, `docs/rx_fuzz.json`) [W: reakcja; Ś: znaczenie]](docs/PROTOKOL_CAN.md#3-ramki-odbierane-przez-panel-fuzz-0x0000x7ff-docsrx_fuzzjson-w-reakcja-ś-znaczenie)
@@ -518,7 +519,7 @@ protokół CAN: SDO, PDO, moduły, mapa wejść/wyjść, heartbeat — 434 linii
 - [3b. Dodatek – VideRoom: mapowanie bajtów TPDO1 (0x1E4-0x1E7) nieudane, wymaga parowania PIN](docs/PROTOKOL_CAN.md#3b-dodatek--videroom-mapowanie-bajtów-tpdo1-0x1e4-0x1e7-nieudane-wymaga-parowania-pin)
 - [3c. Sprostowanie: węzły 0x48-0x4C i 0x78,0x7F to NIE "CAN IO MINI"/"CAN GATEWAY" — to czujniki radiowe i magazyn paliwa [W]](docs/PROTOKOL_CAN.md#3c-sprostowanie-węzły-0x48-0x4c-i-0x780x7f-to-nie-can-io-minican-gateway--to-czujniki-radiowe-i-magazyn-paliwa-w)
 - [3d. Potwierdzenie: węzły 0x54/0x55 to Airflowmeter 1/2 (przepływomierz powietrza spalania) [W]](docs/PROTOKOL_CAN.md#3d-potwierdzenie-węzły-0x540x55-to-airflowmeter-12-przepływomierz-powietrza-spalania-w)
-- [3e. Węzeł 0x57 (drugi TPDO CAN IO BIG?) – efekty złożone, niejednoznaczne [N]](docs/PROTOKOL_CAN.md#3e-węzeł-0x57-drugi-tpdo-can-io-big--efekty-złożone-niejednoznaczne-n)
+- [3e. Węzeł 0x57 = druga połowa CAN IO BIG [W emulacja r.99]](docs/PROTOKOL_CAN.md#3e-węzeł-0x57--druga-połowa-can-io-big-w-emulacja-r99)
 - [5d. Ramka `0x201` = moc dmuchawy dla węzła 1 (RPDO) [W]](docs/PROTOKOL_CAN.md#5d-ramka-0x201--moc-dmuchawy-dla-węzła-1-rpdo-w)
 - [7b. Przyczyna wcześniejszych negatywów testów wyjść: wartość 1 = „wymuś WYŁ”, nie „ZAŁ” [W]](docs/PROTOKOL_CAN.md#7b-przyczyna-wcześniejszych-negatywów-testów-wyjść-wartość-1--wymuś-wył-nie-zał-w)
 - [7c. MAPA WYJŚĆ FIZYCZNYCH → bity RPDO (test = 2, wymuszone ZAŁ) [W, emulacja]](docs/PROTOKOL_CAN.md#7c-mapa-wyjść-fizycznych--bity-rpdo-test--2-wymuszone-zał-w-emulacja)
@@ -532,7 +533,7 @@ protokół CAN: SDO, PDO, moduły, mapa wejść/wyjść, heartbeat — 434 linii
 - [Nazwy węzłów wg producenta (`0x0801F9B2`, runda 94) [W]](docs/PROTOKOL_CAN.md#nazwy-węzłów-wg-producenta-0x0801f9b2-runda-94-w)
 
 ### `docs/RAPORT_FW2213TK.md`
-wstępny raport: baza, wektory, zegary, zadania RTOS, stringi, CRC — 89 linii
+wstępny raport: baza, wektory, zegary, zadania RTOS, stringi, CRC — 91 linii
 - [1. Najważniejsze wnioski](docs/RAPORT_FW2213TK.md#1-najważniejsze-wnioski)
 - [2. Mapa pamięci (adresy z bazą 0x08010000)](docs/RAPORT_FW2213TK.md#2-mapa-pamięci-adresy-z-bazą-0x08010000)
 - [3. Tablica wektorów (plik 0x00, adres 0x08010000)](docs/RAPORT_FW2213TK.md#3-tablica-wektorów-plik-0x00-adres-0x08010000)
@@ -608,7 +609,7 @@ brief GUI dla Gemini: ekran→widget→warunek→parametry, wytyczne wizualne, g
 - [6. Gotowy prompt dla Gemini (wklej wraz z załączonymi zrzutami `ekran_01/02/05/06/08.png` jako referencją układu)](docs/SPEC_GUI_DLA_GEMINI.md#6-gotowy-prompt-dla-gemini-wklej-wraz-z-załączonymi-zrzutami-ekran_0102050608png-jako-referencją-układu)
 
 ### `docs/SPRZET_PANELU.md`
-Sprzęt panelu igneoTOUCH (z RE FW2213TK) — wyświetlacz, dotyk, pamięć, zegary — 52 linii
+Sprzęt panelu igneoTOUCH (z RE FW2213TK) — wyświetlacz, dotyk, pamięć, zegary — 53 linii
 - [1. MCU i zegary [W]](docs/SPRZET_PANELU.md#1-mcu-i-zegary-w)
 - [2. Wyświetlacz [W]](docs/SPRZET_PANELU.md#2-wyświetlacz-w)
 - [3. Pamięć zewnętrzna [W]](docs/SPRZET_PANELU.md#3-pamięć-zewnętrzna-w)
@@ -626,11 +627,17 @@ Sterowanie zdalne / zastąpienie panelu — specyfikacja dla ESP32 (z RE FW2213T
   - [3.2 Wejścia (TPDO → panel) [W/Ś] (§3, §9)](docs/STEROWANIE_ZDALNE.md#32-wejścia-tpdo--panel-wś-3-9)
 - [4. Czego brakuje / ryzyka](docs/STEROWANIE_ZDALNE.md#4-czego-brakuje--ryzyka)
 
+### `docs/WARIANTY_MODULOW.md`
+które wyjście i czujnik siedzi w której ramce, zależnie od wariantu modułów (generowany) — 112 linii
+- [Moduły wymagane i alarm przy braku](docs/WARIANTY_MODULOW.md#moduły-wymagane-i-alarm-przy-braku)
+- [Wyjścia: bity po wymuszeniu testu (1 = WYŁ / 2 = ZAŁ)](docs/WARIANTY_MODULOW.md#wyjścia-bity-po-wymuszeniu-testu-1--wył--2--zał)
+- [Wejścia: słowo ramki TPDO → parametr](docs/WARIANTY_MODULOW.md#wejścia-słowo-ramki-tpdo--parametr)
+
 ### `docs/WERYFIKACJA_EMULACJA.md`
-sprawdzenie treści opisów w emulatorze (r.96): teza, wartość oczekiwana, zmierzona, wynik — 475 linii
+sprawdzenie treści opisów w emulatorze (r.96): teza, wartość oczekiwana, zmierzona, wynik — 517 linii
 
 ### `docs/auto/AUDYT_W.md`
-generowane: sprawdzenie wpisów [W] z kodem — 14 linii
+generowane: sprawdzenie wpisów [W] z kodem — 15 linii
 - [Potwierdzone ręcznie (automat ich nie widzi)](docs/auto/AUDYT_W.md#potwierdzone-ręcznie-automat-ich-nie-widzi)
 
 ### `docs/auto/KARTY_FUNKCJI.md`
@@ -1941,7 +1948,7 @@ Graph Report - estyma_re  (2026-12-22) — 712 linii
 - [Suggested Questions](graphify-out/GRAPH_REPORT.md#suggested-questions)
 
 ### `tools/README.md`
-Narzędzia (tools/) – indeks — 185 linii
+Narzędzia (tools/) – indeks — 187 linii
 - [Rdzeń emulatora i bazy](tools/README.md#rdzeń-emulatora-i-bazy)
   - [Zmienne środowiska emulatora (runda 83)](tools/README.md#zmienne-środowiska-emulatora-runda-83)
 - [Pozostałe skrypty](tools/README.md#pozostałe-skrypty)
@@ -2016,6 +2023,7 @@ Dla plików danych: **tworzy/czyta** = skrypty w `tools/`, **cytowany w** = doku
 | `SPRZET_PANELU.md` | Sprzęt panelu igneoTOUCH (z RE FW2213TK) — wyświetlacz, dotyk, pamięć, zegary |  |  |
 | `STEROWANIE_ZDALNE.md` | Sterowanie zdalne / zastąpienie panelu — specyfikacja dla ESP32 (z RE FW2213TK) |  |  |
 | `TEKSTY_UI.tsv` | teksty GUI (id → PL/EN/…) | ekrany_doc.py, tekstyUI.py | docs/ALARMY.md, docs/ANALIZA_FUNKCJI.md, docs/EMULACJA_GUI.md, docs/MAPA_SYSTEMU.md … |
+| `WARIANTY_MODULOW.md` | które wyjście i czujnik siedzi w której ramce, zależnie od wariantu modułów (generowany) |  |  |
 | `WERYFIKACJA_EMULACJA.md` | sprawdzenie treści opisów w emulatorze (r.96): teza, wartość oczekiwana, zmierzona, wynik |  |  |
 | `alarm_raise_clear_sites.csv` | miejsca zgłoszenia/kasowania alarmów w kodzie: rodzaj, adres, kod, tekst PL (`alarm_scan.py`) |  | docs/ALARMY.md, docs/zewnetrzne_teklapellet/re_docs/RE_ALARMY_WARUNKI_2026-12-14.md |
 | `bitmapy_pokrycie.json` | które bitmapy firmware zostały zobaczone w emulacji GUI, a które nie |  | docs/KATALOG_EKRANOW.md |
@@ -2102,6 +2110,19 @@ Dla plików danych: **tworzy/czyta** = skrypty w `tools/`, **cytowany w** = doku
 | `ram.bin.gz` | zrzut RAM z emulatora (Wi-Fi i PIN wyzerowane) |  |  |
 | `stan.json` | liczniki postępu | re_auto.py |  |
 | `weryfikacja_emulacja.json` | surowe wyniki `tools/verify_dyn.py` | verify_dyn.py, verify_dyn2.py, verify_dyn3.py |  |
+
+### `docs/auto/warianty/`
+| plik | adnotacja | tworzy/czyta | cytowany w |
+|---|---|---|---|
+| `0_0_1.json` | JSON obiekt, 6 kluczy (np. baza, czujniki, potrzebne, wariant) |  |  |
+| `0_0_2.json` | JSON obiekt, 6 kluczy (np. baza, czujniki, potrzebne, wariant) |  |  |
+| `0_0_3.json` | JSON obiekt, 6 kluczy (np. baza, czujniki, potrzebne, wariant) |  |  |
+| `0_1_1.json` | JSON obiekt, 6 kluczy (np. baza, czujniki, potrzebne, wariant) |  |  |
+| `0_1_2.json` | JSON obiekt, 6 kluczy (np. baza, czujniki, potrzebne, wariant) |  |  |
+| `0_1_3.json` | JSON obiekt, 6 kluczy (np. baza, czujniki, potrzebne, wariant) |  |  |
+| `1_0_2.json` | JSON obiekt, 6 kluczy (np. baza, czujniki, potrzebne, wariant) |  |  |
+| `1_1_1.json` | JSON obiekt, 6 kluczy (np. baza, czujniki, potrzebne, wariant) |  |  |
+| `1_1_2.json` | JSON obiekt, 6 kluczy (np. baza, czujniki, potrzebne, wariant) |  |  |
 
 ### `docs/dekompilacja/`
 | plik | adnotacja | tworzy/czyta | cytowany w |
@@ -2434,10 +2455,12 @@ Dla plików danych: **tworzy/czyta** = skrypty w `tools/`, **cytowany w** = doku
 | `tx_profile.py` | Profil okresowych ramek TX panelu: symulacja EstymaTask przez N ms; wynik docs/tx_profile.md |  |  |
 | `tx_profile2.py` | Profil okresowych ramek TX panelu PRZY OBECNOSCI modulow (heartbeat + TPDO1-4 ze wszystkich |  |  |
 | `tx_taint2.py` | emulacja (fork): skazenie roznicowe wejscie (TPDO/SDO) -> ramki TX w scenariuszu pracujacego kotla pellet (stan 5) -> docs/flow/tx_taint2_*.json |  |  |
+| `variant_map.py` | mapa wejść i wyjść dla wariantów 0x3500/0x3502/0x350B ustawionych przy starcie (r.99) |  |  |
 | `verify_crc.py` | Weryfikacja trailera: STM32 HW CRC (poly 0x04C11DB7, init 0xFFFFFFFF, slowa LE, bez odbicia) |  |  |
 | `verify_dyn.py` | sprawdza progi, czasy i warunki z PSEUDOKOD w emulatorze (po 3 procesy, ok. 9 min całość; z nazwą testu szybciej) |  |  |
 | `verify_dyn2.py` | druga część: mieszacze, bufor, solar, kaskada, drewno (dopisuje wyniki do tego samego raportu, ok. 6 min) |  |  |
 | `verify_dyn3.py` | trzecia część: ramki CAN, kocioł podrzędny, rzadkie alarmy, harmonogramy, czyszczenie, magazyn (ok. 4 min) |  |  |
+| `verify_dyn4.py` | czwarta część (r.99): warianty modułów od startu, 0x57, Wi-Fi, bramka nadawania, korekta pokojowa, alarmy 1/36/201/250, cisza rusztu (ok. 2,5 min) |  |  |
 | `vt_probe.py` | odczyt vtable obiektu palnika (BO+0/4/8) |  |  |
 | `wyciagnij_bitmapy.py` | Eksport bitmap TouchGFX z FW2213TK: tablica BitmapData @0x08064450 (188 wpisow x 20 B): |  |  |
 | `wyciagnij_fonty.py` | Eksport fontow TouchGFX (ConstFont) z FW2213TK. |  |  |

@@ -1,13 +1,27 @@
 # Weryfikacja treści opisów w emulatorze
 
-Plik generowany: `python3 tools/verify_dyn.py` (palnik, kocioł, pompy, CWU, CO, alarmy) i `python3 tools/verify_dyn2.py` (mieszacze, bufor, solar, kaskada, drewno), `python3 tools/verify_dyn3.py` (ramki CAN, kocioł podrzędny, rzadkie alarmy, harmonogramy, czyszczenie, magazyn). Oczekiwane = wartość z `PSEUDOKOD_STEROWNIKA.md`, zmierzone = zachowanie oryginalnego firmware w emulatorze.
+Plik generowany: `python3 tools/verify_dyn.py` (palnik, kocioł, pompy, CWU, CO, alarmy) i `python3 tools/verify_dyn2.py` (mieszacze, bufor, solar, kaskada, drewno), `python3 tools/verify_dyn3.py` (ramki CAN, kocioł podrzędny, rzadkie alarmy, harmonogramy, czyszczenie, magazyn), `python3 tools/verify_dyn4.py` (warianty modułów od startu, węzeł 0x57, Wi-Fi, bramka nadawania, korekta pokojowa, alarmy 1/36/201/250, cisza rusztu). Oczekiwane = wartość z `PSEUDOKOD_STEROWNIKA.md`, zmierzone = zachowanie oryginalnego firmware w emulatorze.
 Tik = 100 ms. Metoda „licznik”: tempo i próg sprawdzone osobno (licznik ustawiony tuż przed limitem), pełny czas nie był odczekany. Temperatury w 0,1 °C. Emulacja nie zastępuje testu na sprzęcie.
 
-**Zgodne: 456 z 456.**
+**Zgodne: 498 z 498.**
 
 | § | Teza | Oczekiwane | Zmierzone | Metoda | Wynik | Uwaga |
 |---|---|---|---|---|---|---|
 | 8.1 | przerwa czujnika zewn. -> alarm 36 | True | True | pomiar | OK | po 270 tikach |
+| 14 | przerwa czujnika kotla w trakcie cyklu: alarm 1 zgloszony | True | True | pomiar | OK | po 240 tikach |
+| 14 | alarm 1: mode 3 -> 0, palnik stan 0, pompy CO1 + CWU + kotla ON (0x256 B0 = 0x32) | [3, 0, 0, 50] | [3, 0, 0, 50] | pomiar | OK |  |
+| 14 | czujnik wrocil: alarm 1 znika sam, bez potwierdzenia, palnik rusza od nowa (mode 3, stan 7) | [False, 3, 7] | [False, 3, 7] | pomiar | OK |  |
+| 14 drewno | 0x299D = 1, drewno, brak obrotow -> alarm 201 trzyma, ale BEZ blokady: co 10 tikow cykl stanow 1 -> 10 -> 0 -> 1 (20 cykli w 200 tikach) | [True, 20] | [True, 20] | pomiar | OK | dmuchawa pulsuje 20 % / 0 |
+| 14 drewno | obroty wrocily: alarm 201 trzyma do potwierdzenia | True | True | pomiar | OK |  |
+| 14 drewno | po potwierdzeniu alarm znika, stan 1 bez przerw | [False, 1, 0] | [False, 1, 0] | pomiar | OK |  |
+| 14 drewno | 0x299D = 0: brak obrotow bez alarmu, stan 5 trwa | [False, 5] | [False, 5] | pomiar | OK |  |
+| 14 | bateria 2499 mV: licznik 10800 maleje o 1 co 10 tikow | 1 | 1 | pomiar | OK |  |
+| 14 | licznik do zera -> alarm 250 | True | True | licznik | OK |  |
+| 14 | bateria 2500 mV -> alarm 250 kasuje sie sam | False | False | pomiar | OK |  |
+| 14 | przerwa czujnika zewn. (raw 4095), obieg pogodowy: alarm 36, ale krzywa liczy dalej z odczytu -34 C: zadana 45 -> 62, zima | [45, True, 62, 0] | [45, True, 62, 0] | pomiar | OK | 0x3721 = -341 |
+| 14 | czujnik wrocil: alarm 36 znika sam, zadana 45 | [False, 45] | [False, 45] | pomiar | OK |  |
+| 14 | zwarcie czujnika zewn. (raw 0): alarm 36, odczyt 150 C -> tryb lato, zadana CO 7 (ogrzewanie wylaczone) | [45, True, 7, 1] | [45, True, 7, 1] | pomiar | OK | 0x3721 = 1500 |
+| 14 | czujnik wrocil: alarm 36 znika sam, zadana 45 | [False, 45] | [False, 45] | pomiar | OK |  |
 | 9 | antylegionella: wtorek (1) 01:00:00 -> nie rusza | 45 | 45 | pomiar | OK |  |
 | 9 | antylegionella: sroda (2) 01:00:00 -> zadana CWU 0x201C = 70 | 70 | 70 | pomiar | OK |  |
 | CAN | 0x256 B2 = 20, 0x445 B6 = 01, 0x546 B0-1 = 21 42 stale: kociol wyl., 0x299E 0/1/2, test pompy, STB, przegrzanie, brak modulow | [[32, 1, '2142']] | [[32, 1, '2142']] | pomiar | OK | alarmy [5] |
@@ -23,6 +37,8 @@ Tik = 100 ms. Metoda „licznik”: tempo i próg sprawdzone osobno (licznik ust
 | 3 | stan 5 bez plomienia: alarm 140 po 51 probkach + 3001 tikach | 3052 | 3051 | pomiar | OK |  |
 | 3 | alarm 140 -> stan 10 | 10 | 10 | pomiar | OK |  |
 | 3 | stan 10: podajniki i zapalarka OFF | [0, 0, 0] | [0, 0, 0] | pomiar | OK |  |
+| CAN | obca ramka 0x240 (drugi panel) -> przez 9 s zadnej ramki w kolejce nadawczej | [True, 0] | [True, 0] | pomiar | OK |  |
+| CAN | nadawanie wraca po 10 s | 100 | 101 | pomiar | OK |  |
 | CAN | praca normalna: nadawanie dozwolone | True | True | pomiar | OK |  |
 | CAN | odebrana ramka 0x23F -> nadawanie dalej dozwolone | True | True | pomiar | OK |  |
 | CAN | odebrana ramka 0x240 -> nadawanie WSTRZYMANE (poza 0x604) | False | False | pomiar | OK |  |
@@ -83,6 +99,9 @@ Tik = 100 ms. Metoda „licznik”: tempo i próg sprawdzone osobno (licznik ust
 | 12 | alarm 53 -> mode 0 | 0 | 0 | pomiar | OK |  |
 | 12 | alarm 53 kasowany od min + 0,2 bar (300 mbar) | 300 | 307 | pomiar | OK |  |
 | 12 | po skasowaniu 53 kociol sam wraca do grzania (mode 3) | 3 | 3 | pomiar | OK |  |
+| 3 | 0x2258 = 3, 0x2151 = 1, godz. 12 (cisza 22-6): ruchow rusztu w stanie 7 = 4 | 4 | 4 | pomiar | OK |  |
+| 3 | 0x2258 = 3, 0x2151 = 1, godz. 23 (cisza 22-6): ruchow rusztu w stanie 7 = 1 | 1 | 1 | pomiar | OK |  |
+| 3 | 0x2258 = 3, 0x2151 = 0, godz. 23 (cisza 22-6): ruchow rusztu w stanie 7 = 4 | 4 | 4 | pomiar | OK |  |
 | 8 | brak czujnika pokojowego (0x22A1 = 1) -> alarm 20 | True | True | pomiar | OK | alarmy [4, 20] |
 | 8 | alarm 20: pompa CO1 OFF, mieszacz tryb 2 (domykanie) | [0, 2] | [0, 2] | pomiar | OK |  |
 | 8 | krzywa CO: T zewn -20 C -> ok. 55 C | 53.9 | 53 | pomiar | OK | odczyt -17.7 C |
@@ -247,6 +266,8 @@ Tik = 100 ms. Metoda „licznik”: tempo i próg sprawdzone osobno (licznik ust
 | 2.1 | kominiarz: pompa CO1 ON | 1 | 1 | pomiar | OK |  |
 | 2.1 | kominiarz: pompa CWU ON | 1 | 1 | pomiar | OK |  |
 | 2.1 | kominiarz: pompa kotla ON | 1 | 1 | pomiar | OK |  |
+| 8 | czujnik radiowy 0x49 wybrany od startu: temperatura w 0x2016 | 250 | 250 | pomiar | OK |  |
+| 8 | krzywa 45 (0 C na zewn.), zadana pokojowa 21,0: pokoj 20 -> +6 (0x22D9 na 1 C); 21 -> -5 (0x22E5); 25 -> -5 - 4*6 | [51, 40, 16] | [51, 40, 16] | pomiar | OK | zadana pokojowa 210 |
 | 6 lambda | za duzo tlenu: krok korekty -1 | [-1, -1, -1, -1] | [-1, -1, -1, -1] | pomiar | OK |  |
 | 6 lambda | za duzo tlenu: odstep krokow 300 tikow = 30 s | 300 | 300 | pomiar | OK | O2 18.9 %, cel 10.5 % |
 | 6 lambda | za duzo tlenu: kres korekty -15 | -15 | -15 | pomiar | OK |  |
@@ -267,6 +288,8 @@ Tik = 100 ms. Metoda „licznik”: tempo i próg sprawdzone osobno (licznik ust
 | 3 | licznik pracy ciaglej: +2 na 120 s | 2 | 2 | licznik | OK |  |
 | 3 | licznik 180 min (0x2999 = 3 h) nie konczy, 181 konczy: stan 6 | 6 | 6 | licznik | OK | licznik 181, wejscie w 6 po 7190 |
 | 3 | licznik = 180 min: jeszcze stan 5 | 5 | 5 | licznik | OK |  |
+| 13.1 | 0x352B = 5 cykli bez sygnalu pelnego -> alarm 150, silniki stop | [2600, 0, 0] | [2600, 0, 0] | pomiar | OK |  |
+| 13.1 | alarm 150 trzyma i blokuje az do potwierdzenia, potem silnik rusza od razu | [True, 0, False, 1] | [True, 0, False, 1] | pomiar | OK |  |
 | 13.1 | 70 % poza cisza -> nie rusza | 0 | 0 | pomiar | OK |  |
 | 13.1 | poczatek ciszy (22:00), 70 % < 80 % -> doladowanie | 1 | 1 | pomiar | OK |  |
 | 13.1 | zapas 40 %: silnik 1 pracuje 5 + 30 + 5 = 40 s | 400 | 399 | pomiar | OK |  |
@@ -337,12 +360,18 @@ Tik = 100 ms. Metoda „licznik”: tempo i próg sprawdzone osobno (licznik ust
 | 14 | zapis: alarm 123 po zaniku modulu [tiki] | – | 100 | zapis | zapis |  |
 | 1 | brak IO BIG -> alarm 110 po 29-32 s | 305 | 291 | pomiar | OK |  |
 | 1 | alarm 110 kasowany do 1 s po powrocie (sprawdzenie co 10 przebiegow) | 10 | 10 | pomiar | OK |  |
+| 14 | od startu 0x3500=0 0x3502=0 0x350B=2 CO1-4, bez modulow -> alarmy komunikacji | [100] | [100] | pomiar | OK | alarmy [100] |
+| 14 | od startu 0x3500=1 0x3502=0 0x350B=2 CO1-1, bez modulow -> alarmy komunikacji | [106] | [106] | pomiar | OK | alarmy [106] |
+| 14 | od startu 0x3500=0 0x3502=1 0x350B=2 CO1-4, bez modulow -> alarmy komunikacji | [119, 120] | [119, 120] | pomiar | OK | alarmy [119, 120] |
+| 14 | od startu 0x3500=0 0x3502=1 0x350B=1 CO1-4, bez modulow -> alarmy komunikacji | [118, 119, 120] | [118, 119, 120] | pomiar | OK | alarmy [118, 119, 120] |
 | 3 | proba bez plomienia trwa 6001 tikow | 6001 | 6000 | pomiar | OK |  |
 | 3 | miedzy probami: stan 7 ok. 40 s | 400 | 402 | pomiar | OK |  |
 | 3 | proba 2: dawka zasobnika 0x2256*10/2 | 75 | 74 | pomiar | OK |  |
 | 3 | proba 3: dawka zasobnika 0x2256*10/3 | 50 | 49 | pomiar | OK |  |
 | 3 | po 3 nieudanych: alarm 139 | True | True | licznik | OK |  |
 | 3 | alarm 139 -> stan 10 | 10 | 10 | licznik | OK | po probach stany [7, 7, 10], licznik BO+0x1d8 |
+| 8 | 0x22F9 = 1, palnik pracuje, powrot 30 < 0x216C - 10 C: zadana CO -1 C co 60 s | [-1, -1] | [-1, -1] | pomiar | OK |  |
+| 8 | powrot 55: obnizenie cofane +1 C co 60 s | 1 | 1 | pomiar | OK |  |
 | 13 | zapas 41 kg, prog 40: brak alarmu 50 | False | False | pomiar | OK |  |
 | 13 | zapas 40 kg: brak alarmu 50 (warunek <) | False | False | pomiar | OK |  |
 | 13 | zapas 39 kg: alarm 50 | True | True | pomiar | OK |  |
@@ -350,6 +379,10 @@ Tik = 100 ms. Metoda „licznik”: tempo i próg sprawdzone osobno (licznik ust
 | 13 | zapas 19 < 0x3604: alarm 51 | True | True | pomiar | OK |  |
 | 3 | alarm 51 -> palnik w stanie 10 | 10 | 10 | pomiar | OK |  |
 | 13 | po dosypaniu alarmy 50 i 51 skasowane | False | False | pomiar | OK |  |
+| 13 | 0x3606 = 1, czujnik rezerwy 0 -> 1: zapas 150 kg -> 200 | 200 | 200 | pomiar | OK |  |
+| 13 | 0x3606 = 0, czujnik rezerwy 0 -> 1: zapas 150 kg -> 150 | 150 | 150 | pomiar | OK |  |
+| 13 | 0x3606 = 2, czujnik rezerwy 0 -> 1: zapas 150 kg -> 150 | 150 | 150 | pomiar | OK |  |
+| 13 | 0x3606 = 1, czujnik 1 -> 0: zapas obciety do 0x3603 = 40 | 40 | 40 | pomiar | OK |  |
 | 3/ALARMY | alarm 6 gdy T podajnika > 0 + 70 C | 701 | 704 | pomiar | OK |  |
 | 3/ALARMY | alarm 6 kasowany < 0 + 68 C | 679 | 679 | pomiar | OK |  |
 | 12 | bez zadan: 0x2004 = 7 | 7 | 7 | pomiar | OK |  |
@@ -377,6 +410,10 @@ Tik = 100 ms. Metoda „licznik”: tempo i próg sprawdzone osobno (licznik ust
 | 2 | alarm 2 -> mode 0 | 0 | 0 | pomiar | OK |  |
 | 2.1 | alarm 2 -> pompa kotla i pompa CO1 ON | [1, 1] | [1, 1] | pomiar | OK |  |
 | 3 | stan palnika 2 s po alarmie 2 | – | 0 | zapis | zapis |  |
+| 6 | korekta 0x2273 = +10 dziala przy 0x362B = 0 i 1 | [10, 10] | [10, 10] | pomiar | OK |  |
+| 6 | 0x362B = 2 poza zakresem 0..1: wartosc nieprzyjeta (warunek >= 2 w 0x08063F3A nieosiagalny) | True | True | pomiar | OK |  |
+| 4 | program 2: moc zadana palnika = min(PID, max(suma mocy odbiornikow, 0x2270)); odbiornik 100 / 70 / 30 % -> 100 / 70 / 50 | [100, 70, 50] | [100, 70, 50] | pomiar | OK | PID [100, 100, 100, 100] |
+| 4 | program 3 (reczny): pulap = 0x2271, moc odbiornika 30 % nie ogranicza | 100 | 100 | pomiar | OK |  |
 | 14 | bateria pokojowego < 2000 mV: licznik 10800 maleje o 1/s | 60 | 60 | pomiar | OK |  |
 | 14 | licznik 0 -> alarm 251 nie wczesniej | False | False | pomiar | OK |  |
 | 14 | po 10800 s -> alarm 251 | True | True | licznik | OK |  |
@@ -462,6 +499,11 @@ Tik = 100 ms. Metoda „licznik”: tempo i próg sprawdzone osobno (licznik ust
 | 3 drewno | typ 2: start jak drewno, aktywny typ 1 | [2, 1] | [2, 1] | pomiar | OK |  |
 | 3 drewno | typ 2: brak spalania 30 min -> 0x299F = 0 | 0 | 0 | licznik | OK | stan 5, alarmy [140], [(110, 'st', 0, 1), (116, 'st', 1, 2), (439, 'st', 2, 5)] |
 | 3 drewno | typ 2: wypalenie w stanie 5 (2 h, detektor 0) -> 0x299F = 0 (pellet), bez alarmu 140 | [0, False] | [0, False] | licznik | OK | [(110, 'st', 0, 1), (116, 'st', 1, 2), (139, 'st', 2, 5), (919, 'st', 5, 10), (920, 'st', 10, 0), (921, 'st', 0, 7)] |
+| CAN | 0x1D7 w2 = czujnik rezerwy 0x3607: raw 100 -> 1, 4000 -> 0 | [1, 0] | [1, 0] | pomiar | OK |  |
+| CAN | 0x2D7 w0 = obroty dmuchawy 0x299C | 1234 | 1234 | pomiar | OK |  |
+| CAN | 0x1D7 w3 = cisnienie 0x3333 (inna wartosc raw -> inny odczyt) | True | True | pomiar | OK |  |
+| CAN | 0x1DB/0x2DB -> 0x373C (7 b), 0x373D/3746/3744/3745 (po 2 b), 0x3742/3743 (po 4 b), 0x373F (32 b), 0x3740 (24 b) | [85, 0, 1, 2, 3, 7, 10, 67305985, 460293] | [85, 0, 1, 2, 3, 7, 10, 67305985, 460293] | pomiar | OK |  |
+| CAN | 30 s ciszy modulu Wi-Fi: pola zerowane poza 0x3742/0x3743 | [0, 0, 0, 0, 0, 7, 10, 0, 0] | [0, 0, 0, 0, 0, 7, 10, 0, 0] | pomiar | OK |  |
 | 3 | T >= zadana, 0x3715 = 0: 5 -> 6 (stan 8 przejsciowy) | True | True | pomiar | OK |  |
 | 3 | stan 6: dmuchawa 0x300C = 50 % | 50 | 50 | pomiar | OK |  |
 | 3 | stan 6: podajnik palnika 0x370F = 60 s | 600 | 599 | pomiar | OK |  |

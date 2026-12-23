@@ -654,55 +654,55 @@ Nowe względem rundy 87: krzywa dmuchawy 0x2263–0x2265 (`0x08063E5C`), wentyla
 | PID | nazwa | uwaga |
 |---|---|---|
 | 0x0003 | Language | GUI / tekst |
-| 0x2124 | Total fuel counter[hg] | licznik (zapis/odczyt przez statystyki) [N] |
-| 0x2126 | CH schedule monday | harmonogram (tablica bajtów indeksowana dniem/godziną – adres liczony, tracker nie widzi) [N] |
-| 0x2127 | CH schedule monday | harmonogram (tablica bajtów indeksowana dniem/godziną – adres liczony, tracker nie widzi) [N] |
-| 0x2128 | CH schedule monday | harmonogram (tablica bajtów indeksowana dniem/godziną – adres liczony, tracker nie widzi) [N] |
-| 0x2129 | CH schedule monday | harmonogram (tablica bajtów indeksowana dniem/godziną – adres liczony, tracker nie widzi) [N] |
-| 0x212A | CH schedule tuesday | harmonogram (tablica bajtów indeksowana dniem/godziną – adres liczony, tracker nie widzi) [N] |
-| 0x212B | CH schedule tuesday | harmonogram (tablica bajtów indeksowana dniem/godziną – adres liczony, tracker nie widzi) [N] |
-| 0x212C | CH schedule tuesday | harmonogram (tablica bajtów indeksowana dniem/godziną – adres liczony, tracker nie widzi) [N] |
-| 0x212D | CH schedule tuesday | harmonogram (tablica bajtów indeksowana dniem/godziną – adres liczony, tracker nie widzi) [N] |
-| 0x212E | CH schedule wednesday | harmonogram (tablica bajtów indeksowana dniem/godziną – adres liczony, tracker nie widzi) [N] |
-| 0x212F | CH schedule wednesday | harmonogram (tablica bajtów indeksowana dniem/godziną – adres liczony, tracker nie widzi) [N] |
-| 0x2130 | CH schedule wednesday | harmonogram (tablica bajtów indeksowana dniem/godziną – adres liczony, tracker nie widzi) [N] |
-| 0x2131 | CH schedule wednesday | harmonogram (tablica bajtów indeksowana dniem/godziną – adres liczony, tracker nie widzi) [N] |
-| 0x2132 | CH schedule thursday | harmonogram (tablica bajtów indeksowana dniem/godziną – adres liczony, tracker nie widzi) [N] |
-| 0x2133 | CH schedule thursday | harmonogram (tablica bajtów indeksowana dniem/godziną – adres liczony, tracker nie widzi) [N] |
-| 0x2134 | CH schedule thursday | harmonogram (tablica bajtów indeksowana dniem/godziną – adres liczony, tracker nie widzi) [N] |
-| 0x2135 | CH schedule thursday | harmonogram (tablica bajtów indeksowana dniem/godziną – adres liczony, tracker nie widzi) [N] |
-| 0x2136 | CH schedule friday | harmonogram (tablica bajtów indeksowana dniem/godziną – adres liczony, tracker nie widzi) [N] |
-| 0x2137 | CH schedule friday | harmonogram (tablica bajtów indeksowana dniem/godziną – adres liczony, tracker nie widzi) [N] |
-| 0x2138 | CH schedule friday | harmonogram (tablica bajtów indeksowana dniem/godziną – adres liczony, tracker nie widzi) [N] |
-| 0x2139 | CH schedule friday | harmonogram (tablica bajtów indeksowana dniem/godziną – adres liczony, tracker nie widzi) [N] |
-| 0x213A | CH schedule saturday | harmonogram (tablica bajtów indeksowana dniem/godziną – adres liczony, tracker nie widzi) [N] |
-| 0x213B | CH schedule saturday | harmonogram (tablica bajtów indeksowana dniem/godziną – adres liczony, tracker nie widzi) [N] |
-| 0x213C | CH schedule saturday | harmonogram (tablica bajtów indeksowana dniem/godziną – adres liczony, tracker nie widzi) [N] |
-| 0x213D | CH schedule saturday | harmonogram (tablica bajtów indeksowana dniem/godziną – adres liczony, tracker nie widzi) [N] |
-| 0x213E | CH schedule sunday | harmonogram (tablica bajtów indeksowana dniem/godziną – adres liczony, tracker nie widzi) [N] |
-| 0x213F | CH schedule sunday | harmonogram (tablica bajtów indeksowana dniem/godziną – adres liczony, tracker nie widzi) [N] |
-| 0x2140 | CH schedule sunday | harmonogram (tablica bajtów indeksowana dniem/godziną – adres liczony, tracker nie widzi) [N] |
-| 0x2141 | CH schedule sunday | harmonogram (tablica bajtów indeksowana dniem/godziną – adres liczony, tracker nie widzi) [N] |
-| 0x2154 | Hot water 1 schedule monday | harmonogram (tablica bajtów indeksowana dniem/godziną – adres liczony, tracker nie widzi) [N] |
-| 0x2155 | Hot water 1 schedule tuesday | harmonogram (tablica bajtów indeksowana dniem/godziną – adres liczony, tracker nie widzi) [N] |
-| 0x2156 | Hot water 1 schedule wednesday | harmonogram (tablica bajtów indeksowana dniem/godziną – adres liczony, tracker nie widzi) [N] |
-| 0x2157 | Hot water 1 schedule thursday | harmonogram (tablica bajtów indeksowana dniem/godziną – adres liczony, tracker nie widzi) [N] |
-| 0x2158 | Hot water 1 schedule friday | harmonogram (tablica bajtów indeksowana dniem/godziną – adres liczony, tracker nie widzi) [N] |
-| 0x2159 | Hot water 1 schedule saturday | harmonogram (tablica bajtów indeksowana dniem/godziną – adres liczony, tracker nie widzi) [N] |
-| 0x215A | Airflow speed for 30% of power [m/s] | przepływomierz powietrza – brak w FW2213 [N] |
-| 0x215B | Airflow speed for 100% of power [m/s] | przepływomierz powietrza – brak w FW2213 [N] |
-| 0x2160 | Hot water 1 schedule sunday | harmonogram (tablica bajtów indeksowana dniem/godziną – adres liczony, tracker nie widzi) [N] |
+| 0x2124 | Total fuel counter[hg] | licznik (zapis/odczyt przez statystyki) [W kod: zapis `0x08064142`] |
+| 0x2126 | CH schedule monday | harmonogram czytany przez `0x08069714` (adres liczony z dnia, tracker go nie widzi) [W emulacja r.98] |
+| 0x2127 | CH schedule monday | harmonogram czytany przez `0x08069714` (adres liczony z dnia, tracker go nie widzi) [W emulacja r.98] |
+| 0x2128 | CH schedule monday | harmonogram czytany przez `0x08069714` (adres liczony z dnia, tracker go nie widzi) [W emulacja r.98] |
+| 0x2129 | CH schedule monday | harmonogram czytany przez `0x08069714` (adres liczony z dnia, tracker go nie widzi) [W emulacja r.98] |
+| 0x212A | CH schedule tuesday | harmonogram czytany przez `0x08069714` (adres liczony z dnia, tracker go nie widzi) [W emulacja r.98] |
+| 0x212B | CH schedule tuesday | harmonogram czytany przez `0x08069714` (adres liczony z dnia, tracker go nie widzi) [W emulacja r.98] |
+| 0x212C | CH schedule tuesday | harmonogram czytany przez `0x08069714` (adres liczony z dnia, tracker go nie widzi) [W emulacja r.98] |
+| 0x212D | CH schedule tuesday | harmonogram czytany przez `0x08069714` (adres liczony z dnia, tracker go nie widzi) [W emulacja r.98] |
+| 0x212E | CH schedule wednesday | harmonogram czytany przez `0x08069714` (adres liczony z dnia, tracker go nie widzi) [W emulacja r.98] |
+| 0x212F | CH schedule wednesday | harmonogram czytany przez `0x08069714` (adres liczony z dnia, tracker go nie widzi) [W emulacja r.98] |
+| 0x2130 | CH schedule wednesday | harmonogram czytany przez `0x08069714` (adres liczony z dnia, tracker go nie widzi) [W emulacja r.98] |
+| 0x2131 | CH schedule wednesday | harmonogram czytany przez `0x08069714` (adres liczony z dnia, tracker go nie widzi) [W emulacja r.98] |
+| 0x2132 | CH schedule thursday | harmonogram czytany przez `0x08069714` (adres liczony z dnia, tracker go nie widzi) [W emulacja r.98] |
+| 0x2133 | CH schedule thursday | harmonogram czytany przez `0x08069714` (adres liczony z dnia, tracker go nie widzi) [W emulacja r.98] |
+| 0x2134 | CH schedule thursday | harmonogram czytany przez `0x08069714` (adres liczony z dnia, tracker go nie widzi) [W emulacja r.98] |
+| 0x2135 | CH schedule thursday | harmonogram czytany przez `0x08069714` (adres liczony z dnia, tracker go nie widzi) [W emulacja r.98] |
+| 0x2136 | CH schedule friday | harmonogram czytany przez `0x08069714` (adres liczony z dnia, tracker go nie widzi) [W emulacja r.98] |
+| 0x2137 | CH schedule friday | harmonogram czytany przez `0x08069714` (adres liczony z dnia, tracker go nie widzi) [W emulacja r.98] |
+| 0x2138 | CH schedule friday | harmonogram czytany przez `0x08069714` (adres liczony z dnia, tracker go nie widzi) [W emulacja r.98] |
+| 0x2139 | CH schedule friday | harmonogram czytany przez `0x08069714` (adres liczony z dnia, tracker go nie widzi) [W emulacja r.98] |
+| 0x213A | CH schedule saturday | harmonogram czytany przez `0x08069714` (adres liczony z dnia, tracker go nie widzi) [W emulacja r.98] |
+| 0x213B | CH schedule saturday | harmonogram czytany przez `0x08069714` (adres liczony z dnia, tracker go nie widzi) [W emulacja r.98] |
+| 0x213C | CH schedule saturday | harmonogram czytany przez `0x08069714` (adres liczony z dnia, tracker go nie widzi) [W emulacja r.98] |
+| 0x213D | CH schedule saturday | harmonogram czytany przez `0x08069714` (adres liczony z dnia, tracker go nie widzi) [W emulacja r.98] |
+| 0x213E | CH schedule sunday | harmonogram czytany przez `0x08069714` (adres liczony z dnia, tracker go nie widzi) [W emulacja r.98] |
+| 0x213F | CH schedule sunday | harmonogram czytany przez `0x08069714` (adres liczony z dnia, tracker go nie widzi) [W emulacja r.98] |
+| 0x2140 | CH schedule sunday | harmonogram czytany przez `0x08069714` (adres liczony z dnia, tracker go nie widzi) [W emulacja r.98] |
+| 0x2141 | CH schedule sunday | harmonogram czytany przez `0x08069714` (adres liczony z dnia, tracker go nie widzi) [W emulacja r.98] |
+| 0x2154 | Hot water 1 schedule monday | harmonogram czytany przez `0x08069714` (adres liczony z dnia, tracker go nie widzi) [W emulacja r.98] |
+| 0x2155 | Hot water 1 schedule tuesday | harmonogram czytany przez `0x08069714` (adres liczony z dnia, tracker go nie widzi) [W emulacja r.98] |
+| 0x2156 | Hot water 1 schedule wednesday | harmonogram czytany przez `0x08069714` (adres liczony z dnia, tracker go nie widzi) [W emulacja r.98] |
+| 0x2157 | Hot water 1 schedule thursday | harmonogram czytany przez `0x08069714` (adres liczony z dnia, tracker go nie widzi) [W emulacja r.98] |
+| 0x2158 | Hot water 1 schedule friday | harmonogram czytany przez `0x08069714` (adres liczony z dnia, tracker go nie widzi) [W emulacja r.98] |
+| 0x2159 | Hot water 1 schedule saturday | harmonogram czytany przez `0x08069714` (adres liczony z dnia, tracker go nie widzi) [W emulacja r.98] |
+| 0x215A | Airflow speed for 30% of power [m/s] | przepływomierz powietrza – brak w FW2213 [Ś: bez odczytu w logice, ani w hookach, ani w analizie statycznej] |
+| 0x215B | Airflow speed for 100% of power [m/s] | przepływomierz powietrza – brak w FW2213 [Ś: bez odczytu w logice, ani w hookach, ani w analizie statycznej] |
+| 0x2160 | Hot water 1 schedule sunday | harmonogram czytany przez `0x08069714` (adres liczony z dnia, tracker go nie widzi) [W emulacja r.98] |
 | 0x2161 | Weather forecast 0 | pisze moduł internetowy; tylko wyświetlanie [Ś] |
 | 0x2162 | Weather forecast 1 | pisze moduł internetowy; tylko wyświetlanie [Ś] |
 | 0x2163 | Weather forecast 2 | pisze moduł internetowy; tylko wyświetlanie [Ś] |
-| 0x2209 | Boiler schedule monday | harmonogram (tablica bajtów indeksowana dniem/godziną – adres liczony, tracker nie widzi) [N] |
-| 0x220A | Boiler schedule tuesday | harmonogram (tablica bajtów indeksowana dniem/godziną – adres liczony, tracker nie widzi) [N] |
-| 0x220B | Boiler schedule wednesday | harmonogram (tablica bajtów indeksowana dniem/godziną – adres liczony, tracker nie widzi) [N] |
-| 0x220C | Boiler schedule thursday | harmonogram (tablica bajtów indeksowana dniem/godziną – adres liczony, tracker nie widzi) [N] |
-| 0x220D | Boiler schedule friday | harmonogram (tablica bajtów indeksowana dniem/godziną – adres liczony, tracker nie widzi) [N] |
-| 0x220E | Boiler schedule saturday | harmonogram (tablica bajtów indeksowana dniem/godziną – adres liczony, tracker nie widzi) [N] |
-| 0x220F | Boiler schedule sunday | harmonogram (tablica bajtów indeksowana dniem/godziną – adres liczony, tracker nie widzi) [N] |
-| 0x2294 | User fuel counter[kg] | licznik (zapis/odczyt przez statystyki) [N] |
+| 0x2209 | Boiler schedule monday | harmonogram czytany przez `0x08069714` (adres liczony z dnia, tracker go nie widzi) [W emulacja r.98] |
+| 0x220A | Boiler schedule tuesday | harmonogram czytany przez `0x08069714` (adres liczony z dnia, tracker go nie widzi) [W emulacja r.98] |
+| 0x220B | Boiler schedule wednesday | harmonogram czytany przez `0x08069714` (adres liczony z dnia, tracker go nie widzi) [W emulacja r.98] |
+| 0x220C | Boiler schedule thursday | harmonogram czytany przez `0x08069714` (adres liczony z dnia, tracker go nie widzi) [W emulacja r.98] |
+| 0x220D | Boiler schedule friday | harmonogram czytany przez `0x08069714` (adres liczony z dnia, tracker go nie widzi) [W emulacja r.98] |
+| 0x220E | Boiler schedule saturday | harmonogram czytany przez `0x08069714` (adres liczony z dnia, tracker go nie widzi) [W emulacja r.98] |
+| 0x220F | Boiler schedule sunday | harmonogram czytany przez `0x08069714` (adres liczony z dnia, tracker go nie widzi) [W emulacja r.98] |
+| 0x2294 | User fuel counter[kg] | licznik (zapis/odczyt przez statystyki) [Ś: bez odczytu w logice, ani w hookach, ani w analizie statycznej] |
 | 0x2321 | CH circuit name part1 | GUI / tekst |
 | 0x2322 | CH circuit name part1 | GUI / tekst |
 | 0x2323 | CH circuit name part1 | GUI / tekst |
@@ -719,21 +719,21 @@ Nowe względem rundy 87: krzywa dmuchawy 0x2263–0x2265 (`0x08063E5C`), wentyla
 | 0x3009 | Sec. air modulation MAX [%] | powietrze wtórne – brak wyjścia w FW2213 [Ś] |
 | 0x3010 | Grate move interval in modulation [kg] | martwy w FW2213 (runda 87, potwierdzone v2) [Ś] |
 | 0x3012 | Grate move interval in modulation [min] | martwy w FW2213 (runda 87, potwierdzone v2) [Ś] |
-| 0x3600 | Tank capacity [kg] | informacyjny / statystyka / GUI [N] |
-| 0x3701 | Min EGT required [C] | EGT (temperatura spalin): brak czujnika w konfiguracji/logika w module [N] |
-| 0x3702 | Nominal exhaust gas temp. [C] | EGT (temperatura spalin): brak czujnika w konfiguracji/logika w module [N] |
-| 0x3703 | Max exhaust gas temp. [C] | EGT (temperatura spalin): brak czujnika w konfiguracji/logika w module [N] |
+| 0x3600 | Tank capacity [kg] | czytany przy `0x3606` = 1: czujnik rezerwy ustawia zapas = pojemność [W emulacja r.99] |
+| 0x3701 | Min EGT required [C] | EGT (temperatura spalin): brak czujnika w konfiguracji/logika w module [Ś: bez odczytu w logice, ani w hookach, ani w analizie statycznej] |
+| 0x3702 | Nominal exhaust gas temp. [C] | EGT (temperatura spalin): brak czujnika w konfiguracji/logika w module [Ś: bez odczytu w logice, ani w hookach, ani w analizie statycznej] |
+| 0x3703 | Max exhaust gas temp. [C] | EGT (temperatura spalin): brak czujnika w konfiguracji/logika w module [Ś: bez odczytu w logice, ani w hookach, ani w analizie statycznej] |
 | 0x3705 | Blower power in hold/pause [%] | martwy w FW2213 (runda 87, potwierdzone v2) [Ś] |
-| 0x3707 | EGT sensor type | EGT (temperatura spalin): brak czujnika w konfiguracji/logika w module [N] |
-| 0x3709 | Nominal power [kW] | informacyjny / statystyka / GUI [N] |
+| 0x3707 | EGT sensor type | EGT (temperatura spalin): brak czujnika w konfiguracji/logika w module [Ś: bez odczytu w logice, ani w hookach, ani w analizie statycznej] |
+| 0x3709 | Nominal power [kW] | informacyjny / statystyka / GUI [Ś: bez odczytu w logice, ani w hookach, ani w analizie statycznej] |
 | 0x370A | Boiler image selector | GUI / tekst |
 | 0x370E | Pellet predose [g] | martwy w FW2213 (runda 87, potwierdzone v2) [Ś] |
 | 0x3713 |  |  |
 | 0x3714 |  |  |
-| 0x371B | Min airflow (blower 100%) [dm/s] | przepływomierz powietrza – brak w FW2213 [N] |
-| 0x3723 | Settings recovered count | informacyjny / statystyka / GUI [N] |
-| 0x3727 | Burner feeder absolut work time [s] | informacyjny / statystyka / GUI [N] |
-| 0x372F | Is automatic time synchronization | informacyjny / statystyka / GUI [N] |
+| 0x371B | Min airflow (blower 100%) [dm/s] | przepływomierz powietrza – brak w FW2213 [Ś: bez odczytu w logice, ani w hookach, ani w analizie statycznej] |
+| 0x3723 | Settings recovered count | informacyjny / statystyka / GUI [Ś: bez odczytu w logice, ani w hookach, ani w analizie statycznej] |
+| 0x3727 | Burner feeder absolut work time [s] | informacyjny / statystyka / GUI [Ś: bez odczytu w logice, ani w hookach, ani w analizie statycznej] |
+| 0x372F | Is automatic time synchronization | informacyjny / statystyka / GUI [Ś: bez odczytu w logice, ani w hookach, ani w analizie statycznej] |
 | 0x3730 | SSID part 1 | Wi-Fi: czyta moduł internetowy przez SDO, nie logika panelu [Ś] |
 | 0x3731 | SSID part 2 | Wi-Fi: czyta moduł internetowy przez SDO, nie logika panelu [Ś] |
 | 0x3732 | SSID part 3 | Wi-Fi: czyta moduł internetowy przez SDO, nie logika panelu [Ś] |

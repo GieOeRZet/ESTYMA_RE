@@ -39,7 +39,7 @@ Schemat: moduł → panel „TPDO” `0x180/0x280/0x380/0x480 + node`, panel →
 | Moduł lambda (`0x8073E10`) | 0x50 | 0x1D0, 0x2D0 | tlen %: u16/10 |
 | Airflowmeter 1/2 (`0x8073F30`) | 0x54, 0x55 | 0x1D4/0x2D4, 0x1D5/0x2D5 | przepływ powietrza spalania: w3 → 0x371A / 0x371E; 0x54 w0 → wersja SW — §3d [W] |
 | CAN IO BIG (`0x801E2D2`) | 0x56 (+0x57) | 0x1D6/0x2D6/0x3D6/0x4D6, 0x1D7/0x2D7 | **0x1D6 B0 bit 0 = wejście STB: 1 → alarm 5** [W emulacja r.98]; czy 1 to styk rozwarty, czy zwarty: [N], próba E2 |
-| **Moduł Wi-Fi VIDE NET WIFI** (`0x8074008`) | 0x5B | 0x1DB, 0x2DB | stan modułu → `0x373C..0x3746`: pola 7/2-bitowe, 4-bitowe, liczba 32-bit i 24-bit (adres sieciowy? [N]). Wcześniej błędnie „Radio gateway” (runda 94) |
+| **Moduł Wi-Fi VIDE NET WIFI** (`0x8074008`) | 0x5B | 0x1DB, 0x2DB | stan modułu → `0x373C..0x3746`: 0x1DB: B0 (7 bitów) → 0x373C, B1 po 2 bity → 0x373D, 0x3746, 0x3744, 0x3745; 0x2DB: B0 po 4 bity → 0x3742, 0x3743, B1–4 → 0x373F, B5–7 → 0x3740; po 30 s ciszy zerowane poza 0x3742/0x3743 [W emulacja r.99]. Logika kotła ich nie czyta, nazw brak: znaczenie zna tylko moduł. Wcześniej błędnie „Radio gateway” (runda 94) |
 | Radio gateway (`0x8073FBA`, `0x801F0D0`) | 8 | 0x188, 0x288 | wersja programu bramki → `0x366A`/`0x366B`; 0x288 = bajt stanu czujnika radiowego o węźle z bajtu 1 |
 | VIDE ROOM 1–4 (`0x801FEB4`) | 0x64–0x67 | 0x1E4..0x1E7 | 6 B: stan pokoju |
 | SLAVE 1–3 (`0x807369E`) | 0x6F, 0x70, 0x71 | 0x1EF, 0x1F0, 0x1F1 | w0 = surowy NTC → 0x200A/0x200B/0x200C, tylko zapasowo; główne źródło to SDO 0x585–0x587 — §4 [W emulacja r.98] |
@@ -52,7 +52,7 @@ Kompletność: jedyna funkcja nadawcza `0x0807E59C` jest wskazana w jednej tabli
 
 **Bramka nadawania** (`0x0807E5E2`, obiekt `0x2002466C`):
 - po włączeniu panel milczy ok. 3 s (33 tiki), potem nadaje;
-- gdy usłyszy **jakąkolwiek ramkę o ID 0x240–0x257** (czyli rozkazy innego panelu), przestaje nadawać wszystko poza ID `0x604` i wraca po **10 s** od ostatniej takiej ramki. Wynika z tego, że zamiennik i oryginalny panel nie mogą sterować jednocześnie: panel ustąpi. Bramkę odczytano z flag i kodu, bo emulator przechwytuje nadawanie przed nią; do potwierdzenia na sprzęcie (PLAN_TESTOW E1).
+- gdy usłyszy **jakąkolwiek ramkę o ID 0x240–0x257** (czyli rozkazy innego panelu), przestaje nadawać wszystko poza ID `0x604` i wraca po **10 s** od ostatniej takiej ramki. Wynika z tego, że zamiennik i oryginalny panel nie mogą sterować jednocześnie: panel ustąpi. Potwierdzone wykonaniem prawdziwego kodu `CanSend` w emulatorze: po ramce 0x240 przez 9 s nic nie trafia do kolejki, nadawanie wraca po 10 s [W emulacja r.99]; próba na magistrali: E1.
 
 **Tryb nadawania:** ramki wyjść idą okresowo, a przy zmianie zawartości natychmiast (w następnym tiku 100 ms); zmiana zeruje licznik okresu. Zestaw ID nie zależy od konfiguracji ani od obecności modułów: panel nadaje także do modułów, których nie ma.
 
@@ -95,8 +95,9 @@ NMT ani SYNC panel nie wysyła (§6a-bis). Ramek konfiguracyjnych przy pojawieni
 Pierwszy pomiar (`docs/tx_profile.md`, `docs/tx_profile2.md`) zastąpiony pełną tabelą w §4. Sprostowanie: podrzędne odpytywane są co 1,0 s, nie co 0,8 s.
 
 ## 6. Do zrobienia (otwarte)
+- ~~Układ dla innych modułów (`0x3500`, `0x3502`, `0x350B`)~~ – zamknięte: `WARIANTY_MODULOW.md` (runda 99).
 - ~~Okresowe TX panelu~~ – zamknięte, §4 (runda 98).
-- Pełne mapowanie bajtów TPDO → parametry rejestru (wejścia/wyjścia, tabele konfiguracji kanałów).
+- ~~Pełne mapowanie bajtów TPDO → parametry~~ – zamknięte: §3e, §9b, `WARIANTY_MODULOW.md`.
 - Weryfikacja na prawdziwej magistrali (sniffer) — **wszystko wyżej pochodzi z emulacji i kodu, nie z pomiaru na sprzęcie**.
 
 ## 6a. Rozstrzygnięcie: logika sterowania jest w panelu, CAN IO BIG to "dumb I/O" [Ś]
@@ -277,14 +278,17 @@ flow` (0x371A/14106); `0x55`→ w3 = `Airflowmeter 2 flow` (0x371E/14110). Potwi
 wpis "Przepływomierze" z §3 – to mierniki przepływu **powietrza spalania** (nie przepływu solaru,
 który najwyraźniej idzie inną ścieżką, niezlokalizowaną w tej rundzie).
 
-## 3e. Węzeł 0x57 (drugi TPDO CAN IO BIG?) – efekty złożone, niejednoznaczne [N]
+## 3e. Węzeł 0x57 = druga połowa CAN IO BIG [W emulacja r.99]
+| Ramka | Pole | Znaczenie |
+|---|---|---|
+| 0x1D7 | w2 | czujnik rezerwy paliwa `0x3607`: raw 100 → 1, 4000 → 0 (zmiana przyjęta po ok. 15 s) |
+| 0x1D7 | w3 | ciśnienie `0x3333` |
+| 0x1D7 | w0, w1 | w0 kanał bez odbiorcy, w1 nieczytane |
+| 0x2D7 | w0 | obroty dmuchawy `0x299C` |
+| 0x2D7 | B2 bit 1 | blokada zewnętrzna: 1 → `0x2006` = 0 |
+| 0x2D7 | reszta | bez odbiorcy lub nieczytana |
 
-Sweep TPDO2-4 węzła 0x57 powoduje szerokie efekty uboczne (zmiana stanu palnika 0x2007 10→0,
-zera w parametrach statystyk 0x2250/0x2280, zmiany w blokach 0x4007+/0x4011+ nieoznaczonych w
-CSV) niezależnie od testowanego słowa — wygląda to na zbiorczy efekt "obecności/timeoutu modułu"
-a nie czyste mapowanie danych na pojedynczy parametr. Zgodne z §3 (CAN IO BIG 0x56+0x57 razem),
-ale dokładna semantyka 0x57 pozostaje niejednoznaczna – wymaga ostrożniejszej izolacji (osobno
-heartbeat vs TPDO, dłuższe okno ustabilizowania) niż prosty sweep słów; odłożone, niski priorytet.
+0x3D7 i 0x4D7 panel ignoruje (`0x0801E2D2`). Wcześniejsze „złożone efekty” brały się z zaniku modułu w trakcie próby. `0x3606` „IN17” = 1: czujnik steruje stanem paliwa (1 → zapas = `0x3600`, powrót na 0 → obcięcie do `0x3603`); 0 i 2 bez wpływu.
 
 ## 5d. Ramka `0x201` = moc dmuchawy dla węzła 1 (RPDO) [W]
 
@@ -314,6 +318,8 @@ Dodatkowo nie monitorowały ramki `0x201`. Negatywy z §7/§7a i z `ANALIZA_FUNK
 **artefaktem metody, nie cechą firmware** — powtórka z wartością 2: `tools/outtest_force_on.py`.
 
 ## 7c. MAPA WYJŚĆ FIZYCZNYCH → bity RPDO (test = 2, wymuszone ZAŁ) [W, emulacja]
+Mapa dotyczy układu fabrycznego (`0x3500`/`0x3502`/`0x350B` = 0/0/2). Przy innych wartościach pompy, mieszacze i czujniki przechodzą na inne moduły: `WARIANTY_MODULOW.md`.
+
 
 `tools/outtest_force_on.py`, surowe: `docs/outtest_force_on_raw.json`. Porównanie wszystkich ID TX
 w stanie ustalonym z przebiegiem bazowym. Bazowe `0x256` (CAN IO BIG, węzeł 0x56) = `22 08 20`.
