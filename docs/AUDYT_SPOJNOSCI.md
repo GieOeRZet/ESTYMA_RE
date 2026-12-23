@@ -130,9 +130,10 @@ Narzędzie `tools/verify_dyn3.py`, wyniki w tym samym `docs/WERYFIKACJA_EMULACJA
 | czujnik pełnego magazynu = 0x1FF w0 ≠ 0 (runda 86) | 0x2FF w1 < 2000; rezerwa = 0x2FF w2 |
 | czujnik radiowy: w1/w2 = bateria, w3 = wersja | pola nie leżą na granicach słów: B1–2 temperatura, B3–4 bateria, B6 wersja |
 | podrzędne odpytywane co 0,8 s | co 1,0 s |
+| czyszczenie wymiennika: flaga i godziny ciszy | dodatkowo kocioł musi mieć grzać (mode 3) |
 | 0x1EF w0 = temperatura podrzędnego | surowy odczyt NTC, tylko zapasowo; głównie odpowiedź SDO 0x585 |
 | alarmy 100–107: licznik > 50 | brak ramek przez 30 s; 115 i 123 przez 10 s |
 
-Uzupełnione braki: pełna tabela nadawania (PROTOKOL_CAN §4), bramka nadawania (panel ustępuje innemu), wejście STB, rozkaz 0x3004 po stronie podrzędnego, warunki włączenia alarmów 160/161 (domyślnie wyłączone). Harmonogramy CO, CWU i kotła, czyszczenie wymiennika oraz cykl magazynu zgodne z opisem.
+Uzupełnione braki: pełna tabela nadawania (PROTOKOL_CAN §4), bramka nadawania (panel ustępuje innemu), wejście STB, rozkaz 0x3004 po stronie podrzędnego, warunki włączenia alarmów 160/161 (domyślnie wyłączone). Harmonogramy CO, CWU i kotła, czasy czyszczenia wymiennika oraz cykl magazynu zgodne z opisem.
 
-Zastrzeżenia: zegar RTC podstawiany; czujniki radiowe przepięte w RAM (wybór następuje przy starcie panelu); czasy 3 h i sumy kilogramów metodą „licznik”; bramka nadawania odczytana z flag, nie z faktycznego braku ramek; alarm 250 tylko z kodu.
+Zastrzeżenia: zegar RTC podstawiany; czujniki radiowe przepięte w RAM (wybór następuje przy starcie panelu); czasy 3 h i sumy kilogramów metodą „licznik”; bramka nadawania odczytana z flag, nie z faktycznego braku ramek; alarm 250 i reakcja na alarm 1 tylko z kodu; oczekiwane w testach ramek i histerezy 0x26F pochodzą z kodu lub pierwszego pomiaru, więc te wiersze są kontrolą powtarzalności, nie niezależnym potwierdzeniem.

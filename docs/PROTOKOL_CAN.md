@@ -38,21 +38,21 @@ Schemat: moduł → panel „TPDO” `0x180/0x280/0x380/0x480 + node`, panel →
 | Czujniki radiowe temp. (`0x801F0D0`) | 0x48 (zewn.), 0x49–0x4C (pokój CH1–4) | 0x1C8..0x1CC | **B1–2 = temperatura 0,1 °C (ważna, gdy B7 = 0), B3–4 = bateria [mV], B5 = siła sygnału (s8) [Ś], B6 = wersja (młodsze/starsze 4 bity)** [W emulacja r.98]. **Poprawione** (dawniej błędnie „CAN IO MINI”) — patrz §3c [W] |
 | Moduł lambda (`0x8073E10`) | 0x50 | 0x1D0, 0x2D0 | tlen %: u16/10 |
 | Airflowmeter 1/2 (`0x8073F30`) | 0x54, 0x55 | 0x1D4/0x2D4, 0x1D5/0x2D5 | przepływ powietrza spalania: w3 → 0x371A / 0x371E; 0x54 w0 → wersja SW — §3d [W] |
-| CAN IO BIG (`0x801E2D2`) | 0x56 (+0x57) | 0x1D6/0x2D6/0x3D6/0x4D6, 0x1D7/0x2D7 | **0x1D6 B0 bit 0 = wejście STB (1 = rozwarty, alarm 5)** [W emulacja r.98] |
+| CAN IO BIG (`0x801E2D2`) | 0x56 (+0x57) | 0x1D6/0x2D6/0x3D6/0x4D6, 0x1D7/0x2D7 | **0x1D6 B0 bit 0 = wejście STB: 1 → alarm 5** [W emulacja r.98]; czy 1 to styk rozwarty, czy zwarty: [N], próba E2 |
 | **Moduł Wi-Fi VIDE NET WIFI** (`0x8074008`) | 0x5B | 0x1DB, 0x2DB | stan modułu → `0x373C..0x3746`: pola 7/2-bitowe, 4-bitowe, liczba 32-bit i 24-bit (adres sieciowy? [N]). Wcześniej błędnie „Radio gateway” (runda 94) |
 | Radio gateway (`0x8073FBA`, `0x801F0D0`) | 8 | 0x188, 0x288 | wersja programu bramki → `0x366A`/`0x366B`; 0x288 = bajt stanu czujnika radiowego o węźle z bajtu 1 |
 | VIDE ROOM 1–4 (`0x801FEB4`) | 0x64–0x67 | 0x1E4..0x1E7 | 6 B: stan pokoju |
-| SLAVE 1–3 (`0x807369E`) | 0x6F, 0x70, 0x71 | 0x1EF, 0x1F0, 0x1F1 | w0 → Remote boiler 1/2/3 temp (0x200A/0x200B/0x200C) — §3a [W] |
+| SLAVE 1–3 (`0x807369E`) | 0x6F, 0x70, 0x71 | 0x1EF, 0x1F0, 0x1F1 | w0 = surowy NTC → 0x200A/0x200B/0x200C, tylko zapasowo; główne źródło to SDO 0x585–0x587 — §4 [W emulacja r.98] |
 | Handler `0x801DFC6` (dawniej „CAN GATEWAY”) | 0x78, 0x7A–0x7F | 0x1F8, 0x1FA–0x1FF, 0x2F8, 0x2FA–0x2FF | 0x78 = **CAN IO Mini 0** (w0 → Inside temp 0x3640, w3 → wersja); 0x7F TPDO2 w1 → **External fuel storage level sens.** 0x3524; 0x7A–0x7E brak reakcji — §3c [W/N] |
 | Heartbeat / obecność | 1..0x7F | 0x701..0x77F (data ignorowane) i 0x581..0x5FF | ustawia flagę „węzeł żyje” w tablicy @0x2001121C [W] |
 | Obecność panelu głównego | 0x40–0x57 | 0x240..0x257 | ustawia flagę @0x20024675 [W] |
 
 ## 4. Ramki wysyłane przez panel – pełna lista (runda 98) [W emulacja]
-Kompletność: jedyna funkcja nadawcza `0x0807E59C` jest wskazana w jednej tablicy metod (obiekt `0x20008D60`); wszystkie obiekty trzymające do niej wskaźnik w RAM zostały wyliczone i odpowiadają wierszom poniżej. Pomiar: `tools/verify_dyn3.py` (testy `ramki_*`, `ramka_zmiana_*`, `bramka_nadawania`, `slave_ramki`).
+Kompletność: jedyna funkcja nadawcza `0x0807E59C` jest wskazana w jednej tablicy metod (obiekt `0x20008D60`); a kolejka nadawcza `0x200244EC` ma w kodzie tylko tego jednego nadawcę. Wszystkie obiekty trzymające wskaźnik do nadajnika wyliczono z RAM: odpowiadają wierszom poniżej, a trzy tylko go trzymają i nie nadają: moduł Wi-Fi (`0x08073FD0`), kaskada (`0x080204A4`, rozkazy idą przez obiekty podrzędnych) i drugie pole skanera (+0x2B4). Pomiar: `tools/verify_dyn3.py` (testy `ramki_*`, `ramka_zmiana_*`, `bramka_nadawania`, `slave_ramki`).
 
 **Bramka nadawania** (`0x0807E5E2`, obiekt `0x2002466C`):
 - po włączeniu panel milczy ok. 3 s (33 tiki), potem nadaje;
-- gdy usłyszy **jakąkolwiek ramkę o ID 0x240–0x257** (czyli rozkazy innego panelu), przestaje nadawać wszystko poza ID `0x604` i wraca po **10 s** od ostatniej takiej ramki. Wynika z tego, że zamiennik i oryginalny panel nie mogą sterować jednocześnie: panel ustąpi. Bramkę odczytano z flag i kodu, bo emulator przechwytuje nadawanie przed nią; do potwierdzenia na sprzęcie (PLAN_TESTOW C11).
+- gdy usłyszy **jakąkolwiek ramkę o ID 0x240–0x257** (czyli rozkazy innego panelu), przestaje nadawać wszystko poza ID `0x604` i wraca po **10 s** od ostatniej takiej ramki. Wynika z tego, że zamiennik i oryginalny panel nie mogą sterować jednocześnie: panel ustąpi. Bramkę odczytano z flag i kodu, bo emulator przechwytuje nadawanie przed nią; do potwierdzenia na sprzęcie (PLAN_TESTOW E1).
 
 **Tryb nadawania:** ramki wyjść idą okresowo, a przy zmianie zawartości natychmiast (w następnym tiku 100 ms); zmiana zeruje licznik okresu. Zestaw ID nie zależy od konfiguracji ani od obecności modułów: panel nadaje także do modułów, których nie ma.
 
@@ -62,7 +62,7 @@ Kompletność: jedyna funkcja nadawcza `0x0807E59C` jest wskazana w jednej tabli
 | 0x340–0x347 | CAN IO 0–7, RPDO2 | 8 | 5,1 s | tak | §7c (0x340 B2 0x01 pompa CO3) |
 | 0x440–0x447 | CAN IO 0–7, RPDO3 | 8 | 5,2 s | tak | §7c; **0x445 B6 = 0x01 stale od 3. sekundy** (drugi bit kanału pompy solarnej, znaczenie [N]) |
 | 0x540–0x547 | CAN IO 0–7, RPDO4 | 8 | 5,3 s | tak | zera; wyjątek **0x546 B0–1 = `21 42` stale** (typy wejść modułu 6: B0 0x20/0x21, B1 0x42; `0x0801EA64`) |
-| 0x256 | CAN IO BIG, RPDO1 | 4 | 5,0 s | tak | B0, B1 wyjścia (§7c); **B2 0x20 = 1 stale od 3. sekundy** (drugi bit kanału pompy kotła, ustawia `0x08068A68`; znaczenie [N], zamiennik ma go wysyłać) |
+| 0x256 | CAN IO BIG, RPDO1 | 4 | 5,0 s | tak | B0, B1 wyjścia (§7c); **B2 0x20 = 1 stale od 3. sekundy** (drugi bit kanału pompy kotła, ustawia `0x08068A68`; znaczenie [N], zamiennik ma go wysyłać; bezwarunkowo, także przy STB, przegrzaniu, wyłączonym kotle i teście pompy) |
 | 0x356 | CAN IO BIG, RPDO2 | 8 | 5,1 s | tak | B0–1 triak dmuchawy, B2 0x01 podajnik palnika |
 | 0x456 | CAN IO BIG, RPDO3 | 8 | 5,2 s | tak | B0 0x01 podajnik zasobnika, B2–3 wentylator spalin |
 | 0x556 | CAN IO BIG, RPDO4 | 8 | 5,3 s | tak | B0–1 PWM dmuchawy %·1024/100 |
@@ -80,7 +80,7 @@ Kompletność: jedyna funkcja nadawcza `0x0807E59C` jest wskazana w jednej tabli
 
 NMT ani SYNC panel nie wysyła (§6a-bis). Ramek konfiguracyjnych przy pojawieniu się modułu nie ma.
 
-**Panel jako kocioł podrzędny** [W emulacja r.98]: węzeł i ramki się nie zmieniają (dalej węzeł 4). Rozkaz to zapis `0x3004`: wartość ≥ 8 = zadana w °C (obcinana do 60–80), działa 30 s od ostatniego zapisu; **zapis 7 nie zatrzymuje od razu**, kocioł staje dopiero po tych 30 s. Zadana trafia do kotła jak zwykły odbiornik, więc działa tylko w programach 2 i 0 (nie w ręcznym). Jak adresy 5–7 podrzędnych mają się do stałego węzła 4: [N], do sprawdzenia przy realnej kaskadzie.
+**Panel jako kocioł podrzędny** [W emulacja r.98]: węzeł i ramki się nie zmieniają (dalej węzeł 4). Rozkaz to zapis `0x3004`: wartość ≥ 8 = zadana w °C (obcinana do 60–80), działa 30 s od ostatniego zapisu; **zapis 7 nie zatrzymuje od razu**, kocioł staje dopiero po tych 30 s. Zadana trafia do kotła jak zwykły odbiornik, więc działa w programie 2, a w 0 tylko w godzinach harmonogramu kotła (w ręcznym 1 i 3 nie). Jak adresy 5–7 podrzędnych mają się do stałego węzła 4: [N], do sprawdzenia przy realnej kaskadzie.
 
 **Temperatura podrzędnego w masterze:** odpowiedź 0x585–0x587 na odczyt 0x2001 (0,1 °C); zapasowo po 10 s bez SDO 0x1EF–0x1F1 w0 = **surowy odczyt NTC**, a gdy i jego nie było, `0x200A` = 19990.
 
@@ -259,6 +259,8 @@ Pełny sweep TPDO1 (4 słowa, test 300 vs baza 2500) dla węzłów z §3 oznaczo
 | 0x78 | **CAN IO Mini 0** (zgodne z pierwotną nazwą sekcji, ale pod złym numerem węzła w starej wersji §3) – 0x3640/13888 (Inside temp), 0x3648/0x3650 (wersja SW) |
 | 0x7F | **External fuel storage level sens. state** (0x3524/13604) – magazyn paliwa zewnętrznego (dodatkowy, `Additional fuel storage` 0x3525/13605), nie "gateway" |
 | 0x7A-0x7E | brak reakcji w teście (puste/nieużywane w tej wersji FW, lub wymagają innej semantyki słów) |
+
+*Sprostowanie r.98: bateria i wersja nie leżą w całych słowach w1–w3; dokładny układ bajtów w §3.*
 
 Te węzły radiowe (0x48-0x4C) komunikują się z gatewayem radiowym `0x8073FBA` (węzeł **8**, runda 94 z §3
 — to on fizycznie odbiera radiowo i re-publikuje na CAN pod tymi wirtualnymi ID czujników), co

@@ -2861,6 +2861,7 @@
 "0x801f738": {
 "rozmiar": 86,
 "opisana": [
+"ALARMY",
 "OPIS_FUNKCJI"
 ],
 "statycznie": true,
@@ -3558,6 +3559,7 @@
 "opisana": [
 "LOGIKA_PALNIKA",
 "OPIS_FUNKCJI",
+"PROTOKOL_CAN",
 "PSEUDOKOD_STEROWNIKA"
 ],
 "statycznie": true,
@@ -14778,6 +14780,7 @@
 "opisana": [
 "MAPA_SYSTEMU",
 "OPIS_FUNKCJI",
+"PROTOKOL_CAN",
 "PSEUDOKOD_STEROWNIKA"
 ],
 "statycznie": true,

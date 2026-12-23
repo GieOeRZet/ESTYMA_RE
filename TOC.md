@@ -73,7 +73,7 @@ Graf kodu i dekompilacji: `graphify-out/` (patrz „Graphify” na końcu).
 - [17. Uzupełnienia luk parametrów (runda 92)](docs/PSEUDOKOD_STEROWNIKA.md#17-uzupełnienia-luk-parametrów-runda-92)
 
 ### `docs/AUDYT_SPOJNOSCI.md`
-**audyt sprzeczności (r.89)**: rozstrzygnięcia, tezy obalone w LOGIKA, otwarte — 138 linii
+**audyt sprzeczności (r.89)**: rozstrzygnięcia, tezy obalone w LOGIKA, otwarte — 139 linii
 - [A. Sprzeczności rozstrzygnięte i poprawione w SPEC/PSEUDO](docs/AUDYT_SPOJNOSCI.md#a-sprzeczności-rozstrzygnięte-i-poprawione-w-specpseudo)
 - [B. Tezy obalone w LOGIKA (dziennik), nie korzystać](docs/AUDYT_SPOJNOSCI.md#b-tezy-obalone-w-logika-dziennik-nie-korzystać)
 - [C. Otwarte kwestie z pierwszego audytu – domknięte kodem (runda 89b)](docs/AUDYT_SPOJNOSCI.md#c-otwarte-kwestie-z-pierwszego-audytu--domknięte-kodem-runda-89b)
@@ -351,7 +351,7 @@ dziennik dochodzenia rund 1–89 (dowody, adresy); tezy obalone: AUDYT §B — 8
   - [Runda 87 – spójność dokumentacji, statyczna mapa dostępów, korekta „martwych” parametrów [W]](docs/LOGIKA_PALNIKA.md#runda-87--spójność-dokumentacji-statyczna-mapa-dostępów-korekta-martwych-parametrów-w)
 
 ### `docs/MACIERZ_POKRYCIA.md`
-macierz pokrycia RE: podsystemy × funkcje/parametry/alarmy, lista luk (generowana: `tools/coverage_matrix.py`) — 106 linii
+macierz pokrycia RE: podsystemy × funkcje/parametry/alarmy, lista luk (generowana: `tools/coverage_matrix.py`) — 107 linii
 - [1. Funkcje logiki aplikacji vs dokumentacja](docs/MACIERZ_POKRYCIA.md#1-funkcje-logiki-aplikacji-vs-dokumentacja)
 - [2. Handlery palnika: parametry czytane vs opis w SPEC §3 / PSEUDOKOD §3](docs/MACIERZ_POKRYCIA.md#2-handlery-palnika-parametry-czytane-vs-opis-w-spec-3--pseudokod-3)
 - [3. Parametry (655)](docs/MACIERZ_POKRYCIA.md#3-parametry-655)
@@ -455,11 +455,12 @@ statyczny katalog 1353 funkcji (rozmiar, callees, stringi, peryferia) i mapa per
 mapa pinów MCU z konfiguracji GPIO (AF, kierunki) — 88 linii
 
 ### `docs/PLAN_TESTOW_SPRZET.md`
-plan testów na sprzęcie: fazy A (podsłuch) – D (cykl zamknięty), kryteria, otwarte pytania [Ś]/[N] — 71 linii
+plan testów na sprzęcie: fazy A (podsłuch) – D (cykl zamknięty), kryteria, otwarte pytania [Ś]/[N] — 78 linii
 - [0. Wymagania i decyzje (do ustalenia z Tobą)](docs/PLAN_TESTOW_SPRZET.md#0-wymagania-i-decyzje-do-ustalenia-z-tobą)
 - [Faza A – podsłuch pasywny (oryginalny panel steruje, my tylko słuchamy)](docs/PLAN_TESTOW_SPRZET.md#faza-a--podsłuch-pasywny-oryginalny-panel-steruje-my-tylko-słuchamy)
 - [Faza B – odczyt aktywny przez magistralę (po A, tylko SDO *read*, tylko na kotle w stanie 0 lub przy zgodzie)](docs/PLAN_TESTOW_SPRZET.md#faza-b--odczyt-aktywny-przez-magistralę-po-a-tylko-sdo-read-tylko-na-kotle-w-stanie-0-lub-przy-zgodzie)
 - [Faza C – stół z zamiennikiem (dopiero po A/B; bez oryginalnego panelu; kocioł w stanie 0 lub same moduły na stole)](docs/PLAN_TESTOW_SPRZET.md#faza-c--stół-z-zamiennikiem-dopiero-po-ab-bez-oryginalnego-panelu-kocioł-w-stanie-0-lub-same-moduły-na-stole)
+- [Próba osobna – ustępowanie oryginalnego panelu (E1)](docs/PLAN_TESTOW_SPRZET.md#próba-osobna--ustępowanie-oryginalnego-panelu-e1)
 - [Faza D – pełny cykl zamknięty (po C, nadzór człowieka, STB sprawny)](docs/PLAN_TESTOW_SPRZET.md#faza-d--pełny-cykl-zamknięty-po-c-nadzór-człowieka-stb-sprawny)
 - [Kolejność i kryteria przejścia](docs/PLAN_TESTOW_SPRZET.md#kolejność-i-kryteria-przejścia)
 - [Co mogę zrobić bez sprzętu przed testami (przygotowanie)](docs/PLAN_TESTOW_SPRZET.md#co-mogę-zrobić-bez-sprzętu-przed-testami-przygotowanie)
@@ -496,7 +497,7 @@ osobne prompty dla Gemini na każdy ekran GUI + wspólny wstęp stylu — 129 li
 - [20_arkusz – Arkusz ikon i kolorów](docs/PROMPTY_GUI_PER_EKRAN.md#20_arkusz--arkusz-ikon-i-kolorów)
 
 ### `docs/PROTOKOL_CAN.md`
-protokół CAN: SDO, PDO, moduły, mapa wejść/wyjść, heartbeat — 431 linii
+protokół CAN: SDO, PDO, moduły, mapa wejść/wyjść, heartbeat — 433 linii
 - [1. Warstwa fizyczna / łącza](docs/PROTOKOL_CAN.md#1-warstwa-fizyczna--łącza)
 - [2. Panel jako serwer SDO (węzeł 4) — **kluczowe dla ESP32** [W]](docs/PROTOKOL_CAN.md#2-panel-jako-serwer-sdo-węzeł-4--kluczowe-dla-esp32-w)
 - [3. Ramki odbierane przez panel (fuzz 0x000–0x7FF, `docs/rx_fuzz.json`) [W: reakcja; Ś: znaczenie]](docs/PROTOKOL_CAN.md#3-ramki-odbierane-przez-panel-fuzz-0x0000x7ff-docsrx_fuzzjson-w-reakcja-ś-znaczenie)
@@ -626,7 +627,7 @@ Sterowanie zdalne / zastąpienie panelu — specyfikacja dla ESP32 (z RE FW2213T
 - [4. Czego brakuje / ryzyka](docs/STEROWANIE_ZDALNE.md#4-czego-brakuje--ryzyka)
 
 ### `docs/WERYFIKACJA_EMULACJA.md`
-sprawdzenie treści opisów w emulatorze (r.96): teza, wartość oczekiwana, zmierzona, wynik — 474 linii
+sprawdzenie treści opisów w emulatorze (r.96): teza, wartość oczekiwana, zmierzona, wynik — 475 linii
 
 ### `docs/auto/AUDYT_W.md`
 generowane: sprawdzenie wpisów [W] z kodem — 14 linii

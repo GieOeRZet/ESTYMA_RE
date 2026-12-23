@@ -63,6 +63,12 @@ def slave_ramki(w):
         w.step()
     chk('CAN', 'bez SDO: zapasowo 0x1EF w0 = surowy odczyt NTC (50,0 C)', 500, w.P(0x200a), 5)
 
+@test(T3)
+def bity_stale(w):
+    f = lambda: (w.out[0x256][2], w.out[0x445][6], w.out[0x546][:2].hex()); w.nodes |= {0x45, 0x46}; w.step(150); o = [f()]
+    for z in (lambda: w.set((0x2005, 0)), lambda: w.set((0x2005, 1), (0x299e, 1)), lambda: w.set((0x299e, 2)), lambda: w.set((0x299e, 0), (0x2286, 1)), lambda: w.B.__setitem__(0x1d6, PDO(1)), lambda: w.B[0x2d6].__setitem__(0, raw(950)), lambda: setattr(w, 'nodes', set())): z(); w.step(120); o.append(f())
+    chk('CAN', '0x256 B2 = 20, 0x445 B6 = 01, 0x546 B0-1 = 21 42 stale: kociol wyl., 0x299E 0/1/2, test pompy, STB, przegrzanie, brak modulow', [[32, 1, '2142']], [list(x) for x in sorted(set(o))]); RES[-1]['uwaga'] = f'alarmy {sorted(w.act)}'
+
 # ---------- kocioł podrzedny (panel jako SLAVE) ----------
 @test(T3)
 def podrzedny(w):

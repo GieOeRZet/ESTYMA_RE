@@ -38,7 +38,7 @@ Kolejność ma znaczenie tylko w tym sensie, że odbiorniki (CO/CWU/bufor) liczo
 | 14 | 0x080258D8 | wyjście dmuchawy z rampą |
 | 15 | **0x08062B0C palnik** (BO 0x20020C4C) | §3 |
 | 16 | 0x08064010 ×2, 0x080258D8, 0x0806426C, 0x080280FC (zestaw 1: podajniki, dmuchawa, ruszt, wyjście z trybem testu) | wykonawcze palnika 1 |
-| 17 | 0x0801F3DC | (moduł z obiektem +0xEC aktywny) [N] |
+| 17 | 0x0801F3DC | drugi automat palnika (obiekt 0x2002110C), nieczynny: flaga +0xEC = 0 w każdej próbowanej konfiguracji, brak kodu, który ją ustawia [Ś] |
 | 18 | 0x08064010 ×2, 0x080258D8, 0x0806426C, 0x080280FC | wykonawcze zestawu 2 (wentylator spalin, drugi podajnik) [Ś] |
 | 19 | 0x08026384 | wyjście dwustanowe z trybem testu [Ś] |
 | 20 | **0x08073798 solar** + pompa | §10 |
@@ -363,7 +363,7 @@ kaskada (0x350C = 1, co 1 s): poziom 0 -> 1 od razu przy ladowaniu bufora i waru
    w dol:  energia > 0x3516 and gora > 0x2280 nieprzerwanie przez > 60*0x3518 s -> poziom-- (min 1) ; temperatury porownywane w pelnych C
    bez ladowania: poziom 0 ; kociol k pracuje (zadana 0x2211) gdy poziom >= 0x3511+k, inaczej komenda 7 (stop)
 czyszczenie wymiennika (0x08075D50): co 0x3122 min pracy palnika [0x08068A68] (i raz po starcie) przez 0x3121 s [0x08075DD6] (180: 0 = wyl.),
-   start gdy flaga (1 po starcie systemu) i (0x216B == 0 lub poza oknem ciszy 0x3508..0x3509 (22-6)) ; wyjscie 0x27E B0 0x02
+   start gdy kociol ma grzac (mode 3) i flaga (1 po starcie systemu) i (0x216B == 0 lub poza oknem ciszy 0x3508..0x3509 (22-6)) ; wyjscie 0x27E B0 0x02
 cisnienie (0x350D = 1): poza [0x3129, 0x312A] (0,1-2,0 bar) przez 300 tikow = 30 s -> alarm 53 (mode 0, po ustapieniu rusza sam) [W emulacja r.96] ;
    kasowanie w pasmie [min + 0,2 ; maks - 0,2]
 ```

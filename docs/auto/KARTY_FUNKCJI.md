@@ -433,7 +433,7 @@ Jedna karta na funkcję logiki. Pochodzenie: statyka z rozwiązanymi wskaźnikam
 - obiekty (r0): regulator mocy+0x120
 
 ### 0x0801F738 FUN_0801f738
-86 B; opis: OPIS_FUNKCJI; scenariusze: nie wykonana; C: 5290
+86 B; opis: ALARMY, OPIS_FUNKCJI; scenariusze: nie wykonana; C: 5290
 - wołana przez: `0x0801F648`
 - woła: `0x08020A44`, `0x08025198` alarm_raise
 - obiekty (r0): regulator mocy+0x120
@@ -568,7 +568,7 @@ Jedna karta na funkcję logiki. Pochodzenie: statyka z rozwiązanymi wskaźnikam
 60 B; opis: OPIS_FUNKCJI; scenariusze: nie wykonana; C: 6571
 
 ### 0x080204A4 FUN_080204a4
-128 B; opis: LOGIKA_PALNIKA, OPIS_FUNKCJI, PSEUDOKOD_STEROWNIKA; scenariusze: start_jalowy, pellet_stan_0, pellet_stan_6, pellet_stan_7, pellet_stan_1, pellet_stan_2, pellet_stan_5, CO1-4_mieszacze, bufor_solar_CWU, kaskada, wylaczenie, drewno, magazyn_cisnienie_przeglad, brak_modulow; C: 6593
+128 B; opis: LOGIKA_PALNIKA, OPIS_FUNKCJI, PROTOKOL_CAN, PSEUDOKOD_STEROWNIKA; scenariusze: start_jalowy, pellet_stan_0, pellet_stan_6, pellet_stan_7, pellet_stan_1, pellet_stan_2, pellet_stan_5, CO1-4_mieszacze, bufor_solar_CWU, kaskada, wylaczenie, drewno, magazyn_cisnienie_przeglad, brak_modulow; C: 6593
 - woła: `0x08020530`, `0x08073726`
 - obiekty (r0): 0x2002435C
 - czyta: `0x2211` Buffer needed temp. [°C], `0x350C` Is this device cascade master, `0x3511` Cascade master power level, `0x3512` Cascade slave 1 power level, `0x3513` Cascade slave 2 power level, `0x3514` Cascade slave 3 power level, `0x3519` Cascade current power lvel
@@ -2481,7 +2481,7 @@ Jedna karta na funkcję logiki. Pochodzenie: statyka z rozwiązanymi wskaźnikam
 - zapisuje: `0x366A` RadioGateway sw. ver. before dot, `0x366B` RadioGateway sw. ver. after dot
 
 ### 0x08073FD0 FUN_08073fd0
-52 B; opis: MAPA_SYSTEMU, OPIS_FUNKCJI, PSEUDOKOD_STEROWNIKA; scenariusze: start_jalowy, pellet_stan_0, pellet_stan_6, pellet_stan_7, pellet_stan_1, pellet_stan_2, pellet_stan_5, CO1-4_mieszacze, bufor_solar_CWU, kaskada, wylaczenie, drewno, magazyn_cisnienie_przeglad, brak_modulow; C: 75177
+52 B; opis: MAPA_SYSTEMU, OPIS_FUNKCJI, PROTOKOL_CAN, PSEUDOKOD_STEROWNIKA; scenariusze: start_jalowy, pellet_stan_0, pellet_stan_6, pellet_stan_7, pellet_stan_1, pellet_stan_2, pellet_stan_5, CO1-4_mieszacze, bufor_solar_CWU, kaskada, wylaczenie, drewno, magazyn_cisnienie_przeglad, brak_modulow; C: 75177
 - woła: `0x0807407C`
 - obiekty (r0): 0x20024528
 - zapisuje: `0x373C` , `0x373D` , `0x373F` , `0x3740` , `0x3744` , `0x3745` , `0x3746` 

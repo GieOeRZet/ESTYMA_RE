@@ -51,7 +51,14 @@ Cel: zamknąć wszystko, czego nie rozstrzygnęły kod i emulacja (`MACIERZ_POKR
 | C8 | Potwierdzanie alarmów | wywołać i usunąć alarm 2 (symulator czujnika), potem potwierdzić na panelu | kocioł stoi do potwierdzenia, potem wraca |
 | C9 | Pompa kotła przy buforze | `0x299E` = 2, bufor zimny, kocioł rozgrzewać od 40 °C | pompa kotła rusza dopiero od 45 °C i dołu + 5 °C; bit 0x10 bez zmian; powtórzyć przy `0x299E` = 0 z wyłączonym palnikiem |
 | C10 | Drewno: start i wypalenie | typ 1, żądanie ciepła, potem `0x3001` | bez `0x3001` nic; po nim stan 1; ponowne `0x3001` zatrzymuje |
-| C11 | Milknięcie oryginalnego panelu | nadać raz 0x240 (same zera, DLC 4) i nasłuchiwać; kocioł w stanie 0 | panel przestaje nadawać 0x2xx–0x5xx, 0x584, 0x704 i wraca po 10 s; zmierzyć, czy i kiedy moduły gaszą w tym czasie wyjścia |
+
+## Próba osobna – ustępowanie oryginalnego panelu (E1)
+**Świadomy wyjątek od zakazu nadawania ID panelu. Tylko na stole: oryginalny panel z zasilaczem i adapterem CAN, bez kotła i bez modułów wykonawczych na magistrali.**
+
+| ID | Cel | Procedura | Oczekiwane | Zamyka |
+|---|---|---|---|---|
+| E1 | Milknięcie oryginalnego panelu | nadać raz 0x240 (same zera, DLC 4) i nasłuchiwać | panel przestaje nadawać 0x2xx–0x5xx, 0x584, 0x704 i wraca po 10 s | PROTOKOL_CAN §4 (bramka) |
+| E2 | Styk STB | zewrzeć i rozewrzeć wejście STB modułu IO BIG, podsłuchać 0x1D6 | bit 0 bajtu 0 = 1 w stanie awaryjnym (rozwarcie czy zwarcie: do ustalenia) | PROTOKOL_CAN §3 [N] |
 
 ## Faza D – pełny cykl zamknięty (po C, nadzór człowieka, STB sprawny)
 

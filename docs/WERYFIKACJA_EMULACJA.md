@@ -3,13 +3,14 @@
 Plik generowany: `python3 tools/verify_dyn.py` (palnik, kocioł, pompy, CWU, CO, alarmy) i `python3 tools/verify_dyn2.py` (mieszacze, bufor, solar, kaskada, drewno), `python3 tools/verify_dyn3.py` (ramki CAN, kocioł podrzędny, rzadkie alarmy, harmonogramy, czyszczenie, magazyn). Oczekiwane = wartość z `PSEUDOKOD_STEROWNIKA.md`, zmierzone = zachowanie oryginalnego firmware w emulatorze.
 Tik = 100 ms. Metoda „licznik”: tempo i próg sprawdzone osobno (licznik ustawiony tuż przed limitem), pełny czas nie był odczekany. Temperatury w 0,1 °C. Emulacja nie zastępuje testu na sprzęcie.
 
-**Zgodne: 455 z 455.**
+**Zgodne: 456 z 456.**
 
 | § | Teza | Oczekiwane | Zmierzone | Metoda | Wynik | Uwaga |
 |---|---|---|---|---|---|---|
 | 8.1 | przerwa czujnika zewn. -> alarm 36 | True | True | pomiar | OK | po 270 tikach |
 | 9 | antylegionella: wtorek (1) 01:00:00 -> nie rusza | 45 | 45 | pomiar | OK |  |
 | 9 | antylegionella: sroda (2) 01:00:00 -> zadana CWU 0x201C = 70 | 70 | 70 | pomiar | OK |  |
+| CAN | 0x256 B2 = 20, 0x445 B6 = 01, 0x546 B0-1 = 21 42 stale: kociol wyl., 0x299E 0/1/2, test pompy, STB, przegrzanie, brak modulow | [[32, 1, '2142']] | [[32, 1, '2142']] | pomiar | OK | alarmy [5] |
 | 3 | alarm 140 -> stan 10 | 10 | 10 | pomiar | OK |  |
 | 14 | alarm 140 bez potwierdzenia trzyma stan 10 | True | True | pomiar | OK |  |
 | 14 | potwierdzenie kasuje alarm 140 (tablica 0x08025230) | 0 | 0 | pomiar | OK |  |

@@ -31,6 +31,29 @@
 "test": "antylegionella"
 },
 {
+"par": "CAN",
+"teza": "0x256 B2 = 20, 0x445 B6 = 01, 0x546 B0-1 = 21 42 stale: kociol wyl., 0x299E 0/1/2, test pompy, STB, przegrzanie, brak modulow",
+"oczekiwane": [
+[
+32,
+1,
+"2142"
+]
+],
+"zmierzone": [
+[
+32,
+1,
+"2142"
+]
+],
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"uwaga": "alarmy [5]",
+"test": "bity_stale"
+},
+{
 "par": "3",
 "teza": "alarm 140 -> stan 10",
 "oczekiwane": 10,
