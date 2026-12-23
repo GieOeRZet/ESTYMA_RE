@@ -544,7 +544,7 @@ Jedna karta na funkcję logiki. Pochodzenie: statyka z rozwiązanymi wskaźnikam
 - obiekty (r0): 0x200114C0
 
 ### 0x0801FF70 FUN_0801ff70
-344 B; opis: MAPA_SYSTEMU, OPIS_FUNKCJI; scenariusze: CO1-4_mieszacze, bufor_solar_CWU, kaskada, wylaczenie, drewno, magazyn_cisnienie_przeglad; C: 6222
+344 B; opis: MAPA_SYSTEMU, OPIS_FUNKCJI, PROTOKOL_CAN; scenariusze: CO1-4_mieszacze, bufor_solar_CWU, kaskada, wylaczenie, drewno, magazyn_cisnienie_przeglad; C: 6222
 - wołana przez: `0x0801FF50` sdo_server_handler
 - woła: `0x08020FC2`, `0x080215F6` param_lookup, `0x08021812` param_setter, `0x0807E59C` CanSend
 - obiekty (r0): 0x200114C0
@@ -2481,7 +2481,7 @@ Jedna karta na funkcję logiki. Pochodzenie: statyka z rozwiązanymi wskaźnikam
 - zapisuje: `0x366A` RadioGateway sw. ver. before dot, `0x366B` RadioGateway sw. ver. after dot
 
 ### 0x08073FD0 FUN_08073fd0
-52 B; opis: MAPA_SYSTEMU, OPIS_FUNKCJI, PROTOKOL_CAN, PSEUDOKOD_STEROWNIKA; scenariusze: start_jalowy, pellet_stan_0, pellet_stan_6, pellet_stan_7, pellet_stan_1, pellet_stan_2, pellet_stan_5, CO1-4_mieszacze, bufor_solar_CWU, kaskada, wylaczenie, drewno, magazyn_cisnienie_przeglad, brak_modulow; C: 75177
+52 B; opis: MAPA_SYSTEMU, OPIS_FUNKCJI, PSEUDOKOD_STEROWNIKA; scenariusze: start_jalowy, pellet_stan_0, pellet_stan_6, pellet_stan_7, pellet_stan_1, pellet_stan_2, pellet_stan_5, CO1-4_mieszacze, bufor_solar_CWU, kaskada, wylaczenie, drewno, magazyn_cisnienie_przeglad, brak_modulow; C: 75177
 - woła: `0x0807407C`
 - obiekty (r0): 0x20024528
 - zapisuje: `0x373C` , `0x373D` , `0x373F` , `0x3740` , `0x3744` , `0x3745` , `0x3746` 

@@ -3440,7 +3440,8 @@
 "rozmiar": 344,
 "opisana": [
 "MAPA_SYSTEMU",
-"OPIS_FUNKCJI"
+"OPIS_FUNKCJI",
+"PROTOKOL_CAN"
 ],
 "statycznie": true,
 "scenariusze": [
@@ -14780,7 +14781,6 @@
 "opisana": [
 "MAPA_SYSTEMU",
 "OPIS_FUNKCJI",
-"PROTOKOL_CAN",
 "PSEUDOKOD_STEROWNIKA"
 ],
 "statycznie": true,

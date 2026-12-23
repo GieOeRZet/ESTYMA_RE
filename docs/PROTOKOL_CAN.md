@@ -48,7 +48,7 @@ Schemat: moduł → panel „TPDO” `0x180/0x280/0x380/0x480 + node`, panel →
 | Obecność panelu głównego | 0x40–0x57 | 0x240..0x257 | ustawia flagę @0x20024675 [W] |
 
 ## 4. Ramki wysyłane przez panel – pełna lista (runda 98) [W emulacja]
-Kompletność: jedyna funkcja nadawcza `0x0807E59C` jest wskazana w jednej tablicy metod (obiekt `0x20008D60`); a kolejka nadawcza `0x200244EC` ma w kodzie tylko tego jednego nadawcę. Wszystkie obiekty trzymające wskaźnik do nadajnika wyliczono z RAM: odpowiadają wierszom poniżej, a trzy tylko go trzymają i nie nadają: moduł Wi-Fi (`0x08073FD0`), kaskada (`0x080204A4`, rozkazy idą przez obiekty podrzędnych) i drugie pole skanera (+0x2B4). Pomiar: `tools/verify_dyn3.py` (testy `ramki_*`, `ramka_zmiana_*`, `bramka_nadawania`, `slave_ramki`).
+Kompletność: jedyna funkcja nadawcza `0x0807E59C` jest wskazana w jednej tablicy metod (obiekt `0x20008D60`); a kolejka nadawcza `0x200244EC` ma w kodzie tylko tego jednego nadawcę. Wszystkie obiekty trzymające wskaźnik do nadajnika wyliczono z RAM: odpowiadają wierszom poniżej, a dwa trzymają go bez użycia w pomiarze 40 s: moduł Wi-Fi (`0x20024528`) i kaskada (`0x080204A4`, nie czyta tego pola; rozkazy idą przez obiekty podrzędnych). Pomiar: `tools/verify_dyn3.py` (testy `ramki_*`, `ramka_zmiana_*`, `bramka_nadawania`, `slave_ramki`).
 
 **Bramka nadawania** (`0x0807E5E2`, obiekt `0x2002466C`):
 - po włączeniu panel milczy ok. 3 s (33 tiki), potem nadaje;
@@ -76,6 +76,7 @@ Kompletność: jedyna funkcja nadawcza `0x0807E59C` jest wskazana w jednej tabli
 | 0x601–0x67F | skaner węzłów, SDO | 8 | 1 ramka na tik, każdy węzeł co 12,8 s | nie | `40 18 10 02` (odczyt 0x1018:02); start ok. 25 s po włączeniu |
 | 0x604 | inny panel, SDO | 8 | tylko w trybie odtwarzania ustawień | – | `40 idxL idxH 01`: kopiowanie parametrów z drugiego panelu (`0x080729FC`) [W kod] |
 | 0x584 | wszyscy | 8 | zmienione parametry od razu, reszta po kolei; ok. 4 ramki/s w spoczynku | tak | `42 idxL idxH 01 v0..v3` (§2) |
+| 0x584 | pytający | 8 | tylko na zapytanie SDO `0x604` | – | odpowiedzi serwera SDO (obiekt `0x200114C0`, wysyłka `0x080200C0`), format w §2 |
 | 0x704 | wszyscy | 1 | 1,0 s | nie | heartbeat `05` |
 
 NMT ani SYNC panel nie wysyła (§6a-bis). Ramek konfiguracyjnych przy pojawieniu się modułu nie ma.

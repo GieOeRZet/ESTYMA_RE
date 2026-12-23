@@ -497,7 +497,7 @@ osobne prompty dla Gemini na każdy ekran GUI + wspólny wstęp stylu — 129 li
 - [20_arkusz – Arkusz ikon i kolorów](docs/PROMPTY_GUI_PER_EKRAN.md#20_arkusz--arkusz-ikon-i-kolorów)
 
 ### `docs/PROTOKOL_CAN.md`
-protokół CAN: SDO, PDO, moduły, mapa wejść/wyjść, heartbeat — 433 linii
+protokół CAN: SDO, PDO, moduły, mapa wejść/wyjść, heartbeat — 434 linii
 - [1. Warstwa fizyczna / łącza](docs/PROTOKOL_CAN.md#1-warstwa-fizyczna--łącza)
 - [2. Panel jako serwer SDO (węzeł 4) — **kluczowe dla ESP32** [W]](docs/PROTOKOL_CAN.md#2-panel-jako-serwer-sdo-węzeł-4--kluczowe-dla-esp32-w)
 - [3. Ramki odbierane przez panel (fuzz 0x000–0x7FF, `docs/rx_fuzz.json`) [W: reakcja; Ś: znaczenie]](docs/PROTOKOL_CAN.md#3-ramki-odbierane-przez-panel-fuzz-0x0000x7ff-docsrx_fuzzjson-w-reakcja-ś-znaczenie)
