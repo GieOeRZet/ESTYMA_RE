@@ -271,7 +271,7 @@ Kod pobiera wartość czujnika funkcją `getter(kanał, &parametr)`. Dla `0x0801
 - logika: `0x08073D38` [0x200242C0]
 - nastawy: `0x2123` Lambda module presence, `0x2165` Compatibility timestamp
 - pomiary i stany: `0x371F` Lambda oxygen averaged [%], `0x404C` Alarm next index
-- dane wejściowe zapisują: `0x0801E5FC` [0x20023F54], `0x0801E5FC` [0x20021BB0], `0x0801E5FC` [0x20021A40], `0x0801E5FC` [regulator mocy+0x324], `0x0801E5FC` [0x20021D20], `0x08073592` slave_poll [0x2002443C], `0x08073766` [0x2002443C], `0x08073766` [0x20024410]
+- dane wejściowe zapisują: `0x0801E5FC` [0x20023F54], `0x0801E5FC` [0x20021BB0], `0x0801E5FC` [0x20021A40], `0x0801E5FC` [regulator mocy+0x324], `0x0801E5FC` [0x20021D20], `0x08073766` [0x20024410], `0x08073592` slave_poll [0x20024410], `0x08073592` slave_poll [0x2002443C]
 
 ### Alarm 131 Błąd wygaszania
 - logika: `0x080636D2` [palnik]

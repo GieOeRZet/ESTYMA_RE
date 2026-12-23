@@ -268,6 +268,7 @@ def md_back():
         if n: section(f'Alarm {k} {ALN.get(k, "")}', n, L)
     open('docs/auto/WSTECZ.md', 'w', encoding='utf-8').write('\n'.join(L)); return miss
 RECZNE = {   # dostep potwierdzony w kodzie recznie, statyka go nie widzi
+    0x300F: 'bajt +5 odbiornika wirtualnego 0x20008CD6, czytany w petli po odbiornikach 0x08020CD2 (wskaznik z tablicy); zmierzony wplyw na BO+0x276, r.99',
     0x4010: 'rekord 0 tablicy alarmow, petla w 0x08024E6C',
     0x3629: 'odczyt w konstruktorze 0x08010E38 (0x08010F76, 0x08010FAC), poza analiza',
     0x3664: 'stala wersji, odczytana z kotla uzytkownika'}

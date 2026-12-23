@@ -13,10 +13,8 @@
  "wyjscia_bez_logiki": [],
  "audyt_W": [
   471,
-  470,
-  {
-   "**brak dowodu**": 1
-  }
+  471,
+  {}
  ],
  "nierozwiazane_wywolania": 16
 }

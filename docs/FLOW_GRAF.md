@@ -42,8 +42,8 @@ flowchart LR
   nWyjścia_dwustanowe["Wyjścia dwustanowe"]
   nWyjścia_dwustanowe -->|2| nPalnik
   nKocioł -->|2| nCWU
-  nAutokonfig_wyj_wykonawcze -->|2| nPrzed_palnikiem
   nAutokonfig_wyj_wykonawcze -->|2| nReszta_0x0807x
+  nAutokonfig_wyj_wykonawcze -->|2| nPrzed_palnikiem
   nPalnik -->|2| nWyjścia_dwustanowe
   nCWU -->|2| nReszta_0x0807x
   nCWU -->|2| nHAL_RTC
