@@ -79,7 +79,7 @@ RECZNE = {
     'docs/FW2213TK.bin': 'kopia robocza obrazu firmware (baza 0x08010000, sha256 w docs/README.md)',
     'docs/WERYFIKACJA_EMULACJA.md': 'sprawdzenie treści opisów w emulatorze (r.96): teza, wartość oczekiwana, zmierzona, wynik',
     'docs/auto/weryfikacja_emulacja.json': 'surowe wyniki `tools/verify_dyn.py`',
-    'tools/verify_dyn4.py': 'czwarta część (r.99): warianty modułów od startu, 0x57, Wi-Fi, bramka nadawania, korekta pokojowa, alarmy 1/36/201/250, cisza rusztu (ok. 2,5 min)',
+    'tools/verify_dyn4.py': 'czwarta część (r.99): warianty modułów od startu, 0x57, Wi-Fi, bramka nadawania, korekta pokojowa, alarmy 1/36/201/250, cisza rusztu (ok. 3,5 min)',
     'tools/variant_map.py': 'mapa wejść i wyjść dla wariantów 0x3500/0x3502/0x350B ustawionych przy starcie (r.99)',
     'docs/WARIANTY_MODULOW.md': 'które wyjście i czujnik siedzi w której ramce, zależnie od wariantu modułów (generowany)',
     'docs/auto/warianty/': 'surowe wyniki `tools/variant_map.py`',

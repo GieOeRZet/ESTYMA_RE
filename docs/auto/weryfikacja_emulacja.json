@@ -11,6 +11,94 @@
 "test": "alarm36"
 },
 {
+"par": "14 drewno",
+"teza": "drewno, alarm 140: stan 10 trzyma bez cykli",
+"oczekiwane": [
+10,
+0
+],
+"zmierzone": [
+10,
+0
+],
+"tolerancja": 0,
+"metoda": "licznik",
+"ok": true,
+"test": "alarm_140_drewno_trzyma"
+},
+{
+"par": "14",
+"teza": "stan 5, przerwa czujnika kotla: alarm 1 po ok. 25 s",
+"oczekiwane": 250,
+"zmierzone": 250,
+"tolerancja": 15,
+"metoda": "pomiar",
+"ok": true,
+"test": "alarm_1_modulacja"
+},
+{
+"par": "14",
+"teza": "alarm 1 ze stanu 5: od razu stan 0 bez wygaszania, mode 0, dmuchawa i oba podajniki 0, pompy 0x32",
+"oczekiwane": [
+5,
+3,
+0,
+0,
+0,
+0,
+0,
+50
+],
+"zmierzone": [
+5,
+3,
+0,
+0,
+0,
+0,
+0,
+50
+],
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "alarm_1_modulacja"
+},
+{
+"par": "14",
+"teza": "bez czujnika stan 0 trzyma (150 s)",
+"oczekiwane": [
+0,
+true
+],
+"zmierzone": [
+0,
+true
+],
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "alarm_1_modulacja"
+},
+{
+"par": "14",
+"teza": "czujnik wrocil: alarm znika sam, mode 3, palnik w stanie 6 (wygaszanie przed nowym startem)",
+"oczekiwane": [
+false,
+3,
+6
+],
+"zmierzone": [
+false,
+3,
+6
+],
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "alarm_1_modulacja"
+},
+{
 "par": "14",
 "teza": "przerwa czujnika kotla w trakcie cyklu: alarm 1 zgloszony",
 "oczekiwane": true,
@@ -223,6 +311,54 @@ false,
 "metoda": "pomiar",
 "ok": true,
 "test": "alarm_36_zwarcie"
+},
+{
+"par": "14 drewno",
+"teza": "drewno, alarm 4: brak blokady, co 10 tikow cykl 10 -> 0 -> 1 (20 w 200 tikach)",
+"oczekiwane": [
+true,
+20
+],
+"zmierzone": [
+true,
+20
+],
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "alarm_4_drewno"
+},
+{
+"par": "14 drewno",
+"teza": "drewno, alarm 51: brak blokady, co 10 tikow cykl 10 -> 0 -> 1 (20 w 200 tikach)",
+"oczekiwane": [
+true,
+20
+],
+"zmierzone": [
+true,
+20
+],
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "alarm_51_drewno"
+},
+{
+"par": "14 drewno",
+"teza": "drewno, alarm 6: brak blokady, co 10 tikow cykl 10 -> 0 -> 1 (20 w 200 tikach)",
+"oczekiwane": [
+true,
+20
+],
+"zmierzone": [
+true,
+20
+],
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "alarm_6_drewno"
 },
 {
 "par": "9",
@@ -2574,6 +2710,30 @@ false
 "metoda": "pomiar",
 "ok": true,
 "test": "harmonogram_kociol_auto"
+},
+{
+"par": "8",
+"teza": "zadana pokojowa 21,0, 0x22E5 = 8, 0x22BD = 3: pokoj 20,0 / 20,9 / 21,0 (obnizenie wlacza sie) / 20,9 / 20,8 / 20,7 (wylacza)",
+"oczekiwane": [
+51,
+45,
+37,
+37,
+38,
+46
+],
+"zmierzone": [
+51,
+45,
+37,
+37,
+38,
+46
+],
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "histereza_pokojowa"
 },
 {
 "par": "3",

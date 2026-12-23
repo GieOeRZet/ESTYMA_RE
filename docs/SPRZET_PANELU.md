@@ -40,7 +40,7 @@ Pamięć trwała: **flash wewnętrzny** (parametry; funkcje `0x0801DB08`, `0x080
 |---|---|---|
 | CAN2 | PB12 RX, PB13 TX (AF9) | magistrala modułów (CAN1 nieużywany) |
 | TIM2 CH1 | PA0 (AF1) | PWM dmuchawy (PSC 4, ARR 30000, zegar timera 90 MHz → ≈ 600 Hz) |
-| TIM3, TIM1 | PC9 (TIM3_CH4), PA9 (TIM1_CH2), PA7 (TIM3_CH2) | PWM trzech diod LED stanu, ARR 100, jasność 0–100 zmieniana płynnie (`0x08070A60`, `0x08027F94`, `0x08028042`) [W emulacja r.99; która jest którym kolorem: tylko na płytce] |
+| TIM3, TIM1 | PC9 (TIM3_CH4), PA9 (TIM1_CH2), PA7 (TIM3_CH2) | PWM trzech diod LED stanu, ARR 100, jasność 0–100 zmieniana płynnie (`0x08070A60`, `0x08027F94`, `0x08028042`) [W emulacja r.99: piny i rejestry; Ś: że to diody LED, z zachowania: płynne ściemnianie i osobna tablica trzech wyjść]; kolory: tylko na płytce |
 | TIM12 | PB15 (CH2) | podświetlenie, §2 |
 | SPI5 | PF7/8/9 (AF5) | zewnętrzna pamięć czytana przez DMA porcjami do SDRAM (`0x08070960`), CS = PF6 [W kod] |
 | GPIO PD11, PG2 (+PG3, PB14) | wyjścia pull-up | **piny diagnostyczne TouchGFX** (API `GPIO::set/clear/toggle(id)` @ `0x08066BFA/0x08066C12/0x08066C2A`, tablica {port,pin} @ RAM 0x2000108C) — nie funkcjonalne [Ś] |

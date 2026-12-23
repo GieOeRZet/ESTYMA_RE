@@ -3,11 +3,16 @@
 Plik generowany: `python3 tools/verify_dyn.py` (palnik, kocioł, pompy, CWU, CO, alarmy) i `python3 tools/verify_dyn2.py` (mieszacze, bufor, solar, kaskada, drewno), `python3 tools/verify_dyn3.py` (ramki CAN, kocioł podrzędny, rzadkie alarmy, harmonogramy, czyszczenie, magazyn), `python3 tools/verify_dyn4.py` (warianty modułów od startu, węzeł 0x57, Wi-Fi, bramka nadawania, korekta pokojowa, alarmy 1/36/201/250, cisza rusztu). Oczekiwane = wartość z `PSEUDOKOD_STEROWNIKA.md`, zmierzone = zachowanie oryginalnego firmware w emulatorze.
 Tik = 100 ms. Metoda „licznik”: tempo i próg sprawdzone osobno (licznik ustawiony tuż przed limitem), pełny czas nie był odczekany. Temperatury w 0,1 °C. Emulacja nie zastępuje testu na sprzęcie.
 
-**Zgodne: 498 z 498.**
+**Zgodne: 507 z 507.**
 
 | § | Teza | Oczekiwane | Zmierzone | Metoda | Wynik | Uwaga |
 |---|---|---|---|---|---|---|
 | 8.1 | przerwa czujnika zewn. -> alarm 36 | True | True | pomiar | OK | po 270 tikach |
+| 14 drewno | drewno, alarm 140: stan 10 trzyma bez cykli | [10, 0] | [10, 0] | licznik | OK |  |
+| 14 | stan 5, przerwa czujnika kotla: alarm 1 po ok. 25 s | 250 | 250 | pomiar | OK |  |
+| 14 | alarm 1 ze stanu 5: od razu stan 0 bez wygaszania, mode 0, dmuchawa i oba podajniki 0, pompy 0x32 | [5, 3, 0, 0, 0, 0, 0, 50] | [5, 3, 0, 0, 0, 0, 0, 50] | pomiar | OK |  |
+| 14 | bez czujnika stan 0 trzyma (150 s) | [0, True] | [0, True] | pomiar | OK |  |
+| 14 | czujnik wrocil: alarm znika sam, mode 3, palnik w stanie 6 (wygaszanie przed nowym startem) | [False, 3, 6] | [False, 3, 6] | pomiar | OK |  |
 | 14 | przerwa czujnika kotla w trakcie cyklu: alarm 1 zgloszony | True | True | pomiar | OK | po 240 tikach |
 | 14 | alarm 1: mode 3 -> 0, palnik stan 0, pompy CO1 + CWU + kotla ON (0x256 B0 = 0x32) | [3, 0, 0, 50] | [3, 0, 0, 50] | pomiar | OK |  |
 | 14 | czujnik wrocil: alarm 1 znika sam, bez potwierdzenia, palnik rusza od nowa (mode 3, stan 7) | [False, 3, 7] | [False, 3, 7] | pomiar | OK |  |
@@ -22,6 +27,9 @@ Tik = 100 ms. Metoda „licznik”: tempo i próg sprawdzone osobno (licznik ust
 | 14 | czujnik wrocil: alarm 36 znika sam, zadana 45 | [False, 45] | [False, 45] | pomiar | OK |  |
 | 14 | zwarcie czujnika zewn. (raw 0): alarm 36, odczyt 150 C -> tryb lato, zadana CO 7 (ogrzewanie wylaczone) | [45, True, 7, 1] | [45, True, 7, 1] | pomiar | OK | 0x3721 = 1500 |
 | 14 | czujnik wrocil: alarm 36 znika sam, zadana 45 | [False, 45] | [False, 45] | pomiar | OK |  |
+| 14 drewno | drewno, alarm 4: brak blokady, co 10 tikow cykl 10 -> 0 -> 1 (20 w 200 tikach) | [True, 20] | [True, 20] | pomiar | OK |  |
+| 14 drewno | drewno, alarm 51: brak blokady, co 10 tikow cykl 10 -> 0 -> 1 (20 w 200 tikach) | [True, 20] | [True, 20] | pomiar | OK |  |
+| 14 drewno | drewno, alarm 6: brak blokady, co 10 tikow cykl 10 -> 0 -> 1 (20 w 200 tikach) | [True, 20] | [True, 20] | pomiar | OK |  |
 | 9 | antylegionella: wtorek (1) 01:00:00 -> nie rusza | 45 | 45 | pomiar | OK |  |
 | 9 | antylegionella: sroda (2) 01:00:00 -> zadana CWU 0x201C = 70 | 70 | 70 | pomiar | OK |  |
 | CAN | 0x256 B2 = 20, 0x445 B6 = 01, 0x546 B0-1 = 21 42 stale: kociol wyl., 0x299E 0/1/2, test pompy, STB, przegrzanie, brak modulow | [[32, 1, '2142']] | [[32, 1, '2142']] | pomiar | OK | alarmy [5] |
@@ -233,6 +241,7 @@ Tik = 100 ms. Metoda „licznik”: tempo i próg sprawdzone osobno (licznik ust
 | 2.1 | program 0 (auto wg harmonogramu), godzina aktywna: zadana z odbiorow (60 + 10) | 70 | 70 | pomiar | OK |  |
 | 2.1 | program 0, godzina nieaktywna: zadana 7 mimo zapotrzebowania CO | 7 | 7 | pomiar | OK |  |
 | 2.1 | program 2 (auto): harmonogram kotla nie dziala | 70 | 70 | pomiar | OK |  |
+| 8 | zadana pokojowa 21,0, 0x22E5 = 8, 0x22BD = 3: pokoj 20,0 / 20,9 / 21,0 (obnizenie wlacza sie) / 20,9 / 20,8 / 20,7 (wylacza) | [51, 45, 37, 37, 38, 46] | [51, 45, 37, 37, 38, 46] | pomiar | OK |  |
 | 3 | utrata IO BIG w stanie 5 -> stan 0 razem z alarmem 110 (29-32 s) | 305 | 301 | pomiar | OK |  |
 | 3 | po powrocie modulu, trwajace zadanie -> stan 7 | 7 | 7 | pomiar | OK |  |
 | 3 | plomien wykryty w stanie 7 (proba 0) -> stan 6 | 6 | 6 | pomiar | OK |  |

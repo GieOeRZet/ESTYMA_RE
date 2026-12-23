@@ -180,7 +180,7 @@ L.append('')
 
 # ---------- 6. podsumowanie luk ----------
 L += ['## 5. Co zostaje (stan na rundę 99)', '',
-      '**Z kodu (bez kotła):** brak otwartych pytań o sterowanie. Zostają funkcje GUI i biblioteki z §1 oraz parametry z §3a, bez wpływu na logikę.', '',
+      '**Z kodu (bez kotła):** brak otwartych pytań o sterowanie. Zostają drobne pytania o GUI (`KATALOG_EKRANOW.md`), funkcje GUI i biblioteki z §1 oraz parametry z §3a, bez wpływu na logikę.', '',
       '**Tylko na sprzęcie** (procedury: `PLAN_TESTOW_SPRZET.md`): faktyczny ruch i okresy na magistrali; które z trzech sterowań dmuchawy jest podłączone (0x201 / 0x556 / 0x356); polaryzacja styku STB; reakcja modułów na zanik ramek; bity 0x256 B2 0x20 i 0x445 B6; adresy kaskady; znaczenie pól Wi-Fi; czasy i moc na realnym kotle.', '']
 open('docs/MACIERZ_POKRYCIA.md', 'w', encoding='utf-8').write('\n'.join(L) + '\n')
 print('OK', tot, dict(cls), len(rd_nodesc))

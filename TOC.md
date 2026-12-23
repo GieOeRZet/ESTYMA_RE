@@ -46,7 +46,7 @@ Graf kodu i dekompilacji: `graphify-out/` (patrz „Graphify” na końcu).
 - [11. Wartości zestawu 180 dla funkcji dodatkowych](docs/SPECYFIKACJA_ZAMIENNIKA.md#11-wartości-zestawu-180-dla-funkcji-dodatkowych)
 
 ### `docs/PSEUDOKOD_STEROWNIKA.md`
-**ŹRÓDŁO PRAWDY nr 2** – pseudokod całości w kolejności pętli 10 Hz — 478 linii
+**ŹRÓDŁO PRAWDY nr 2** – pseudokod całości w kolejności pętli 10 Hz — 479 linii
 - [0. Architektura czasowa [W]](docs/PSEUDOKOD_STEROWNIKA.md#0-architektura-czasowa-w)
   - [0a. Kolejność jednego przebiegu [W, emulacja: hak na 0x080247EC, konfiguracja CO2+CWU+bufor+solar]](docs/PSEUDOKOD_STEROWNIKA.md#0a-kolejność-jednego-przebiegu-w-emulacja-hak-na-0x080247ec-konfiguracja-co2cwubuforsolar)
 - [1. Wejścia [W]](docs/PSEUDOKOD_STEROWNIKA.md#1-wejścia-w)
@@ -73,7 +73,7 @@ Graf kodu i dekompilacji: `graphify-out/` (patrz „Graphify” na końcu).
 - [17. Uzupełnienia luk parametrów (runda 92)](docs/PSEUDOKOD_STEROWNIKA.md#17-uzupełnienia-luk-parametrów-runda-92)
 
 ### `docs/AUDYT_SPOJNOSCI.md`
-**audyt sprzeczności (r.89)**: rozstrzygnięcia, tezy obalone w LOGIKA, otwarte — 160 linii
+**audyt sprzeczności (r.89)**: rozstrzygnięcia, tezy obalone w LOGIKA, otwarte — 162 linii
 - [A. Sprzeczności rozstrzygnięte i poprawione w SPEC/PSEUDO](docs/AUDYT_SPOJNOSCI.md#a-sprzeczności-rozstrzygnięte-i-poprawione-w-specpseudo)
 - [B. Tezy obalone w LOGIKA (dziennik), nie korzystać](docs/AUDYT_SPOJNOSCI.md#b-tezy-obalone-w-logika-dziennik-nie-korzystać)
 - [C. Otwarte kwestie z pierwszego audytu – domknięte kodem (runda 89b)](docs/AUDYT_SPOJNOSCI.md#c-otwarte-kwestie-z-pierwszego-audytu--domknięte-kodem-runda-89b)
@@ -628,13 +628,13 @@ Sterowanie zdalne / zastąpienie panelu — specyfikacja dla ESP32 (z RE FW2213T
 - [4. Czego brakuje / ryzyka](docs/STEROWANIE_ZDALNE.md#4-czego-brakuje--ryzyka)
 
 ### `docs/WARIANTY_MODULOW.md`
-które wyjście i czujnik siedzi w której ramce, zależnie od wariantu modułów (generowany) — 112 linii
+które wyjście i czujnik siedzi w której ramce, zależnie od wariantu modułów (generowany) — 134 linii
 - [Moduły wymagane i alarm przy braku](docs/WARIANTY_MODULOW.md#moduły-wymagane-i-alarm-przy-braku)
 - [Wyjścia: bity po wymuszeniu testu (1 = WYŁ / 2 = ZAŁ)](docs/WARIANTY_MODULOW.md#wyjścia-bity-po-wymuszeniu-testu-1--wył--2--zał)
 - [Wejścia: słowo ramki TPDO → parametr](docs/WARIANTY_MODULOW.md#wejścia-słowo-ramki-tpdo--parametr)
 
 ### `docs/WERYFIKACJA_EMULACJA.md`
-sprawdzenie treści opisów w emulatorze (r.96): teza, wartość oczekiwana, zmierzona, wynik — 517 linii
+sprawdzenie treści opisów w emulatorze (r.96): teza, wartość oczekiwana, zmierzona, wynik — 526 linii
 
 ### `docs/auto/AUDYT_W.md`
 generowane: sprawdzenie wpisów [W] z kodem — 15 linii
@@ -2114,15 +2114,19 @@ Dla plików danych: **tworzy/czyta** = skrypty w `tools/`, **cytowany w** = doku
 ### `docs/auto/warianty/`
 | plik | adnotacja | tworzy/czyta | cytowany w |
 |---|---|---|---|
-| `0_0_1.json` | JSON obiekt, 6 kluczy (np. baza, czujniki, potrzebne, wariant) |  |  |
-| `0_0_2.json` | JSON obiekt, 6 kluczy (np. baza, czujniki, potrzebne, wariant) |  |  |
-| `0_0_3.json` | JSON obiekt, 6 kluczy (np. baza, czujniki, potrzebne, wariant) |  |  |
-| `0_1_1.json` | JSON obiekt, 6 kluczy (np. baza, czujniki, potrzebne, wariant) |  |  |
-| `0_1_2.json` | JSON obiekt, 6 kluczy (np. baza, czujniki, potrzebne, wariant) |  |  |
-| `0_1_3.json` | JSON obiekt, 6 kluczy (np. baza, czujniki, potrzebne, wariant) |  |  |
-| `1_0_2.json` | JSON obiekt, 6 kluczy (np. baza, czujniki, potrzebne, wariant) |  |  |
-| `1_1_1.json` | JSON obiekt, 6 kluczy (np. baza, czujniki, potrzebne, wariant) |  |  |
-| `1_1_2.json` | JSON obiekt, 6 kluczy (np. baza, czujniki, potrzebne, wariant) |  |  |
+| `0_0_1.json` | JSON obiekt, 8 kluczy (np. baza, czujniki, potrzebne, uzup) |  |  |
+| `0_0_2.json` | JSON obiekt, 8 kluczy (np. baza, czujniki, potrzebne, uzup) |  |  |
+| `0_0_3.json` | JSON obiekt, 8 kluczy (np. baza, czujniki, potrzebne, uzup) |  |  |
+| `0_1_1.json` | JSON obiekt, 8 kluczy (np. baza, czujniki, potrzebne, uzup) |  |  |
+| `0_1_2.json` | JSON obiekt, 8 kluczy (np. baza, czujniki, potrzebne, uzup) |  |  |
+| `0_1_3.json` | JSON obiekt, 8 kluczy (np. baza, czujniki, potrzebne, uzup) |  |  |
+| `1_0_1.json` | JSON obiekt, 8 kluczy (np. baza, czujniki, potrzebne, uzup) |  |  |
+| `1_0_2.json` | JSON obiekt, 8 kluczy (np. baza, czujniki, potrzebne, uzup) |  |  |
+| `1_0_3.json` | JSON obiekt, 8 kluczy (np. baza, czujniki, potrzebne, uzup) |  |  |
+| `1_1_1.json` | JSON obiekt, 8 kluczy (np. baza, czujniki, potrzebne, uzup) |  |  |
+| `1_1_2.json` | JSON obiekt, 8 kluczy (np. baza, czujniki, potrzebne, uzup) |  |  |
+| `1_1_3.json` | JSON obiekt, 8 kluczy (np. baza, czujniki, potrzebne, uzup) |  |  |
+| `alarmy.csv` | wynik `variant_map.py`: mapa wejść i wyjść dla wariantów 0x3500/0x3502/0x350B ustawionych przy starcie (r.99) — 49 wierszy; kolumny: p3500,p3502,p350B,obiegi_CO,alarmy | variant_map.py |  |
 
 ### `docs/dekompilacja/`
 | plik | adnotacja | tworzy/czyta | cytowany w |
@@ -2460,7 +2464,7 @@ Dla plików danych: **tworzy/czyta** = skrypty w `tools/`, **cytowany w** = doku
 | `verify_dyn.py` | sprawdza progi, czasy i warunki z PSEUDOKOD w emulatorze (po 3 procesy, ok. 9 min całość; z nazwą testu szybciej) |  |  |
 | `verify_dyn2.py` | druga część: mieszacze, bufor, solar, kaskada, drewno (dopisuje wyniki do tego samego raportu, ok. 6 min) |  |  |
 | `verify_dyn3.py` | trzecia część: ramki CAN, kocioł podrzędny, rzadkie alarmy, harmonogramy, czyszczenie, magazyn (ok. 4 min) |  |  |
-| `verify_dyn4.py` | czwarta część (r.99): warianty modułów od startu, 0x57, Wi-Fi, bramka nadawania, korekta pokojowa, alarmy 1/36/201/250, cisza rusztu (ok. 2,5 min) |  |  |
+| `verify_dyn4.py` | czwarta część (r.99): warianty modułów od startu, 0x57, Wi-Fi, bramka nadawania, korekta pokojowa, alarmy 1/36/201/250, cisza rusztu (ok. 3,5 min) |  |  |
 | `vt_probe.py` | odczyt vtable obiektu palnika (BO+0/4/8) |  |  |
 | `wyciagnij_bitmapy.py` | Eksport bitmap TouchGFX z FW2213TK: tablica BitmapData @0x08064450 (188 wpisow x 20 B): |  |  |
 | `wyciagnij_fonty.py` | Eksport fontow TouchGFX (ConstFont) z FW2213TK. |  |  |

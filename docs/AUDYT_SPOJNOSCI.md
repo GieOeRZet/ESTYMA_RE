@@ -144,11 +144,11 @@ Narzędzia `tools/verify_dyn4.py` i `tools/variant_map.py`. Poprawione błędy:
 | Było | Jest |
 |---|---|
 | alarmy 118–120 nie wystąpią | występują przy `0x3502` = 1 ustawionym przy starcie (118 zależnie od profilu); nie wystąpi 116 |
-| mapa wyjść i czujników jedna dla wszystkich | zależy od `0x3500`/`0x3502`/`0x350B` czytanych przy starcie: `WARIANTY_MODULOW.md` (9 układów) |
-| podświetlenie = TIM1_CH2, PA9 | TIM12_CH2, PB15; PA9, PC9 i PA7 to trzy diody LED |
-| korekta pokojowa: chłodniej → odejmuje | chłodniej → dodaje; po osiągnięciu zadanej dochodzi obniżenie `0x22E5` |
+| mapa wyjść i czujników jedna dla wszystkich | zależy od `0x3500`/`0x3502`/`0x350B` czytanych przy starcie: `WARIANTY_MODULOW.md` (12 układów) |
+| podświetlenie = TIM1_CH2, PA9 | TIM12_CH2, PB15; PA9, PC9 i PA7 to trzy osobne wyjścia PWM, najpewniej diody LED [Ś] |
+| korekta pokojowa: chłodniej → odejmuje | chłodniej → dodaje; po osiągnięciu zadanej dochodzi obniżenie `0x22E5`, które znika dopiero przy zadanej − `0x22BD` |
 | `0x2151` bez praktycznego efektu | w ciszy jeden ruch rusztu zamiast czterech |
-| alarm 201 zawsze blokuje palnik | na pellecie tak; na drewnie co 1 s nowa próba startu i pulsująca dmuchawa |
+| alarmy 4, 6, 51, 201 blokują palnik | na pellecie tak; **na drewnie żaden z nich**: co 1 s cykl stanów 10 → 0 → 1 i pulsująca dmuchawa; trzyma tylko 140 |
 | alarm 36: obiegi „bez czujnika” | krzywa liczy z błędnego odczytu: przerwa grzeje mocniej, zwarcie wyłącza ogrzewanie |
 | moc palnika nie zależy od odbiorników (REGULATORY r.31) | w programie 0 i 2 pułap = max(suma mocy odbiorników, `0x2270`); w ręcznym `0x2271` |
 | alarm 1: reakcja z kodu | zmierzona w trakcie pracy, wraca sam bez potwierdzenia |
@@ -156,5 +156,7 @@ Narzędzia `tools/verify_dyn4.py` i `tools/variant_map.py`. Poprawione błędy:
 | krzywa dmuchawy zależna od nieznanego warunku | warunek = `0x362B`, w dozwolonym zakresie 0..1 zawsze spełniony |
 
 Zdjęte zastrzeżenia z rundy 98: bramka nadawania (wykonany prawdziwy kod), czujnik radiowy pokojowy i zewnętrzny wybrane od startu, alarm 250, reakcja na alarm 1.
+
+Zostaje bez sprzętu, bez wpływu na sterowanie: kilka pytań o GUI w `KATALOG_EKRANOW.md` (rola widoków 0x804d19c i 0x804d5d0, zależność części ekranów od konfiguracji).
 
 Zostaje tylko na sprzęt: faktyczny ruch na magistrali, polaryzacja styku STB, które z trzech sterowań dmuchawy jest podłączone, reakcja modułów na zanik ramek, bity 0x256 B2 0x20 i 0x445 B6, adresy kaskady, znaczenie pól Wi-Fi, kolory LED, reset wyświetlacza (PB5). Warianty modułów inne niż 0/0/2 nie mają żadnego odniesienia do prawdziwego kotła.

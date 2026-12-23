@@ -120,7 +120,7 @@ Stany: 0 Postój, 1 Rozpalanie, 2 Rozżarzanie, 5 Modulacja, 6 Wygaszanie, 7 Czy
 ```
 co przebieg:
   start (zimny): stan = BKPSRAM[BO+0x1A8] ; brak waznego zapisu -> stan = 6   # 0x08063FC2 [W kod]
-  if alarm in {4, 6, 51, 200, 201}: stan = 10                     # blokada (petla 0x08062C00..0x08062C2A); 200 niezglaszany; 131/139/140 ustawia sam palnik
+  if alarm in {4, 6, 51, 200, 201}: stan = 10                     # pellet: blokada; DREWNO: nie trzyma, co 10 tikow 10 -> 0 -> 1 i dmuchawa pulsuje [W emulacja r.99] - w zamienniku trzymac (petla 0x08062C00..0x08062C2A); 200 niezglaszany; 131/139/140 ustawia sam palnik
   if modul IO BIG offline (alarm 110): stan = 0 natychmiast        # bez wygaszania; po powrocie: przy zadaniu 0 -> 7, a gdy plomien jeszcze jest -> 6 [W emulacja r.96]
   switch stan (pellet):
    0: wyjscia off;            if mode == 3: stan = 7
@@ -292,7 +292,8 @@ kominiarz -> pompa ON, calc = 0x22D5
 mieszacz (tylko 0x22A5+n = 1, czujnik zasilania): regulacja do calc (sec. 7)
 alarmy: 20+n czujnik pokojowy (pompa OFF, mieszacz domykany) ; 24+n czujnik zasilania (pompa PRACUJE dalej, mieszacz stoi) ; [W emulacja r.97]
         80+n T_zas > maks + 10 C przez 20 min (1200 s; zmierzone 1201 s) -> pompa OFF, mieszacz domykany ; 251+n bateria czujnika (< 2000 przez 3 h)
-korekta pokojowa: pokoj < zadana -> calc += (zadana - pokoj) * 0x22D9 / 10 ; pokoj >= zadana -> calc -= 0x22E5 + (pokoj - zadana) * 0x22D9 / 10 [W emulacja r.99]
+korekta pokojowa: pokoj < zadana -> calc += (zadana - pokoj) * 0x22D9 / 10 ; pokoj > zadana -> calc -= (pokoj - zadana) * 0x22D9 / 10 ;
+        dodatkowo calc -= 0x22E5 od chwili pokoj >= zadana az do pokoj <= zadana - 0x22BD (0,1 C) [W emulacja r.99: 0x22BD = 3, wlacza 21,0, wylacza 20,7]
 oszczednosc energii 0x22F9 = 1: co 60 s obnizenie o 1 C (do 20 C, nie ponizej 0x22E9), gdy spelniony warunek odbioru [W emulacja r.99]:
         (0x08069158) naraz: czujnik powrotu wlaczony (0x350A), palnik pracuje (BO+0x11E), brak alarmu 3,
         T powrotu < 0x216C - 10 C i jest odbior (0x08020DEC); bez warunku +1 C co 60 s do pelnej wartosci [W emulacja r.99]
@@ -401,7 +402,7 @@ wyjscia: 0x27F B0 0x02 silnik 1 (transporter), B0 0x04 silnik 2 (podajnik magazy
 ## 14. Alarmy [W] (`0x08025198` zgłoś, `0x08025104` kasuj, `0x0802516C` test)
 ```
 tablica 20 wpisow (pierscien): {kod, aktywny, niepotwierdzony, czas RTC} ; zgloszenie tylko gdy brak aktywnego wpisu o tym kodzie
-blokada palnika (stan 10): 4, 6, 51, 131, 139, 140, 201 (201 na drewnie nie blokuje: cykl 1 -> 10 -> 0 co 1 s, ALARMY) ; mode 0: 1 (wraca sam), 2, 5, 53
+blokada palnika (stan 10): 4, 6, 51, 131, 139, 140, 201 (na drewnie 4, 6, 51, 201 NIE blokuja: cykl 10 -> 0 -> 1 co 1 s; trzyma tylko 140) ; mode 0: 1 (wraca sam), 2, 5, 53
 alarm 36: krzywa CO liczy dalej z blednego odczytu (przerwa -34 C -> grzanie, zwarcie 150 C -> lato) - w zamienniku przyjac wartosc zastepcza [W emulacja r.99]
 potwierdzenie [W emulacja r.96: 2, 4, 51, 53, 140, 201; reszta W kod]:
   GUI ustawia bit 18 wpisu ; menedzer 0x08024E6C zeruje bity 17 (niepotwierdzony) i 18 i zapisuje czas ;

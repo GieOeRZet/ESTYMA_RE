@@ -5,7 +5,7 @@ Zasady jak w verify_dyn.py. Testy z wlasna konfiguracja startowa buduja swiat pr
 import sys; sys.path.insert(0, '/home/user/estyma_re/tools')
 import variant_map as V, verify_dyn as vd
 from verify_dyn3 import *
-from verify_dyn2 import do5, dm, drewno
+from verify_dyn2 import do2, do5, dm, drewno, cisza
 from unicorn import UC_HOOK_CODE
 T4 = {}; B4 = {}
 def swiat(cfg):
@@ -86,6 +86,26 @@ def alarm_201_drewno(w):
     w.nodes |= {0x57}; w.B[0x1d7] = [2000] * 4; w.B[0x2d7] = [2000, 0, 0, 0]; w.set((0x299d, 1)); drewno(w, 1); w.step(50); w.B[0x2d7] = [0] * 4; w.until(lambda: 201 in w.act, 900); w.step(20); w.ev.clear(); w.step(200)
     chk('14 drewno', '0x299D = 1, drewno, brak obrotow -> alarm 201 trzyma, ale BEZ blokady: co 10 tikow cykl stanow 1 -> 10 -> 0 -> 1 (20 cykli w 200 tikach)', [True, 20], [201 in w.act, sum(e[1] == 'st' and e[3] == 10 for e in w.ev)]); RES[-1]['uwaga'] = 'dmuchawa pulsuje 20 % / 0'
     w.B[0x2d7] = [2000, 0, 0, 0]; w.step(100); chk('14 drewno', 'obroty wrocily: alarm 201 trzyma do potwierdzenia', True, 201 in w.act); ack(w); w.step(30); w.ev.clear(); w.step(100); chk('14 drewno', 'po potwierdzeniu alarm znika, stan 1 bez przerw', [False, 1, 0], [201 in w.act, w.state(), sum(e[1] == 'st' for e in w.ev)])
+def _petla(w, al, *kv):
+    w.nodes |= {0x57}; w.B[0x1d7] = [2000] * 4; w.B[0x2d7] = [2000, 0, 0, 0]; w.set(*kv); drewno(w, 1); w.step(50)
+    if al == 4: w.B[0x3d6][2] = 4095
+    if al == 6: w.B[0x3d6][2] = raw(1000)
+    if al == 51: w.set((0x3604, 100), (0x3601, 90))
+    w.until(lambda: al in w.act, 900); w.step(20); w.ev.clear(); w.step(200); chk('14 drewno', f'drewno, alarm {al}: brak blokady, co 10 tikow cykl 10 -> 0 -> 1 (20 w 200 tikach)', [True, 20], [al in w.act, sum(e[1] == 'st' and e[3] == 10 for e in w.ev)])
+@test(T4)
+def alarm_4_drewno(w): _petla(w, 4, (0x374d, 0))
+@test(T4)
+def alarm_6_drewno(w): _petla(w, 6, (0x374d, 0))
+@test(T4)
+def alarm_51_drewno(w): _petla(w, 51)
+@test(T4)
+def alarm_140_drewno_trzyma(w):
+    do2(w, 1); w.step(5); w.poke(BO + 0x1ec, 17950, 'H'); cisza(w); w.until(lambda: 140 in w.act, 400); w.step(20); w.ev.clear(); w.step(200); chk('14 drewno', 'drewno, alarm 140: stan 10 trzyma bez cykli', [10, 0], [w.state(), sum(e[1] == 'st' for e in w.ev)], 0, 'licznik')
+@test(T4)
+def histereza_pokojowa(w):
+    w = swiat({0x3505: 2, 0x22a1: 5, 0x2105: 1}); vd._co(w, 3, ((0x2142, 1), (0x3505, 1), (0x2315, 0), (0x3720, 0), (0x22a1, 5), (0x22a5, 1), (0x22e5, 8), (0x22bd, 3))); w.nodes |= {0x49}; w.B[0x2d6][3] = raw(0); r = []
+    for t in (200, 209, 210, 209, 208, 207): w.B[0x1c9] = PDO(0, t & 255, t >> 8, 0xb8, 0x0b); w.step(300); r.append(w.P(0x22ad))
+    chk('8', 'zadana pokojowa 21,0, 0x22E5 = 8, 0x22BD = 3: pokoj 20,0 / 20,9 / 21,0 (obnizenie wlacza sie) / 20,9 / 20,8 / 20,7 (wylacza)', [51, 45, 37, 37, 38, 46], r)
 @test(T4)
 def alarm_201_wyl(w): _201(w, 0, 1); chk('14 drewno', '0x299D = 0: brak obrotow bez alarmu, stan 5 trwa', [False, 5], [201 in w.act, w.state()])
 def _36(w, v):
@@ -113,6 +133,11 @@ def przeplywomierz_362b(w):
     for v in (0, 1):
         w.set((0x362b, v), (0x2273, 0)); w.step(40); a = w.P(0x4007); w.set((0x2273, 10)); w.step(40); r.append(w.P(0x4007) - a)
     chk('6', 'korekta 0x2273 = +10 dziala przy 0x362B = 0 i 1', [10, 10], r); w.set((0x362b, 2)); w.step(5); chk('6', '0x362B = 2 poza zakresem 0..1: wartosc nieprzyjeta (warunek >= 2 w 0x08063F3A nieosiagalny)', True, w.P(0x362b) < 2)
+@test(B4)
+def alarm_1_modulacja(w):
+    w.watch = {'st': w.state}; w.step(300); a = [w.state(), w.m(BO + 0xf2)]; w.B[0x2d6][0] = 4095; t = w.until(lambda: 1 in w.act, 900); w.step(30); chk('14', 'stan 5, przerwa czujnika kotla: alarm 1 po ok. 25 s', 250, t, 15)
+    chk('14', 'alarm 1 ze stanu 5: od razu stan 0 bez wygaszania, mode 0, dmuchawa i oba podajniki 0, pompy 0x32', [5, 3, 0, 0, 0, 0, 0, 0x32], [*a, w.state(), w.m(BO + 0xf2), w.P(0x4007), w.bit(0x356, 2, 1), w.bit(0x456, 0, 1), w.out[0x256][0]]); w.step(1500); chk('14', 'bez czujnika stan 0 trzyma (150 s)', [0, True], [w.state(), 1 in w.act])
+    w.B[0x2d6][0] = raw(550); w.step(600); chk('14', 'czujnik wrocil: alarm znika sam, mode 3, palnik w stanie 6 (wygaszanie przed nowym startem)', [False, 3, 6], [1 in w.act, w.m(BO + 0xf2), w.state()])
 @test(B4)
 def pulap_mocy(w):
     """jedyny odbiornik = wirtualny (0x3004 temperatura, 0x300F moc); kociol daleko od zadanej, wiec PID = 100 %"""

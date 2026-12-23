@@ -38,7 +38,7 @@ else:   # krzywa grzewcza (pogodowa), 3 odcinki
    else:           calc = map(x, -100,-200, T-10*10, T-20*10, 1)/10           # -20..-10 °C
    # korekta od temp. pokojowej (gdy jest czujnik): ± (room - res) * CorrectionFactor / 10
    if room < res: calc += (res-room)*factor/10   # chłodniej niż zadana -> woda cieplejsza [W emulacja r.99, kod 0x0806E5A8..E5EA]
-   if room > res: calc -= (room-res)*factor/10   # przy room >= res dochodzi jeszcze obniżenie 0x22E5
+   if room > res: calc -= (room-res)*factor/10   # od room >= res do room <= res - 0x22BD dochodzi jeszcze obniżenie 0x22E5
 # 4. obniżenie nocne: gdy program 2 i harmonogram nieaktywny albo program 0/eco: calc -= CH_temp_lowering (0x22E5)
 # 5. limity: calc = clamp(calc, 0, CH_max_temp(0x22D5)); jeśli res == 70: calc = 7
 # 6. tryb ograniczania zużycia energii (0x22F9): licznik/zmniejszanie calc o 'lowering' (rampa +1 co ~600 ticków)
