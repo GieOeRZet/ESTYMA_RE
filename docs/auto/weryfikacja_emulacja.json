@@ -11,6 +11,26 @@
 "test": "alarm36"
 },
 {
+"par": "9",
+"teza": "antylegionella: wtorek (1) 01:00:00 -> nie rusza",
+"oczekiwane": 45,
+"zmierzone": 45,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "antylegionella"
+},
+{
+"par": "9",
+"teza": "antylegionella: sroda (2) 01:00:00 -> zadana CWU 0x201C = 70",
+"oczekiwane": 70,
+"zmierzone": 70,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "antylegionella"
+},
+{
 "par": "3",
 "teza": "alarm 140 -> stan 10",
 "oczekiwane": 10,
@@ -139,6 +159,76 @@
 "metoda": "pomiar",
 "ok": true,
 "test": "brak_plomienia"
+},
+{
+"par": "CAN",
+"teza": "praca normalna: nadawanie dozwolone",
+"oczekiwane": true,
+"zmierzone": true,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "bramka_nadawania"
+},
+{
+"par": "CAN",
+"teza": "odebrana ramka 0x23F -> nadawanie dalej dozwolone",
+"oczekiwane": true,
+"zmierzone": true,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "bramka_nadawania"
+},
+{
+"par": "CAN",
+"teza": "odebrana ramka 0x240 -> nadawanie WSTRZYMANE (poza 0x604)",
+"oczekiwane": false,
+"zmierzone": false,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "bramka_nadawania"
+},
+{
+"par": "CAN",
+"teza": "powrot nadawania po ciszy na 0x240-0x257",
+"oczekiwane": 101,
+"zmierzone": 100,
+"tolerancja": 3,
+"metoda": "pomiar",
+"ok": true,
+"test": "bramka_nadawania"
+},
+{
+"par": "CAN",
+"teza": "odebrana ramka 0x257 -> nadawanie WSTRZYMANE (poza 0x604)",
+"oczekiwane": false,
+"zmierzone": false,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "bramka_nadawania"
+},
+{
+"par": "CAN",
+"teza": "powrot nadawania po ciszy na 0x240-0x257",
+"oczekiwane": 101,
+"zmierzone": 100,
+"tolerancja": 3,
+"metoda": "pomiar",
+"ok": true,
+"test": "bramka_nadawania"
+},
+{
+"par": "CAN",
+"teza": "odebrana ramka 0x258 -> nadawanie dalej dozwolone",
+"oczekiwane": true,
+"zmierzone": true,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "bramka_nadawania"
 },
 {
 "par": "0a",
@@ -1058,6 +1148,43 @@
 "test": "cyrkulacja_zimna"
 },
 {
+"par": "14",
+"teza": "czujnik powrotu sprawny: brak alarmu 3, mode 3",
+"oczekiwane": [
+false,
+3
+],
+"zmierzone": [
+false,
+3
+],
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "czujnik_powrotu"
+},
+{
+"par": "14",
+"teza": "czujnik powrotu 0 -> alarm 3",
+"oczekiwane": true,
+"zmierzone": true,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"uwaga": "mode 3, pompa kotla 1",
+"test": "czujnik_powrotu"
+},
+{
+"par": "14",
+"teza": "alarm 3 nie zatrzymuje kotla (nie jest w zbiorze blokujacych)",
+"oczekiwane": true,
+"zmierzone": true,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "czujnik_powrotu"
+},
+{
 "par": "ALARMY",
 "teza": "przerwa czujnika kotla -> alarm 1",
 "oczekiwane": true,
@@ -1100,6 +1227,87 @@
 "ok": true,
 "uwaga": "po 10 tikach",
 "test": "czujniki"
+},
+{
+"par": "12",
+"teza": "kociol wylaczony (mode != 3): czyszczenie po starcie nie rusza",
+"oczekiwane": 0,
+"zmierzone": 0,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "czyszczenie_bez_grzania"
+},
+{
+"par": "12",
+"teza": "0x216B = 1, godz. 23 (cisza 22-6): czyszczenie wstrzymane",
+"oczekiwane": 0,
+"zmierzone": 0,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "czyszczenie_cisza"
+},
+{
+"par": "12",
+"teza": "koniec ciszy (6:00) -> zalegle czyszczenie rusza",
+"oczekiwane": 1,
+"zmierzone": 1,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "czyszczenie_cisza"
+},
+{
+"par": "12",
+"teza": "0x216B = 0: czyszczenie takze w godzinach ciszy",
+"oczekiwane": 1,
+"zmierzone": 1,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "czyszczenie_cisza_wyl"
+},
+{
+"par": "12",
+"teza": "palnik pracuje: czyszczenie co 0x3122 = 10 min pracy palnika (6000 tikow)",
+"oczekiwane": 6000,
+"zmierzone": 6010,
+"tolerancja": 15,
+"metoda": "pomiar",
+"ok": true,
+"uwaga": "poczatki [10479, 16489]",
+"test": "czyszczenie_okres"
+},
+{
+"par": "12",
+"teza": "po starcie systemu, gdy kociol ma grzac: jedno czyszczenie",
+"oczekiwane": 1,
+"zmierzone": 1,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "czyszczenie_start"
+},
+{
+"par": "12",
+"teza": "dlugosc czyszczenia 0x3121 = 20 s",
+"oczekiwane": 200,
+"zmierzone": 201,
+"tolerancja": 2,
+"metoda": "pomiar",
+"ok": true,
+"test": "czyszczenie_start"
+},
+{
+"par": "12",
+"teza": "0x3121 = 0 (domyslnie w 180): wyjscie nie rusza",
+"oczekiwane": 0,
+"zmierzone": 0,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "czyszczenie_zero"
 },
 {
 "par": "6",
@@ -1703,6 +1911,376 @@ false
 "metoda": "licznik",
 "ok": true,
 "test": "drewno_wypalenie"
+},
+{
+"par": "8",
+"teza": "ustawianie daty (0x08049324): do RTC trafia dzien 0 = poniedzialek .. 6 = niedziela (20 dat, takze luty 2028)",
+"oczekiwane": 20,
+"zmierzone": 20,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "dzien_tygodnia"
+},
+{
+"par": "8",
+"teza": "CO1: dzien 0 (0 = pon., 7 = znow pon.), 05:59 -> eco",
+"oczekiwane": 180,
+"zmierzone": 180,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "harmonogram_co"
+},
+{
+"par": "8",
+"teza": "CO1: dzien 0 (0 = pon., 7 = znow pon.), 06:00 -> komfort",
+"oczekiwane": 210,
+"zmierzone": 210,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "harmonogram_co"
+},
+{
+"par": "8",
+"teza": "CO1: dzien 0 (0 = pon., 7 = znow pon.), 21:59 -> komfort",
+"oczekiwane": 210,
+"zmierzone": 210,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "harmonogram_co"
+},
+{
+"par": "8",
+"teza": "CO1: dzien 0 (0 = pon., 7 = znow pon.), 22:00 -> eco",
+"oczekiwane": 180,
+"zmierzone": 180,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "harmonogram_co"
+},
+{
+"par": "8",
+"teza": "CO1: dzien 1 (0 = pon., 7 = znow pon.), 06:00 -> eco",
+"oczekiwane": 180,
+"zmierzone": 180,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "harmonogram_co"
+},
+{
+"par": "8",
+"teza": "CO1: dzien 1 (0 = pon., 7 = znow pon.), 23:59 -> komfort",
+"oczekiwane": 210,
+"zmierzone": 210,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "harmonogram_co"
+},
+{
+"par": "8",
+"teza": "CO1: dzien 2 (0 = pon., 7 = znow pon.), 00:00 -> komfort",
+"oczekiwane": 210,
+"zmierzone": 210,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "harmonogram_co"
+},
+{
+"par": "8",
+"teza": "CO1: dzien 2 (0 = pon., 7 = znow pon.), 01:00 -> eco",
+"oczekiwane": 180,
+"zmierzone": 180,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "harmonogram_co"
+},
+{
+"par": "8",
+"teza": "CO1: dzien 6 (0 = pon., 7 = znow pon.), 12:00 -> komfort",
+"oczekiwane": 210,
+"zmierzone": 210,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "harmonogram_co"
+},
+{
+"par": "8",
+"teza": "CO1: dzien 6 (0 = pon., 7 = znow pon.), 13:00 -> eco",
+"oczekiwane": 180,
+"zmierzone": 180,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "harmonogram_co"
+},
+{
+"par": "8",
+"teza": "CO1: dzien 7 (0 = pon., 7 = znow pon.), 12:00 -> komfort",
+"oczekiwane": 210,
+"zmierzone": 210,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "harmonogram_co"
+},
+{
+"par": "8",
+"teza": "CWU: dzien 0 (0 = pon., 7 = znow pon.), 05:59 -> eco",
+"oczekiwane": 30,
+"zmierzone": 30,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "harmonogram_cwu"
+},
+{
+"par": "8",
+"teza": "CWU: dzien 0 (0 = pon., 7 = znow pon.), 06:00 -> komfort",
+"oczekiwane": 45,
+"zmierzone": 45,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "harmonogram_cwu"
+},
+{
+"par": "8",
+"teza": "CWU: dzien 0 (0 = pon., 7 = znow pon.), 21:59 -> komfort",
+"oczekiwane": 45,
+"zmierzone": 45,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "harmonogram_cwu"
+},
+{
+"par": "8",
+"teza": "CWU: dzien 0 (0 = pon., 7 = znow pon.), 22:00 -> eco",
+"oczekiwane": 30,
+"zmierzone": 30,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "harmonogram_cwu"
+},
+{
+"par": "8",
+"teza": "CWU: dzien 1 (0 = pon., 7 = znow pon.), 06:00 -> eco",
+"oczekiwane": 30,
+"zmierzone": 30,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "harmonogram_cwu"
+},
+{
+"par": "8",
+"teza": "CWU: dzien 1 (0 = pon., 7 = znow pon.), 23:59 -> komfort",
+"oczekiwane": 45,
+"zmierzone": 45,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "harmonogram_cwu"
+},
+{
+"par": "8",
+"teza": "CWU: dzien 2 (0 = pon., 7 = znow pon.), 00:00 -> komfort",
+"oczekiwane": 45,
+"zmierzone": 45,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "harmonogram_cwu"
+},
+{
+"par": "8",
+"teza": "CWU: dzien 2 (0 = pon., 7 = znow pon.), 01:00 -> eco",
+"oczekiwane": 30,
+"zmierzone": 30,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "harmonogram_cwu"
+},
+{
+"par": "8",
+"teza": "CWU: dzien 6 (0 = pon., 7 = znow pon.), 12:00 -> komfort",
+"oczekiwane": 45,
+"zmierzone": 45,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "harmonogram_cwu"
+},
+{
+"par": "8",
+"teza": "CWU: dzien 6 (0 = pon., 7 = znow pon.), 13:00 -> eco",
+"oczekiwane": 30,
+"zmierzone": 30,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "harmonogram_cwu"
+},
+{
+"par": "8",
+"teza": "CWU: dzien 7 (0 = pon., 7 = znow pon.), 12:00 -> komfort",
+"oczekiwane": 45,
+"zmierzone": 45,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "harmonogram_cwu"
+},
+{
+"par": "8",
+"teza": "kociol, program 1: dzien 0 (0 = pon., 7 = znow pon.), 05:59 -> eco",
+"oczekiwane": 7,
+"zmierzone": 7,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "harmonogram_kociol"
+},
+{
+"par": "8",
+"teza": "kociol, program 1: dzien 0 (0 = pon., 7 = znow pon.), 06:00 -> komfort",
+"oczekiwane": 65,
+"zmierzone": 65,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "harmonogram_kociol"
+},
+{
+"par": "8",
+"teza": "kociol, program 1: dzien 0 (0 = pon., 7 = znow pon.), 21:59 -> komfort",
+"oczekiwane": 65,
+"zmierzone": 65,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "harmonogram_kociol"
+},
+{
+"par": "8",
+"teza": "kociol, program 1: dzien 0 (0 = pon., 7 = znow pon.), 22:00 -> eco",
+"oczekiwane": 7,
+"zmierzone": 7,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "harmonogram_kociol"
+},
+{
+"par": "8",
+"teza": "kociol, program 1: dzien 1 (0 = pon., 7 = znow pon.), 06:00 -> eco",
+"oczekiwane": 7,
+"zmierzone": 7,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "harmonogram_kociol"
+},
+{
+"par": "8",
+"teza": "kociol, program 1: dzien 1 (0 = pon., 7 = znow pon.), 23:59 -> komfort",
+"oczekiwane": 65,
+"zmierzone": 65,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "harmonogram_kociol"
+},
+{
+"par": "8",
+"teza": "kociol, program 1: dzien 2 (0 = pon., 7 = znow pon.), 00:00 -> komfort",
+"oczekiwane": 65,
+"zmierzone": 65,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "harmonogram_kociol"
+},
+{
+"par": "8",
+"teza": "kociol, program 1: dzien 2 (0 = pon., 7 = znow pon.), 01:00 -> eco",
+"oczekiwane": 7,
+"zmierzone": 7,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "harmonogram_kociol"
+},
+{
+"par": "8",
+"teza": "kociol, program 1: dzien 6 (0 = pon., 7 = znow pon.), 12:00 -> komfort",
+"oczekiwane": 65,
+"zmierzone": 65,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "harmonogram_kociol"
+},
+{
+"par": "8",
+"teza": "kociol, program 1: dzien 6 (0 = pon., 7 = znow pon.), 13:00 -> eco",
+"oczekiwane": 7,
+"zmierzone": 7,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "harmonogram_kociol"
+},
+{
+"par": "8",
+"teza": "kociol, program 1: dzien 7 (0 = pon., 7 = znow pon.), 12:00 -> komfort",
+"oczekiwane": 65,
+"zmierzone": 65,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "harmonogram_kociol"
+},
+{
+"par": "2.1",
+"teza": "program 0 (auto wg harmonogramu), godzina aktywna: zadana z odbiorow (60 + 10)",
+"oczekiwane": 70,
+"zmierzone": 70,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "harmonogram_kociol_auto"
+},
+{
+"par": "2.1",
+"teza": "program 0, godzina nieaktywna: zadana 7 mimo zapotrzebowania CO",
+"oczekiwane": 7,
+"zmierzone": 7,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "harmonogram_kociol_auto"
+},
+{
+"par": "2.1",
+"teza": "program 2 (auto): harmonogram kotla nie dziala",
+"oczekiwane": 70,
+"zmierzone": 70,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "harmonogram_kociol_auto"
 },
 {
 "par": "3",
@@ -2316,6 +2894,196 @@ false
 "test": "limit_pracy_przed"
 },
 {
+"par": "13.1",
+"teza": "70 % poza cisza -> nie rusza",
+"oczekiwane": 0,
+"zmierzone": 0,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "magazyn_cisza"
+},
+{
+"par": "13.1",
+"teza": "poczatek ciszy (22:00), 70 % < 80 % -> doladowanie",
+"oczekiwane": 1,
+"zmierzone": 1,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "magazyn_cisza"
+},
+{
+"par": "13.1",
+"teza": "zapas 40 %: silnik 1 pracuje 5 + 30 + 5 = 40 s",
+"oczekiwane": 400,
+"zmierzone": 399,
+"tolerancja": 1,
+"metoda": "pomiar",
+"ok": true,
+"test": "magazyn_cykl"
+},
+{
+"par": "13.1",
+"teza": "zapas 40 %: okres cyklu 55 s",
+"oczekiwane": 550,
+"zmierzone": 550,
+"tolerancja": 1,
+"metoda": "pomiar",
+"ok": true,
+"test": "magazyn_cykl"
+},
+{
+"par": "13.1",
+"teza": "zapas 40 %: silnik 2 startuje 5 s po silniku 1",
+"oczekiwane": 50,
+"zmierzone": 49,
+"tolerancja": 1,
+"metoda": "pomiar",
+"ok": true,
+"test": "magazyn_cykl"
+},
+{
+"par": "13.1",
+"teza": "zapas 40 %: silnik 2: praca 10 s",
+"oczekiwane": 100,
+"zmierzone": 100,
+"tolerancja": 1,
+"metoda": "pomiar",
+"ok": true,
+"test": "magazyn_cykl"
+},
+{
+"par": "13.1",
+"teza": "zapas 40 %: silnik 2: okres 20 s",
+"oczekiwane": 200,
+"zmierzone": 200,
+"tolerancja": 1,
+"metoda": "pomiar",
+"ok": true,
+"test": "magazyn_cykl"
+},
+{
+"par": "13.1",
+"teza": "czujnik pelnego: 0x2FF w1 = 60000 -> 0x3524 = 0 (pelny ponizej 2000)",
+"oczekiwane": 0,
+"zmierzone": 0,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "magazyn_czujnik"
+},
+{
+"par": "13.1",
+"teza": "czujnik pelnego: 0x2FF w1 = 2100 -> 0x3524 = 0 (pelny ponizej 2000)",
+"oczekiwane": 0,
+"zmierzone": 0,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "magazyn_czujnik"
+},
+{
+"par": "13.1",
+"teza": "czujnik pelnego: 0x2FF w1 = 1900 -> 0x3524 = 1 (pelny ponizej 2000)",
+"oczekiwane": 1,
+"zmierzone": 1,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "magazyn_czujnik"
+},
+{
+"par": "13.1",
+"teza": "czujnik pelnego: 0x2FF w1 = 0 -> 0x3524 = 1 (pelny ponizej 2000)",
+"oczekiwane": 1,
+"zmierzone": 1,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "magazyn_czujnik"
+},
+{
+"par": "13.1",
+"teza": "0x1FF w0 nie wplywa na czujnik pelnego",
+"oczekiwane": 0,
+"zmierzone": 0,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "magazyn_czujnik"
+},
+{
+"par": "13.1",
+"teza": "pelny w trakcie cyklu: po 10 s podajnik magazynu stoi na stale",
+"oczekiwane": 0,
+"zmierzone": 0,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "magazyn_pelny"
+},
+{
+"par": "13.1",
+"teza": "po 60 s pelnosci zapas = pojemnosc",
+"oczekiwane": 600,
+"zmierzone": 613,
+"tolerancja": 15,
+"metoda": "pomiar",
+"ok": true,
+"test": "magazyn_pelny"
+},
+{
+"par": "13.1",
+"teza": "pelny: brak kolejnych cykli",
+"oczekiwane": 0,
+"zmierzone": 0,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "magazyn_pelny"
+},
+{
+"par": "13.1",
+"teza": "zapas 51 % poza cisza -> nie rusza",
+"oczekiwane": 0,
+"zmierzone": 0,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "magazyn_progi"
+},
+{
+"par": "13.1",
+"teza": "zapas 49 % -> rusza",
+"oczekiwane": 1,
+"zmierzone": 1,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "magazyn_progi"
+},
+{
+"par": "13.1",
+"teza": "w trakcie ciszy spadek do 30 % -> brak nowego startu",
+"oczekiwane": 0,
+"zmierzone": 0,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "magazyn_w_ciszy"
+},
+{
+"par": "13.1",
+"teza": "po ciszy (6:00) 30 % -> rusza",
+"oczekiwane": 1,
+"zmierzone": 1,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "magazyn_w_ciszy"
+},
+{
 "par": "8",
 "teza": "pompa CO1 pracuje przed bledem",
 "oczekiwane": 1,
@@ -2790,6 +3558,162 @@ true,
 "test": "mieszacze_wyjscia"
 },
 {
+"par": "14",
+"teza": "CO3: modul 0x40 potrzebny, a nieobecny -> alarm 100",
+"oczekiwane": true,
+"zmierzone": true,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "modul_100"
+},
+{
+"par": "14",
+"teza": "alarm 100 nie zatrzymuje kotla",
+"oczekiwane": true,
+"zmierzone": true,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "modul_100"
+},
+{
+"par": "14",
+"teza": "alarm 100: kasowany po powrocie modulu (do 2 s)",
+"oczekiwane": true,
+"zmierzone": true,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "modul_100"
+},
+{
+"par": "14",
+"teza": "zapis: alarm 100 po zaniku modulu [tiki]",
+"oczekiwane": null,
+"zmierzone": 300,
+"metoda": "zapis",
+"ok": true,
+"test": "modul_100"
+},
+{
+"par": "14",
+"teza": "solar: modul 0x45 potrzebny, a nieobecny -> alarm 105",
+"oczekiwane": true,
+"zmierzone": true,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "modul_105"
+},
+{
+"par": "14",
+"teza": "alarm 105 nie zatrzymuje kotla",
+"oczekiwane": true,
+"zmierzone": true,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "modul_105"
+},
+{
+"par": "14",
+"teza": "alarm 105: kasowany po powrocie modulu (do 2 s)",
+"oczekiwane": true,
+"zmierzone": true,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "modul_105"
+},
+{
+"par": "14",
+"teza": "zapis: alarm 105 po zaniku modulu [tiki]",
+"oczekiwane": null,
+"zmierzone": 300,
+"metoda": "zapis",
+"ok": true,
+"test": "modul_105"
+},
+{
+"par": "14",
+"teza": "lambda: modul 0x50 potrzebny, a nieobecny -> alarm 115",
+"oczekiwane": true,
+"zmierzone": true,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "modul_115"
+},
+{
+"par": "14",
+"teza": "alarm 115 nie zatrzymuje kotla",
+"oczekiwane": true,
+"zmierzone": true,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "modul_115"
+},
+{
+"par": "14",
+"teza": "alarm 115: kasowany po powrocie modulu (do 2 s)",
+"oczekiwane": true,
+"zmierzone": true,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "modul_115"
+},
+{
+"par": "14",
+"teza": "zapis: alarm 115 po zaniku modulu [tiki]",
+"oczekiwane": null,
+"zmierzone": 100,
+"metoda": "zapis",
+"ok": true,
+"test": "modul_115"
+},
+{
+"par": "14",
+"teza": "magazyn paliwa: modul 0x7F potrzebny, a nieobecny -> alarm 123",
+"oczekiwane": true,
+"zmierzone": true,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "modul_123"
+},
+{
+"par": "14",
+"teza": "alarm 123 nie zatrzymuje kotla",
+"oczekiwane": true,
+"zmierzone": true,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "modul_123"
+},
+{
+"par": "14",
+"teza": "alarm 123: kasowany po powrocie modulu (do 2 s)",
+"oczekiwane": true,
+"zmierzone": true,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "modul_123"
+},
+{
+"par": "14",
+"teza": "zapis: alarm 123 po zaniku modulu [tiki]",
+"oczekiwane": null,
+"zmierzone": 100,
+"metoda": "zapis",
+"ok": true,
+"test": "modul_123"
+},
+{
 "par": "1",
 "teza": "brak IO BIG -> alarm 110 po 29-32 s",
 "oczekiwane": 305,
@@ -2961,6 +3885,88 @@ true,
 "test": "palnik_temperatura"
 },
 {
+"par": "12",
+"teza": "bez zadan: 0x2004 = 7",
+"oczekiwane": 7,
+"zmierzone": 7,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "podrzedny"
+},
+{
+"par": "12",
+"teza": "zapis 0x3004 = 85 co 1 s -> zadana 0x2004 obcieta do 80, mode 3 (grzej)",
+"oczekiwane": [
+80,
+3
+],
+"zmierzone": [
+80,
+3
+],
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "podrzedny"
+},
+{
+"par": "12",
+"teza": "0x3004 = 65 -> zadana 65",
+"oczekiwane": 65,
+"zmierzone": 65,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "podrzedny"
+},
+{
+"par": "12",
+"teza": "0x3004 = 30 -> zadana podniesiona do 60",
+"oczekiwane": 60,
+"zmierzone": 60,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "podrzedny"
+},
+{
+"par": "12",
+"teza": "master zamilkl -> zadana 7 po 300 tikach od ostatniego zapisu >= 8",
+"oczekiwane": 300,
+"zmierzone": 292,
+"tolerancja": 12,
+"metoda": "pomiar",
+"ok": true,
+"test": "podrzedny"
+},
+{
+"par": "12",
+"teza": "komenda 7 (stop) nie wylacza od razu: tez dopiero po 300 tikach",
+"oczekiwane": 300,
+"zmierzone": 299,
+"tolerancja": 12,
+"metoda": "pomiar",
+"ok": true,
+"test": "podrzedny"
+},
+{
+"par": "12",
+"teza": "podrzedny nadaje jako ten sam wezel 4 (0x704, 0x584)",
+"oczekiwane": [
+true,
+true
+],
+"zmierzone": [
+true,
+true
+],
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "podrzedny"
+},
+{
 "par": "7",
 "teza": "palnik nie pracuje (BO+0x11E = 0)",
 "oczekiwane": 0,
@@ -3041,6 +4047,82 @@ true,
 "test": "pompa_kotla_palnik"
 },
 {
+"par": "14",
+"teza": "zegar panelu liczony z RTC (znacznik czasu unixowy)",
+"oczekiwane": true,
+"zmierzone": true,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "przeglad_52"
+},
+{
+"par": "14",
+"teza": "termin minal, potwierdzenie 13 dni temu -> brak 52",
+"oczekiwane": false,
+"zmierzone": false,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "przeglad_52"
+},
+{
+"par": "14",
+"teza": "potwierdzenie 15 dni temu -> alarm 52",
+"oczekiwane": true,
+"zmierzone": true,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "przeglad_52"
+},
+{
+"par": "14",
+"teza": "alarm 52 nie zatrzymuje kotla",
+"oczekiwane": true,
+"zmierzone": true,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "przeglad_52"
+},
+{
+"par": "14",
+"teza": "potwierdzenie kasuje 52 i zapisuje 0x3719 = teraz",
+"oczekiwane": [
+false,
+1798027200
+],
+"zmierzone": [
+false,
+1798027200
+],
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "przeglad_52"
+},
+{
+"par": "14",
+"teza": "termin 0 -> brak 52",
+"oczekiwane": 0,
+"zmierzone": 0,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "przeglad_52"
+},
+{
+"par": "14",
+"teza": "termin w przyszlosci -> brak 52",
+"oczekiwane": false,
+"zmierzone": false,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "przeglad_przyszly"
+},
+{
 "par": "2",
 "teza": "alarm 2 -> mode 0",
 "oczekiwane": 0,
@@ -3076,6 +4158,531 @@ true,
 "test": "przegrzanie_w_pracy"
 },
 {
+"par": "14",
+"teza": "bateria pokojowego < 2000 mV: licznik 10800 maleje o 1/s",
+"oczekiwane": 60,
+"zmierzone": 60,
+"tolerancja": 1,
+"metoda": "pomiar",
+"ok": true,
+"test": "radio_bateria"
+},
+{
+"par": "14",
+"teza": "licznik 0 -> alarm 251 nie wczesniej",
+"oczekiwane": false,
+"zmierzone": false,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "radio_bateria"
+},
+{
+"par": "14",
+"teza": "po 10800 s -> alarm 251",
+"oczekiwane": true,
+"zmierzone": true,
+"tolerancja": 0,
+"metoda": "licznik",
+"ok": true,
+"test": "radio_bateria"
+},
+{
+"par": "14",
+"teza": "bateria 2000 mV -> 251 kasowany",
+"oczekiwane": false,
+"zmierzone": false,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "radio_bateria"
+},
+{
+"par": "14",
+"teza": "limit ciszy czujnika radiowego = 108000 tikow (3 h)",
+"oczekiwane": 108000,
+"zmierzone": 108000,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "radio_cisza"
+},
+{
+"par": "14",
+"teza": "przed limitem: brak 20 i 36",
+"oczekiwane": [],
+"zmierzone": [],
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "radio_cisza"
+},
+{
+"par": "14",
+"teza": "po 3 h ciszy -> alarmy 20 i 36",
+"oczekiwane": [
+20,
+36
+],
+"zmierzone": [
+20,
+36
+],
+"tolerancja": 0,
+"metoda": "licznik",
+"ok": true,
+"test": "radio_cisza"
+},
+{
+"par": "CAN",
+"teza": "czujnik radiowy TPDO1: bajty 1-2 = temperatura 0,1 C, bajty 3-4 = bateria mV",
+"oczekiwane": [
+215,
+3000,
+215,
+3000
+],
+"zmierzone": [
+215,
+3000,
+215,
+3000
+],
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "radio_dane"
+},
+{
+"par": "14",
+"teza": "odczyt poprawny -> brak alarmow 20 i 36",
+"oczekiwane": [],
+"zmierzone": [],
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "radio_dane"
+},
+{
+"par": "CAN",
+"teza": "0x201: zmiana danych -> ramka w nastepnym tiku, potem pelny okres",
+"oczekiwane": [
+1,
+11
+],
+"zmierzone": [
+1,
+11
+],
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "ramka_zmiana_201"
+},
+{
+"par": "CAN",
+"teza": "0x256: zmiana danych -> ramka w nastepnym tiku, potem pelny okres",
+"oczekiwane": [
+1,
+51
+],
+"zmierzone": [
+1,
+51
+],
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "ramka_zmiana_256"
+},
+{
+"par": "CAN",
+"teza": "0x27E: zmiana danych -> ramka w nastepnym tiku, potem pelny okres",
+"oczekiwane": [
+1,
+51
+],
+"zmierzone": [
+1,
+51
+],
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "ramka_zmiana_27e"
+},
+{
+"par": "CAN",
+"teza": "0x340: zmiana danych -> ramka w nastepnym tiku, potem pelny okres",
+"oczekiwane": [
+1,
+52
+],
+"zmierzone": [
+1,
+52
+],
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "ramka_zmiana_340"
+},
+{
+"par": "CAN",
+"teza": "0x356: zmiana danych -> ramka w nastepnym tiku, potem pelny okres",
+"oczekiwane": [
+1,
+52
+],
+"zmierzone": [
+1,
+52
+],
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "ramka_zmiana_356"
+},
+{
+"par": "CAN",
+"teza": "0x456: zmiana danych -> ramka w nastepnym tiku, potem pelny okres",
+"oczekiwane": [
+1,
+53
+],
+"zmierzone": [
+1,
+53
+],
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "ramka_zmiana_456"
+},
+{
+"par": "CAN",
+"teza": "0x556: zmiana danych -> ramka w nastepnym tiku, potem pelny okres",
+"oczekiwane": [
+1,
+54
+],
+"zmierzone": [
+1,
+54
+],
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "ramka_zmiana_556"
+},
+{
+"par": "CAN",
+"teza": "bez zadnego modulu panel nadaje te same ID (tlem nie steruje obecnosc)",
+"oczekiwane": [
+"0x201",
+"0x240",
+"0x241",
+"0x242",
+"0x243",
+"0x244",
+"0x245",
+"0x246",
+"0x247",
+"0x250",
+"0x254",
+"0x255",
+"0x256",
+"0x26f",
+"0x270",
+"0x271",
+"0x278",
+"0x27a",
+"0x27b",
+"0x27c",
+"0x27d",
+"0x27e",
+"0x27f",
+"0x340",
+"0x341",
+"0x342",
+"0x343",
+"0x344",
+"0x345",
+"0x346",
+"0x347",
+"0x356",
+"0x378",
+"0x37a",
+"0x37b",
+"0x37c",
+"0x37d",
+"0x37e",
+"0x37f",
+"0x440",
+"0x441",
+"0x442",
+"0x443",
+"0x444",
+"0x445",
+"0x446",
+"0x447",
+"0x456",
+"0x540",
+"0x541",
+"0x542",
+"0x543",
+"0x544",
+"0x545",
+"0x546",
+"0x547",
+"0x556",
+"0x704"
+],
+"zmierzone": [
+"0x201",
+"0x240",
+"0x241",
+"0x242",
+"0x243",
+"0x244",
+"0x245",
+"0x246",
+"0x247",
+"0x250",
+"0x254",
+"0x255",
+"0x256",
+"0x26f",
+"0x270",
+"0x271",
+"0x278",
+"0x27a",
+"0x27b",
+"0x27c",
+"0x27d",
+"0x27e",
+"0x27f",
+"0x340",
+"0x341",
+"0x342",
+"0x343",
+"0x344",
+"0x345",
+"0x346",
+"0x347",
+"0x356",
+"0x378",
+"0x37a",
+"0x37b",
+"0x37c",
+"0x37d",
+"0x37e",
+"0x37f",
+"0x440",
+"0x441",
+"0x442",
+"0x443",
+"0x444",
+"0x445",
+"0x446",
+"0x447",
+"0x456",
+"0x540",
+"0x541",
+"0x542",
+"0x543",
+"0x544",
+"0x545",
+"0x546",
+"0x547",
+"0x556",
+"0x704"
+],
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "ramki_brak_modulow"
+},
+{
+"par": "CAN",
+"teza": "zestaw ID okresowych (bez 0x584 i 0x601-0x67F) = tabela",
+"oczekiwane": [
+"0x201",
+"0x240",
+"0x241",
+"0x242",
+"0x243",
+"0x244",
+"0x245",
+"0x246",
+"0x247",
+"0x250",
+"0x254",
+"0x255",
+"0x256",
+"0x26f",
+"0x270",
+"0x271",
+"0x278",
+"0x27a",
+"0x27b",
+"0x27c",
+"0x27d",
+"0x27e",
+"0x27f",
+"0x340",
+"0x341",
+"0x342",
+"0x343",
+"0x344",
+"0x345",
+"0x346",
+"0x347",
+"0x356",
+"0x378",
+"0x37a",
+"0x37b",
+"0x37c",
+"0x37d",
+"0x37e",
+"0x37f",
+"0x440",
+"0x441",
+"0x442",
+"0x443",
+"0x444",
+"0x445",
+"0x446",
+"0x447",
+"0x456",
+"0x540",
+"0x541",
+"0x542",
+"0x543",
+"0x544",
+"0x545",
+"0x546",
+"0x547",
+"0x556",
+"0x704"
+],
+"zmierzone": [
+"0x201",
+"0x240",
+"0x241",
+"0x242",
+"0x243",
+"0x244",
+"0x245",
+"0x246",
+"0x247",
+"0x250",
+"0x254",
+"0x255",
+"0x256",
+"0x26f",
+"0x270",
+"0x271",
+"0x278",
+"0x27a",
+"0x27b",
+"0x27c",
+"0x27d",
+"0x27e",
+"0x27f",
+"0x340",
+"0x341",
+"0x342",
+"0x343",
+"0x344",
+"0x345",
+"0x346",
+"0x347",
+"0x356",
+"0x378",
+"0x37a",
+"0x37b",
+"0x37c",
+"0x37d",
+"0x37e",
+"0x37f",
+"0x440",
+"0x441",
+"0x442",
+"0x443",
+"0x444",
+"0x445",
+"0x446",
+"0x447",
+"0x456",
+"0x540",
+"0x541",
+"0x542",
+"0x543",
+"0x544",
+"0x545",
+"0x546",
+"0x547",
+"0x556",
+"0x704"
+],
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "ramki_okresowe"
+},
+{
+"par": "CAN",
+"teza": "okresy [tiki] = tabela",
+"oczekiwane": true,
+"zmierzone": true,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"uwaga": "{}",
+"test": "ramki_okresowe"
+},
+{
+"par": "CAN",
+"teza": "DLC 4 tylko w 0x24n i 0x256, DLC 1 w 0x704, reszta 8",
+"oczekiwane": true,
+"zmierzone": true,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "ramki_okresowe"
+},
+{
+"par": "CAN",
+"teza": "skaner wezlow 0x1018:02: 1 ramka na tik, obieg 128 tikow (127 wezlow + 1 pusty)",
+"oczekiwane": [
+1270,
+true
+],
+"zmierzone": [
+1270,
+true
+],
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "ramki_okresowe"
+},
+{
+"par": "CAN",
+"teza": "heartbeat: dana 05",
+"oczekiwane": [
+"05"
+],
+"zmierzone": [
+"05"
+],
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "ramki_okresowe"
+},
+{
 "par": "4",
 "teza": "regulator mocy liczy co 60 s (odstepy zmian sa wielokrotnoscia 600 tikow)",
 "oczekiwane": true,
@@ -3086,6 +4693,278 @@ true,
 "metoda": "pomiar",
 "ok": true,
 "test": "regulator"
+},
+{
+"par": "14",
+"teza": "rezerwa: 0x2FF w2 = 2100 -> 0x352A = 0, alarm 151 jest (prog 2000)",
+"oczekiwane": [
+0,
+true
+],
+"zmierzone": [
+0,
+true
+],
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "rezerwa_151"
+},
+{
+"par": "14",
+"teza": "rezerwa: 0x2FF w2 = 1900 -> 0x352A = 1, alarm 151 brak (prog 2000)",
+"oczekiwane": [
+1,
+false
+],
+"zmierzone": [
+1,
+false
+],
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "rezerwa_151"
+},
+{
+"par": "14",
+"teza": "rezerwa: 0x2FF w2 = 2100 -> 0x352A = 0, alarm 151 jest (prog 2000)",
+"oczekiwane": [
+0,
+true
+],
+"zmierzone": [
+0,
+true
+],
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "rezerwa_151"
+},
+{
+"par": "14",
+"teza": "alarm 151 nie zatrzymuje kotla",
+"oczekiwane": true,
+"zmierzone": true,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "rezerwa_151"
+},
+{
+"par": "14",
+"teza": "0x3529 = 0 -> brak 151",
+"oczekiwane": false,
+"zmierzone": false,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "rezerwa_151"
+},
+{
+"par": "13",
+"teza": "suma paliwa 299 kg -> alarmy serwisowe []",
+"oczekiwane": [],
+"zmierzone": [],
+"tolerancja": 0,
+"metoda": "licznik",
+"ok": true,
+"test": "serwis_160_161"
+},
+{
+"par": "13",
+"teza": "suma paliwa 300 kg -> alarmy serwisowe [161]",
+"oczekiwane": [
+161
+],
+"zmierzone": [
+161
+],
+"tolerancja": 0,
+"metoda": "licznik",
+"ok": true,
+"test": "serwis_160_161"
+},
+{
+"par": "13",
+"teza": "suma paliwa 1499 kg -> alarmy serwisowe [161]",
+"oczekiwane": [
+161
+],
+"zmierzone": [
+161
+],
+"tolerancja": 0,
+"metoda": "licznik",
+"ok": true,
+"test": "serwis_160_161"
+},
+{
+"par": "13",
+"teza": "suma paliwa 1500 kg -> alarmy serwisowe [160, 161]",
+"oczekiwane": [
+160,
+161
+],
+"zmierzone": [
+160,
+161
+],
+"tolerancja": 0,
+"metoda": "licznik",
+"ok": true,
+"test": "serwis_160_161"
+},
+{
+"par": "13",
+"teza": "chwila zgloszenia zapisana jako nowa podstawa (0x3125 = 1500)",
+"oczekiwane": 1500,
+"zmierzone": 1500,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "serwis_160_161"
+},
+{
+"par": "14",
+"teza": "potwierdzenie kasuje 160 i 161",
+"oczekiwane": [
+0,
+0
+],
+"zmierzone": [
+0,
+0
+],
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "serwis_160_161"
+},
+{
+"par": "13",
+"teza": "palnik: nastepny alarm dopiero po kolejnych 300 kg",
+"oczekiwane": 0,
+"zmierzone": 0,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "serwis_160_161"
+},
+{
+"par": "13",
+"teza": "palnik: 1800 kg -> znow 161",
+"oczekiwane": 1,
+"zmierzone": 1,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "serwis_160_161"
+},
+{
+"par": "13",
+"teza": "0x3123 = 0x3124 = 0 (domyslnie): alarmow 160/161 nie ma",
+"oczekiwane": [],
+"zmierzone": [],
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "serwis_wylaczony"
+},
+{
+"par": "CAN",
+"teza": "temperatura slave z odpowiedzi 0x585 na odczyt 0x2001; 0x605 zapis 0x3004 = zadana; 0x26F B0 = 1, gdy T < zadana - 5",
+"oczekiwane": [
+700,
+85,
+1
+],
+"zmierzone": [
+700,
+85,
+1
+],
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "slave_ramki"
+},
+{
+"par": "CAN",
+"teza": "0x26F B0 przy zadanej 85 i T = 82.0: histereza 80/85",
+"oczekiwane": 1,
+"zmierzone": 1,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "slave_ramki"
+},
+{
+"par": "CAN",
+"teza": "0x26F B0 przy zadanej 85 i T = 86.0: histereza 80/85",
+"oczekiwane": 0,
+"zmierzone": 0,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "slave_ramki"
+},
+{
+"par": "CAN",
+"teza": "0x26F B0 przy zadanej 85 i T = 82.0: histereza 80/85",
+"oczekiwane": 0,
+"zmierzone": 0,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "slave_ramki"
+},
+{
+"par": "CAN",
+"teza": "0x26F B0 przy zadanej 85 i T = 79.0: histereza 80/85",
+"oczekiwane": 1,
+"zmierzone": 1,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "slave_ramki"
+},
+{
+"par": "CAN",
+"teza": "komenda 7 (stop): 0x26F B0 = 0",
+"oczekiwane": 0,
+"zmierzone": 0,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "slave_ramki"
+},
+{
+"par": "CAN",
+"teza": "slave zamilkl: po 10 s bez SDO panel bierze ostatni odczyt z 0x1EF, a gdy go nie bylo, 0x200A = 19990 (brak danych), bez alarmu",
+"oczekiwane": [
+19990,
+[]
+],
+"zmierzone": [
+19990,
+[]
+],
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "slave_ramki"
+},
+{
+"par": "CAN",
+"teza": "bez SDO: zapasowo 0x1EF w0 = surowy odczyt NTC (50,0 C)",
+"oczekiwane": 500,
+"zmierzone": 500,
+"tolerancja": 5,
+"metoda": "pomiar",
+"ok": true,
+"test": "slave_ramki"
 },
 {
 "par": "10",
@@ -3367,6 +5246,73 @@ true,
 "metoda": "pomiar",
 "ok": true,
 "test": "stan1_2"
+},
+{
+"par": "14",
+"teza": "przed: mode 3",
+"oczekiwane": 3,
+"zmierzone": 3,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "stb"
+},
+{
+"par": "14",
+"teza": "0x1D6 B0 bity 1-7 bez wplywu na STB",
+"oczekiwane": false,
+"zmierzone": false,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "stb"
+},
+{
+"par": "14",
+"teza": "STB = 0x1D6 B0 bit 0 = 1 -> alarm 5 do 6 s",
+"oczekiwane": true,
+"zmierzone": true,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "stb"
+},
+{
+"par": "14",
+"teza": "alarm 5 -> mode 0",
+"oczekiwane": 0,
+"zmierzone": 0,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"uwaga": "po 51 tikach; pompa kotla 1, CO1 1",
+"test": "stb"
+},
+{
+"par": "14",
+"teza": "STB ustapil: wpis nieaktywny, ale mode 0 do potwierdzenia",
+"oczekiwane": [
+false,
+0
+],
+"zmierzone": [
+false,
+0
+],
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "stb"
+},
+{
+"par": "14",
+"teza": "po potwierdzeniu mode 3",
+"oczekiwane": 3,
+"zmierzone": 3,
+"tolerancja": 0,
+"metoda": "pomiar",
+"ok": true,
+"test": "stb"
 },
 {
 "par": "0a/15",

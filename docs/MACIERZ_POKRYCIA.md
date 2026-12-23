@@ -6,12 +6,12 @@
 
 ## 1. Funkcje logiki aplikacji vs dokumentacja
 
-Zakres: funkcje sklasyfikowane jako logika aplikacji (`klasyfikacja_funkcji_v4.tsv`, klasy APP_LOGIKA, APP_LOGIKA?, INNE?) w obszarach logiki (0x08010000–0x0802A000 i 0x08061000–0x08080000; obszar 0x0802A–0x08061 to GUI/TouchGFX, poza zakresem). **Razem 569 funkcji, 120352 B; opisanych 173 funkcji (30 %), 90908 B (75 % bajtów).** Klasyfikator ma szum (klasa „?”), a podział na podsystemy to przedziały adresów od kotwic z PSEUDOKOD §0a – wiersz = obszar, nie dowód przynależności [Ś].
+Zakres: funkcje sklasyfikowane jako logika aplikacji (`klasyfikacja_funkcji_v4.tsv`, klasy APP_LOGIKA, APP_LOGIKA?, INNE?) w obszarach logiki (0x08010000–0x0802A000 i 0x08061000–0x08080000; obszar 0x0802A–0x08061 to GUI/TouchGFX, poza zakresem). **Razem 569 funkcji, 120352 B; opisanych 171 funkcji (30 %), 90516 B (75 % bajtów).** Klasyfikator ma szum (klasa „?”), a podział na podsystemy to przedziały adresów od kotwic z PSEUDOKOD §0a – wiersz = obszar, nie dowód przynależności [Ś].
 
 | obszar (od adresu) | podsystem | funkcji | opisanych | bajtów | opisanych B | pokrycie | PID czytane statycznie | największe nieopisane (rozmiar@adres) | opis behawioralny (poza adresami) |
 |---|---|---|---|---|---|---|---|---|---|
 | `0x080101ac` | Start systemu, konstruktory, tabela rejestracji parametrów | 9 | 3 | 54918 | 54270 | 98 % | 0 | 284@0x08011ae4, 192@0x08011c28 |  |
-| `0x0801d92c` | Kanały I/O modułów CAN, nadzór węzłów, timery programowe | 121 | 28 | 8842 | 3518 | 39 % | 7 | 506@0x0801e2d2, 328@0x0801f424, 240@0x0801f648 |  |
+| `0x0801d92c` | Kanały I/O modułów CAN, nadzór węzłów, timery programowe | 121 | 26 | 8842 | 3154 | 35 % | 7 | 506@0x0801e2d2, 328@0x0801f424, 240@0x0801f648 |  |
 | `0x080200d0` | SDO serwer (0x604/0x584) | 6 | 0 | 966 | 0 | 0 % | 0 | 774@0x080200d0 | serwer SDO opisany **behawioralnie** (bez adresów funkcji): PROTOKOL_CAN §2 [W], `sdo_scan.csv`, emulacja – do zamiennika wystarcza |
 | `0x080204a4` | Kaskada | 3 | 2 | 400 | 340 | 85 % | 13 |  |  |
 | `0x08020640` | Zapalarka, detektor płomienia, filtr temperatury kotła/spalin | 33 | 10 | 1594 | 584 | 36 % | 2 | 182@0x080207e6, 122@0x08020690 |  |
@@ -20,7 +20,7 @@ Zakres: funkcje sklasyfikowane jako logika aplikacji (`klasyfikacja_funkcji_v4.t
 | `0x08021748` | Tabela parametrów: odczyt/zapis/EEPROM | 32 | 4 | 12746 | 10732 | 84 % | 1 | 610@0x0802417c, 330@0x08024a70, 176@0x08024cc0 |  |
 | `0x08024e6c` | Menedżer alarmów | 22 | 11 | 2346 | 1054 | 44 % | 3 | 784@0x080253f4, 128@0x08025374, 124@0x08025704 |  |
 | `0x080258d8` | Dmuchawa/wentylator spalin, biblioteka PID | 9 | 6 | 870 | 772 | 88 % | 11 |  |  |
-| `0x08026384` | Wyjścia dwustanowe, tryby testowe | 33 | 8 | 4786 | 1166 | 24 % | 16 | 1302@0x0802789a, 904@0x08026cb8, 694@0x080275e0 |  |
+| `0x08026384` | Wyjścia dwustanowe, tryby testowe | 33 | 9 | 4786 | 1234 | 25 % | 16 | 1302@0x0802789a, 904@0x08026cb8, 694@0x080275e0 |  |
 | `0x080280fc` | Autokonfiguracja modułów, wyjścia wykonawcze | 27 | 11 | 2226 | 1546 | 69 % | 13 | 318@0x08028840, 152@0x08028148 |  |
 | `0x0802906e` | RTC / czas / pomocnicze | 19 | 0 | 894 | 0 | 0 % | 0 | 194@0x080292ec | RTC: akcesory czasu/daty `0x08028F18`/`0x08028FF8` opisane w ANALIZA_FUNKCJI (leżą w obszarze 0x080280FC); reszta obszaru bez opisu [Ś] |
 | `0x08061518` | Obszar przed palnikiem (nierozpoznany) | 20 | 1 | 2334 | 522 | 22 % | 0 | 512@0x080621d4, 364@0x0806291a, 134@0x08062a86 |  |
@@ -31,7 +31,7 @@ Zakres: funkcje sklasyfikowane jako logika aplikacji (`klasyfikacja_funkcji_v4.t
 | `0x0806e3c4` | Obiegi CO 1–4 | 3 | 2 | 1690 | 1628 | 96 % | 108 |  |  |
 | `0x0806ea62` | Temperatura zewnętrzna, lato/zima | 3 | 2 | 174 | 134 | 77 % | 5 |  |  |
 | `0x0806fb68` | HAL / RTC / pomocnicze (0x0806F–0x08071) | 40 | 1 | 3214 | 412 | 12 % | 0 | 222@0x08071584, 212@0x08070518, 198@0x0806fd78 |  |
-| `0x08071d38` | CWU, pompa CWU, cyrkulacja, antylegionella | 33 | 12 | 4448 | 2440 | 54 % | 11 | 342@0x08072b22, 324@0x08072f18, 268@0x080731aa |  |
+| `0x08071d38` | CWU, pompa CWU, cyrkulacja, antylegionella | 33 | 11 | 4448 | 2344 | 52 % | 11 | 342@0x08072b22, 324@0x08072f18, 268@0x080731aa |  |
 | `0x08073798` | Solar | 3 | 2 | 516 | 514 | 99 % | 11 |  |  |
 | `0x08073b80` | CAN RX: dekodery PDO/SDO, moduły lambda/przepływomierze | 18 | 6 | 1998 | 1116 | 55 % | 9 | 232@0x08074518, 146@0x08073ca6, 122@0x08074008 |  |
 
@@ -80,14 +80,22 @@ Najpierw te czytane w funkcjach palnika/kotła (priorytet dla zamiennika), potem
 
 ## 4. Alarmy (tabela zbiorcza `ALARMY.md`)
 
-Wiersze: 32; wg kolumny „pewność”: W kod: 28, Ś: 3, inne: 1. Alarmy z oznaczeniem Ś/N/„inne” (warunek wnioskowany lub niepełny):
+Wiersze: 32; wg kolumny „pewność”: W kod: 30, Ś: 1, inne: 1. Alarmy z oznaczeniem Ś/N/„inne” (warunek wnioskowany lub niepełny):
 
 - 1 Uszkodzenie czujnika kotła — pewność: W zgłoszenie / Ś reakcja
+- 3 Uszkodzenie czujnika powrotu — pewność: W emulacja r.98
+- 5 STB — pewność: W emulacja r.98
+- 36 Uszkodzenie czujnika temp. zewnętrznej — pewność: W emulacja (radiowy r.98, licznik)
 - 50 Rezerwa paliwa — pewność: W (runda 79)
+- 52 Zalecany coroczny przegląd — pewność: W emulacja r.98
 - 53 Ciśnienie kotła — pewność: W (runda 74)
 - 110 Komunikacja z modułem BIG (0x56) — pewność: W (runda 78)
-- 115 Komunikacja z modułem Lambda — pewność: Ś
+- 115 Komunikacja z modułem Lambda — pewność: W emulacja r.98
+- 123 Komunikacja z modułem Mini 7 (magazyn) — pewność: W emulacja r.98
 - 150 Magazyn paliwa: brak paliwa / czujnik ma — pewność: W (runda 86: 5 cykli → 260 s)
+- 151 Rezerwa paliwa (magazyn) — pewność: W emulacja r.98
+- 160 Wyczyść wymiennik — pewność: W emulacja r.98 (licznik)
+- 161 Wyczyść palnik — pewność: W emulacja r.98 (licznik)
 - 201 Uszkodzenie dmuchawy palnika — pewność: W (runda 87, pellet: HALL=1, 0 obr./min w stanie 7
 
 ## 5. Co zostaje (stan na rundę 92)

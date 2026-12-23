@@ -27,7 +27,7 @@ Panel ma rejestr 660-pozycyjny (0x294) parametrów, dostępny jak słownik obiek
 - **Typy** (słowo typu wpisu): 1=u8, 2=u16, 3=u32, 4=s16, 5=s32. Walidacja zakresu min/max z rejestru przy zapisie [W]. Typ 6 (np. tekst/blob) w odczycie jest pomijany [Ś].
 - Wszystkie 655 odczytów w emulatorze zwróciły `42` (OK) – wynik w `docs/sdo_scan.csv`.
 - **Publikacja zmian (push):** panel sam wysyła zmienione parametry jako niezamawiane `0x584` z cmd `0x42` (do 6 ramek na tick; cache poprzedniej wartości; pierwszy pełny przebieg tylko buduje cache); okresowo pełny resync przez `0x212A6` [Ś]. Pomijane są ID 0x2165, 0x3726, 0x2311–0x2314 (znaczniki czasu/„time since last rec.”).
-- Panel odbiera też własne żądania do węzłów podrzędnych: SLAVE n odpytywani ID `0x604+n` (odczyt `0x2001`, drugi cykl: cmd 0x20 idx 0x3004 — [N]).
+- Panel odbiera też własne żądania do węzłów podrzędnych: SLAVE n odpytywani ID `0x604+n` (odczyt `0x2001`, zapis zadanej `0x3004`, §4).
 
 ## 3. Ramki odbierane przez panel (fuzz 0x000–0x7FF, `docs/rx_fuzz.json`) [W: reakcja; Ś: znaczenie]
 Schemat: moduł → panel „TPDO” `0x180/0x280/0x380/0x480 + node`, panel → moduł „RPDO” `0x200/0x300/0x400/0x500 + node`.
@@ -35,10 +35,10 @@ Schemat: moduł → panel „TPDO” `0x180/0x280/0x380/0x480 + node`, panel →
 | Klasa (handler) | Node (hex) | COB-ID odbierane | Uwagi |
 |---|---|---|---|
 | CAN IO 0–7 (`0x801E2D2`) | 0x40–0x47 | 0x1C0..0x1C7 (TPDO1), 0x2C0.., 0x3C0.., 0x4C0.. | TPDO1: bit0→stan, bajt 4→ temp (przel. NTC), bajty 9–10→wersja SW; TPDO2–4: 4×u16 wejść analogowych |
-| Czujniki radiowe temp. (`0x801F0D0`) | 0x48 (zewn.), 0x49–0x4C (pokój CH1–4) | 0x1C8..0x1CC | w1/w2 → napięcie baterii [mV], w3 → wersja SW. **Poprawione** (dawniej błędnie „CAN IO MINI”) — patrz §3c [W] |
+| Czujniki radiowe temp. (`0x801F0D0`) | 0x48 (zewn.), 0x49–0x4C (pokój CH1–4) | 0x1C8..0x1CC | **B1–2 = temperatura 0,1 °C (ważna, gdy B7 = 0), B3–4 = bateria [mV], B5 = siła sygnału (s8) [Ś], B6 = wersja (młodsze/starsze 4 bity)** [W emulacja r.98]. **Poprawione** (dawniej błędnie „CAN IO MINI”) — patrz §3c [W] |
 | Moduł lambda (`0x8073E10`) | 0x50 | 0x1D0, 0x2D0 | tlen %: u16/10 |
 | Airflowmeter 1/2 (`0x8073F30`) | 0x54, 0x55 | 0x1D4/0x2D4, 0x1D5/0x2D5 | przepływ powietrza spalania: w3 → 0x371A / 0x371E; 0x54 w0 → wersja SW — §3d [W] |
-| CAN IO BIG (`0x801E2D2`) | 0x56 (+0x57) | 0x1D6/0x2D6/0x3D6/0x4D6, 0x1D7/0x2D7 | |
+| CAN IO BIG (`0x801E2D2`) | 0x56 (+0x57) | 0x1D6/0x2D6/0x3D6/0x4D6, 0x1D7/0x2D7 | **0x1D6 B0 bit 0 = wejście STB (1 = rozwarty, alarm 5)** [W emulacja r.98] |
 | **Moduł Wi-Fi VIDE NET WIFI** (`0x8074008`) | 0x5B | 0x1DB, 0x2DB | stan modułu → `0x373C..0x3746`: pola 7/2-bitowe, 4-bitowe, liczba 32-bit i 24-bit (adres sieciowy? [N]). Wcześniej błędnie „Radio gateway” (runda 94) |
 | Radio gateway (`0x8073FBA`, `0x801F0D0`) | 8 | 0x188, 0x288 | wersja programu bramki → `0x366A`/`0x366B`; 0x288 = bajt stanu czujnika radiowego o węźle z bajtu 1 |
 | VIDE ROOM 1–4 (`0x801FEB4`) | 0x64–0x67 | 0x1E4..0x1E7 | 6 B: stan pokoju |
@@ -47,9 +47,42 @@ Schemat: moduł → panel „TPDO” `0x180/0x280/0x380/0x480 + node`, panel →
 | Heartbeat / obecność | 1..0x7F | 0x701..0x77F (data ignorowane) i 0x581..0x5FF | ustawia flagę „węzeł żyje” w tablicy @0x2001121C [W] |
 | Obecność panelu głównego | 0x40–0x57 | 0x240..0x257 | ustawia flagę @0x20024675 [W] |
 
-## 4. Ramki wysyłane do modułów (częściowo) 
-- CAN IO node 0x40: ID **0x240** DLC 4 = 32-bitowa maska wyjść (LE); metody wirtualne obiektu ustawiają bity: kanał logiczny 0→0x02 (bajt0), 1→0x04, …, 5→0x40, 6→bajt1 0x02, … 16→bajt2 0x02, 19→bajt2 0x10; druga metoda zapełnia bajty 2–3 [W, z emulatora]. Dalsze RPDO: `0x340` (DLC 8), `0x440`, `0x540` [Ś — ID z konstruktora 0x0801E1E8].
-- Pełna lista okresowych ramek TX i ich zawartości — **[N] jeszcze niezrobiona** (wymaga emulacji schedulera/tasków).
+## 4. Ramki wysyłane przez panel – pełna lista (runda 98) [W emulacja]
+Kompletność: jedyna funkcja nadawcza `0x0807E59C` jest wskazana w jednej tablicy metod (obiekt `0x20008D60`); wszystkie obiekty trzymające do niej wskaźnik w RAM zostały wyliczone i odpowiadają wierszom poniżej. Pomiar: `tools/verify_dyn3.py` (testy `ramki_*`, `ramka_zmiana_*`, `bramka_nadawania`, `slave_ramki`).
+
+**Bramka nadawania** (`0x0807E5E2`, obiekt `0x2002466C`):
+- po włączeniu panel milczy ok. 3 s (33 tiki), potem nadaje;
+- gdy usłyszy **jakąkolwiek ramkę o ID 0x240–0x257** (czyli rozkazy innego panelu), przestaje nadawać wszystko poza ID `0x604` i wraca po **10 s** od ostatniej takiej ramki. Wynika z tego, że zamiennik i oryginalny panel nie mogą sterować jednocześnie: panel ustąpi. Bramkę odczytano z flag i kodu, bo emulator przechwytuje nadawanie przed nią; do potwierdzenia na sprzęcie (PLAN_TESTOW C11).
+
+**Tryb nadawania:** ramki wyjść idą okresowo, a przy zmianie zawartości natychmiast (w następnym tiku 100 ms); zmiana zeruje licznik okresu. Zestaw ID nie zależy od konfiguracji ani od obecności modułów: panel nadaje także do modułów, których nie ma.
+
+| COB-ID | Adresat | DLC | Okres | Przy zmianie | Zawartość |
+|---|---|---|---|---|---|
+| 0x240–0x247 | CAN IO 0–7, RPDO1 | 4 | 5,0 s | tak | wyjścia cyfrowe, bity w §7c |
+| 0x340–0x347 | CAN IO 0–7, RPDO2 | 8 | 5,1 s | tak | §7c (0x340 B2 0x01 pompa CO3) |
+| 0x440–0x447 | CAN IO 0–7, RPDO3 | 8 | 5,2 s | tak | §7c; **0x445 B6 = 0x01 stale od 3. sekundy** (drugi bit kanału pompy solarnej, znaczenie [N]) |
+| 0x540–0x547 | CAN IO 0–7, RPDO4 | 8 | 5,3 s | tak | zera; wyjątek **0x546 B0–1 = `21 42` stale** (typy wejść modułu 6: B0 0x20/0x21, B1 0x42; `0x0801EA64`) |
+| 0x256 | CAN IO BIG, RPDO1 | 4 | 5,0 s | tak | B0, B1 wyjścia (§7c); **B2 0x20 = 1 stale od 3. sekundy** (drugi bit kanału pompy kotła, ustawia `0x08068A68`; znaczenie [N], zamiennik ma go wysyłać) |
+| 0x356 | CAN IO BIG, RPDO2 | 8 | 5,1 s | tak | B0–1 triak dmuchawy, B2 0x01 podajnik palnika |
+| 0x456 | CAN IO BIG, RPDO3 | 8 | 5,2 s | tak | B0 0x01 podajnik zasobnika, B2–3 wentylator spalin |
+| 0x556 | CAN IO BIG, RPDO4 | 8 | 5,3 s | tak | B0–1 PWM dmuchawy %·1024/100 |
+| 0x278, 0x27A–0x27F | CAN IO Mini 0, 2–7, RPDO1 | 8 | 5,0 s | tak | §7c (czyszczenie, cyrkulacja, magazyn, mieszacz powrotu) |
+| 0x378, 0x37A–0x37F | CAN IO Mini 0, 2–7, RPDO2 | 8 | 5,1 s | tak | zera |
+| 0x201 | węzeł 1, sterownik wentylatora | 8 | 1,0 s | tak | B2–3 = moc dmuchawy %·36 (§5d) |
+| 0x250 | moduł lambda | 8 | 0,2 s | nie | B0 bit 0 = sonda potrzebna: 1 w stanach palnika 1, 2, 5, 6, 7, 8; wraca do 0 po 3600 tikach poza nimi (`0x0802649C`) [W kod] |
+| 0x254, 0x255 | przepływomierze 1, 2 | 8 | 1,0 s | nie | B0 = 01 stale |
+| 0x26F–0x271 | podrzędne 1–3 | 8 | 1,0 s | nie | B0 = 1 „grzej”: ON gdy T podrzędnego < zadana − 5 °C, OFF gdy ≥ zadana; brak danych lub komenda 7 → 0 |
+| 0x605–0x607 | podrzędne 1–3, SDO | 8 | 1,0 s | nie | odczyt `40 01 20 01` (temperatura 0x2001), 0,2 s wcześniej zapis `20 04 30 01 ZZ 00 00 00` (0x3004 = zadana °C, 7 = stop) |
+| 0x601–0x67F | skaner węzłów, SDO | 8 | 1 ramka na tik, każdy węzeł co 12,8 s | nie | `40 18 10 02` (odczyt 0x1018:02); start ok. 25 s po włączeniu |
+| 0x604 | inny panel, SDO | 8 | tylko w trybie odtwarzania ustawień | – | `40 idxL idxH 01`: kopiowanie parametrów z drugiego panelu (`0x080729FC`) [W kod] |
+| 0x584 | wszyscy | 8 | zmienione parametry od razu, reszta po kolei; ok. 4 ramki/s w spoczynku | tak | `42 idxL idxH 01 v0..v3` (§2) |
+| 0x704 | wszyscy | 1 | 1,0 s | nie | heartbeat `05` |
+
+NMT ani SYNC panel nie wysyła (§6a-bis). Ramek konfiguracyjnych przy pojawieniu się modułu nie ma.
+
+**Panel jako kocioł podrzędny** [W emulacja r.98]: węzeł i ramki się nie zmieniają (dalej węzeł 4). Rozkaz to zapis `0x3004`: wartość ≥ 8 = zadana w °C (obcinana do 60–80), działa 30 s od ostatniego zapisu; **zapis 7 nie zatrzymuje od razu**, kocioł staje dopiero po tych 30 s. Zadana trafia do kotła jak zwykły odbiornik, więc działa tylko w programach 2 i 0 (nie w ręcznym). Jak adresy 5–7 podrzędnych mają się do stałego węzła 4: [N], do sprawdzenia przy realnej kaskadzie.
+
+**Temperatura podrzędnego w masterze:** odpowiedź 0x585–0x587 na odczyt 0x2001 (0,1 °C); zapasowo po 10 s bez SDO 0x1EF–0x1F1 w0 = **surowy odczyt NTC**, a gdy i jego nie było, `0x200A` = 19990.
 
 ## 5. Wnioski dla zdalnego sterowania (ESP32)
 1. Dołączyć ESP32 (TWAI + transceiver) do magistrali CAN2 panelu, 125 kbit/s [W].
@@ -57,11 +90,11 @@ Schemat: moduł → panel „TPDO” `0x180/0x280/0x380/0x480 + node`, panel →
 3. Zapis wpływa na rejestr panelu (zweryfikowane w emulatorze: np. 0x2003 0x41→0x46); skutek fizyczny zależy od logiki panelu.
 4. **Nie wysyłać** ramek z ID zajętymi przez moduły (0x240–0x257, 0x600+).
 
-## 5b. Okresowe TX panelu (symulacja, docs/tx_profile.md) [Ś]
-Heartbeat węzła 4: ID 0x704, DLC 1, data `05` (operational), co 1 s. Okresowe RPDO do modułów 0x200/0x300/0x400/0x500 + node (CAN IO 0x40–0x47 co 5 s, BIG 0x56 co 2–5 s, lambda 0x250 co 200 ms, 0x254/0x255 i SLAVE 0x26F–0x271 co 1 s, gateways 0x278..0x27F co 5 s), 0x201 co 1 s (zawartość `00 00 10 0e`, znaczenie [N]), odpytywanie SLAVE: 0x605–0x607 co 0,8 s (`40 01 20 01` oraz `20 04 30 01`). Zawartości z symulacji bez modułów (same zera) — wartości rzeczywiste zależą od stanu kotła.
+## 5b. Okresowe TX panelu
+Pierwszy pomiar (`docs/tx_profile.md`, `docs/tx_profile2.md`) zastąpiony pełną tabelą w §4. Sprostowanie: podrzędne odpytywane są co 1,0 s, nie co 0,8 s.
 
 ## 6. Do zrobienia (otwarte)
-- Okresowe TX panelu (RPDO do CAN IO/BIG/GATEWAY, heartbeat własny, NMT/SYNC).
+- ~~Okresowe TX panelu~~ – zamknięte, §4 (runda 98).
 - Pełne mapowanie bajtów TPDO → parametry rejestru (wejścia/wyjścia, tabele konfiguracji kanałów).
 - Weryfikacja na prawdziwej magistrali (sniffer) — **wszystko wyżej pochodzi z emulacji i kodu, nie z pomiaru na sprzęcie**.
 
@@ -377,7 +410,7 @@ CO3: pompa 0x340 B2 0x01, mieszacz 0x240 B0 0x08; CO4: pompa 0x440 B0 0x01, mies
 
 
 ## 9c. Dodatkowy magazyn paliwa (runda 86) [W]
-Wejście: **węzeł 0x7F TPDO1 (0x1FF) w0 ≠ 0 = czujnik pełnego zasobnika** (stan 0x3524). Wyjścia: **0x27F B0 0x02 = silnik 1 (transporter), B0 0x04 = silnik 2 (podajnik magazynu)**. Logika: LOGIKA_PALNIKA.md runda 86.
+Wejście: **węzeł 0x7F TPDO2 (0x2FF): w1 < 2000 = zasobnik pełny (0x3524 = 1), w2 < 2000 = stan czujnika rezerwy 0x352A = 1, w2 ≥ 2000 → alarm 151** [W emulacja r.98; wcześniejsze „0x1FF w0” było błędem: ramka 0x1FF tylko uobecniała moduł, a brak 0x2FF daje w1 = 0, czyli „pełny”]. Wyjścia: **0x27F B0 0x02 = silnik 1 (transporter), B0 0x04 = silnik 2 (podajnik magazynu)**. Logika: LOGIKA_PALNIKA.md runda 86.
 
 ## 10. CAN IO BIG (0x56) z prawdziwego kotła: konfiguracja PDO (skan SDO v1, TeklaPelletCANv2) [W]
 RPDO1 `0x256` → `0x6200:01` (8 bit, wyjścia cyfrowe); RPDO2 `0x356` → `0x6411:01` (16 bit, wyjście analogowe); RPDO3/4 `0x456`/`0x556`. TPDO1 `0x1D6` ← `0x6000:01` (8 bit, wejścia cyfrowe); TPDO2 `0x2D6` ← `0x6401:01` (16 bit, wejście analogowe 1 = temperatura kotła); TPDO3/4 `0x3D6`/`0x4D6`. Product code `0x00010002`. Zgadza się z §7–§9 (emulacja). Szczegóły i rozbieżność kodowania u8 (`256 + v` w skanie v1 a bajt 5 = 0 w kodzie FW2213): `docs/kociol_real/ZRODLA_TEKLAPELLET.md`.

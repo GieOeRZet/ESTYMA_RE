@@ -44,14 +44,14 @@ Kolejność ma znaczenie tylko w tym sensie, że odbiorniki (CO/CWU/bufor) liczo
 | 20 | **0x08073798 solar** + pompa | §10 |
 | 21 | **0x08071D38 CWU** + pompa CWU + pompa cyrkulacji | §9 |
 | 22 | **0x0806E3C4 obieg CO1..CO4** (każdy: obieg, pompa 0x0806967C, mieszacz 0x08069428) | §8 |
-| 23 | 0x0801DBD2 | wirtualny odbiornik energii 0x3004 |
+| 23 | 0x0801DBD2 | rozkaz mastera kaskady 0x3004: zadana ≥ 8 °C, ważna 30 s, 7 = stop (też po 30 s) [W emulacja r.98] |
 | 24 | **0x080264F4 bufor** | §11 |
 | 25 | 0x0806EA62 | temperatura zewnętrzna (uśrednianie, lato/zima) §8.1 |
 | 26 | 0x08075D50 | czyszczenie wymiennika §12 |
 | 27 | 0x08064104 | **paliwo** (księgowanie, alarmy 50/51) §13 |
 | 28 | 0x0801FEA4 ×4 | liczniki czasu od ostatniej ramki [Ś] |
 | 29 | 0x080729FC | odtwarzanie ustawień 0x3722/0x3723 |
-| 30 | 0x08073590 ×3 | moduły z okresem 1 s (0x08073738) [N] |
+| 30 | 0x08073590 ×3 | kotły podrzędne 1–3: SDO 0x605–0x607 i 0x26F–0x271, PROTOKOL_CAN §4 [W] |
 | 31 | 0x08072638 | zgodność igneo (0x2122, 0x2165), czas RTC |
 | 32 | **0x080204A4 kaskada** | §12 |
 | 33 | 0x08020924, 0x080209BE, 0x08020B10, 0x08020BFC | **detektor płomienia pelletu** (jasność, 51 próbek), **detektor spalania drewna** (przyrost temperatury kotła, §3), detektor z temperatury spalin 0x4009 (> 60 C i > kocioł + 10 C) [W kod] |
@@ -291,7 +291,7 @@ alarmy: 20+n czujnik pokojowy (pompa OFF, mieszacz domykany) ; 24+n czujnik zasi
         80+n T_zas > maks + 10 C przez 20 min (1200 s; zmierzone 1201 s) -> pompa OFF, mieszacz domykany ; 251+n bateria czujnika (< 2000 przez 3 h)
 oszczednosc energii 0x22F9 = 1: co 60 s obnizenie o 1 C (do 20 C) [N: warunek]
 ```
-Harmonogram (`0x08069714`): 24-bitowa maska na dzień (bit h = godzina h w komforcie), dzień z RTC (0 = poniedziałek).
+Harmonogram (`0x08069714`): 24-bitowa maska na dzień (bit h = godzina h w komforcie), dzień z RTC (0 = poniedziałek, tak zapisuje go panel `0x08049324`; indeks = dzień mod 7) [W emulacja r.98].
 
 ### 8.1 Temperatura zewnętrzna i lato (`0x0806EA62`)
 ```
@@ -316,7 +316,7 @@ pompa CWU: ladowanie and T_kotla >= T_min_pompy (45; OFF < 44; zezwolenie nadaje
            CWU > 10*0x201C -> OFF zawsze
 cyrkulacja: aktywna gdy (program 3 or (program 2 and godzina komfortu)) and CWU >= 40,0 C
             licznik 0..600*(0x374C + 0x374B): przez 0x374C min (10) OFF, potem 0x374B min (2) ON ; nieaktywna -> licznik 0
-antylegionella (0x2297 = 1, co 1 s): RTC wtorek 01:00:00 -> start ; koniec gdy CWU >= 0x201C albo po 3 h
+antylegionella (0x2297 = 1, co 1 s): RTC SRODA 01:00:00 -> start (dzien w RTC: 0 = pon., 2 = sr.) [W emulacja r.98] ; koniec gdy CWU >= 0x201C albo po 3 h
 ```
 
 ## 10. Solar [W] (`0x08073798`, wymaga 0x2108 i modułu 0x45)
@@ -374,7 +374,7 @@ zuzycie: zapas 0x3601 -= kg (min 0) ; licznik calkowity 0x3507 += kg ; licznik u
 co 1 s: zapas < 0x3603 (40) -> alarm 50 (info) ; zapas < 0x3604 (0 = wyl.) -> alarm 51 -> palnik stan 10
 dosypywanie 0x2266 = 1: podajnik zasobnika ciagle 0x2260 s (30), licznik 0x2267, potem 0x2266 = 0 [0x08062B0C]
 serwis: suma paliwa >= ostatnie + 0x3128 (1500 kg) -> alarm 160 ; >= ostatnie + 0x3127 (300 kg) -> alarm 161 [0x08068A68]
-magazyn zewnetrzny: czujnik rezerwy -> 151 ; nieudane napelnienia >= limit -> 150
+magazyn zewnetrzny: czujnik rezerwy (0x2FF w2 >= 2000) -> 151, gdy wlaczony ; nieudane napelnienia >= limit -> 150
 ```
 
 ### 13.1 Dodatkowy magazyn paliwa (0x3525 = 1) [W, runda 86]
@@ -388,7 +388,7 @@ cisza_poprz = cisza
 while napelnianie:                                  # cykl 55 s, powtarzany
     silnik1 ON 5 s (rozbieg) ; silnik1 ON + silnik2 (0x3527 ON / 0x3528 OFF) przez 0x3520 ; silnik1 ON 0x3526 ; oba OFF 0x3521
     cykle += 1 ; if cykle >= 0x352B: stop ; alarm 150
-pelny (wezel 0x7F TPDO1 w0 != 0): po 10 s stop napelniania ; po 60 s 0x3601 = 0x3600
+pelny (wezel 0x7F TPDO2 0x2FF w1 < 2000): po 10 s stop napelniania ; po 60 s 0x3601 = 0x3600
 wyjscia: 0x27F B0 0x02 silnik 1 (transporter), B0 0x04 silnik 2 (podajnik magazynu)
 ```
 
@@ -419,7 +419,8 @@ Pełna tabela: `ALARMY.md` „Tabela zbiorcza”.
 | 0x340 B2 0x01, 0x440 B0 0x01 | | pompa CO3, pompa CO4 |
 | 0x445 | B2 0x01 | pompa solarna |
 | 0x27E | B0 0x02 / 0x04 | czyszczenie wymiennika / cyrkulacja CWU |
-| 0x27F | B0 0x02 | magazyn zewnętrzny, silnik 1 |
+| 0x27F | B0 0x02 / 0x04 | magazyn zewnętrzny, silnik 1 / 2 |
+Okresy, ramki stałe i zasada „przy zmianie natychmiast”: PROTOKOL_CAN §4.
 Testy serwisowe (parametry „… test”): 1 = wymuś OFF, 2 = wymuś ON; działają tylko przy obecnym module wykonawczym.
 
 ---

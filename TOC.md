@@ -22,7 +22,7 @@ Graf kodu i dekompilacji: `graphify-out/` (patrz „Graphify” na końcu).
 ## 1. Dokumenty – spis sekcji
 
 ### `docs/SPECYFIKACJA_ZAMIENNIKA.md`
-**ŹRÓDŁO PRAWDY nr 1** – zwarta specyfikacja algorytmów zamiennika (wartości, progi, stany) — 150 linii
+**ŹRÓDŁO PRAWDY nr 1** – zwarta specyfikacja algorytmów zamiennika (wartości, progi, stany) — 151 linii
 - [1. Architektura](docs/SPECYFIKACJA_ZAMIENNIKA.md#1-architektura)
 - [2. Decyzja kotła: `mode` [W]](docs/SPECYFIKACJA_ZAMIENNIKA.md#2-decyzja-kotła-mode-w)
 - [3. Maszyna stanów palnika [W]](docs/SPECYFIKACJA_ZAMIENNIKA.md#3-maszyna-stanów-palnika-w)
@@ -46,7 +46,7 @@ Graf kodu i dekompilacji: `graphify-out/` (patrz „Graphify” na końcu).
 - [11. Wartości zestawu 180 dla funkcji dodatkowych](docs/SPECYFIKACJA_ZAMIENNIKA.md#11-wartości-zestawu-180-dla-funkcji-dodatkowych)
 
 ### `docs/PSEUDOKOD_STEROWNIKA.md`
-**ŹRÓDŁO PRAWDY nr 2** – pseudokod całości w kolejności pętli 10 Hz — 470 linii
+**ŹRÓDŁO PRAWDY nr 2** – pseudokod całości w kolejności pętli 10 Hz — 471 linii
 - [0. Architektura czasowa [W]](docs/PSEUDOKOD_STEROWNIKA.md#0-architektura-czasowa-w)
   - [0a. Kolejność jednego przebiegu [W, emulacja: hak na 0x080247EC, konfiguracja CO2+CWU+bufor+solar]](docs/PSEUDOKOD_STEROWNIKA.md#0a-kolejność-jednego-przebiegu-w-emulacja-hak-na-0x080247ec-konfiguracja-co2cwubuforsolar)
 - [1. Wejścia [W]](docs/PSEUDOKOD_STEROWNIKA.md#1-wejścia-w)
@@ -73,7 +73,7 @@ Graf kodu i dekompilacji: `graphify-out/` (patrz „Graphify” na końcu).
 - [17. Uzupełnienia luk parametrów (runda 92)](docs/PSEUDOKOD_STEROWNIKA.md#17-uzupełnienia-luk-parametrów-runda-92)
 
 ### `docs/AUDYT_SPOJNOSCI.md`
-**audyt sprzeczności (r.89)**: rozstrzygnięcia, tezy obalone w LOGIKA, otwarte — 122 linii
+**audyt sprzeczności (r.89)**: rozstrzygnięcia, tezy obalone w LOGIKA, otwarte — 138 linii
 - [A. Sprzeczności rozstrzygnięte i poprawione w SPEC/PSEUDO](docs/AUDYT_SPOJNOSCI.md#a-sprzeczności-rozstrzygnięte-i-poprawione-w-specpseudo)
 - [B. Tezy obalone w LOGIKA (dziennik), nie korzystać](docs/AUDYT_SPOJNOSCI.md#b-tezy-obalone-w-logika-dziennik-nie-korzystać)
 - [C. Otwarte kwestie z pierwszego audytu – domknięte kodem (runda 89b)](docs/AUDYT_SPOJNOSCI.md#c-otwarte-kwestie-z-pierwszego-audytu--domknięte-kodem-runda-89b)
@@ -84,6 +84,7 @@ Graf kodu i dekompilacji: `graphify-out/` (patrz „Graphify” na końcu).
 - [Runda 95 – domknięcie spisu funkcji](docs/AUDYT_SPOJNOSCI.md#runda-95--domknięcie-spisu-funkcji)
 - [Runda 96 – sprawdzenie treści opisów w emulatorze](docs/AUDYT_SPOJNOSCI.md#runda-96--sprawdzenie-treści-opisów-w-emulatorze)
 - [Runda 97 – mieszacze, bufor, solar, kaskada, drewno](docs/AUDYT_SPOJNOSCI.md#runda-97--mieszacze-bufor-solar-kaskada-drewno)
+- [Runda 98 – ramki CAN, rzadkie alarmy, harmonogramy, czyszczenie, magazyn, kocioł podrzędny](docs/AUDYT_SPOJNOSCI.md#runda-98--ramki-can-rzadkie-alarmy-harmonogramy-czyszczenie-magazyn-kocioł-podrzędny)
 
 ### `docs/ALARMY.md`
 alarmy: tabela zbiorcza 72 kodów (warunek, czas, kasowanie, reakcja, adres) — 172 linii
@@ -350,7 +351,7 @@ dziennik dochodzenia rund 1–89 (dowody, adresy); tezy obalone: AUDYT §B — 8
   - [Runda 87 – spójność dokumentacji, statyczna mapa dostępów, korekta „martwych” parametrów [W]](docs/LOGIKA_PALNIKA.md#runda-87--spójność-dokumentacji-statyczna-mapa-dostępów-korekta-martwych-parametrów-w)
 
 ### `docs/MACIERZ_POKRYCIA.md`
-macierz pokrycia RE: podsystemy × funkcje/parametry/alarmy, lista luk (generowana: `tools/coverage_matrix.py`) — 98 linii
+macierz pokrycia RE: podsystemy × funkcje/parametry/alarmy, lista luk (generowana: `tools/coverage_matrix.py`) — 106 linii
 - [1. Funkcje logiki aplikacji vs dokumentacja](docs/MACIERZ_POKRYCIA.md#1-funkcje-logiki-aplikacji-vs-dokumentacja)
 - [2. Handlery palnika: parametry czytane vs opis w SPEC §3 / PSEUDOKOD §3](docs/MACIERZ_POKRYCIA.md#2-handlery-palnika-parametry-czytane-vs-opis-w-spec-3--pseudokod-3)
 - [3. Parametry (655)](docs/MACIERZ_POKRYCIA.md#3-parametry-655)
@@ -454,7 +455,7 @@ statyczny katalog 1353 funkcji (rozmiar, callees, stringi, peryferia) i mapa per
 mapa pinów MCU z konfiguracji GPIO (AF, kierunki) — 88 linii
 
 ### `docs/PLAN_TESTOW_SPRZET.md`
-plan testów na sprzęcie: fazy A (podsłuch) – D (cykl zamknięty), kryteria, otwarte pytania [Ś]/[N] — 70 linii
+plan testów na sprzęcie: fazy A (podsłuch) – D (cykl zamknięty), kryteria, otwarte pytania [Ś]/[N] — 71 linii
 - [0. Wymagania i decyzje (do ustalenia z Tobą)](docs/PLAN_TESTOW_SPRZET.md#0-wymagania-i-decyzje-do-ustalenia-z-tobą)
 - [Faza A – podsłuch pasywny (oryginalny panel steruje, my tylko słuchamy)](docs/PLAN_TESTOW_SPRZET.md#faza-a--podsłuch-pasywny-oryginalny-panel-steruje-my-tylko-słuchamy)
 - [Faza B – odczyt aktywny przez magistralę (po A, tylko SDO *read*, tylko na kotle w stanie 0 lub przy zgodzie)](docs/PLAN_TESTOW_SPRZET.md#faza-b--odczyt-aktywny-przez-magistralę-po-a-tylko-sdo-read-tylko-na-kotle-w-stanie-0-lub-przy-zgodzie)
@@ -495,13 +496,13 @@ osobne prompty dla Gemini na każdy ekran GUI + wspólny wstęp stylu — 129 li
 - [20_arkusz – Arkusz ikon i kolorów](docs/PROMPTY_GUI_PER_EKRAN.md#20_arkusz--arkusz-ikon-i-kolorów)
 
 ### `docs/PROTOKOL_CAN.md`
-protokół CAN: SDO, PDO, moduły, mapa wejść/wyjść, heartbeat — 398 linii
+protokół CAN: SDO, PDO, moduły, mapa wejść/wyjść, heartbeat — 431 linii
 - [1. Warstwa fizyczna / łącza](docs/PROTOKOL_CAN.md#1-warstwa-fizyczna--łącza)
 - [2. Panel jako serwer SDO (węzeł 4) — **kluczowe dla ESP32** [W]](docs/PROTOKOL_CAN.md#2-panel-jako-serwer-sdo-węzeł-4--kluczowe-dla-esp32-w)
 - [3. Ramki odbierane przez panel (fuzz 0x000–0x7FF, `docs/rx_fuzz.json`) [W: reakcja; Ś: znaczenie]](docs/PROTOKOL_CAN.md#3-ramki-odbierane-przez-panel-fuzz-0x0000x7ff-docsrx_fuzzjson-w-reakcja-ś-znaczenie)
-- [4. Ramki wysyłane do modułów (częściowo)](docs/PROTOKOL_CAN.md#4-ramki-wysyłane-do-modułów-częściowo)
+- [4. Ramki wysyłane przez panel – pełna lista (runda 98) [W emulacja]](docs/PROTOKOL_CAN.md#4-ramki-wysyłane-przez-panel--pełna-lista-runda-98-w-emulacja)
 - [5. Wnioski dla zdalnego sterowania (ESP32)](docs/PROTOKOL_CAN.md#5-wnioski-dla-zdalnego-sterowania-esp32)
-- [5b. Okresowe TX panelu (symulacja, docs/tx_profile.md) [Ś]](docs/PROTOKOL_CAN.md#5b-okresowe-tx-panelu-symulacja-docstx_profilemd-ś)
+- [5b. Okresowe TX panelu](docs/PROTOKOL_CAN.md#5b-okresowe-tx-panelu)
 - [6. Do zrobienia (otwarte)](docs/PROTOKOL_CAN.md#6-do-zrobienia-otwarte)
 - [6a. Rozstrzygnięcie: logika sterowania jest w panelu, CAN IO BIG to "dumb I/O" [Ś]](docs/PROTOKOL_CAN.md#6a-rozstrzygnięcie-logika-sterowania-jest-w-panelu-can-io-big-to-dumb-io-ś)
 - [7. Mapa wyjść CAN IO BIG (eksperyment emulacyjny, pewność: NISKA–ŚREDNIA)](docs/PROTOKOL_CAN.md#7-mapa-wyjść-can-io-big-eksperyment-emulacyjny-pewność-niskaśrednia)
@@ -625,7 +626,7 @@ Sterowanie zdalne / zastąpienie panelu — specyfikacja dla ESP32 (z RE FW2213T
 - [4. Czego brakuje / ryzyka](docs/STEROWANIE_ZDALNE.md#4-czego-brakuje--ryzyka)
 
 ### `docs/WERYFIKACJA_EMULACJA.md`
-sprawdzenie treści opisów w emulatorze (r.96): teza, wartość oczekiwana, zmierzona, wynik — 318 linii
+sprawdzenie treści opisów w emulatorze (r.96): teza, wartość oczekiwana, zmierzona, wynik — 474 linii
 
 ### `docs/auto/AUDYT_W.md`
 generowane: sprawdzenie wpisów [W] z kodem — 14 linii
@@ -1939,7 +1940,7 @@ Graph Report - estyma_re  (2026-12-22) — 712 linii
 - [Suggested Questions](graphify-out/GRAPH_REPORT.md#suggested-questions)
 
 ### `tools/README.md`
-Narzędzia (tools/) – indeks — 184 linii
+Narzędzia (tools/) – indeks — 185 linii
 - [Rdzeń emulatora i bazy](tools/README.md#rdzeń-emulatora-i-bazy)
   - [Zmienne środowiska emulatora (runda 83)](tools/README.md#zmienne-środowiska-emulatora-runda-83)
 - [Pozostałe skrypty](tools/README.md#pozostałe-skrypty)
@@ -2099,7 +2100,7 @@ Dla plików danych: **tworzy/czyta** = skrypty w `tools/`, **cytowany w** = doku
 | `karty.json` | dane kart | re_auto.py | docs/auto/KARTY_FUNKCJI.md |
 | `ram.bin.gz` | zrzut RAM z emulatora (Wi-Fi i PIN wyzerowane) |  |  |
 | `stan.json` | liczniki postępu | re_auto.py |  |
-| `weryfikacja_emulacja.json` | surowe wyniki `tools/verify_dyn.py` | verify_dyn.py, verify_dyn2.py |  |
+| `weryfikacja_emulacja.json` | surowe wyniki `tools/verify_dyn.py` | verify_dyn.py, verify_dyn2.py, verify_dyn3.py |  |
 
 ### `docs/dekompilacja/`
 | plik | adnotacja | tworzy/czyta | cytowany w |
@@ -2435,6 +2436,7 @@ Dla plików danych: **tworzy/czyta** = skrypty w `tools/`, **cytowany w** = doku
 | `verify_crc.py` | Weryfikacja trailera: STM32 HW CRC (poly 0x04C11DB7, init 0xFFFFFFFF, slowa LE, bez odbicia) |  |  |
 | `verify_dyn.py` | sprawdza progi, czasy i warunki z PSEUDOKOD w emulatorze (po 3 procesy, ok. 9 min całość; z nazwą testu szybciej) |  |  |
 | `verify_dyn2.py` | druga część: mieszacze, bufor, solar, kaskada, drewno (dopisuje wyniki do tego samego raportu, ok. 6 min) |  |  |
+| `verify_dyn3.py` | trzecia część: ramki CAN, kocioł podrzędny, rzadkie alarmy, harmonogramy, czyszczenie, magazyn (ok. 4 min) |  |  |
 | `vt_probe.py` | odczyt vtable obiektu palnika (BO+0/4/8) |  |  |
 | `wyciagnij_bitmapy.py` | Eksport bitmap TouchGFX z FW2213TK: tablica BitmapData @0x08064450 (188 wpisow x 20 B): |  |  |
 | `wyciagnij_fonty.py` | Eksport fontow TouchGFX (ConstFont) z FW2213TK. |  |  |

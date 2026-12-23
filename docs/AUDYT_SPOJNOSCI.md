@@ -120,3 +120,19 @@ Narzędzie `tools/verify_dyn2.py`, wyniki w tym samym `docs/WERYFIKACJA_EMULACJA
 | kaskada: maks. stopień = liczba kotłów, licznik „w górę” liczony nieprzerwanie | maks. = najwyższy ustawiony poziom, licznik „w górę” zatrzymuje się i nie kasuje |
 
 Solar: bez błędów, statusy 4, 5 i 7 (dotąd tylko z kodu) zmierzone. Pułapka emulatora: szeroki podgląd zapisów pamięci na polach palnika psuje warunek w bloku IT i drewno fałszywie wpada w stan 6; starsze narzędzia podglądały pojedyncze bajty, więc nie są dotknięte.
+
+## Runda 98 – ramki CAN, rzadkie alarmy, harmonogramy, czyszczenie, magazyn, kocioł podrzędny
+Narzędzie `tools/verify_dyn3.py`, wyniki w tym samym `docs/WERYFIKACJA_EMULACJA.md`. Poprawione błędy:
+
+| Było | Jest |
+|---|---|
+| antylegionella we wtorek 01:00 | w środę: panel zapisuje w RTC 0 = poniedziałek (`0x08049324`), a warunek to dzień 2 |
+| czujnik pełnego magazynu = 0x1FF w0 ≠ 0 (runda 86) | 0x2FF w1 < 2000; rezerwa = 0x2FF w2 |
+| czujnik radiowy: w1/w2 = bateria, w3 = wersja | pola nie leżą na granicach słów: B1–2 temperatura, B3–4 bateria, B6 wersja |
+| podrzędne odpytywane co 0,8 s | co 1,0 s |
+| 0x1EF w0 = temperatura podrzędnego | surowy odczyt NTC, tylko zapasowo; głównie odpowiedź SDO 0x585 |
+| alarmy 100–107: licznik > 50 | brak ramek przez 30 s; 115 i 123 przez 10 s |
+
+Uzupełnione braki: pełna tabela nadawania (PROTOKOL_CAN §4), bramka nadawania (panel ustępuje innemu), wejście STB, rozkaz 0x3004 po stronie podrzędnego, warunki włączenia alarmów 160/161 (domyślnie wyłączone). Harmonogramy CO, CWU i kotła, czyszczenie wymiennika oraz cykl magazynu zgodne z opisem.
+
+Zastrzeżenia: zegar RTC podstawiany; czujniki radiowe przepięte w RAM (wybór następuje przy starcie panelu); czasy 3 h i sumy kilogramów metodą „licznik”; bramka nadawania odczytana z flag, nie z faktycznego braku ramek; alarm 250 tylko z kodu.

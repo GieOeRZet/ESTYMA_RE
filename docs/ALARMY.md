@@ -125,9 +125,9 @@ Tik logiki = 10 Hz (0,1 s); „co 10” = co 1 s. Reakcje: **blokada** = palnik 
 |---|---|---|---|---|---|
 | 1 | Uszkodzenie czujnika kotła | status czujnika kotła 1/2 (zwarcie/przerwa); raw 0 → po ok. 27 s | status OK | mode 0 i wszystkie pompy ON obserwowane (runda 78); kocioł nie testuje alarmu 1 – mechanizm przez odczyt czujnika [Ś] | W zgłoszenie / Ś reakcja |
 | 2 | Przegrzanie kotła | T kotła > 90,0 °C | < 88,0 °C | stop, pompy ON (odbiór ciepła) | W |
-| 3 | Uszkodzenie czujnika powrotu | status 1/2, tylko gdy czujnik powrotu włączony | status OK / czujnik wyłączony | brak żądania mocy z kotła (`0x08069158` wymaga braku alarmu 3) | W kod / Ś reakcja |
+| 3 | Uszkodzenie czujnika powrotu | status 1/2, tylko gdy czujnik powrotu włączony (0x350A = 1) | status OK / czujnik wyłączony | kocioł grzeje dalej (mode 3); `0x08069158` wymaga braku alarmu 3 | W emulacja r.98 |
 | 4 | Uszkodzenie czujnika palnika/podajnika | status 1/2 (raw 0 → po ok. 30 s) | status OK | **blokada** | W |
-| 5 | STB | wejście STB aktywne i brak obejścia | wejście nieaktywne | stop | W kod |
+| 5 | STB | wejście STB: 0x1D6 B0 bit 0 = 1 (zgłoszenie po ok. 5 s) i brak obejścia | bit = 0 | mode 0; po ustąpieniu stoi do potwierdzenia | W emulacja r.98 |
 | 6 | Przegrzanie palnika/podajnika | T podajnika > limit + 70 °C (limit = BO+0x284) | < limit + 68 °C | **blokada** | W |
 | 7 | Przerwanie obwodu bezpieczeństwa palnika | **brak zgłoszenia w FW2213TK** (tylko kasowanie `0x08062F18`) | – | – | W kod |
 | 8 | Uszkodzenie czujnika temperatury spalin | brak zgłoszenia w FW2213TK (tylko w tabeli tekstów) | – | – | W kod |
@@ -135,35 +135,35 @@ Tik logiki = 10 Hz (0,1 s); „co 10” = co 1 s. Reakcje: **blokada** = palnik 
 | 24–27 | Uszkodzenie czujnika temperatury CO1–4 | 0x22A5+n „CH sensor use” = 1 i status czujnika zasilania 1/2 (`0x0806E8EE`, kod 24+n) | status OK | obieg n: pompa pracuje dalej, mieszacz stoi | W emulacja r.97 |
 | 30 | Uszkodzenie czujnika CWU | status 1/2 (raw 0 → po ok. 20 s) | status OK | CWU bez ładowania | W |
 | 31 / 32 | Uszkodzenie czujnika bufora góra / dół | status 1/2 | status OK | bufor bez ładowania, zapotrzebowanie 7, moc 0 | W emulacja r.97 |
-| 36 | Uszkodzenie czujnika temp. zewnętrznej | 10 kolejnych błędnych odczytów (przewodowy: status 1/2; radiowy: status ≠ 4) | poprawny odczyt | obiegi pogodowe bez czujnika [Ś] | W kod |
+| 36 | Uszkodzenie czujnika temp. zewnętrznej | przewodowy: 10 kolejnych błędnych odczytów (status 1/2); radiowy: cisza 3 h (108000 tików) | poprawny odczyt | obiegi pogodowe bez czujnika [Ś] | W emulacja (radiowy r.98, licznik) |
 | 40–42 | Uszkodzenie czujnika kolektora / zbiornika / powrotu solarów | status 1/2 (moduł 0x45 obecny) | status OK; bez modułu kasowane 40–43 | brak (logika solara liczy dalej) | W (runda 81) |
 | 43 | Uszkodzenie czujnika solar T4 | brak zgłoszenia (tylko kasowanie) | – | – | W kod |
 | 50 | Rezerwa paliwa | zapas 0x3601 < 0x3603 (co 1 s) | zapas ≥ próg | info | W (runda 79) |
 | 51 | Brak paliwa | zapas < 0x3604 (0 = wyłączony) | zapas ≥ próg | **blokada** natychmiast; kategoria krytyczna | W |
-| 52 | Zalecany coroczny przegląd | termin minął i > 14 dni od ostatniego potwierdzenia | termin = 0 | info | W kod |
+| 52 | Zalecany coroczny przegląd | termin 0x3718 minął i > 14 dni od potwierdzenia 0x3719 | termin = 0; potwierdzenie kasuje i zapisuje 0x3719 = teraz | info | W emulacja r.98 |
 | 53 | Ciśnienie kotła | ciśnienie poza 0x3129..0x312A (0,1–2,0 bar) przez 300 tików = 30 s | w paśmie [min + 0,2; maks − 0,2] | stop | W (runda 74) |
 | 80–83 | Przekroczenie temp. maksymalnej CO1–4 | czujnik obiegu używany i sprawny, T zasilania > (maks. obiegu + 10 °C) **przez 1200 s (20 min)** – licznik w bloku wykonywanym co 10 wywołań (`0x0806E96E`, `0x0806E9F4`) [W: T zasilania 95 °C → alarm 80 po 1201 s, runda 85] | T ≤ próg (licznik = 0) | obieg n: pompa OFF, mieszacz zamykany [W emulacja r.97] | W (czas) ; Ś: maks. = 0x22D5+n |
-| 100–107 | Komunikacja z modułem 0–7 (CAN IO 0x40–0x47) | licznik nieodpowiedzi > 50, decyzja co 10 | moduł odpowiada | funkcje modułu nieaktywne | W kod |
+| 100–107 | Komunikacja z modułem 0–7 (CAN IO 0x40–0x47) | tylko moduł potrzebny w konfiguracji; zanik ramek przez 30 s (nieobecny od początku: po ok. 2 s od włączenia funkcji) | do 2 s po powrocie | info, kocioł pracuje; funkcje modułu nieaktywne | W emulacja r.98 (100, 105) |
 | 110 | Komunikacja z modułem BIG (0x56) | jw.; zmierzone 29–32 s | ok. 10 s po powrocie | palnik **stan 0** od razu (bez wygaszania), pompy ON; po powrocie stan 6 | W (runda 78) |
-| 115 | Komunikacja z modułem Lambda | mechanizm modułów [Ś] (w obrazie tylko kasowanie `0x08073D4E/0x08073D70`) | moduł odpowiada | brak korekty tlenu [Ś] | Ś |
-| 116, 118–120 | Komunikacja z modułem Mini 0/2/3/4 | brak zgłoszenia w FW2213TK | – | – | W kod |
-| 123 | Komunikacja z modułem Mini 7 | `0x0801DEF4` | `0x0801DF5E` | – | W kod |
+| 115 | Komunikacja z modułem Lambda | 0x2123 = 1 i brak ramek 0x1D0/0x2D0 przez 10 s | do 2 s po powrocie (sam heartbeat nie wystarcza) | info; bez pomiaru korekta tlenu wg PSEUDOKOD §6 | W emulacja r.98 |
+| 116, 118–120 | Komunikacja z modułem Mini 0/2/3/4 | nie wystąpi: kod zgłoszenia jest (`0x0801DEF4`), ale znacznik „potrzebny” w próbach ustawiał się tylko dla Mini 7 | – | – | W kod |
+| 123 | Komunikacja z modułem Mini 7 (magazyn) | 0x3525 = 1 i brak ramek 0x7F przez 10 s | do 2 s po powrocie | info | W emulacja r.98 |
 | 124 | Komunikacja z przepływomierzem 1 | brak zgłoszenia | – | – | W kod |
 | 130 | Błąd czyszczenia | brak zgłoszenia (tylko test `0x080638A0`) | – | – | W kod |
 | 131 | Błąd wygaszania | licznik wygaszania ≥ 36001 tików (1 h) | – | blokada | W |
 | 139 | Nieudane rozpalanie | wyczerpane próby rozpalania | potwierdzenie | blokada | W |
 | 140 | Brak ognia/opału | drewno, stan 2: 18000 tików (30 min) i detektor przyrostu temperatury = 0 (nie czujnik jasności); modulacja: brak płomienia ≥ 3001 tików (5 min) | potwierdzenie | blokada; kategoria krytyczna; drewno→pellet przełącza typ na pellet | W |
-| 150 | Magazyn paliwa: brak paliwa / czujnik maks. | 0x352B (15) cykli transportu (po 55 s) bez sygnału pełnego (0x7F TPDO1 w0) | potwierdzenie (`0x08025134`) [Ś] | magazyn stop i blokada startów | W (runda 86: 5 cykli → 260 s) |
-| 151 | Rezerwa paliwa (magazyn) | czujnik rezerwy aktywny (polaryzacja +0x12) | czujnik nieaktywny | info | W kod |
-| 160 | Wyczyść wymiennik | suma spalonego paliwa ≥ ostatnie czyszczenie + 0x3128 (1500 kg) | potwierdzenie | info | W kod |
-| 161 | Wyczyść palnik | suma ≥ ostatnie + 0x3127 (300 kg) | potwierdzenie | info | W kod |
+| 150 | Magazyn paliwa: brak paliwa / czujnik maks. | 0x352B (15) cykli transportu (po 55 s) bez sygnału pełnego (0x2FF w1 < 2000) | potwierdzenie (`0x08025134`) [Ś] | magazyn stop i blokada startów | W (runda 86: 5 cykli → 260 s) |
+| 151 | Rezerwa paliwa (magazyn) | 0x3529 = 1 i 0x2FF w2 ≥ 2000 (0x352A = 0) | w2 < 2000 albo 0x3529 = 0 | info | W emulacja r.98 |
+| 160 | Wyczyść wymiennik | 0x3123 = 1 i suma spalonego paliwa ≥ podstawa 0x3125 + 0x3128 (1500 kg); podstawa = suma z chwili zgłoszenia | potwierdzenie | info | W emulacja r.98 (licznik) |
+| 161 | Wyczyść palnik | 0x3124 = 1 i suma ≥ podstawa 0x3126 + 0x3127 (300 kg) | potwierdzenie | info | W emulacja r.98 (licznik) |
 | 200 | Błąd czyszczenia rusztu | **brak zgłoszenia w FW2213TK**; jest tylko w zbiorze blokujących (test `0x08062C22`) | – | (blokada, gdyby wystąpił) | W kod |
 | 201 | Uszkodzenie dmuchawy palnika | tylko przy 0x299D „HALL Activated” = 1: przez 600 tików (60 s) dmuchawa ON i obroty 0x299C ≤ 0x300E·100 albo dmuchawa OFF i obroty > 0x300E·100 → flaga BO+0x60 (`0x08025A0A`) → zgłoszenie (`0x08062B56`) | flaga = 0; po potwierdzeniu flaga i licznik zerowane (`0x08025A46`) | **blokada** (stan 10, flaga trzymania BO+0x1FC = 1) | W (runda 87, pellet: HALL=1, 0 obr./min w stanie 7 → alarm po 63 s, stan 10 trwale; na drewnie palnik wraca 10 → 0 → 1 co 1 s [N]) |
 | 202 | Otwarte drzwi kotła | brak zgłoszenia | – | – | W kod |
 | 203 | Poziom tlenu bardzo niski | moduł lambda aktywny, stan 5, tlen < 5,0 % przez ≥ 9001 tików (15 min) (`0x08062DB2`; licznik u16 BO+0x27C). Osobno ta sama funkcja ustawia flagę BO+0x280 = „tlen < cel 0x371D − 2,0 %” (podtrzymanie 10 przebiegów, BO+0x27E); **nie** jest ona warunkiem alarmu [W kod] | tlen ≥ 5 % | info (brak w zbiorze blokujących) | W kod |
 | 204–206 | Przepływ powietrza za niski / przepływomierz nieskalibrowany / uszkodzony | brak zgłoszenia | – | – | W kod |
-| 250 | Słaba bateria w czujniku zewnętrznym | czujnik radiowy: odczyt baterii < 2500 przez 10800 s (3 h) | odczyt ≥ 2500 | info | W kod |
-| 251–254 | Słaba bateria w czujniku pokojowym 1–4 | czujnik obiegu typu 5: bateria < 2000 przez 10800 s (co 1 s, `0x0806E9A6`) | bateria ≥ 2000 albo status 3 | info | W kod |
+| 250 | Słaba bateria w czujniku zewnętrznym | 0x3505 = 2, bateria (0x1C8 B3–4) < 2500 mV przez 10800 s (3 h) | odczyt ≥ 2500 | info | W kod |
+| 251–254 | Słaba bateria w czujniku pokojowym 1–4 | czujnik obiegu typu 5: bateria (0x1C9+n B3–4) < 2000 mV przez 10800 s | bateria ≥ 2000 albo status 3 | info | W emulacja r.98 (251, licznik) |
 
 **Wnioski dla zamiennika:**
 1. Alarmy obiegów i modułów mają kod = baza + indeks (20+n, 24+n, 80+n, 251+n, 100+n).

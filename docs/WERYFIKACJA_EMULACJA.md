@@ -1,13 +1,15 @@
 # Weryfikacja treści opisów w emulatorze
 
-Plik generowany: `python3 tools/verify_dyn.py` (palnik, kocioł, pompy, CWU, CO, alarmy) i `python3 tools/verify_dyn2.py` (mieszacze, bufor, solar, kaskada, drewno). Oczekiwane = wartość z `PSEUDOKOD_STEROWNIKA.md`, zmierzone = zachowanie oryginalnego firmware w emulatorze.
+Plik generowany: `python3 tools/verify_dyn.py` (palnik, kocioł, pompy, CWU, CO, alarmy) i `python3 tools/verify_dyn2.py` (mieszacze, bufor, solar, kaskada, drewno), `python3 tools/verify_dyn3.py` (ramki CAN, kocioł podrzędny, rzadkie alarmy, harmonogramy, czyszczenie, magazyn). Oczekiwane = wartość z `PSEUDOKOD_STEROWNIKA.md`, zmierzone = zachowanie oryginalnego firmware w emulatorze.
 Tik = 100 ms. Metoda „licznik”: tempo i próg sprawdzone osobno (licznik ustawiony tuż przed limitem), pełny czas nie był odczekany. Temperatury w 0,1 °C. Emulacja nie zastępuje testu na sprzęcie.
 
-**Zgodne: 303 z 303.**
+**Zgodne: 455 z 455.**
 
 | § | Teza | Oczekiwane | Zmierzone | Metoda | Wynik | Uwaga |
 |---|---|---|---|---|---|---|
 | 8.1 | przerwa czujnika zewn. -> alarm 36 | True | True | pomiar | OK | po 270 tikach |
+| 9 | antylegionella: wtorek (1) 01:00:00 -> nie rusza | 45 | 45 | pomiar | OK |  |
+| 9 | antylegionella: sroda (2) 01:00:00 -> zadana CWU 0x201C = 70 | 70 | 70 | pomiar | OK |  |
 | 3 | alarm 140 -> stan 10 | 10 | 10 | pomiar | OK |  |
 | 14 | alarm 140 bez potwierdzenia trzyma stan 10 | True | True | pomiar | OK |  |
 | 14 | potwierdzenie kasuje alarm 140 (tablica 0x08025230) | 0 | 0 | pomiar | OK |  |
@@ -20,6 +22,13 @@ Tik = 100 ms. Metoda „licznik”: tempo i próg sprawdzone osobno (licznik ust
 | 3 | stan 5 bez plomienia: alarm 140 po 51 probkach + 3001 tikach | 3052 | 3051 | pomiar | OK |  |
 | 3 | alarm 140 -> stan 10 | 10 | 10 | pomiar | OK |  |
 | 3 | stan 10: podajniki i zapalarka OFF | [0, 0, 0] | [0, 0, 0] | pomiar | OK |  |
+| CAN | praca normalna: nadawanie dozwolone | True | True | pomiar | OK |  |
+| CAN | odebrana ramka 0x23F -> nadawanie dalej dozwolone | True | True | pomiar | OK |  |
+| CAN | odebrana ramka 0x240 -> nadawanie WSTRZYMANE (poza 0x604) | False | False | pomiar | OK |  |
+| CAN | powrot nadawania po ciszy na 0x240-0x257 | 101 | 100 | pomiar | OK |  |
+| CAN | odebrana ramka 0x257 -> nadawanie WSTRZYMANE (poza 0x604) | False | False | pomiar | OK |  |
+| CAN | powrot nadawania po ciszy na 0x240-0x257 | 101 | 100 | pomiar | OK |  |
+| CAN | odebrana ramka 0x258 -> nadawanie dalej dozwolone | True | True | pomiar | OK |  |
 | 0a | heartbeat 0x704 co 1 s: ramek w 10 s | 10 | 10 | pomiar | OK |  |
 | 0a | heartbeat: dana 05, DLC 1 | [5, 1] | [5, 1] | pomiar | OK |  |
 | 0a | brzeczyk: brak alarmu -> tryb 0 | 0 | 0 | pomiar | OK |  |
@@ -103,10 +112,21 @@ Tik = 100 ms. Metoda „licznik”: tempo i próg sprawdzone osobno (licznik ust
 | 9 | cyrkulacja: praca 0x374B = 2 min | 1200 | 1200 | pomiar | OK |  |
 | 9 | cyrkulacja: pierwsza praca po pauzie 0x374C = 10 min | 6000 | 6001 | pomiar | OK |  |
 | 9 | cyrkulacja rusza dopiero przy CWU >= 40,0 C | 400 | 402 | pomiar | OK |  |
+| 14 | czujnik powrotu sprawny: brak alarmu 3, mode 3 | [False, 3] | [False, 3] | pomiar | OK |  |
+| 14 | czujnik powrotu 0 -> alarm 3 | True | True | pomiar | OK | mode 3, pompa kotla 1 |
+| 14 | alarm 3 nie zatrzymuje kotla (nie jest w zbiorze blokujacych) | True | True | pomiar | OK |  |
 | ALARMY | przerwa czujnika kotla -> alarm 1 | True | True | pomiar | OK | po 211 tikach |
 | ALARMY | alarm 1 kasowany po powrocie czujnika | True | True | pomiar | OK | po 10 tikach |
 | ALARMY | przerwa czujnika podajnika -> alarm 4 | True | True | pomiar | OK | po 210 tikach |
 | ALARMY | alarm 4 kasowany po powrocie czujnika | True | True | pomiar | OK | po 10 tikach |
+| 12 | kociol wylaczony (mode != 3): czyszczenie po starcie nie rusza | 0 | 0 | pomiar | OK |  |
+| 12 | 0x216B = 1, godz. 23 (cisza 22-6): czyszczenie wstrzymane | 0 | 0 | pomiar | OK |  |
+| 12 | koniec ciszy (6:00) -> zalegle czyszczenie rusza | 1 | 1 | pomiar | OK |  |
+| 12 | 0x216B = 0: czyszczenie takze w godzinach ciszy | 1 | 1 | pomiar | OK |  |
+| 12 | palnik pracuje: czyszczenie co 0x3122 = 10 min pracy palnika (6000 tikow) | 6000 | 6010 | pomiar | OK | poczatki [10479, 16489] |
+| 12 | po starcie systemu, gdy kociol ma grzac: jedno czyszczenie | 1 | 1 | pomiar | OK |  |
+| 12 | dlugosc czyszczenia 0x3121 = 20 s | 200 | 201 | pomiar | OK |  |
+| 12 | 0x3121 = 0 (domyslnie w 180): wyjscie nie rusza | 0 | 0 | pomiar | OK |  |
 | 6 | stan 5: dmuchawa z krzywej [30, 35, 40, 47, 55] przy mocy sredniej 0x4005 = 29 % | 32 | 32 | pomiar | OK |  |
 | 6 | korekta 0x2273 = +10 dodaje 10 pkt | 42 | 42 | pomiar | OK |  |
 | 6/15 | 0x556 B0-1 = %*1024/100 | 430 | 430 | pomiar | OK |  |
@@ -156,6 +176,43 @@ Tik = 100 ms. Metoda „licznik”: tempo i próg sprawdzone osobno (licznik ust
 | 3 drewno | wypalenie: bez alarmu, BO+0x15A = 1 | [[], 1] | [[], 1] | licznik | OK |  |
 | 3 drewno | po wypaleniu palnik nie rusza sam mimo zadania | [0, 3] | [0, 3] | licznik | OK |  |
 | 3 drewno | po wypaleniu [stan, 0x300B]: pierwsze 0x3001 -> [0, 1], drugie -> [1, 0] | [[0, 1], [1, 0]] | [[0, 1], [1, 0]] | licznik | OK |  |
+| 8 | ustawianie daty (0x08049324): do RTC trafia dzien 0 = poniedzialek .. 6 = niedziela (20 dat, takze luty 2028) | 20 | 20 | pomiar | OK |  |
+| 8 | CO1: dzien 0 (0 = pon., 7 = znow pon.), 05:59 -> eco | 180 | 180 | pomiar | OK |  |
+| 8 | CO1: dzien 0 (0 = pon., 7 = znow pon.), 06:00 -> komfort | 210 | 210 | pomiar | OK |  |
+| 8 | CO1: dzien 0 (0 = pon., 7 = znow pon.), 21:59 -> komfort | 210 | 210 | pomiar | OK |  |
+| 8 | CO1: dzien 0 (0 = pon., 7 = znow pon.), 22:00 -> eco | 180 | 180 | pomiar | OK |  |
+| 8 | CO1: dzien 1 (0 = pon., 7 = znow pon.), 06:00 -> eco | 180 | 180 | pomiar | OK |  |
+| 8 | CO1: dzien 1 (0 = pon., 7 = znow pon.), 23:59 -> komfort | 210 | 210 | pomiar | OK |  |
+| 8 | CO1: dzien 2 (0 = pon., 7 = znow pon.), 00:00 -> komfort | 210 | 210 | pomiar | OK |  |
+| 8 | CO1: dzien 2 (0 = pon., 7 = znow pon.), 01:00 -> eco | 180 | 180 | pomiar | OK |  |
+| 8 | CO1: dzien 6 (0 = pon., 7 = znow pon.), 12:00 -> komfort | 210 | 210 | pomiar | OK |  |
+| 8 | CO1: dzien 6 (0 = pon., 7 = znow pon.), 13:00 -> eco | 180 | 180 | pomiar | OK |  |
+| 8 | CO1: dzien 7 (0 = pon., 7 = znow pon.), 12:00 -> komfort | 210 | 210 | pomiar | OK |  |
+| 8 | CWU: dzien 0 (0 = pon., 7 = znow pon.), 05:59 -> eco | 30 | 30 | pomiar | OK |  |
+| 8 | CWU: dzien 0 (0 = pon., 7 = znow pon.), 06:00 -> komfort | 45 | 45 | pomiar | OK |  |
+| 8 | CWU: dzien 0 (0 = pon., 7 = znow pon.), 21:59 -> komfort | 45 | 45 | pomiar | OK |  |
+| 8 | CWU: dzien 0 (0 = pon., 7 = znow pon.), 22:00 -> eco | 30 | 30 | pomiar | OK |  |
+| 8 | CWU: dzien 1 (0 = pon., 7 = znow pon.), 06:00 -> eco | 30 | 30 | pomiar | OK |  |
+| 8 | CWU: dzien 1 (0 = pon., 7 = znow pon.), 23:59 -> komfort | 45 | 45 | pomiar | OK |  |
+| 8 | CWU: dzien 2 (0 = pon., 7 = znow pon.), 00:00 -> komfort | 45 | 45 | pomiar | OK |  |
+| 8 | CWU: dzien 2 (0 = pon., 7 = znow pon.), 01:00 -> eco | 30 | 30 | pomiar | OK |  |
+| 8 | CWU: dzien 6 (0 = pon., 7 = znow pon.), 12:00 -> komfort | 45 | 45 | pomiar | OK |  |
+| 8 | CWU: dzien 6 (0 = pon., 7 = znow pon.), 13:00 -> eco | 30 | 30 | pomiar | OK |  |
+| 8 | CWU: dzien 7 (0 = pon., 7 = znow pon.), 12:00 -> komfort | 45 | 45 | pomiar | OK |  |
+| 8 | kociol, program 1: dzien 0 (0 = pon., 7 = znow pon.), 05:59 -> eco | 7 | 7 | pomiar | OK |  |
+| 8 | kociol, program 1: dzien 0 (0 = pon., 7 = znow pon.), 06:00 -> komfort | 65 | 65 | pomiar | OK |  |
+| 8 | kociol, program 1: dzien 0 (0 = pon., 7 = znow pon.), 21:59 -> komfort | 65 | 65 | pomiar | OK |  |
+| 8 | kociol, program 1: dzien 0 (0 = pon., 7 = znow pon.), 22:00 -> eco | 7 | 7 | pomiar | OK |  |
+| 8 | kociol, program 1: dzien 1 (0 = pon., 7 = znow pon.), 06:00 -> eco | 7 | 7 | pomiar | OK |  |
+| 8 | kociol, program 1: dzien 1 (0 = pon., 7 = znow pon.), 23:59 -> komfort | 65 | 65 | pomiar | OK |  |
+| 8 | kociol, program 1: dzien 2 (0 = pon., 7 = znow pon.), 00:00 -> komfort | 65 | 65 | pomiar | OK |  |
+| 8 | kociol, program 1: dzien 2 (0 = pon., 7 = znow pon.), 01:00 -> eco | 7 | 7 | pomiar | OK |  |
+| 8 | kociol, program 1: dzien 6 (0 = pon., 7 = znow pon.), 12:00 -> komfort | 65 | 65 | pomiar | OK |  |
+| 8 | kociol, program 1: dzien 6 (0 = pon., 7 = znow pon.), 13:00 -> eco | 7 | 7 | pomiar | OK |  |
+| 8 | kociol, program 1: dzien 7 (0 = pon., 7 = znow pon.), 12:00 -> komfort | 65 | 65 | pomiar | OK |  |
+| 2.1 | program 0 (auto wg harmonogramu), godzina aktywna: zadana z odbiorow (60 + 10) | 70 | 70 | pomiar | OK |  |
+| 2.1 | program 0, godzina nieaktywna: zadana 7 mimo zapotrzebowania CO | 7 | 7 | pomiar | OK |  |
+| 2.1 | program 2 (auto): harmonogram kotla nie dziala | 70 | 70 | pomiar | OK |  |
 | 3 | utrata IO BIG w stanie 5 -> stan 0 razem z alarmem 110 (29-32 s) | 305 | 301 | pomiar | OK |  |
 | 3 | po powrocie modulu, trwajace zadanie -> stan 7 | 7 | 7 | pomiar | OK |  |
 | 3 | plomien wykryty w stanie 7 (proba 0) -> stan 6 | 6 | 6 | pomiar | OK |  |
@@ -209,6 +266,25 @@ Tik = 100 ms. Metoda „licznik”: tempo i próg sprawdzone osobno (licznik ust
 | 3 | licznik pracy ciaglej: +2 na 120 s | 2 | 2 | licznik | OK |  |
 | 3 | licznik 180 min (0x2999 = 3 h) nie konczy, 181 konczy: stan 6 | 6 | 6 | licznik | OK | licznik 181, wejscie w 6 po 7190 |
 | 3 | licznik = 180 min: jeszcze stan 5 | 5 | 5 | licznik | OK |  |
+| 13.1 | 70 % poza cisza -> nie rusza | 0 | 0 | pomiar | OK |  |
+| 13.1 | poczatek ciszy (22:00), 70 % < 80 % -> doladowanie | 1 | 1 | pomiar | OK |  |
+| 13.1 | zapas 40 %: silnik 1 pracuje 5 + 30 + 5 = 40 s | 400 | 399 | pomiar | OK |  |
+| 13.1 | zapas 40 %: okres cyklu 55 s | 550 | 550 | pomiar | OK |  |
+| 13.1 | zapas 40 %: silnik 2 startuje 5 s po silniku 1 | 50 | 49 | pomiar | OK |  |
+| 13.1 | zapas 40 %: silnik 2: praca 10 s | 100 | 100 | pomiar | OK |  |
+| 13.1 | zapas 40 %: silnik 2: okres 20 s | 200 | 200 | pomiar | OK |  |
+| 13.1 | czujnik pelnego: 0x2FF w1 = 60000 -> 0x3524 = 0 (pelny ponizej 2000) | 0 | 0 | pomiar | OK |  |
+| 13.1 | czujnik pelnego: 0x2FF w1 = 2100 -> 0x3524 = 0 (pelny ponizej 2000) | 0 | 0 | pomiar | OK |  |
+| 13.1 | czujnik pelnego: 0x2FF w1 = 1900 -> 0x3524 = 1 (pelny ponizej 2000) | 1 | 1 | pomiar | OK |  |
+| 13.1 | czujnik pelnego: 0x2FF w1 = 0 -> 0x3524 = 1 (pelny ponizej 2000) | 1 | 1 | pomiar | OK |  |
+| 13.1 | 0x1FF w0 nie wplywa na czujnik pelnego | 0 | 0 | pomiar | OK |  |
+| 13.1 | pelny w trakcie cyklu: po 10 s podajnik magazynu stoi na stale | 0 | 0 | pomiar | OK |  |
+| 13.1 | po 60 s pelnosci zapas = pojemnosc | 600 | 613 | pomiar | OK |  |
+| 13.1 | pelny: brak kolejnych cykli | 0 | 0 | pomiar | OK |  |
+| 13.1 | zapas 51 % poza cisza -> nie rusza | 0 | 0 | pomiar | OK |  |
+| 13.1 | zapas 49 % -> rusza | 1 | 1 | pomiar | OK |  |
+| 13.1 | w trakcie ciszy spadek do 30 % -> brak nowego startu | 0 | 0 | pomiar | OK |  |
+| 13.1 | po ciszy (6:00) 30 % -> rusza | 1 | 1 | pomiar | OK |  |
 | 8 | pompa CO1 pracuje przed bledem | 1 | 1 | pomiar | OK |  |
 | 8 | brak czujnika zasilania CO1 -> alarm 24 | True | True | pomiar | OK | alarmy [24] |
 | 8 | alarm 24: pompa CO1 pracuje dalej | 1 | 1 | pomiar | OK |  |
@@ -242,6 +318,22 @@ Tik = 100 ms. Metoda „licznik”: tempo i próg sprawdzone osobno (licznik ust
 | 15 | test mieszacza 0x214d = 1 -> bit 0/0x40 ramki 0x240 | [['0x240', 0, 64]] | [['0x240', 0, 64]] | pomiar | OK |  |
 | 15 | zapis: test mieszacza powrotu 0x216D = 2 -> bity | – | [['0x245', 0, 2], ['0x27d', 0, 2]] | pomiar | zapis |  |
 | 15 | zapis: test mieszacza powrotu 0x216D = 1 -> bity | – | [['0x245', 0, 4], ['0x27d', 0, 4]] | pomiar | zapis |  |
+| 14 | CO3: modul 0x40 potrzebny, a nieobecny -> alarm 100 | True | True | pomiar | OK |  |
+| 14 | alarm 100 nie zatrzymuje kotla | True | True | pomiar | OK |  |
+| 14 | alarm 100: kasowany po powrocie modulu (do 2 s) | True | True | pomiar | OK |  |
+| 14 | zapis: alarm 100 po zaniku modulu [tiki] | – | 300 | zapis | zapis |  |
+| 14 | solar: modul 0x45 potrzebny, a nieobecny -> alarm 105 | True | True | pomiar | OK |  |
+| 14 | alarm 105 nie zatrzymuje kotla | True | True | pomiar | OK |  |
+| 14 | alarm 105: kasowany po powrocie modulu (do 2 s) | True | True | pomiar | OK |  |
+| 14 | zapis: alarm 105 po zaniku modulu [tiki] | – | 300 | zapis | zapis |  |
+| 14 | lambda: modul 0x50 potrzebny, a nieobecny -> alarm 115 | True | True | pomiar | OK |  |
+| 14 | alarm 115 nie zatrzymuje kotla | True | True | pomiar | OK |  |
+| 14 | alarm 115: kasowany po powrocie modulu (do 2 s) | True | True | pomiar | OK |  |
+| 14 | zapis: alarm 115 po zaniku modulu [tiki] | – | 100 | zapis | zapis |  |
+| 14 | magazyn paliwa: modul 0x7F potrzebny, a nieobecny -> alarm 123 | True | True | pomiar | OK |  |
+| 14 | alarm 123 nie zatrzymuje kotla | True | True | pomiar | OK |  |
+| 14 | alarm 123: kasowany po powrocie modulu (do 2 s) | True | True | pomiar | OK |  |
+| 14 | zapis: alarm 123 po zaniku modulu [tiki] | – | 100 | zapis | zapis |  |
 | 1 | brak IO BIG -> alarm 110 po 29-32 s | 305 | 291 | pomiar | OK |  |
 | 1 | alarm 110 kasowany do 1 s po powrocie (sprawdzenie co 10 przebiegow) | 10 | 10 | pomiar | OK |  |
 | 3 | proba bez plomienia trwa 6001 tikow | 6001 | 6000 | pomiar | OK |  |
@@ -259,6 +351,13 @@ Tik = 100 ms. Metoda „licznik”: tempo i próg sprawdzone osobno (licznik ust
 | 13 | po dosypaniu alarmy 50 i 51 skasowane | False | False | pomiar | OK |  |
 | 3/ALARMY | alarm 6 gdy T podajnika > 0 + 70 C | 701 | 704 | pomiar | OK |  |
 | 3/ALARMY | alarm 6 kasowany < 0 + 68 C | 679 | 679 | pomiar | OK |  |
+| 12 | bez zadan: 0x2004 = 7 | 7 | 7 | pomiar | OK |  |
+| 12 | zapis 0x3004 = 85 co 1 s -> zadana 0x2004 obcieta do 80, mode 3 (grzej) | [80, 3] | [80, 3] | pomiar | OK |  |
+| 12 | 0x3004 = 65 -> zadana 65 | 65 | 65 | pomiar | OK |  |
+| 12 | 0x3004 = 30 -> zadana podniesiona do 60 | 60 | 60 | pomiar | OK |  |
+| 12 | master zamilkl -> zadana 7 po 300 tikach od ostatniego zapisu >= 8 | 300 | 292 | pomiar | OK |  |
+| 12 | komenda 7 (stop) nie wylacza od razu: tez dopiero po 300 tikach | 300 | 299 | pomiar | OK |  |
+| 12 | podrzedny nadaje jako ten sam wezel 4 (0x704, 0x584) | [True, True] | [True, True] | pomiar | OK |  |
 | 7 | palnik nie pracuje (BO+0x11E = 0) | 0 | 0 | pomiar | OK |  |
 | 7/8 | pompa kotla przy stojacym palniku: ON od T >= 0x2207 = 45 C | 450 | 450 | pomiar | OK |  |
 | 7/8 | pompa CO1 przy stojacym palniku: ON od T >= 0x2207 = 45 C | 450 | 450 | pomiar | OK |  |
@@ -267,10 +366,61 @@ Tik = 100 ms. Metoda „licznik”: tempo i próg sprawdzone osobno (licznik ust
 | 7 | BO+0x11E = 1 w stanie 5 | 1 | 1 | pomiar | OK |  |
 | 7 | pompa kotla przy pracujacym palniku: OFF gdy T < 0x2207 - 12 = 33 C | 329 | 327 | pomiar | OK |  |
 | 7 | pompa kotla przy pracujacym palniku: ON gdy T >= 0x2207 - 10 = 35 C | 350 | 350 | pomiar | OK |  |
+| 14 | zegar panelu liczony z RTC (znacznik czasu unixowy) | True | True | pomiar | OK |  |
+| 14 | termin minal, potwierdzenie 13 dni temu -> brak 52 | False | False | pomiar | OK |  |
+| 14 | potwierdzenie 15 dni temu -> alarm 52 | True | True | pomiar | OK |  |
+| 14 | alarm 52 nie zatrzymuje kotla | True | True | pomiar | OK |  |
+| 14 | potwierdzenie kasuje 52 i zapisuje 0x3719 = teraz | [False, 1798027200] | [False, 1798027200] | pomiar | OK |  |
+| 14 | termin 0 -> brak 52 | 0 | 0 | pomiar | OK |  |
+| 14 | termin w przyszlosci -> brak 52 | False | False | pomiar | OK |  |
 | 2 | alarm 2 -> mode 0 | 0 | 0 | pomiar | OK |  |
 | 2.1 | alarm 2 -> pompa kotla i pompa CO1 ON | [1, 1] | [1, 1] | pomiar | OK |  |
 | 3 | stan palnika 2 s po alarmie 2 | – | 0 | zapis | zapis |  |
+| 14 | bateria pokojowego < 2000 mV: licznik 10800 maleje o 1/s | 60 | 60 | pomiar | OK |  |
+| 14 | licznik 0 -> alarm 251 nie wczesniej | False | False | pomiar | OK |  |
+| 14 | po 10800 s -> alarm 251 | True | True | licznik | OK |  |
+| 14 | bateria 2000 mV -> 251 kasowany | False | False | pomiar | OK |  |
+| 14 | limit ciszy czujnika radiowego = 108000 tikow (3 h) | 108000 | 108000 | pomiar | OK |  |
+| 14 | przed limitem: brak 20 i 36 | [] | [] | pomiar | OK |  |
+| 14 | po 3 h ciszy -> alarmy 20 i 36 | [20, 36] | [20, 36] | licznik | OK |  |
+| CAN | czujnik radiowy TPDO1: bajty 1-2 = temperatura 0,1 C, bajty 3-4 = bateria mV | [215, 3000, 215, 3000] | [215, 3000, 215, 3000] | pomiar | OK |  |
+| 14 | odczyt poprawny -> brak alarmow 20 i 36 | [] | [] | pomiar | OK |  |
+| CAN | 0x201: zmiana danych -> ramka w nastepnym tiku, potem pelny okres | [1, 11] | [1, 11] | pomiar | OK |  |
+| CAN | 0x256: zmiana danych -> ramka w nastepnym tiku, potem pelny okres | [1, 51] | [1, 51] | pomiar | OK |  |
+| CAN | 0x27E: zmiana danych -> ramka w nastepnym tiku, potem pelny okres | [1, 51] | [1, 51] | pomiar | OK |  |
+| CAN | 0x340: zmiana danych -> ramka w nastepnym tiku, potem pelny okres | [1, 52] | [1, 52] | pomiar | OK |  |
+| CAN | 0x356: zmiana danych -> ramka w nastepnym tiku, potem pelny okres | [1, 52] | [1, 52] | pomiar | OK |  |
+| CAN | 0x456: zmiana danych -> ramka w nastepnym tiku, potem pelny okres | [1, 53] | [1, 53] | pomiar | OK |  |
+| CAN | 0x556: zmiana danych -> ramka w nastepnym tiku, potem pelny okres | [1, 54] | [1, 54] | pomiar | OK |  |
+| CAN | bez zadnego modulu panel nadaje te same ID (tlem nie steruje obecnosc) | ['0x201', '0x240', '0x241', '0x242', '0x243', '0x244', '0x245', '0x246', '0x247', '0x250', '0x254', '0x255', '0x256', '0x26f', '0x270', '0x271', '0x278', '0x27a', '0x27b', '0x27c', '0x27d', '0x27e', '0x27f', '0x340', '0x341', '0x342', '0x343', '0x344', '0x345', '0x346', '0x347', '0x356', '0x378', '0x37a', '0x37b', '0x37c', '0x37d', '0x37e', '0x37f', '0x440', '0x441', '0x442', '0x443', '0x444', '0x445', '0x446', '0x447', '0x456', '0x540', '0x541', '0x542', '0x543', '0x544', '0x545', '0x546', '0x547', '0x556', '0x704'] | ['0x201', '0x240', '0x241', '0x242', '0x243', '0x244', '0x245', '0x246', '0x247', '0x250', '0x254', '0x255', '0x256', '0x26f', '0x270', '0x271', '0x278', '0x27a', '0x27b', '0x27c', '0x27d', '0x27e', '0x27f', '0x340', '0x341', '0x342', '0x343', '0x344', '0x345', '0x346', '0x347', '0x356', '0x378', '0x37a', '0x37b', '0x37c', '0x37d', '0x37e', '0x37f', '0x440', '0x441', '0x442', '0x443', '0x444', '0x445', '0x446', '0x447', '0x456', '0x540', '0x541', '0x542', '0x543', '0x544', '0x545', '0x546', '0x547', '0x556', '0x704'] | pomiar | OK |  |
+| CAN | zestaw ID okresowych (bez 0x584 i 0x601-0x67F) = tabela | ['0x201', '0x240', '0x241', '0x242', '0x243', '0x244', '0x245', '0x246', '0x247', '0x250', '0x254', '0x255', '0x256', '0x26f', '0x270', '0x271', '0x278', '0x27a', '0x27b', '0x27c', '0x27d', '0x27e', '0x27f', '0x340', '0x341', '0x342', '0x343', '0x344', '0x345', '0x346', '0x347', '0x356', '0x378', '0x37a', '0x37b', '0x37c', '0x37d', '0x37e', '0x37f', '0x440', '0x441', '0x442', '0x443', '0x444', '0x445', '0x446', '0x447', '0x456', '0x540', '0x541', '0x542', '0x543', '0x544', '0x545', '0x546', '0x547', '0x556', '0x704'] | ['0x201', '0x240', '0x241', '0x242', '0x243', '0x244', '0x245', '0x246', '0x247', '0x250', '0x254', '0x255', '0x256', '0x26f', '0x270', '0x271', '0x278', '0x27a', '0x27b', '0x27c', '0x27d', '0x27e', '0x27f', '0x340', '0x341', '0x342', '0x343', '0x344', '0x345', '0x346', '0x347', '0x356', '0x378', '0x37a', '0x37b', '0x37c', '0x37d', '0x37e', '0x37f', '0x440', '0x441', '0x442', '0x443', '0x444', '0x445', '0x446', '0x447', '0x456', '0x540', '0x541', '0x542', '0x543', '0x544', '0x545', '0x546', '0x547', '0x556', '0x704'] | pomiar | OK |  |
+| CAN | okresy [tiki] = tabela | True | True | pomiar | OK | {} |
+| CAN | DLC 4 tylko w 0x24n i 0x256, DLC 1 w 0x704, reszta 8 | True | True | pomiar | OK |  |
+| CAN | skaner wezlow 0x1018:02: 1 ramka na tik, obieg 128 tikow (127 wezlow + 1 pusty) | [1270, True] | [1270, True] | pomiar | OK |  |
+| CAN | heartbeat: dana 05 | ['05'] | ['05'] | pomiar | OK |  |
 | 4 | regulator mocy liczy co 60 s (odstepy zmian sa wielokrotnoscia 600 tikow) | True | [600, 599] | pomiar | OK |  |
+| 14 | rezerwa: 0x2FF w2 = 2100 -> 0x352A = 0, alarm 151 jest (prog 2000) | [0, True] | [0, True] | pomiar | OK |  |
+| 14 | rezerwa: 0x2FF w2 = 1900 -> 0x352A = 1, alarm 151 brak (prog 2000) | [1, False] | [1, False] | pomiar | OK |  |
+| 14 | rezerwa: 0x2FF w2 = 2100 -> 0x352A = 0, alarm 151 jest (prog 2000) | [0, True] | [0, True] | pomiar | OK |  |
+| 14 | alarm 151 nie zatrzymuje kotla | True | True | pomiar | OK |  |
+| 14 | 0x3529 = 0 -> brak 151 | False | False | pomiar | OK |  |
+| 13 | suma paliwa 299 kg -> alarmy serwisowe [] | [] | [] | licznik | OK |  |
+| 13 | suma paliwa 300 kg -> alarmy serwisowe [161] | [161] | [161] | licznik | OK |  |
+| 13 | suma paliwa 1499 kg -> alarmy serwisowe [161] | [161] | [161] | licznik | OK |  |
+| 13 | suma paliwa 1500 kg -> alarmy serwisowe [160, 161] | [160, 161] | [160, 161] | licznik | OK |  |
+| 13 | chwila zgloszenia zapisana jako nowa podstawa (0x3125 = 1500) | 1500 | 1500 | pomiar | OK |  |
+| 14 | potwierdzenie kasuje 160 i 161 | [0, 0] | [0, 0] | pomiar | OK |  |
+| 13 | palnik: nastepny alarm dopiero po kolejnych 300 kg | 0 | 0 | pomiar | OK |  |
+| 13 | palnik: 1800 kg -> znow 161 | 1 | 1 | pomiar | OK |  |
+| 13 | 0x3123 = 0x3124 = 0 (domyslnie): alarmow 160/161 nie ma | [] | [] | pomiar | OK |  |
+| CAN | temperatura slave z odpowiedzi 0x585 na odczyt 0x2001; 0x605 zapis 0x3004 = zadana; 0x26F B0 = 1, gdy T < zadana - 5 | [700, 85, 1] | [700, 85, 1] | pomiar | OK |  |
+| CAN | 0x26F B0 przy zadanej 85 i T = 82.0: histereza 80/85 | 1 | 1 | pomiar | OK |  |
+| CAN | 0x26F B0 przy zadanej 85 i T = 86.0: histereza 80/85 | 0 | 0 | pomiar | OK |  |
+| CAN | 0x26F B0 przy zadanej 85 i T = 82.0: histereza 80/85 | 0 | 0 | pomiar | OK |  |
+| CAN | 0x26F B0 przy zadanej 85 i T = 79.0: histereza 80/85 | 1 | 1 | pomiar | OK |  |
+| CAN | komenda 7 (stop): 0x26F B0 = 0 | 0 | 0 | pomiar | OK |  |
+| CAN | slave zamilkl: po 10 s bez SDO panel bierze ostatni odczyt z 0x1EF, a gdy go nie bylo, 0x200A = 19990 (brak danych), bez alarmu | [19990, []] | [19990, []] | pomiar | OK |  |
+| CAN | bez SDO: zapasowo 0x1EF w0 = surowy odczyt NTC (50,0 C) | 500 | 500 | pomiar | OK |  |
 | 10 | brak czujnika T1 -> alarm 40 | True | True | pomiar | OK | alarmy [40], pompa 0, status 0, T [0, 403, 296] |
 | 10 | brak czujnika T2 -> alarm 41 | True | True | pomiar | OK | alarmy [41], pompa 1, status 1, T [594, 0, 296] |
 | 10 | brak czujnika T3 -> alarm 42 | True | True | pomiar | OK | alarmy [42], pompa 1, status 1, T [594, 403, 0] |
@@ -297,6 +447,12 @@ Tik = 100 ms. Metoda „licznik”: tempo i próg sprawdzone osobno (licznik ust
 | 3 | stan 1: dmuchawa od 0x370D*10 = 300 tikow (proba 1) | 300 | 300 | pomiar | OK |  |
 | 3 | stan 1 -> 2 dopiero po 0x370C*600 = 600 tikach mimo plomienia od 30 s | 600 | 602 | pomiar | OK |  |
 | 3 | stan 2 -> 5 po 0x2290*600 = 600 tikach | 600 | 601 | pomiar | OK |  |
+| 14 | przed: mode 3 | 3 | 3 | pomiar | OK |  |
+| 14 | 0x1D6 B0 bity 1-7 bez wplywu na STB | False | False | pomiar | OK |  |
+| 14 | STB = 0x1D6 B0 bit 0 = 1 -> alarm 5 do 6 s | True | True | pomiar | OK |  |
+| 14 | alarm 5 -> mode 0 | 0 | 0 | pomiar | OK | po 51 tikach; pompa kotla 1, CO1 1 |
+| 14 | STB ustapil: wpis nieaktywny, ale mode 0 do potwierdzenia | [False, 0] | [False, 0] | pomiar | OK |  |
+| 14 | po potwierdzeniu mode 3 | 3 | 3 | pomiar | OK |  |
 | 0a/15 | test zapalarki 2 -> 0x256 B1 0x20 = 1 | True | True | pomiar | OK |  |
 | 0a | test wygasa sam po [+0xE] = 3000 przebiegach | 3000 | 3001 | pomiar | OK |  |
 | 0a | po wygasnieciu wyjscie = 0 | 0 | 0 | pomiar | OK |  |

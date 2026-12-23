@@ -541,22 +541,22 @@
    1
   ],
   [
-   "Podajniki/paliwo",
-   "Palnik",
-   1
-  ],
-  [
    "Bufor",
    "Palnik",
    1
   ],
   [
-   "Autokonfig/wyj.wykonawcze",
-   "Kocioł",
+   "Podajniki/paliwo",
+   "Palnik",
    1
   ],
   [
    "CWU",
+   "Kocioł",
+   1
+  ],
+  [
+   "Autokonfig/wyj.wykonawcze",
    "Kocioł",
    1
   ],
@@ -581,13 +581,13 @@
    1
   ],
   [
-   "CWU",
    "Magazyn zewn./wymiennik",
+   "CWU",
    1
   ],
   [
-   "Magazyn zewn./wymiennik",
    "CWU",
+   "Magazyn zewn./wymiennik",
    1
   ],
   [
@@ -636,13 +636,13 @@
   "Wyjścia dwustanowe -> Palnik": [
    "0x371D"
   ],
+  "Autokonfig/wyj.wykonawcze -> Reszta 0x0807x": [
+   "0x0005"
+  ],
   "Autokonfig/wyj.wykonawcze -> CWU": [
    "0x0005"
   ],
   "Autokonfig/wyj.wykonawcze -> Przed palnikiem": [
-   "0x0005"
-  ],
-  "Autokonfig/wyj.wykonawcze -> Reszta 0x0807x": [
    "0x0005"
   ]
  },

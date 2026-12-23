@@ -1026,9 +1026,7 @@
 },
 "0x801e1e8": {
 "rozmiar": 234,
-"opisana": [
-"PROTOKOL_CAN"
-],
+"opisana": [],
 "statycznie": false,
 "scenariusze": [],
 "wola": [],
@@ -1432,6 +1430,7 @@
 "rozmiar": 556,
 "opisana": [
 "ALARMY",
+"PROTOKOL_CAN",
 "PSEUDOKOD_STEROWNIKA"
 ],
 "statycznie": true,
@@ -6988,7 +6987,8 @@
 "0x802649c": {
 "rozmiar": 68,
 "opisana": [
-"OPIS_FUNKCJI"
+"OPIS_FUNKCJI",
+"PROTOKOL_CAN"
 ],
 "statycznie": true,
 "scenariusze": [
@@ -11462,6 +11462,7 @@
 "LOGIKA_PALNIKA",
 "MAPA_SYSTEMU",
 "OPIS_FUNKCJI",
+"PROTOKOL_CAN",
 "PSEUDOKOD_STEROWNIKA",
 "REGULATORY_PID"
 ],
@@ -13682,6 +13683,7 @@
 "rozmiar": 142,
 "opisana": [
 "OPIS_FUNKCJI",
+"PROTOKOL_CAN",
 "PSEUDOKOD_STEROWNIKA"
 ],
 "statycznie": true,

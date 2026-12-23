@@ -56,7 +56,7 @@ Dla każdego wyjścia i alarmu: logika, która nim steruje, jej parametry (do 3 
 - logika: `0x08068A68` boiler_main_tick [kocioł]
 - nastawy: `0x2002` Boiler program, `0x2005` Boiler on/off, `0x2165` Compatibility timestamp, `0x216B` Exchanger silence mode, `0x216C` Boiler minimal return temperature, `0x2207` Boiler minimal pump temperature, `0x2208` Boiler on histeresis, `0x2268` exh. fan char. 1, `0x226E` exh. fan char. 2, `0x226F` exh. fan char. 3, `0x2270` Min power, `0x2271` Max power, `0x2275` exh. fan char. 4, `0x227A` exh. fan char. 5, `0x2291` Boiler off histeresis, `0x299E` Boiler pump work mode, `0x3121` Exchanger cleaning duration [s], `0x3122` Exchanger cleaning interval [min], `0x3123` , `0x3124` , `0x3129` Boiler min hydraulic pressure [0.1bar], `0x312A` Boiler max hydraulic pressure [0.1bar], `0x3507` Total fuel counter[kg], `0x3508` Silence hours from, `0x3509` Silence hours to, `0x350A` Return to boiler temperature sensor, `0x350D` Pressure sensor, `0x3708` Boiler pump overrun [min], `0x3750` Sweep mode
 - pomiary i stany: `0x2001` Boiler temp[dC], `0x2004` Boiler set result temp[C], `0x2006` Burner external permission, `0x216A` Exchanger cleaning request, `0x2277` Boiler pump state, `0x3125` , `0x3126` , `0x3127` Clean burner monit period [kg], `0x3128` Clean exchanger monit period [kg], `0x3333` Boiler pressure[mbar], `0x4000` Boiler return temp [dC], `0x4005` Burner power [%], `0x4006` Power regulator [%], `0x4007` Blower power [%], `0x4008` Burning type active, `0x404C` Alarm next index
-- dane wejściowe zapisują: `0x08063B42` [palnik], `0x080634FE` burner_fireup [palnik], `0x080636D2` [palnik], `0x080631C6` [palnik], `0x080630D4` [palnik], `0x08063026` [palnik], `0x08063174` [palnik], `0x08063C04` burner_work_cycle [palnik]
+- dane wejściowe zapisują: `0x08063B42` [palnik], `0x080634FE` burner_fireup [palnik], `0x080636D2` [palnik], `0x080631C6` [palnik], `0x080630D4` [palnik], `0x08063174` [palnik], `0x08063026` [palnik], `0x08063C04` burner_work_cycle [palnik]
 
 ### Pompa CWU (test `0x2296`)
 - logika: `0x08071D38` [CWU]
@@ -74,7 +74,7 @@ Dla każdego wyjścia i alarmu: logika, która nim steruje, jej parametry (do 3 
 - logika: `0x08068A68` boiler_main_tick [kocioł]
 - nastawy: `0x2002` Boiler program, `0x2005` Boiler on/off, `0x2165` Compatibility timestamp, `0x216B` Exchanger silence mode, `0x216C` Boiler minimal return temperature, `0x2207` Boiler minimal pump temperature, `0x2208` Boiler on histeresis, `0x2268` exh. fan char. 1, `0x226E` exh. fan char. 2, `0x226F` exh. fan char. 3, `0x2270` Min power, `0x2271` Max power, `0x2275` exh. fan char. 4, `0x227A` exh. fan char. 5, `0x2291` Boiler off histeresis, `0x299E` Boiler pump work mode, `0x3121` Exchanger cleaning duration [s], `0x3122` Exchanger cleaning interval [min], `0x3123` , `0x3124` , `0x3129` Boiler min hydraulic pressure [0.1bar], `0x312A` Boiler max hydraulic pressure [0.1bar], `0x3507` Total fuel counter[kg], `0x3508` Silence hours from, `0x3509` Silence hours to, `0x350A` Return to boiler temperature sensor, `0x350D` Pressure sensor, `0x3708` Boiler pump overrun [min], `0x3750` Sweep mode
 - pomiary i stany: `0x2001` Boiler temp[dC], `0x2004` Boiler set result temp[C], `0x2006` Burner external permission, `0x216A` Exchanger cleaning request, `0x2277` Boiler pump state, `0x3125` , `0x3126` , `0x3127` Clean burner monit period [kg], `0x3128` Clean exchanger monit period [kg], `0x3333` Boiler pressure[mbar], `0x4000` Boiler return temp [dC], `0x4005` Burner power [%], `0x4006` Power regulator [%], `0x4007` Blower power [%], `0x4008` Burning type active, `0x404C` Alarm next index
-- dane wejściowe zapisują: `0x08063B42` [palnik], `0x080634FE` burner_fireup [palnik], `0x080636D2` [palnik], `0x080631C6` [palnik], `0x080630D4` [palnik], `0x08063026` [palnik], `0x08063174` [palnik], `0x08063C04` burner_work_cycle [palnik]
+- dane wejściowe zapisują: `0x08063B42` [palnik], `0x080634FE` burner_fireup [palnik], `0x080636D2` [palnik], `0x080631C6` [palnik], `0x080630D4` [palnik], `0x08063174` [palnik], `0x08063026` [palnik], `0x08063C04` burner_work_cycle [palnik]
 
 ### Pompa solarna (test `0x311F`)
 - logika: `0x08073798` [solar]
@@ -104,13 +104,13 @@ Dla każdego wyjścia i alarmu: logika, która nim steruje, jej parametry (do 3 
 - logika: `0x080258D8` blower_output_ramp [regulator mocy+0x5C]
 - nastawy: `0x2293` Exhaust fan test, `0x2298` Exhaust fan test power
 - pomiary i stany: `0x228C` Exhaust fan power
-- dane wejściowe zapisują: `0x0801DABA` [0x20010F88], `0x08063CCA` burner_outputs_reset [palnik], `0x080630D4` [palnik], `0x080631C6` [palnik], `0x08068A68` boiler_main_tick [kocioł], `0x08063026` [palnik], `0x08063174` [palnik]
+- dane wejściowe zapisują: `0x0801DABA` [0x20010F88], `0x08063CCA` burner_outputs_reset [palnik], `0x080630D4` [palnik], `0x080631C6` [palnik], `0x08068A68` boiler_main_tick [kocioł], `0x08063174` [palnik], `0x08063026` [palnik]
 
 ### Podajnik palnika (test `0x2295`)
 - logika: `0x080282A4` [konfiguracja]
 - nastawy: `0x2005` Boiler on/off, `0x2270` Min power, `0x2271` Max power, `0x22A1` Room temp sensor type, `0x22A2` Room temp sensor type, `0x22A3` Room temp sensor type, `0x22A4` Room temp sensor type, `0x299F` Burning type, `0x3001` Start burning wood, `0x3005` Fireup blower power on wood [%], `0x300B` Stop burning wood, `0x3606` Input IN17 config, `0x3720` Outside temp. averaging period [h]
 - pomiary i stany: `0x3712` Blower type
-- dane wejściowe zapisują: `0x08062B0C` burner_tick [palnik], `0x08063FC2` [palnik], `0x080634FE` burner_fireup [palnik], `0x080636D2` [palnik], `0x080630D4` [palnik], `0x08063026` [palnik], `0x08063174` [palnik], `0x08068A68` boiler_main_tick [kocioł]
+- dane wejściowe zapisują: `0x08062B0C` burner_tick [palnik], `0x08063FC2` [palnik], `0x080634FE` burner_fireup [palnik], `0x08063174` [palnik], `0x080636D2` [palnik], `0x080630D4` [palnik], `0x08063026` [palnik], `0x08068A68` boiler_main_tick [kocioł]
 
 ### Podajnik zasobnika (test `0x2259`)
 - logika: `0x08062B0C` burner_tick [palnik]
@@ -122,7 +122,7 @@ Dla każdego wyjścia i alarmu: logika, która nim steruje, jej parametry (do 3 
 - logika: `0x08068A68` boiler_main_tick [kocioł]
 - nastawy: `0x2002` Boiler program, `0x2005` Boiler on/off, `0x2165` Compatibility timestamp, `0x216B` Exchanger silence mode, `0x216C` Boiler minimal return temperature, `0x2207` Boiler minimal pump temperature, `0x2208` Boiler on histeresis, `0x2268` exh. fan char. 1, `0x226E` exh. fan char. 2, `0x226F` exh. fan char. 3, `0x2270` Min power, `0x2271` Max power, `0x2275` exh. fan char. 4, `0x227A` exh. fan char. 5, `0x2291` Boiler off histeresis, `0x299E` Boiler pump work mode, `0x3121` Exchanger cleaning duration [s], `0x3122` Exchanger cleaning interval [min], `0x3123` , `0x3124` , `0x3129` Boiler min hydraulic pressure [0.1bar], `0x312A` Boiler max hydraulic pressure [0.1bar], `0x3507` Total fuel counter[kg], `0x3508` Silence hours from, `0x3509` Silence hours to, `0x350A` Return to boiler temperature sensor, `0x350D` Pressure sensor, `0x3708` Boiler pump overrun [min], `0x3750` Sweep mode
 - pomiary i stany: `0x2001` Boiler temp[dC], `0x2004` Boiler set result temp[C], `0x2006` Burner external permission, `0x216A` Exchanger cleaning request, `0x2277` Boiler pump state, `0x3125` , `0x3126` , `0x3127` Clean burner monit period [kg], `0x3128` Clean exchanger monit period [kg], `0x3333` Boiler pressure[mbar], `0x4000` Boiler return temp [dC], `0x4005` Burner power [%], `0x4006` Power regulator [%], `0x4007` Blower power [%], `0x4008` Burning type active, `0x404C` Alarm next index
-- dane wejściowe zapisują: `0x08063B42` [palnik], `0x080634FE` burner_fireup [palnik], `0x080636D2` [palnik], `0x080631C6` [palnik], `0x080630D4` [palnik], `0x08063026` [palnik], `0x08063174` [palnik], `0x08063C04` burner_work_cycle [palnik]
+- dane wejściowe zapisują: `0x08063B42` [palnik], `0x080634FE` burner_fireup [palnik], `0x080636D2` [palnik], `0x080631C6` [palnik], `0x080630D4` [palnik], `0x08063174` [palnik], `0x08063026` [palnik], `0x08063C04` burner_work_cycle [palnik]
 
 ### Magazyn: silnik 1 (test `0x351E`)
 - logika: `0x08075630` [0x20024504], `0x080756D4` [0x20024504]
@@ -175,7 +175,7 @@ Kod pobiera wartość czujnika funkcją `getter(kanał, &parametr)`. Dla `0x0801
 - logika: `0x08068A68` boiler_main_tick [kocioł]
 - nastawy: `0x2002` Boiler program, `0x2005` Boiler on/off, `0x2165` Compatibility timestamp, `0x216B` Exchanger silence mode, `0x216C` Boiler minimal return temperature, `0x2207` Boiler minimal pump temperature, `0x2208` Boiler on histeresis, `0x2268` exh. fan char. 1, `0x226E` exh. fan char. 2, `0x226F` exh. fan char. 3, `0x2270` Min power, `0x2271` Max power, `0x2275` exh. fan char. 4, `0x227A` exh. fan char. 5, `0x2291` Boiler off histeresis, `0x299E` Boiler pump work mode, `0x3121` Exchanger cleaning duration [s], `0x3122` Exchanger cleaning interval [min], `0x3123` , `0x3124` , `0x3129` Boiler min hydraulic pressure [0.1bar], `0x312A` Boiler max hydraulic pressure [0.1bar], `0x3507` Total fuel counter[kg], `0x3508` Silence hours from, `0x3509` Silence hours to, `0x350A` Return to boiler temperature sensor, `0x350D` Pressure sensor, `0x3708` Boiler pump overrun [min], `0x3750` Sweep mode
 - pomiary i stany: `0x2001` Boiler temp[dC], `0x2004` Boiler set result temp[C], `0x2006` Burner external permission, `0x216A` Exchanger cleaning request, `0x2277` Boiler pump state, `0x3125` , `0x3126` , `0x3127` Clean burner monit period [kg], `0x3128` Clean exchanger monit period [kg], `0x3333` Boiler pressure[mbar], `0x4000` Boiler return temp [dC], `0x4005` Burner power [%], `0x4006` Power regulator [%], `0x4007` Blower power [%], `0x4008` Burning type active, `0x404C` Alarm next index
-- dane wejściowe zapisują: `0x08063B42` [palnik], `0x080634FE` burner_fireup [palnik], `0x080636D2` [palnik], `0x080631C6` [palnik], `0x080630D4` [palnik], `0x08063026` [palnik], `0x08063174` [palnik], `0x08063C04` burner_work_cycle [palnik]
+- dane wejściowe zapisują: `0x08063B42` [palnik], `0x080634FE` burner_fireup [palnik], `0x080636D2` [palnik], `0x080631C6` [palnik], `0x080630D4` [palnik], `0x08063174` [palnik], `0x08063026` [palnik], `0x08063C04` burner_work_cycle [palnik]
 
 ### Alarm 3 Uszkodzenie czujnika powrotu
 - logika: `0x08068FE4` [kocioł]
@@ -265,19 +265,19 @@ Kod pobiera wartość czujnika funkcją `getter(kanał, &parametr)`. Dla `0x0801
 - logika: `0x08068A68` boiler_main_tick [kocioł]
 - nastawy: `0x2002` Boiler program, `0x2005` Boiler on/off, `0x2165` Compatibility timestamp, `0x216B` Exchanger silence mode, `0x216C` Boiler minimal return temperature, `0x2207` Boiler minimal pump temperature, `0x2208` Boiler on histeresis, `0x2268` exh. fan char. 1, `0x226E` exh. fan char. 2, `0x226F` exh. fan char. 3, `0x2270` Min power, `0x2271` Max power, `0x2275` exh. fan char. 4, `0x227A` exh. fan char. 5, `0x2291` Boiler off histeresis, `0x299E` Boiler pump work mode, `0x3121` Exchanger cleaning duration [s], `0x3122` Exchanger cleaning interval [min], `0x3123` , `0x3124` , `0x3129` Boiler min hydraulic pressure [0.1bar], `0x312A` Boiler max hydraulic pressure [0.1bar], `0x3507` Total fuel counter[kg], `0x3508` Silence hours from, `0x3509` Silence hours to, `0x350A` Return to boiler temperature sensor, `0x350D` Pressure sensor, `0x3708` Boiler pump overrun [min], `0x3750` Sweep mode
 - pomiary i stany: `0x2001` Boiler temp[dC], `0x2004` Boiler set result temp[C], `0x2006` Burner external permission, `0x216A` Exchanger cleaning request, `0x2277` Boiler pump state, `0x3125` , `0x3126` , `0x3127` Clean burner monit period [kg], `0x3128` Clean exchanger monit period [kg], `0x3333` Boiler pressure[mbar], `0x4000` Boiler return temp [dC], `0x4005` Burner power [%], `0x4006` Power regulator [%], `0x4007` Blower power [%], `0x4008` Burning type active, `0x404C` Alarm next index
-- dane wejściowe zapisują: `0x08063B42` [palnik], `0x080634FE` burner_fireup [palnik], `0x080636D2` [palnik], `0x080631C6` [palnik], `0x080630D4` [palnik], `0x08063026` [palnik], `0x08063174` [palnik], `0x08063C04` burner_work_cycle [palnik]
+- dane wejściowe zapisują: `0x08063B42` [palnik], `0x080634FE` burner_fireup [palnik], `0x080636D2` [palnik], `0x080631C6` [palnik], `0x080630D4` [palnik], `0x08063174` [palnik], `0x08063026` [palnik], `0x08063C04` burner_work_cycle [palnik]
 
 ### Alarm 115 Komunikacja z modułem Lambda
 - logika: `0x08073D38` [0x200242C0]
 - nastawy: `0x2123` Lambda module presence, `0x2165` Compatibility timestamp
 - pomiary i stany: `0x371F` Lambda oxygen averaged [%], `0x404C` Alarm next index
-- dane wejściowe zapisują: `0x0801E5FC` [0x20023F54], `0x0801E5FC` [0x20021BB0], `0x0801E5FC` [0x20021A40], `0x0801E5FC` [regulator mocy+0x324], `0x0801E5FC` [0x20021D20], `0x08073592` slave_poll [0x2002443C], `0x08073766` [0x2002443C], `0x08073766` [0x20024410]
+- dane wejściowe zapisują: `0x0801E5FC` [0x20023F54], `0x0801E5FC` [0x20021A40], `0x0801E5FC` [regulator mocy+0x324], `0x0801E5FC` [0x20021BB0], `0x0801E5FC` [0x20021D20], `0x08073766` [0x20024410], `0x08073592` slave_poll [0x20024410], `0x08073592` slave_poll [0x2002443C]
 
 ### Alarm 131 Błąd wygaszania
 - logika: `0x080636D2` [palnik]
 - nastawy: `0x2165` Compatibility timestamp, `0x218A` Is grate cleaning on, `0x226B` Burning off time [min], `0x300C` Blower power in burning off [%], `0x370F` Burning off burner feeder work time [s]
 - pomiary i stany: `0x404C` Alarm next index
-- dane wejściowe zapisują: `0x0806426C` [palnik+0xB4], `0x080631C6` [palnik], `0x080630D4` [palnik], `0x08063026` [palnik], `0x08063174` [palnik], `0x08024F98` [alarmy], `0x08072638` [0x20008D1C], `0x08020924` flame_detector_update [0x20014428]
+- dane wejściowe zapisują: `0x0806426C` [palnik+0xB4], `0x08063174` [palnik], `0x080631C6` [palnik], `0x080630D4` [palnik], `0x08063026` [palnik], `0x08024F98` [alarmy], `0x08072638` [0x20008D1C], `0x08020924` flame_detector_update [0x20014428]
 
 ### Alarm 139 Nieudane rozpalanie
 - logika: `0x08063240` burner_state_action [palnik]
@@ -307,13 +307,13 @@ Kod pobiera wartość czujnika funkcją `getter(kanał, &parametr)`. Dla `0x0801
 - logika: `0x08068A68` boiler_main_tick [kocioł]
 - nastawy: `0x2002` Boiler program, `0x2005` Boiler on/off, `0x2165` Compatibility timestamp, `0x216B` Exchanger silence mode, `0x216C` Boiler minimal return temperature, `0x2207` Boiler minimal pump temperature, `0x2208` Boiler on histeresis, `0x2268` exh. fan char. 1, `0x226E` exh. fan char. 2, `0x226F` exh. fan char. 3, `0x2270` Min power, `0x2271` Max power, `0x2275` exh. fan char. 4, `0x227A` exh. fan char. 5, `0x2291` Boiler off histeresis, `0x299E` Boiler pump work mode, `0x3121` Exchanger cleaning duration [s], `0x3122` Exchanger cleaning interval [min], `0x3123` , `0x3124` , `0x3129` Boiler min hydraulic pressure [0.1bar], `0x312A` Boiler max hydraulic pressure [0.1bar], `0x3507` Total fuel counter[kg], `0x3508` Silence hours from, `0x3509` Silence hours to, `0x350A` Return to boiler temperature sensor, `0x350D` Pressure sensor, `0x3708` Boiler pump overrun [min], `0x3750` Sweep mode
 - pomiary i stany: `0x2001` Boiler temp[dC], `0x2004` Boiler set result temp[C], `0x2006` Burner external permission, `0x216A` Exchanger cleaning request, `0x2277` Boiler pump state, `0x3125` , `0x3126` , `0x3127` Clean burner monit period [kg], `0x3128` Clean exchanger monit period [kg], `0x3333` Boiler pressure[mbar], `0x4000` Boiler return temp [dC], `0x4005` Burner power [%], `0x4006` Power regulator [%], `0x4007` Blower power [%], `0x4008` Burning type active, `0x404C` Alarm next index
-- dane wejściowe zapisują: `0x08063B42` [palnik], `0x080634FE` burner_fireup [palnik], `0x080636D2` [palnik], `0x080631C6` [palnik], `0x080630D4` [palnik], `0x08063026` [palnik], `0x08063174` [palnik], `0x08063C04` burner_work_cycle [palnik]
+- dane wejściowe zapisują: `0x08063B42` [palnik], `0x080634FE` burner_fireup [palnik], `0x080636D2` [palnik], `0x080631C6` [palnik], `0x080630D4` [palnik], `0x08063174` [palnik], `0x08063026` [palnik], `0x08063C04` burner_work_cycle [palnik]
 
 ### Alarm 161 Wyczyść palnik
 - logika: `0x08068A68` boiler_main_tick [kocioł]
 - nastawy: `0x2002` Boiler program, `0x2005` Boiler on/off, `0x2165` Compatibility timestamp, `0x216B` Exchanger silence mode, `0x216C` Boiler minimal return temperature, `0x2207` Boiler minimal pump temperature, `0x2208` Boiler on histeresis, `0x2268` exh. fan char. 1, `0x226E` exh. fan char. 2, `0x226F` exh. fan char. 3, `0x2270` Min power, `0x2271` Max power, `0x2275` exh. fan char. 4, `0x227A` exh. fan char. 5, `0x2291` Boiler off histeresis, `0x299E` Boiler pump work mode, `0x3121` Exchanger cleaning duration [s], `0x3122` Exchanger cleaning interval [min], `0x3123` , `0x3124` , `0x3129` Boiler min hydraulic pressure [0.1bar], `0x312A` Boiler max hydraulic pressure [0.1bar], `0x3507` Total fuel counter[kg], `0x3508` Silence hours from, `0x3509` Silence hours to, `0x350A` Return to boiler temperature sensor, `0x350D` Pressure sensor, `0x3708` Boiler pump overrun [min], `0x3750` Sweep mode
 - pomiary i stany: `0x2001` Boiler temp[dC], `0x2004` Boiler set result temp[C], `0x2006` Burner external permission, `0x216A` Exchanger cleaning request, `0x2277` Boiler pump state, `0x3125` , `0x3126` , `0x3127` Clean burner monit period [kg], `0x3128` Clean exchanger monit period [kg], `0x3333` Boiler pressure[mbar], `0x4000` Boiler return temp [dC], `0x4005` Burner power [%], `0x4006` Power regulator [%], `0x4007` Blower power [%], `0x4008` Burning type active, `0x404C` Alarm next index
-- dane wejściowe zapisują: `0x08063B42` [palnik], `0x080634FE` burner_fireup [palnik], `0x080636D2` [palnik], `0x080631C6` [palnik], `0x080630D4` [palnik], `0x08063026` [palnik], `0x08063174` [palnik], `0x08063C04` burner_work_cycle [palnik]
+- dane wejściowe zapisują: `0x08063B42` [palnik], `0x080634FE` burner_fireup [palnik], `0x080636D2` [palnik], `0x080631C6` [palnik], `0x080630D4` [palnik], `0x08063174` [palnik], `0x08063026` [palnik], `0x08063C04` burner_work_cycle [palnik]
 
 ### Alarm 201 Uszkodzenie dmuchawy palnika
 - logika: `0x08062B0C` burner_tick [palnik]
@@ -325,4 +325,4 @@ Kod pobiera wartość czujnika funkcją `getter(kanał, &parametr)`. Dla `0x0801
 - logika: `0x08062DB2` [palnik]
 - nastawy: `0x2165` Compatibility timestamp
 - pomiary i stany: `0x371D` Oxygen target [0.1%], `0x404C` Alarm next index
-- dane wejściowe zapisują: `0x08073E10` [0x200242C0], `0x0802647A` [palnik], `0x0806391C` [palnik], `0x08063B42` [palnik], `0x08063FC2` [palnik], `0x080634FE` burner_fireup [palnik], `0x080633C6` [palnik], `0x08063690` [palnik]
+- dane wejściowe zapisują: `0x08073E10` [0x200242C0], `0x0802647A` [palnik], `0x0806391C` [palnik], `0x08063174` [palnik], `0x08063B42` [palnik], `0x08063FC2` [palnik], `0x080634FE` burner_fireup [palnik], `0x080633C6` [palnik]

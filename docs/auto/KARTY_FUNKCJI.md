@@ -165,7 +165,7 @@ Jedna karta na funkcję logiki. Pochodzenie: statyka z rozwiązanymi wskaźnikam
 22 B; opis: OPIS_FUNKCJI; scenariusze: nie wykonana; C: 2920
 
 ### 0x0801E1E8 FUN_0801e1e8
-234 B; opis: PROTOKOL_CAN; scenariusze: nie wykonana; C: 2943
+234 B; opis: **brak**; scenariusze: nie wykonana; C: 2943
 
 ### 0x0801E2D2 FUN_0801e2d2
 506 B; opis: OPIS_FUNKCJI; scenariusze: pellet_stan_0, pellet_stan_6, pellet_stan_7, pellet_stan_1, pellet_stan_2, pellet_stan_5, CO1-4_mieszacze, bufor_solar_CWU, kaskada, wylaczenie, drewno, magazyn_cisnienie_przeglad, brak_modulow; C: 3011
@@ -223,7 +223,7 @@ Jedna karta na funkcję logiki. Pochodzenie: statyka z rozwiązanymi wskaźnikam
 - obiekty (r0): regulator mocy+0x324, 0x20021480, 0x200215F0, 0x20021760, 0x200218D0, 0x20021A40, 0x20021BB0, 0x20021D20 … (+1)
 
 ### 0x0801E878 FUN_0801e878
-556 B; opis: ALARMY, PSEUDOKOD_STEROWNIKA; scenariusze: start_jalowy, pellet_stan_0, pellet_stan_6, pellet_stan_7, pellet_stan_1, pellet_stan_2, pellet_stan_5, CO1-4_mieszacze, bufor_solar_CWU, kaskada, wylaczenie, drewno, magazyn_cisnienie_przeglad, brak_modulow; C: 3643
+556 B; opis: ALARMY, PROTOKOL_CAN, PSEUDOKOD_STEROWNIKA; scenariusze: start_jalowy, pellet_stan_0, pellet_stan_6, pellet_stan_7, pellet_stan_1, pellet_stan_2, pellet_stan_5, CO1-4_mieszacze, bufor_solar_CWU, kaskada, wylaczenie, drewno, magazyn_cisnienie_przeglad, brak_modulow; C: 3643
 - woła: `0x0801E816`, `0x0801E85A`, `0x08025104` alarm_deactivate, `0x08025198` alarm_raise, `0x08025260`, `0x0807E59C` CanSend
 - obiekty (r0): regulator mocy+0x324, 0x20021480, 0x200215F0, 0x20021760, 0x200218D0, 0x20021A40, 0x20021BB0, 0x20021D20 … (+1)
 
@@ -1125,7 +1125,7 @@ Jedna karta na funkcję logiki. Pochodzenie: statyka z rozwiązanymi wskaźnikam
 - zapisuje: `0x371D` Oxygen target [0.1%]
 
 ### 0x0802649C FUN_0802649c
-68 B; opis: OPIS_FUNKCJI; scenariusze: start_jalowy, pellet_stan_0, pellet_stan_6, pellet_stan_7, pellet_stan_1, pellet_stan_2, pellet_stan_5, CO1-4_mieszacze, bufor_solar_CWU, kaskada, wylaczenie, drewno, magazyn_cisnienie_przeglad, brak_modulow; C: 12668
+68 B; opis: OPIS_FUNKCJI, PROTOKOL_CAN; scenariusze: start_jalowy, pellet_stan_0, pellet_stan_6, pellet_stan_7, pellet_stan_1, pellet_stan_2, pellet_stan_5, CO1-4_mieszacze, bufor_solar_CWU, kaskada, wylaczenie, drewno, magazyn_cisnienie_przeglad, brak_modulow; C: 12668
 - wołana przez: `0x08062B0C` burner_tick
 - obiekty (r0): palnik
 
@@ -1966,7 +1966,7 @@ Jedna karta na funkcję logiki. Pochodzenie: statyka z rozwiązanymi wskaźnikam
 6 B; opis: OPIS_FUNKCJI; scenariusze: nie wykonana; C: 67174
 
 ### 0x08068A68 boiler_main_tick
-1396 B; opis: ALARMY, ANALIZA_FUNKCJI, AUDYT_SPOJNOSCI, LOGIKA_PALNIKA, MAPA_SYSTEMU, OPIS_FUNKCJI, PSEUDOKOD_STEROWNIKA, REGULATORY_PID; scenariusze: start_jalowy, pellet_stan_0, pellet_stan_6, pellet_stan_7, pellet_stan_1, pellet_stan_2, pellet_stan_5, CO1-4_mieszacze, bufor_solar_CWU, kaskada, wylaczenie, drewno, magazyn_cisnienie_przeglad, brak_modulow; C: 67515
+1396 B; opis: ALARMY, ANALIZA_FUNKCJI, AUDYT_SPOJNOSCI, LOGIKA_PALNIKA, MAPA_SYSTEMU, OPIS_FUNKCJI, PROTOKOL_CAN, PSEUDOKOD_STEROWNIKA, REGULATORY_PID; scenariusze: start_jalowy, pellet_stan_0, pellet_stan_6, pellet_stan_7, pellet_stan_1, pellet_stan_2, pellet_stan_5, CO1-4_mieszacze, bufor_solar_CWU, kaskada, wylaczenie, drewno, magazyn_cisnienie_przeglad, brak_modulow; C: 67515
 - woła: `0x08020CD2`, `0x08020D74`, `0x08020DD2`, `0x08020DEC`, `0x08020E06`, `0x08020E20`, `0x08020E44`, `0x08020F30`, `0x08025104` alarm_deactivate, `0x08025134`, `0x0802516C` alarm_test, `0x08025198` alarm_raise, `0x0802683C`, `0x080285AC` … (+12)
 - obiekty (r0): kocioł
 - czyta: `0x2001` Boiler temp[dC], `0x2002` Boiler program, `0x2004` Boiler set result temp[C], `0x2005` Boiler on/off, `0x2006` Burner external permission, `0x216B` Exchanger silence mode, `0x216C` Boiler minimal return temperature, `0x2207` Boiler minimal pump temperature, `0x2208` Boiler on histeresis, `0x226F` exh. fan char. 3, `0x2270` Min power, `0x2271` Max power, `0x2291` Boiler off histeresis, `0x299E` Boiler pump work mode … (+18)
@@ -2303,7 +2303,7 @@ Jedna karta na funkcję logiki. Pochodzenie: statyka z rozwiązanymi wskaźnikam
 - obiekty (r0): 0x20013E2C
 
 ### 0x080729FC FUN_080729fc
-142 B; opis: OPIS_FUNKCJI, PSEUDOKOD_STEROWNIKA; scenariusze: start_jalowy, pellet_stan_0, pellet_stan_6, pellet_stan_7, pellet_stan_1, pellet_stan_2, pellet_stan_5, CO1-4_mieszacze, bufor_solar_CWU, kaskada, wylaczenie, drewno, magazyn_cisnienie_przeglad, brak_modulow; C: 73554
+142 B; opis: OPIS_FUNKCJI, PROTOKOL_CAN, PSEUDOKOD_STEROWNIKA; scenariusze: start_jalowy, pellet_stan_0, pellet_stan_6, pellet_stan_7, pellet_stan_1, pellet_stan_2, pellet_stan_5, CO1-4_mieszacze, bufor_solar_CWU, kaskada, wylaczenie, drewno, magazyn_cisnienie_przeglad, brak_modulow; C: 73554
 - woła: `0x08021A10`, `0x08072AE4`, `0x08072C78`
 - obiekty (r0): T zewn.+0x3C
 - czyta: `0x3722` Start settings recovery

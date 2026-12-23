@@ -180,5 +180,6 @@ Zysk łącznie: krok 1000 tików 0,25 s → 0,14 s (1,8×), wyniki identyczne.
 | `hall_probe.py` | 87 | 0x299D HALL Activated: regulacja obrotów dmuchawy i alarm 201 |
 | `verify_dyn.py` | 96 | Sprawdzenie treści opisów: palnik, kocioł, pompy, CWU, CO, alarmy |
 | `verify_dyn2.py` | 97 | Sprawdzenie treści opisów: mieszacze, bufor, solar, kaskada, drewno. Nie zakładać szerokiego `UC_HOOK_MEM_WRITE` na polach palnika (psuje blok IT) |
+| `verify_dyn3.py` | 98 | Sprawdzenie treści opisów: ramki nadawane przez panel, kocioł podrzędny, rzadkie alarmy, harmonogramy (podstawiany RTC), czyszczenie, magazyn paliwa |
 
 **Zasada (runda 87):** zanim uznasz parametr za nieczytany, sprawdź `docs/static_param_access.json` – hooki dynamiczne nie widzą nieodwiedzonych gałęzi.

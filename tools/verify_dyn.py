@@ -354,7 +354,7 @@ def nieudane_rozpalanie(w):
 
 def raport():
     ok = [x for x in OUT if x['ok'] and x['oczekiwane'] is not None]; f = lambda v: str(v).replace('|', '/'); L = ['# Weryfikacja treści opisów w emulatorze', '',
-        'Plik generowany: `python3 tools/verify_dyn.py` (palnik, kocioł, pompy, CWU, CO, alarmy) i `python3 tools/verify_dyn2.py` (mieszacze, bufor, solar, kaskada, drewno). Oczekiwane = wartość z `PSEUDOKOD_STEROWNIKA.md`, zmierzone = zachowanie oryginalnego firmware w emulatorze.',
+        'Plik generowany: `python3 tools/verify_dyn.py` (palnik, kocioł, pompy, CWU, CO, alarmy) i `python3 tools/verify_dyn2.py` (mieszacze, bufor, solar, kaskada, drewno), `python3 tools/verify_dyn3.py` (ramki CAN, kocioł podrzędny, rzadkie alarmy, harmonogramy, czyszczenie, magazyn). Oczekiwane = wartość z `PSEUDOKOD_STEROWNIKA.md`, zmierzone = zachowanie oryginalnego firmware w emulatorze.',
         'Tik = 100 ms. Metoda „licznik”: tempo i próg sprawdzone osobno (licznik ustawiony tuż przed limitem), pełny czas nie był odczekany. Temperatury w 0,1 °C. Emulacja nie zastępuje testu na sprzęcie.', '',
         f"**Zgodne: {len(ok)} z {sum(x['oczekiwane'] is not None for x in OUT)}.**", '', '| § | Teza | Oczekiwane | Zmierzone | Metoda | Wynik | Uwaga |', '|---|---|---|---|---|---|---|']
     for x in sorted(OUT, key=lambda x: (x['test'])): L.append(f"| {x['par']} | {x['teza']} | {'–' if x['oczekiwane'] is None else f(x['oczekiwane'])} | {f(x['zmierzone'])} | {x['metoda']} | {'zapis' if x['oczekiwane'] is None else 'OK' if x['ok'] else '**NIE**'} | {f(x.get('uwaga', ''))} |")
